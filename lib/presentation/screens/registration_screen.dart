@@ -55,9 +55,17 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   @override
   void dispose() {
     for (final c in [
-      _firstNameCtrl, _lastNameCtrl, _documentNumberCtrl,
-      _emailCtrl, _phoneCtrl, _addressCtrl, _notesCtrl,
-      _birthDateCtrl, _membershipDateCtrl, _decisionDateCtrl, _baptismDateCtrl,
+      _firstNameCtrl,
+      _lastNameCtrl,
+      _documentNumberCtrl,
+      _emailCtrl,
+      _phoneCtrl,
+      _addressCtrl,
+      _notesCtrl,
+      _birthDateCtrl,
+      _membershipDateCtrl,
+      _decisionDateCtrl,
+      _baptismDateCtrl,
     ]) {
       c.dispose();
     }
@@ -100,7 +108,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
       birthDate: _birthDate != null ? _fmt(_birthDate!) : null,
       gender: _gender,
       maritalStatus: _maritalStatus,
-      address: _addressCtrl.text.trim().isEmpty ? null : _addressCtrl.text.trim(),
+      address: _addressCtrl.text.trim().isEmpty
+          ? null
+          : _addressCtrl.text.trim(),
       churchId: _selectedChurchId != null
           ? int.tryParse(_selectedChurchId!)
           : null,
@@ -110,7 +120,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
           ? _fmt(_decisionDate!)
           : null,
       baptized: _baptized,
-      baptismDate: _baptized && _baptismDate != null ? _fmt(_baptismDate!) : null,
+      baptismDate: _baptized && _baptismDate != null
+          ? _fmt(_baptismDate!)
+          : null,
       notes: _notesCtrl.text.trim().isEmpty ? null : _notesCtrl.text.trim(),
     );
     context.read<RegistrationProvider>().submit(params);
@@ -119,9 +131,17 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   void _reset() {
     _formKey.currentState?.reset();
     for (final c in [
-      _firstNameCtrl, _lastNameCtrl, _documentNumberCtrl,
-      _emailCtrl, _phoneCtrl, _addressCtrl, _notesCtrl,
-      _birthDateCtrl, _membershipDateCtrl, _decisionDateCtrl, _baptismDateCtrl,
+      _firstNameCtrl,
+      _lastNameCtrl,
+      _documentNumberCtrl,
+      _emailCtrl,
+      _phoneCtrl,
+      _addressCtrl,
+      _notesCtrl,
+      _birthDateCtrl,
+      _membershipDateCtrl,
+      _decisionDateCtrl,
+      _baptismDateCtrl,
     ]) {
       c.clear();
     }
@@ -158,12 +178,15 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
             children: [
               Text(
                 'Registro',
-                style: LuminaFaithDesignSystem.labelMd
-                    .copyWith(color: LuminaFaithDesignSystem.primary),
+                style: LuminaFaithDesignSystem.labelMd.copyWith(
+                  color: LuminaFaithDesignSystem.primary,
+                ),
               ),
               const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
-              Text('Únete a la Comunidad',
-                  style: LuminaFaithDesignSystem.headlineLg),
+              Text(
+                'Únete a la Comunidad',
+                style: LuminaFaithDesignSystem.headlineLg,
+              ),
               const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
               Text(
                 'Conéctate de manera activa. Regístrate para recibir devocionales, invitaciones a eventos y noticias de nuestras iglesias y misiones.',
@@ -181,18 +204,25 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     );
   }
 
-  Widget _buildForm(RegistrationProvider provider, ChurchesProvider churchesProvider) {
+  Widget _buildForm(
+    RegistrationProvider provider,
+    ChurchesProvider churchesProvider,
+  ) {
     final isWide = MediaQuery.of(context).size.width > 600;
     return Card(
       child: Padding(
-        padding: EdgeInsets.all(LuminaFaithDesignSystem.getCardPadding(context)),
+        padding: EdgeInsets.all(
+          LuminaFaithDesignSystem.getCardPadding(context),
+        ),
         child: Form(
           key: _formKey,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Formulario de Registro',
-                  style: LuminaFaithDesignSystem.headlineSm),
+              Text(
+                'Formulario de Registro',
+                style: LuminaFaithDesignSystem.headlineSm,
+              ),
               const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
 
               // Datos Personales
@@ -227,17 +257,20 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                     labelText: 'Tipo de documento',
                     prefixIcon: Icon(Icons.badge_outlined),
                   ),
-                  dropdownColor:
-                      LuminaFaithDesignSystem.surfaceContainerLowest,
+                  dropdownColor: LuminaFaithDesignSystem.surfaceContainerLowest,
                   items: const [
                     DropdownMenuItem(
-                        value: 'national_id',
-                        child: Text('Cédula de ciudadanía')),
+                      value: 'national_id',
+                      child: Text('Cédula de ciudadanía'),
+                    ),
                     DropdownMenuItem(
-                        value: 'passport', child: Text('Pasaporte')),
+                      value: 'passport',
+                      child: Text('Pasaporte'),
+                    ),
                     DropdownMenuItem(
-                        value: 'foreign_id',
-                        child: Text('Cédula de extranjería')),
+                      value: 'foreign_id',
+                      child: Text('Cédula de extranjería'),
+                    ),
                   ],
                   onChanged: (v) => setState(() => _documentType = v),
                 ),
@@ -256,8 +289,11 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                   'Fecha de nacimiento',
                   _birthDateCtrl,
                   Icons.cake_outlined,
-                  () => _pickDate(_birthDate, _birthDateCtrl,
-                      (d) => setState(() => _birthDate = d)),
+                  () => _pickDate(
+                    _birthDate,
+                    _birthDateCtrl,
+                    (d) => setState(() => _birthDate = d),
+                  ),
                 ),
                 DropdownButtonFormField<String>(
                   initialValue: _gender,
@@ -265,8 +301,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                     labelText: 'Género',
                     prefixIcon: Icon(Icons.wc_outlined),
                   ),
-                  dropdownColor:
-                      LuminaFaithDesignSystem.surfaceContainerLowest,
+                  dropdownColor: LuminaFaithDesignSystem.surfaceContainerLowest,
                   items: const [
                     DropdownMenuItem(value: 'male', child: Text('Masculino')),
                     DropdownMenuItem(value: 'female', child: Text('Femenino')),
@@ -286,10 +321,14 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                   DropdownMenuItem(value: 'single', child: Text('Soltero/a')),
                   DropdownMenuItem(value: 'married', child: Text('Casado/a')),
                   DropdownMenuItem(
-                      value: 'divorced', child: Text('Divorciado/a')),
+                    value: 'divorced',
+                    child: Text('Divorciado/a'),
+                  ),
                   DropdownMenuItem(value: 'widowed', child: Text('Viudo/a')),
                   DropdownMenuItem(
-                      value: 'separated', child: Text('Separado/a')),
+                    value: 'separated',
+                    child: Text('Separado/a'),
+                  ),
                 ],
                 onChanged: (v) => setState(() => _maritalStatus = v),
               ),
@@ -304,8 +343,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                   if (v == null || v.trim().isEmpty) {
                     return 'El correo es requerido';
                   }
-                  if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$')
-                      .hasMatch(v.trim())) {
+                  if (!RegExp(
+                    r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
+                  ).hasMatch(v.trim())) {
                     return 'Correo inválido';
                   }
                   return null;
@@ -344,16 +384,21 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 'Fecha de membresía',
                 _membershipDateCtrl,
                 Icons.calendar_today_outlined,
-                () => _pickDate(_membershipDate, _membershipDateCtrl,
-                    (d) => setState(() => _membershipDate = d)),
+                () => _pickDate(
+                  _membershipDate,
+                  _membershipDateCtrl,
+                  (d) => setState(() => _membershipDate = d),
+                ),
               ),
               CheckboxListTile(
                 value: _madeDecision,
                 contentPadding: EdgeInsets.zero,
                 controlAffinity: ListTileControlAffinity.leading,
                 activeColor: LuminaFaithDesignSystem.primaryContainer,
-                title: Text('Ha tomado una decisión de fe',
-                    style: LuminaFaithDesignSystem.bodyMd),
+                title: Text(
+                  'Ha tomado una decisión de fe',
+                  style: LuminaFaithDesignSystem.bodyMd,
+                ),
                 onChanged: (v) => setState(() {
                   _madeDecision = v ?? false;
                   if (!_madeDecision) {
@@ -367,8 +412,11 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                   'Fecha de la decisión',
                   _decisionDateCtrl,
                   Icons.event_available_outlined,
-                  () => _pickDate(_decisionDate, _decisionDateCtrl,
-                      (d) => setState(() => _decisionDate = d)),
+                  () => _pickDate(
+                    _decisionDate,
+                    _decisionDateCtrl,
+                    (d) => setState(() => _decisionDate = d),
+                  ),
                 ),
                 const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
               ],
@@ -377,8 +425,10 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 contentPadding: EdgeInsets.zero,
                 controlAffinity: ListTileControlAffinity.leading,
                 activeColor: LuminaFaithDesignSystem.primaryContainer,
-                title: Text('Ha sido bautizado/a',
-                    style: LuminaFaithDesignSystem.bodyMd),
+                title: Text(
+                  'Ha sido bautizado/a',
+                  style: LuminaFaithDesignSystem.bodyMd,
+                ),
                 onChanged: (v) => setState(() {
                   _baptized = v ?? false;
                   if (!_baptized) {
@@ -392,8 +442,11 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                   'Fecha de bautismo',
                   _baptismDateCtrl,
                   Icons.water_outlined,
-                  () => _pickDate(_baptismDate, _baptismDateCtrl,
-                      (d) => setState(() => _baptismDate = d)),
+                  () => _pickDate(
+                    _baptismDate,
+                    _baptismDateCtrl,
+                    (d) => setState(() => _baptismDate = d),
+                  ),
                 ),
                 const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
               ],
@@ -417,24 +470,28 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
 
               if (provider.status == RegistrationStatus.error) ...[
                 Container(
-                  padding:
-                      const EdgeInsets.all(LuminaFaithDesignSystem.spaceXs),
+                  padding: const EdgeInsets.all(
+                    LuminaFaithDesignSystem.spaceXs,
+                  ),
                   decoration: BoxDecoration(
                     color: LuminaFaithDesignSystem.errorContainer,
                     borderRadius: BorderRadius.circular(
-                        LuminaFaithDesignSystem.radiusDefault),
+                      LuminaFaithDesignSystem.radiusDefault,
+                    ),
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.error_outline,
-                          color: LuminaFaithDesignSystem.error),
+                      const Icon(
+                        Icons.error_outline,
+                        color: LuminaFaithDesignSystem.error,
+                      ),
                       const SizedBox(width: LuminaFaithDesignSystem.spaceXs),
                       Expanded(
                         child: Text(
                           provider.errorMessage ?? 'Error desconocido',
                           style: LuminaFaithDesignSystem.bodySm.copyWith(
-                              color:
-                                  LuminaFaithDesignSystem.onErrorContainer),
+                            color: LuminaFaithDesignSystem.onErrorContainer,
+                          ),
                         ),
                       ),
                     ],
@@ -444,14 +501,17 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
               ],
 
               ElevatedButton(
-                onPressed:
-                    provider.status == RegistrationStatus.loading ? null : _submit,
+                onPressed: provider.status == RegistrationStatus.loading
+                    ? null
+                    : _submit,
                 child: provider.status == RegistrationStatus.loading
                     ? const SizedBox(
                         height: 20,
                         width: 20,
                         child: CircularProgressIndicator(
-                            strokeWidth: 2, color: Colors.white),
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
                       )
                     : const Text('Enviar Registro'),
               ),
@@ -463,14 +523,14 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   }
 
   Widget _section(String label) => Padding(
-        padding:
-            const EdgeInsets.only(bottom: LuminaFaithDesignSystem.spaceXs),
-        child: Text(
-          label,
-          style: LuminaFaithDesignSystem.labelMd
-              .copyWith(color: LuminaFaithDesignSystem.primary),
-        ),
-      );
+    padding: const EdgeInsets.only(bottom: LuminaFaithDesignSystem.spaceXs),
+    child: Text(
+      label,
+      style: LuminaFaithDesignSystem.labelMd.copyWith(
+        color: LuminaFaithDesignSystem.primary,
+      ),
+    ),
+  );
 
   Widget _row(bool isWide, List<Widget> children) {
     if (isWide) {
@@ -483,8 +543,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     }
     return Column(
       children: children
-          .map((c) =>
-              Padding(padding: const EdgeInsets.only(bottom: 8), child: c))
+          .map(
+            (c) => Padding(padding: const EdgeInsets.only(bottom: 8), child: c),
+          )
           .toList(),
     );
   }
@@ -494,17 +555,16 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     TextEditingController ctrl,
     IconData icon,
     VoidCallback onTap,
-  ) =>
-      TextFormField(
-        controller: ctrl,
-        readOnly: true,
-        onTap: onTap,
-        decoration: InputDecoration(
-          labelText: label,
-          prefixIcon: Icon(icon),
-          suffixIcon: const Icon(Icons.calendar_month_outlined),
-        ),
-      );
+  ) => TextFormField(
+    controller: ctrl,
+    readOnly: true,
+    onTap: onTap,
+    decoration: InputDecoration(
+      labelText: label,
+      prefixIcon: Icon(icon),
+      suffixIcon: const Icon(Icons.calendar_month_outlined),
+    ),
+  );
 
   Widget _buildChurchDropdown(ChurchesProvider churches) {
     if (churches.loading) {
@@ -518,19 +578,21 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
         padding: const EdgeInsets.symmetric(vertical: 8),
         child: Row(
           children: [
-            const Icon(Icons.error_outline,
-                color: LuminaFaithDesignSystem.error),
+            const Icon(
+              Icons.error_outline,
+              color: LuminaFaithDesignSystem.error,
+            ),
             const SizedBox(width: 8),
             Expanded(
               child: Text(
                 churches.error!,
-                style: LuminaFaithDesignSystem.bodySm
-                    .copyWith(color: LuminaFaithDesignSystem.error),
+                style: LuminaFaithDesignSystem.bodySm.copyWith(
+                  color: LuminaFaithDesignSystem.error,
+                ),
               ),
             ),
             TextButton(
-              onPressed: () =>
-                  context.read<ChurchesProvider>().loadChurches(),
+              onPressed: () => context.read<ChurchesProvider>().loadChurches(),
               child: const Text('Reintentar'),
             ),
           ],
@@ -553,8 +615,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
               child: Text(
                 c.name,
                 overflow: TextOverflow.ellipsis,
-                style: LuminaFaithDesignSystem.bodyMd
-                    .copyWith(color: LuminaFaithDesignSystem.onBackground),
+                style: LuminaFaithDesignSystem.bodyMd.copyWith(
+                  color: LuminaFaithDesignSystem.onBackground,
+                ),
               ),
             ),
           )
@@ -566,7 +629,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   Widget _buildSuccess(RegistrationProvider provider) {
     return Card(
       child: Padding(
-        padding: EdgeInsets.all(LuminaFaithDesignSystem.getCardPadding(context)),
+        padding: EdgeInsets.all(
+          LuminaFaithDesignSystem.getCardPadding(context),
+        ),
         child: Column(
           children: [
             const Icon(
@@ -577,8 +642,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
             const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
             Text(
               '¡Registro Exitoso!',
-              style: LuminaFaithDesignSystem.headlineMd
-                  .copyWith(fontWeight: FontWeight.bold),
+              style: LuminaFaithDesignSystem.headlineMd.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: LuminaFaithDesignSystem.spaceSm),

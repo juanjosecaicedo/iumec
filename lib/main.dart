@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'core/di/injection.dart';
 import 'design_system.dart';
 import 'presentation/widgets/navigation_shell.dart';
@@ -18,6 +19,14 @@ class IumecApp extends StatelessWidget {
       title: 'IUMEC',
       theme: LuminaFaithDesignSystem.themeData,
       home: const NavigationShell(),
+      supportedLocales: const [Locale("es", "CO")],
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+
+      locale: const Locale("es", "CO"),
     );
   }
 }
