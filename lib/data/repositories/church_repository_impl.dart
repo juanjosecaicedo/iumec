@@ -1,0 +1,11 @@
+import '../../domain/entities/church.dart';
+import '../../domain/repositories/church_repository.dart';
+import '../sources/remote/church_remote_data_source.dart';
+
+class ChurchRepositoryImpl implements ChurchRepository {
+  final ChurchRemoteDataSource _remoteSource;
+  const ChurchRepositoryImpl(this._remoteSource);
+
+  @override
+  Future<List<Church>> getChurches() => _remoteSource.getChurches();
+}

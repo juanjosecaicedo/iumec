@@ -1,0 +1,318 @@
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+class LuminaFaithDesignSystem {
+  // Brand Colors (from DESIGN.md)
+  static const Color primary = Color(0xFF2A6C00);
+  static const Color onPrimary = Color(0xFFFFFFFF);
+  static const Color primaryContainer = Color(
+    0xFF4DB806,
+  ); // Vibrant Green for CTAs
+  static const Color onPrimaryContainer = Color(0xFF164100);
+  static const Color inversePrimary = Color(0xFF72DF39);
+
+  static const Color secondary = Color(0xFF5F5E5E);
+  static const Color onSecondary = Color(0xFFFFFFFF);
+  static const Color secondaryContainer = Color(0xFFE4E2E1);
+  static const Color onSecondaryContainer = Color(0xFF656464);
+
+  static const Color tertiary = Color(0xFF5E5E5E);
+  static const Color onTertiary = Color(0xFFFFFFFF);
+  static const Color tertiaryContainer = Color(0xFFA2A1A1);
+  static const Color onTertiaryContainer = Color(0xFF373838);
+
+  static const Color error = Color(0xFFBA1A1A);
+  static const Color onError = Color(0xFFFFFFFF);
+  static const Color errorContainer = Color(0xFFFFDAD6);
+  static const Color onErrorContainer = Color(0xFF93000A);
+
+  static const Color background = Color(0xFFF8F9FA);
+  static const Color onBackground = Color(0xFF191C1D);
+
+  static const Color surface = Color(0xFFF8F9FA);
+  static const Color surfaceDim = Color(0xFFD9DADB);
+  static const Color surfaceBright = Color(0xFFF8F9FA);
+  static const Color surfaceContainerLowest = Color(0xFFFFFFFF);
+  static const Color surfaceContainerLow = Color(0xFFF3F4F5);
+  static const Color surfaceContainer = Color(0xFFEDEEEF);
+  static const Color surfaceContainerHigh = Color(0xFFE7E8E9);
+  static const Color surfaceContainerHighest = Color(0xFFE1E3E4);
+  static const Color onSurface = Color(0xFF191C1D);
+  static const Color onSurfaceVariant = Color(0xFF3F4A37);
+  static const Color surfaceVariant = Color(0xFFE1E3E4);
+
+  static const Color outline = Color(0xFF6F7B65);
+  static const Color outlineVariant = Color(0xFFBECBB2);
+  static const Color inverseSurface = Color(0xFF2E3132);
+  static const Color inverseOnSurface = Color(0xFFF0F1F2);
+
+  // Custom Gray Borders
+  static const Color cardBorderColor = Color(0xFFE0E0E0);
+
+  // Spacing (8px stepping system)
+  static const double spaceBase = 4.0;
+  static const double spaceXs = 8.0;
+  static const double spaceSm = 16.0;
+  static const double spaceMd = 24.0;
+  static const double spaceLg = 40.0;
+  static const double spaceXl = 64.0;
+  static const double spaceGutter = 24.0;
+  static const double marginMobile = 16.0;
+  static const double marginDesktop = 80.0;
+
+  // Shapes & Border Radii
+  static const double radiusSm = 4.0; // sm: 0.25rem
+  static const double radiusDefault =
+      8.0; // DEFAULT: 0.5rem (Standard UI Buttons/Inputs)
+  static const double radiusMd = 12.0; // md: 0.75rem
+  static const double radiusLg = 16.0; // lg: 1.0rem (Cards/Image Containers)
+  static const double radiusXl = 24.0; // xl: 1.5rem
+  static const double radiusFull = 9999.0; // full: 9999px (Pills/Badges)
+
+  // Typography definitions (Plus Jakarta Sans for headings, Inter for body)
+  static TextStyle get headlineXl => GoogleFonts.plusJakartaSans(
+    fontSize: 48.0,
+    fontWeight: FontWeight.w700,
+    height: 56.0 / 48.0,
+    letterSpacing: -0.02 * 48.0,
+    color: onBackground,
+  );
+
+  static TextStyle get headlineLg => GoogleFonts.plusJakartaSans(
+    fontSize: 32.0,
+    fontWeight: FontWeight.w700,
+    height: 40.0 / 32.0,
+    color: onBackground,
+  );
+
+  static TextStyle get headlineLgMobile => GoogleFonts.plusJakartaSans(
+    fontSize: 28.0,
+    fontWeight: FontWeight.w700,
+    height: 36.0 / 28.0,
+    color: onBackground,
+  );
+
+  static TextStyle get headlineMd => GoogleFonts.plusJakartaSans(
+    fontSize: 24.0,
+    fontWeight: FontWeight.w600,
+    height: 32.0 / 24.0,
+    color: onBackground,
+  );
+
+  static TextStyle get headlineSm => GoogleFonts.plusJakartaSans(
+    fontSize: 20.0,
+    fontWeight: FontWeight.w600,
+    height: 28.0 / 20.0,
+    color: onBackground,
+  );
+
+  static TextStyle get bodyLg => GoogleFonts.inter(
+    fontSize: 18.0,
+    fontWeight: FontWeight.w400,
+    height: 28.0 / 18.0,
+    color: onSurfaceVariant,
+  );
+
+  static TextStyle get bodyMd => GoogleFonts.inter(
+    fontSize: 16.0,
+    fontWeight: FontWeight.w400,
+    height: 24.0 / 16.0,
+    color: onSurfaceVariant,
+  );
+
+  static TextStyle get bodySm => GoogleFonts.inter(
+    fontSize: 14.0,
+    fontWeight: FontWeight.w400,
+    height: 20.0 / 14.0,
+    color: onSurfaceVariant,
+  );
+
+  static TextStyle get labelMd => GoogleFonts.inter(
+    fontSize: 14.0,
+    fontWeight: FontWeight.w600,
+    height: 16.0 / 14.0,
+    letterSpacing: 0.05 * 14.0,
+    color: onBackground,
+  );
+
+  // Helper to determine if we are on a desktop layout (width > 800)
+  static double getPageMargin(BuildContext context) {
+    final width = MediaQuery.of(context).size.width;
+    if (width > 800) {
+      return marginDesktop;
+    } else if (width > 600) {
+      return spaceLg; // Tablet margin
+    } else if (width < 340) {
+      return 10.0; // Extra narrow mobile
+    } else {
+      return marginMobile;
+    }
+  }
+
+  // Helper for internal card padding
+  static double getCardPadding(BuildContext context) {
+    final width = MediaQuery.of(context).size.width;
+    if (width < 340) {
+      return 12.0; // Extra narrow mobile
+    } else if (width < 600) {
+      return 16.0; // Standard mobile
+    } else {
+      return spaceMd; // Tablet/Desktop (24.0)
+    }
+  }
+
+  // ThemeData constructor
+  static ThemeData get themeData {
+    return ThemeData(
+      useMaterial3: true,
+      colorScheme: const ColorScheme(
+        brightness: Brightness.light,
+        primary: primary,
+        onPrimary: onPrimary,
+        primaryContainer: primaryContainer,
+        onPrimaryContainer: onPrimaryContainer,
+        secondary: secondary,
+        onSecondary: onSecondary,
+        secondaryContainer: secondaryContainer,
+        onSecondaryContainer: onSecondaryContainer,
+        tertiary: tertiary,
+        onTertiary: onTertiary,
+        tertiaryContainer: tertiaryContainer,
+        onTertiaryContainer: onTertiaryContainer,
+        error: error,
+        onError: onError,
+        errorContainer: errorContainer,
+        onErrorContainer: onErrorContainer,
+        surface: surface,
+        onSurface: onSurface,
+        surfaceContainerHighest: surfaceVariant,
+        onSurfaceVariant: onSurfaceVariant,
+        outline: outline,
+        outlineVariant: outlineVariant,
+        inverseSurface: inverseSurface,
+        onInverseSurface: inverseOnSurface,
+        surfaceTint: primary,
+      ),
+      scaffoldBackgroundColor: background,
+
+      // Text Theme
+      textTheme: TextTheme(
+        headlineLarge: headlineLg,
+        headlineMedium: headlineMd,
+        headlineSmall: headlineSm,
+        bodyLarge: bodyLg,
+        bodyMedium: bodyMd,
+        bodySmall: bodySm,
+        labelMedium: labelMd,
+      ),
+
+      // Card Theme
+      cardTheme: CardThemeData(
+        color: surfaceContainerLowest,
+        elevation: 0,
+        margin: EdgeInsets.zero,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(radiusLg),
+          side: const BorderSide(color: cardBorderColor, width: 1.0),
+        ),
+      ),
+
+      // Input Decoration Theme
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor:
+            surfaceContainerLowest, // Or background/surface as per doc (#F8F9FA)
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16.0,
+          vertical: 12.0,
+        ),
+        border: const UnderlineInputBorder(
+          borderSide: BorderSide(color: cardBorderColor, width: 1.0),
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(radiusDefault),
+            topRight: Radius.circular(radiusDefault),
+          ),
+        ),
+        enabledBorder: const UnderlineInputBorder(
+          borderSide: BorderSide(color: cardBorderColor, width: 1.0),
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(radiusDefault),
+            topRight: Radius.circular(radiusDefault),
+          ),
+        ),
+        focusedBorder: const UnderlineInputBorder(
+          borderSide: BorderSide(
+            color: primaryContainer,
+            width: 2.0,
+          ), // Turns Primary Green on focus
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(radiusDefault),
+            topRight: Radius.circular(radiusDefault),
+          ),
+        ),
+        labelStyle: GoogleFonts.inter(fontSize: 14.0, color: onSurfaceVariant),
+        hintStyle: GoogleFonts.inter(fontSize: 14.0, color: secondary),
+      ),
+
+      // ElevatedButton Theme (Primary Button)
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          elevation: 0,
+          backgroundColor: primaryContainer, // Solid Green (#4DB806)
+          foregroundColor: onPrimary, // White text
+          minimumSize: const Size.fromHeight(48.0),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(radiusDefault), // 8px radius
+          ),
+          textStyle: GoogleFonts.inter(
+            fontSize: 16.0,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ),
+
+      // OutlinedButton Theme (Secondary Button)
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          elevation: 0,
+          backgroundColor: Colors.transparent, // transparent background
+          foregroundColor: primaryContainer, // Green text
+          minimumSize: const Size.fromHeight(48.0),
+          side: const BorderSide(
+            color: primaryContainer,
+            width: 2.0,
+          ), // 2px Green border
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(radiusDefault), // 8px radius
+          ),
+          textStyle: GoogleFonts.inter(
+            fontSize: 16.0,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ),
+
+      // Chip Theme
+      chipTheme: ChipThemeData(
+        backgroundColor: primaryContainer.withValues(alpha: 0.10),
+        disabledColor: surfaceContainer,
+        selectedColor: primaryContainer.withValues(alpha: 0.20),
+        secondarySelectedColor: primaryContainer,
+        padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
+        shape: const StadiumBorder(), // full pill
+        labelStyle: GoogleFonts.inter(
+          fontSize: 12.0,
+          fontWeight: FontWeight.w600,
+          color: primary, // Green text
+        ),
+        brightness: Brightness.light,
+      ),
+
+      // Progress Indicator Theme
+      progressIndicatorTheme: const ProgressIndicatorThemeData(
+        color: primaryContainer,
+        linearTrackColor: surfaceContainer,
+      ),
+    );
+  }
+}
