@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:phonecodes/phonecodes.dart';
 import 'package:provider/provider.dart';
 import '../../design_system.dart';
 import '../../domain/entities/register_member_params.dart';
-import '../providers/churches_provider.dart';
 import '../providers/registration_provider.dart';
+import '../widgets/church_selector_field.dart';
 
 class RegistrationScreen extends StatefulWidget {
   const RegistrationScreen({super.key});
@@ -41,15 +42,11 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   bool _madeDecision = false;
   bool _baptized = false;
 
+  Country _selectedCountry = Country.colombia;
+
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final churches = context.read<ChurchesProvider>();
-      if (churches.churches.isEmpty && !churches.loading) {
-        churches.loadChurches();
-      }
-    });
   }
 
   @override
@@ -94,13 +91,100 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     }
   }
 
+  void _showCountryPicker() {
+    final searchCtrl = TextEditingController();
+    var filtered = Countries.list;
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      builder: (ctx) {
+        return StatefulBuilder(
+          builder: (ctx, setModalState) {
+            return DraggableScrollableSheet(
+              initialChildSize: 0.7,
+              maxChildSize: 0.92,
+              minChildSize: 0.4,
+              expand: false,
+              builder: (_, scrollController) {
+                return Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+                      child: TextField(
+                        controller: searchCtrl,
+                        autofocus: true,
+                        decoration: const InputDecoration(
+                          hintText: 'Buscar país...',
+                          prefixIcon: Icon(Icons.search),
+                        ),
+                        onChanged: (q) {
+                          final query = q.toLowerCase();
+                          setModalState(() {
+                            filtered = Countries.list
+                                .where(
+                                  (c) =>
+                                      c.name.toLowerCase().contains(query) ||
+                                      c.dialCode.contains(query) ||
+                                      c.code.toLowerCase().contains(query),
+                                )
+                                .toList();
+                          });
+                        },
+                      ),
+                    ),
+                    Expanded(
+                      child: ListView.builder(
+                        controller: scrollController,
+                        itemCount: filtered.length,
+                        itemBuilder: (_, i) {
+                          final country = filtered[i];
+                          final isSelected = country == _selectedCountry;
+                          return ListTile(
+                            leading: Text(
+                              country.flag,
+                              style: const TextStyle(fontSize: 24),
+                            ),
+                            title: Text(country.name),
+                            trailing: Text(
+                              country.dialCode,
+                              style: TextStyle(
+                                fontWeight: isSelected
+                                    ? FontWeight.bold
+                                    : FontWeight.normal,
+                                color: isSelected
+                                    ? LuminaFaithDesignSystem.primaryContainer
+                                    : null,
+                              ),
+                            ),
+                            selected: isSelected,
+                            onTap: () {
+                              setState(() => _selectedCountry = country);
+                              Navigator.pop(ctx);
+                            },
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                );
+              },
+            );
+          },
+        );
+      },
+    );
+  }
+
   void _submit() {
     if (!_formKey.currentState!.validate()) return;
     final params = RegisterMemberParams(
       firstName: _firstNameCtrl.text.trim(),
       lastName: _lastNameCtrl.text.trim(),
       email: _emailCtrl.text.trim(),
-      phone: _phoneCtrl.text.trim().isEmpty ? null : _phoneCtrl.text.trim(),
+      phone: _phoneCtrl.text.trim().isEmpty
+          ? null
+          : '${_selectedCountry.dialCode}${_phoneCtrl.text.trim()}',
       documentType: _documentType,
       documentNumber: _documentNumberCtrl.text.trim().isEmpty
           ? null
@@ -164,7 +248,6 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   Widget build(BuildContext context) {
     final margin = LuminaFaithDesignSystem.getPageMargin(context);
     final provider = context.watch<RegistrationProvider>();
-    final churchesProvider = context.watch<ChurchesProvider>();
 
     return Scaffold(
       body: SingleChildScrollView(
@@ -196,7 +279,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
               if (provider.status == RegistrationStatus.success)
                 _buildSuccess(provider)
               else
-                _buildForm(provider, churchesProvider),
+                _buildForm(provider),
             ],
           ),
         ),
@@ -204,10 +287,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     );
   }
 
-  Widget _buildForm(
-    RegistrationProvider provider,
-    ChurchesProvider churchesProvider,
-  ) {
+  Widget _buildForm(RegistrationProvider provider) {
     final isWide = MediaQuery.of(context).size.width > 600;
     return Card(
       child: Padding(
@@ -359,10 +439,29 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
               TextFormField(
                 controller: _phoneCtrl,
                 keyboardType: TextInputType.phone,
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   labelText: 'Teléfono',
-                  hintText: '+57 300 000 0000',
-                  prefixIcon: Icon(Icons.phone_outlined),
+                  hintText: '300 000 0000',
+                  floatingLabelBehavior: FloatingLabelBehavior.always,
+                  prefix: GestureDetector(
+                    onTap: _showCountryPicker,
+                    child: Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            '${_selectedCountry.flag}  ${_selectedCountry.dialCode}',
+                            style: const TextStyle(fontSize: 15),
+                          ),
+                          const Icon(Icons.arrow_drop_down, size: 18),
+                          const SizedBox(width: 4),
+                          const Text('|'),
+                          const SizedBox(width: 4),
+                        ],
+                      ),
+                    ),
+                  ),
                 ),
               ),
               const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
@@ -378,7 +477,11 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
               // Iglesia
               const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
               _section('Información de la Iglesia'),
-              _buildChurchDropdown(churchesProvider),
+              ChurchSelectorField(
+                initialValue: _selectedChurchId,
+                validator: (v) => v == null ? 'Selecciona tu iglesia' : null,
+                onChanged: (v) => setState(() => _selectedChurchId = v),
+              ),
               const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
               _dateField(
                 'Fecha de membresía',
@@ -565,66 +668,6 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
       suffixIcon: const Icon(Icons.calendar_month_outlined),
     ),
   );
-
-  Widget _buildChurchDropdown(ChurchesProvider churches) {
-    if (churches.loading) {
-      return const Padding(
-        padding: EdgeInsets.symmetric(vertical: 16),
-        child: LinearProgressIndicator(),
-      );
-    }
-    if (churches.error != null) {
-      return Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8),
-        child: Row(
-          children: [
-            const Icon(
-              Icons.error_outline,
-              color: LuminaFaithDesignSystem.error,
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                churches.error!,
-                style: LuminaFaithDesignSystem.bodySm.copyWith(
-                  color: LuminaFaithDesignSystem.error,
-                ),
-              ),
-            ),
-            TextButton(
-              onPressed: () => context.read<ChurchesProvider>().loadChurches(),
-              child: const Text('Reintentar'),
-            ),
-          ],
-        ),
-      );
-    }
-    return DropdownButtonFormField<String>(
-      initialValue: _selectedChurchId,
-      isExpanded: true,
-      validator: (v) => v == null ? 'Selecciona tu iglesia' : null,
-      decoration: const InputDecoration(
-        labelText: 'Iglesia local *',
-        prefixIcon: Icon(Icons.church_outlined),
-      ),
-      dropdownColor: LuminaFaithDesignSystem.surfaceContainerLowest,
-      items: churches.churches
-          .map(
-            (c) => DropdownMenuItem<String>(
-              value: c.id,
-              child: Text(
-                c.name,
-                overflow: TextOverflow.ellipsis,
-                style: LuminaFaithDesignSystem.bodyMd.copyWith(
-                  color: LuminaFaithDesignSystem.onBackground,
-                ),
-              ),
-            ),
-          )
-          .toList(),
-      onChanged: (v) => setState(() => _selectedChurchId = v),
-    );
-  }
 
   Widget _buildSuccess(RegistrationProvider provider) {
     return Card(

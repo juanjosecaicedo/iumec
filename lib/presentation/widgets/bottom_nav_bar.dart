@@ -46,6 +46,14 @@ class BottomNavBar extends StatelessWidget {
             label: 'Registro',
             onTap: onTap,
           ),
+          _NavItem(
+            index: 3,
+            currentIndex: currentIndex,
+            activeIcon: Icons.calendar_month,
+            inactiveIcon: Icons.calendar_month_outlined,
+            label: 'Mis Citas',
+            onTap: onTap,
+          ),
         ],
       ),
     );

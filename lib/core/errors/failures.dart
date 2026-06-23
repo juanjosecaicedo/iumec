@@ -10,3 +10,22 @@ class ServerFailure extends Failure {
 class NetworkFailure extends Failure {
   const NetworkFailure([super.message = 'Sin conexión. Verifica tu red.']);
 }
+
+class ValidationFailure extends Failure {
+  final Map<String, List<String>> fieldErrors;
+  const ValidationFailure(super.message, {this.fieldErrors = const {}});
+}
+
+class NotFoundFailure extends Failure {
+  const NotFoundFailure(super.message);
+}
+
+class ForbiddenFailure extends Failure {
+  const ForbiddenFailure(
+      [super.message = 'No tienes permiso para realizar esta acción.']);
+}
+
+class TooManyRequestsFailure extends Failure {
+  const TooManyRequestsFailure(
+      [super.message = 'Demasiados intentos. Espera un momento.']);
+}

@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../core/di/injection.dart';
 import '../../design_system.dart';
-import '../../presentation/providers/churches_provider.dart';
+import '../../presentation/providers/appointment_session_provider.dart';
+import '../../presentation/providers/my_appointments_provider.dart';
 import '../../presentation/providers/registration_provider.dart';
 import '../screens/churches_screen.dart';
 import '../screens/home_screen.dart';
 import '../screens/registration_screen.dart';
+import 'appointments_tab_shell.dart';
 import 'bottom_nav_bar.dart';
 
 class NavigationShell extends StatefulWidget {
@@ -23,10 +25,7 @@ class _NavigationShellState extends State<NavigationShell> {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider<ChurchesProvider>.value(
-      value: sl<ChurchesProvider>(),
-      child: Builder(
-        builder: (context) => Scaffold(
+    return Scaffold(
           appBar: AppBar(
             backgroundColor: LuminaFaithDesignSystem.surfaceContainerLowest,
             elevation: 0,
@@ -40,7 +39,11 @@ class _NavigationShellState extends State<NavigationShell> {
                     color: LuminaFaithDesignSystem.primary,
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(Icons.church, color: Colors.white, size: 18),
+                  child: const Icon(
+                    Icons.church,
+                    color: Colors.white,
+                    size: 18,
+                  ),
                 ),
                 const SizedBox(width: 8),
                 Text(
@@ -54,7 +57,7 @@ class _NavigationShellState extends State<NavigationShell> {
               ],
             ),
             actions: [
-              IconButton(
+              /*IconButton(
                 icon: const Icon(Icons.notifications_none_outlined,
                     color: LuminaFaithDesignSystem.onBackground),
                 onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
@@ -62,10 +65,12 @@ class _NavigationShellState extends State<NavigationShell> {
                       content: Text('No hay nuevas notificaciones.')),
                 ),
                 tooltip: 'Notificaciones',
-              ),
+              ),*/
               IconButton(
-                icon: const Icon(Icons.search,
-                    color: LuminaFaithDesignSystem.onBackground),
+                icon: const Icon(
+                  Icons.search,
+                  color: LuminaFaithDesignSystem.onBackground,
+                ),
                 onPressed: () => _onTabChanged(1),
                 tooltip: 'Buscar',
               ),
@@ -88,14 +93,23 @@ class _NavigationShellState extends State<NavigationShell> {
                 create: (_) => sl<RegistrationProvider>(),
                 child: const RegistrationScreen(),
               ),
+              MultiProvider(
+                providers: [
+                  ChangeNotifierProvider.value(
+                    value: sl<AppointmentSessionProvider>(),
+                  ),
+                  ChangeNotifierProvider.value(
+                    value: sl<MyAppointmentsProvider>(),
+                  ),
+                ],
+                child: const AppointmentsTabShell(),
+              ),
             ],
           ),
           bottomNavigationBar: BottomNavBar(
             currentIndex: _currentIndex,
             onTap: _onTabChanged,
           ),
-        ),
-      ),
-    );
+        );
   }
 }

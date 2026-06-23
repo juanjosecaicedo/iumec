@@ -10,7 +10,7 @@ void main() {
 
   testWidgets('Navigation and Home Redesign Test', (WidgetTester tester) async {
     // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+    await tester.pumpWidget(const IumecApp());
 
     // Verify initial home screen content is present
     expect(find.text('Bienvenidos a Casa'), findsOneWidget);
@@ -53,13 +53,16 @@ void main() {
     final phoneField = find.widgetWithText(TextFormField, 'Número de teléfono');
     await tester.ensureVisible(phoneField);
     await tester.enterText(phoneField, '1234567890');
-    
+
     // Select church from dropdown
-    final dropdownField = find.widgetWithText(DropdownButtonFormField<String>, 'Tu iglesia local más cercana');
+    final dropdownField = find.widgetWithText(
+      DropdownButtonFormField<String>,
+      'Tu iglesia local más cercana',
+    );
     await tester.ensureVisible(dropdownField);
     await tester.tap(dropdownField);
     await tester.pumpAndSettle();
-    
+
     // Tap the first church option (dropdown item)
     // Note: in Flutter tests, dropdown items display in popups. The dropdown item itself displays as a widget with text.
     final dropdownItem = find.text('Sede Central IUMEC').last;
@@ -67,7 +70,9 @@ void main() {
     await tester.pumpAndSettle();
 
     // Scroll to and click the Submit Button
-    await tester.ensureVisible(find.widgetWithText(ElevatedButton, 'Enviar Registro'));
+    await tester.ensureVisible(
+      find.widgetWithText(ElevatedButton, 'Enviar Registro'),
+    );
     await tester.tap(find.widgetWithText(ElevatedButton, 'Enviar Registro'));
     await tester.pumpAndSettle();
 

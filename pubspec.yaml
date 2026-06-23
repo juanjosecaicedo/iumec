@@ -41,6 +41,9 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   flutter_launcher_icons: ^0.14.4
+  phonecodes: ^0.0.4
+  intl: ^0.20.0
+  shared_preferences: ^2.3.0
 
 dev_dependencies:
   flutter_test:

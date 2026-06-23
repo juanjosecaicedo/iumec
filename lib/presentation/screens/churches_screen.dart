@@ -1,9 +1,11 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import '../../core/di/injection.dart';
 import '../../design_system.dart';
 import '../../domain/entities/church.dart';
 import '../../domain/entities/church_service.dart';
-import '../providers/churches_provider.dart';
+import '../../domain/usecases/get_churches_paged_usecase.dart';
+import '../providers/church_selector_provider.dart';
 
 class ChurchesScreen extends StatefulWidget {
   const ChurchesScreen({super.key});
@@ -13,106 +15,201 @@ class ChurchesScreen extends StatefulWidget {
 }
 
 class _ChurchesScreenState extends State<ChurchesScreen> {
-  final _searchController = TextEditingController();
-  String _searchQuery = '';
+  late final ChurchSelectorProvider _provider;
+  final _searchCtrl = TextEditingController();
+  final _scrollCtrl = ScrollController();
+  Timer? _debounce;
 
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final provider = context.read<ChurchesProvider>();
-      if (provider.churches.isEmpty && !provider.loading) {
-        provider.loadChurches();
-      }
-    });
+    _provider = ChurchSelectorProvider(sl<GetChurchesPagedUseCase>());
+    _scrollCtrl.addListener(_onScroll);
+    _provider.initialize();
   }
 
   @override
   void dispose() {
-    _searchController.dispose();
+    _provider.dispose();
+    _searchCtrl.dispose();
+    _scrollCtrl.dispose();
+    _debounce?.cancel();
     super.dispose();
   }
+
+  void _onScroll() {
+    final pos = _scrollCtrl.position;
+    if (pos.pixels >= pos.maxScrollExtent - 300) {
+      _provider.loadMore();
+    }
+  }
+
+  void _onSearchChanged(String query) {
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 400), () {
+      _provider.search(query);
+    });
+  }
+
+  Future<void> _onRefresh() => _provider.initialize();
 
   @override
   Widget build(BuildContext context) {
     final double margin = LuminaFaithDesignSystem.getPageMargin(context);
-    final provider = context.watch<ChurchesProvider>();
 
-    final filtered = provider.churches.where((c) {
-      final q = _searchQuery;
-      return c.name.toLowerCase().contains(q) ||
-          (c.city?.toLowerCase().contains(q) ?? false) ||
-          (c.state?.toLowerCase().contains(q) ?? false) ||
-          (c.address?.toLowerCase().contains(q) ?? false) ||
-          c.typeLabel.toLowerCase().contains(q);
-    }).toList();
-
-    return Scaffold(
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: margin,
-            vertical: LuminaFaithDesignSystem.spaceLg,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Comunidad',
-                style: LuminaFaithDesignSystem.labelMd
-                    .copyWith(color: LuminaFaithDesignSystem.primary),
-              ),
-              const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
-              Text('Nuestras Iglesias',
-                  style: LuminaFaithDesignSystem.headlineLg),
-              const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
-              Text(
-                'Encuentra una casa de oración cerca de ti. Cada uno de nuestros templos y misiones está listo para darte la bienvenida.',
-                style: LuminaFaithDesignSystem.bodyLg,
-              ),
-              const SizedBox(height: LuminaFaithDesignSystem.spaceLg),
-              TextField(
-                controller: _searchController,
-                onChanged: (val) =>
-                    setState(() => _searchQuery = val.trim().toLowerCase()),
-                decoration: const InputDecoration(
-                  labelText: 'Buscar iglesia, ciudad o tipo',
-                  hintText: 'Ej. Central, Bogotá, Congregación...',
-                  prefixIcon: Icon(Icons.search),
+    return ListenableBuilder(
+      listenable: _provider,
+      builder: (context, _) {
+        final provider = _provider;
+        return RefreshIndicator(
+          onRefresh: _onRefresh,
+          child: CustomScrollView(
+            controller: _scrollCtrl,
+            physics: const AlwaysScrollableScrollPhysics(),
+            slivers: [
+              // ── Header ────────────────────────────────────────────────────
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(
+                    margin,
+                    LuminaFaithDesignSystem.spaceLg,
+                    margin,
+                    LuminaFaithDesignSystem.spaceSm,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Comunidad',
+                        style: LuminaFaithDesignSystem.labelMd.copyWith(
+                          color: LuminaFaithDesignSystem.primary,
+                        ),
+                      ),
+                      const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
+                      Text(
+                        'Nuestras Iglesias',
+                        style: LuminaFaithDesignSystem.headlineLg,
+                      ),
+                      const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
+                      Text(
+                        'Encuentra una casa de oración cerca de ti. Cada uno de nuestros templos y misiones está listo para darte la bienvenida.',
+                        style: LuminaFaithDesignSystem.bodyLg,
+                      ),
+                      const SizedBox(height: LuminaFaithDesignSystem.spaceLg),
+                      TextField(
+                        controller: _searchCtrl,
+                        onChanged: _onSearchChanged,
+                        textInputAction: TextInputAction.search,
+                        decoration: const InputDecoration(
+                          labelText: 'Buscar iglesia, ciudad o tipo',
+                          hintText: 'Ej. Central, Bogotá, Congregación...',
+                          prefixIcon: Icon(Icons.search),
+                        ),
+                      ),
+                      const SizedBox(height: LuminaFaithDesignSystem.spaceLg),
+                    ],
+                  ),
                 ),
               ),
-              const SizedBox(height: LuminaFaithDesignSystem.spaceLg),
-              if (provider.loading)
-                const Center(
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(vertical: 60),
-                    child: CircularProgressIndicator(),
+
+              // ── Loading (first page) ──────────────────────────────────────
+              if (provider.isLoading)
+                const SliverFillRemaining(
+                  child: Center(child: CircularProgressIndicator()),
+                )
+              // ── Error (no data) ───────────────────────────────────────────
+              else if (provider.error != null && provider.churches.isEmpty)
+                SliverFillRemaining(
+                  child: _ErrorState(
+                    message: provider.error!,
+                    onRetry: provider.retry,
                   ),
                 )
-              else if (provider.error != null)
-                _ErrorState(
-                  message: provider.error!,
-                  onRetry: () => context.read<ChurchesProvider>().loadChurches(),
+              // ── Empty ─────────────────────────────────────────────────────
+              else if (provider.churches.isEmpty)
+                SliverFillRemaining(
+                  child: _EmptyState(hasQuery: _searchCtrl.text.isNotEmpty),
                 )
-              else if (filtered.isEmpty)
-                _EmptyState(hasQuery: _searchQuery.isNotEmpty)
-              else
-                ListView.separated(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemCount: filtered.length,
-                  separatorBuilder: (_, _) =>
-                      const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
-                  itemBuilder: (context, index) =>
-                      _ChurchCard(church: filtered[index]),
+              // ── Church cards ──────────────────────────────────────────────
+              else ...[
+                SliverPadding(
+                  padding: EdgeInsets.symmetric(horizontal: margin),
+                  sliver: SliverList.separated(
+                    itemCount: provider.churches.length,
+                    separatorBuilder: (_, __) =>
+                        const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
+                    itemBuilder: (_, i) =>
+                        _ChurchCard(church: provider.churches[i]),
+                  ),
                 ),
+
+                // ── Load-more indicator ───────────────────────────────────
+                SliverToBoxAdapter(
+                  child: provider.isLoadingMore
+                      ? const Padding(
+                          padding: EdgeInsets.symmetric(vertical: 24),
+                          child: Center(
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          ),
+                        )
+                      : provider.error != null
+                      ? Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 24,
+                            vertical: 16,
+                          ),
+                          child: Row(
+                            children: [
+                              const Icon(
+                                Icons.error_outline,
+                                color: LuminaFaithDesignSystem.error,
+                                size: 18,
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text(
+                                  provider.error!,
+                                  style: LuminaFaithDesignSystem.bodySm
+                                      .copyWith(
+                                        color: LuminaFaithDesignSystem.error,
+                                      ),
+                                ),
+                              ),
+                              TextButton(
+                                onPressed: provider.retry,
+                                child: const Text('Reintentar'),
+                              ),
+                            ],
+                          ),
+                        )
+                      : !provider.hasMore
+                      ? Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 24),
+                          child: Center(
+                            child: Text(
+                              'Has visto todas las iglesias',
+                              style: LuminaFaithDesignSystem.bodySm.copyWith(
+                                color: LuminaFaithDesignSystem.onSurfaceVariant,
+                              ),
+                            ),
+                          ),
+                        )
+                      : const SizedBox.shrink(),
+                ),
+
+                const SliverToBoxAdapter(
+                  child: SizedBox(height: LuminaFaithDesignSystem.spaceLg),
+                ),
+              ],
             ],
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }
+
+// ─── Error / Empty states ──────────────────────────────────────────────────────
 
 class _ErrorState extends StatelessWidget {
   final String message;
@@ -123,15 +220,21 @@ class _ErrorState extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 40),
+        padding: const EdgeInsets.symmetric(vertical: 40, horizontal: 24),
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.wifi_off_outlined,
-                size: 48, color: LuminaFaithDesignSystem.secondary),
+            const Icon(
+              Icons.wifi_off_outlined,
+              size: 48,
+              color: LuminaFaithDesignSystem.secondary,
+            ),
             const SizedBox(height: 16),
-            Text(message,
-                style: LuminaFaithDesignSystem.bodyMd,
-                textAlign: TextAlign.center),
+            Text(
+              message,
+              style: LuminaFaithDesignSystem.bodyMd,
+              textAlign: TextAlign.center,
+            ),
             const SizedBox(height: 16),
             OutlinedButton.icon(
               onPressed: onRetry,
@@ -155,21 +258,28 @@ class _EmptyState extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 40),
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.location_off_outlined,
-                size: 48, color: LuminaFaithDesignSystem.secondary),
+            const Icon(
+              Icons.location_off_outlined,
+              size: 48,
+              color: LuminaFaithDesignSystem.secondary,
+            ),
             const SizedBox(height: 16),
             Text(
               hasQuery
                   ? 'No se encontraron iglesias'
                   : 'No hay iglesias disponibles',
-              style: LuminaFaithDesignSystem.bodyLg
-                  .copyWith(fontWeight: FontWeight.bold),
+              style: LuminaFaithDesignSystem.bodyLg.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
             ),
             if (hasQuery) ...[
               const SizedBox(height: 8),
-              Text('Intenta buscar con otros términos.',
-                  style: LuminaFaithDesignSystem.bodySm),
+              Text(
+                'Intenta buscar con otros términos.',
+                style: LuminaFaithDesignSystem.bodySm,
+              ),
             ],
           ],
         ),
@@ -177,6 +287,8 @@ class _EmptyState extends StatelessWidget {
     );
   }
 }
+
+// ─── Church card ───────────────────────────────────────────────────────────────
 
 class _ChurchCard extends StatelessWidget {
   final Church church;
@@ -213,8 +325,10 @@ class _ChurchCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Expanded(
-                      child: Text(church.name,
-                          style: LuminaFaithDesignSystem.headlineSm),
+                      child: Text(
+                        church.name,
+                        style: LuminaFaithDesignSystem.headlineSm,
+                      ),
                     ),
                     const SizedBox(width: 8),
                     _TypeChip(label: church.typeLabel, color: color),
@@ -224,9 +338,10 @@ class _ChurchCard extends StatelessWidget {
                 if (church.city != null || church.state != null)
                   _InfoRow(
                     icon: Icons.location_city_outlined,
-                    text: [church.city, church.state]
-                        .whereType<String>()
-                        .join(', '),
+                    text: [
+                      church.city,
+                      church.state,
+                    ].whereType<String>().join(', '),
                     iconColor: LuminaFaithDesignSystem.primary,
                   ),
                 if (church.address != null) ...[
@@ -269,8 +384,7 @@ class _TypeChip extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
         color: color.withAlpha(25),
-        borderRadius:
-            BorderRadius.circular(LuminaFaithDesignSystem.radiusFull),
+        borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusFull),
         border: Border.all(color: color.withAlpha(80)),
       ),
       child: Text(
@@ -296,8 +410,9 @@ class _ServicesSection extends StatelessWidget {
       children: [
         Text(
           'Servicios',
-          style: LuminaFaithDesignSystem.bodySm
-              .copyWith(color: LuminaFaithDesignSystem.primary),
+          style: LuminaFaithDesignSystem.bodySm.copyWith(
+            color: LuminaFaithDesignSystem.primary,
+          ),
         ),
         const SizedBox(height: 6),
         ...services.map(
@@ -305,8 +420,11 @@ class _ServicesSection extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: 4),
             child: Row(
               children: [
-                const Icon(Icons.access_time_outlined,
-                    size: 15, color: LuminaFaithDesignSystem.secondary),
+                const Icon(
+                  Icons.access_time_outlined,
+                  size: 15,
+                  color: LuminaFaithDesignSystem.secondary,
+                ),
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
@@ -327,8 +445,11 @@ class _InfoRow extends StatelessWidget {
   final IconData icon;
   final String text;
   final Color iconColor;
-  const _InfoRow(
-      {required this.icon, required this.text, required this.iconColor});
+  const _InfoRow({
+    required this.icon,
+    required this.text,
+    required this.iconColor,
+  });
 
   @override
   Widget build(BuildContext context) {

@@ -22,14 +22,14 @@ class _HomeScreenState extends State<HomeScreen> {
       SnackBar(
         content: Text(
           '¡Gracias por tu apoyo! Progreso de la misión actualizado.',
-          style:
-              LuminaFaithDesignSystem.bodySm.copyWith(color: Colors.white),
+          style: LuminaFaithDesignSystem.bodySm.copyWith(color: Colors.white),
         ),
         backgroundColor: LuminaFaithDesignSystem.primary,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(
-              LuminaFaithDesignSystem.radiusDefault),
+            LuminaFaithDesignSystem.radiusDefault,
+          ),
         ),
       ),
     );
@@ -37,8 +37,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final double horizontalMargin =
-        LuminaFaithDesignSystem.getPageMargin(context);
+    final double horizontalMargin = LuminaFaithDesignSystem.getPageMargin(
+      context,
+    );
     final bool isDesktop = MediaQuery.of(context).size.width > 800;
 
     return SingleChildScrollView(
@@ -62,20 +63,22 @@ class _HomeScreenState extends State<HomeScreen> {
                             _sectionTitle('Acciones Rápidas'),
                             _buildQuickActions(),
                             const SizedBox(
-                                height: LuminaFaithDesignSystem.spaceLg),
+                              height: LuminaFaithDesignSystem.spaceLg,
+                            ),
                             _sectionTitle('Último Mensaje'),
                             _buildLatestSermon(),
                           ],
                         ),
                       ),
                       const SizedBox(
-                          width: LuminaFaithDesignSystem.spaceGutter),
+                        width: LuminaFaithDesignSystem.spaceGutter,
+                      ),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            _sectionTitle('Proyecto de Misión'),
-                            _buildMissionProjectCard(),
+                            /*_sectionTitle('Proyecto de Misión'),
+                            _b  uildMissionProjectCard(),*/
                           ],
                         ),
                       ),
@@ -86,14 +89,12 @@ class _HomeScreenState extends State<HomeScreen> {
                     children: [
                       _sectionTitle('Acciones Rápidas'),
                       _buildQuickActions(),
-                      const SizedBox(
-                          height: LuminaFaithDesignSystem.spaceLg),
+                      const SizedBox(height: LuminaFaithDesignSystem.spaceLg),
                       _sectionTitle('Último Mensaje'),
                       _buildLatestSermon(),
-                      const SizedBox(
-                          height: LuminaFaithDesignSystem.spaceLg),
+                      /*const SizedBox(height: LuminaFaithDesignSystem.spaceLg),
                       _sectionTitle('Proyecto de Misión'),
-                      _buildMissionProjectCard(),
+                      _buildMissionProjectCard(),*/
                     ],
                   ),
           ),
@@ -103,16 +104,15 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _sectionTitle(String title) => Padding(
-        padding:
-            const EdgeInsets.only(bottom: LuminaFaithDesignSystem.spaceSm),
-        child: Text(
-          title,
-          style: LuminaFaithDesignSystem.headlineSm.copyWith(
-            fontWeight: FontWeight.bold,
-            color: LuminaFaithDesignSystem.onBackground,
-          ),
-        ),
-      );
+    padding: const EdgeInsets.only(bottom: LuminaFaithDesignSystem.spaceSm),
+    child: Text(
+      title,
+      style: LuminaFaithDesignSystem.headlineSm.copyWith(
+        fontWeight: FontWeight.bold,
+        color: LuminaFaithDesignSystem.onBackground,
+      ),
+    ),
+  );
 
   Widget _buildHeroBanner() {
     return Container(
@@ -141,12 +141,12 @@ class _HomeScreenState extends State<HomeScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Container(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
                 color: const Color(0xFF164100).withValues(alpha: 0.85),
                 borderRadius: BorderRadius.circular(
-                    LuminaFaithDesignSystem.radiusSm),
+                  LuminaFaithDesignSystem.radiusSm,
+                ),
               ),
               child: Text(
                 'BIENVENIDOS',
@@ -179,18 +179,20 @@ class _HomeScreenState extends State<HomeScreen> {
               height: 38,
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor:
-                      LuminaFaithDesignSystem.primaryContainer,
+                  backgroundColor: LuminaFaithDesignSystem.primaryContainer,
                   foregroundColor: const Color(0xFF082100),
                   minimumSize: const Size(140, 38),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(
-                        LuminaFaithDesignSystem.radiusDefault),
+                      LuminaFaithDesignSystem.radiusDefault,
+                    ),
                   ),
                 ),
                 onPressed: () => widget.onNavigateToTab(2),
-                child: const Text('Únete hoy',
-                    style: TextStyle(fontWeight: FontWeight.bold)),
+                child: const Text(
+                  'Únete hoy',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
               ),
             ),
           ],
@@ -207,9 +209,9 @@ class _HomeScreenState extends State<HomeScreen> {
           title: 'Próximos Eventos',
           subtitle:
               'Mantente al tanto de todas nuestras actividades y reuniones.',
-          onTap: () => ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Abriendo próximos eventos...')),
-          ),
+          onTap: () => ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(const SnackBar(content: Text('Proximamente...'))),
         ),
         const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
         Row(
@@ -229,8 +231,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 title: 'Ver en Vivo',
                 subtitle: 'Transmisión dominical.',
                 onTap: () => ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                      content: Text('Conectando a transmisión en vivo...')),
+                  const SnackBar(content: Text('Proximamente...')),
                 ),
               ),
             ),
@@ -249,8 +250,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Card(
       child: InkWell(
         onTap: onTap,
-        borderRadius:
-            BorderRadius.circular(LuminaFaithDesignSystem.radiusLg),
+        borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusLg),
         child: Padding(
           padding: const EdgeInsets.all(LuminaFaithDesignSystem.spaceSm),
           child: Column(
@@ -259,13 +259,18 @@ class _HomeScreenState extends State<HomeScreen> {
               Container(
                 padding: const EdgeInsets.all(8.0),
                 decoration: BoxDecoration(
-                  color: LuminaFaithDesignSystem.primaryContainer
-                      .withValues(alpha: 0.1),
+                  color: LuminaFaithDesignSystem.primaryContainer.withValues(
+                    alpha: 0.1,
+                  ),
                   borderRadius: BorderRadius.circular(
-                      LuminaFaithDesignSystem.radiusDefault),
+                    LuminaFaithDesignSystem.radiusDefault,
+                  ),
                 ),
-                child: Icon(icon,
-                    color: LuminaFaithDesignSystem.primary, size: 24),
+                child: Icon(
+                  icon,
+                  color: LuminaFaithDesignSystem.primary,
+                  size: 24,
+                ),
               ),
               const SizedBox(height: 12),
               Text(
@@ -278,8 +283,9 @@ class _HomeScreenState extends State<HomeScreen> {
               const SizedBox(height: 4),
               Text(
                 subtitle,
-                style: LuminaFaithDesignSystem.bodySm
-                    .copyWith(color: LuminaFaithDesignSystem.secondary),
+                style: LuminaFaithDesignSystem.bodySm.copyWith(
+                  color: LuminaFaithDesignSystem.secondary,
+                ),
               ),
             ],
           ),
@@ -300,7 +306,8 @@ class _HomeScreenState extends State<HomeScreen> {
               children: [
                 ClipRRect(
                   borderRadius: BorderRadius.circular(
-                      LuminaFaithDesignSystem.radiusLg),
+                    LuminaFaithDesignSystem.radiusLg,
+                  ),
                   child: Image.asset(
                     'assets/images/church_stage.png',
                     width: double.infinity,
@@ -314,8 +321,11 @@ class _HomeScreenState extends State<HomeScreen> {
                     color: LuminaFaithDesignSystem.primary,
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(Icons.play_arrow,
-                      color: Colors.white, size: 32),
+                  child: const Icon(
+                    Icons.play_arrow,
+                    color: Colors.white,
+                    size: 32,
+                  ),
                 ),
               ],
             ),
@@ -330,8 +340,9 @@ class _HomeScreenState extends State<HomeScreen> {
             const SizedBox(height: 4),
             Text(
               'Caminando por Fe, No por Vista',
-              style: LuminaFaithDesignSystem.headlineSm
-                  .copyWith(fontWeight: FontWeight.bold),
+              style: LuminaFaithDesignSystem.headlineSm.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
             ),
             const SizedBox(height: 8),
             Text(
@@ -341,13 +352,17 @@ class _HomeScreenState extends State<HomeScreen> {
             const SizedBox(height: 12),
             Row(
               children: [
-                const Icon(Icons.access_time,
-                    size: 16, color: LuminaFaithDesignSystem.secondary),
+                const Icon(
+                  Icons.access_time,
+                  size: 16,
+                  color: LuminaFaithDesignSystem.secondary,
+                ),
                 const SizedBox(width: 6),
                 Text(
                   'Publicado hace 2 días',
-                  style: LuminaFaithDesignSystem.bodySm
-                      .copyWith(color: LuminaFaithDesignSystem.secondary),
+                  style: LuminaFaithDesignSystem.bodySm.copyWith(
+                    color: LuminaFaithDesignSystem.secondary,
+                  ),
                 ),
               ],
             ),
@@ -358,18 +373,18 @@ class _HomeScreenState extends State<HomeScreen> {
                 style: OutlinedButton.styleFrom(
                   minimumSize: const Size.fromHeight(40.0),
                   side: const BorderSide(
-                      color: LuminaFaithDesignSystem.cardBorderColor,
-                      width: 1.0),
-                  backgroundColor:
-                      LuminaFaithDesignSystem.surfaceContainerLow,
+                    color: LuminaFaithDesignSystem.cardBorderColor,
+                    width: 1.0,
+                  ),
+                  backgroundColor: LuminaFaithDesignSystem.surfaceContainerLow,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(
-                        LuminaFaithDesignSystem.radiusDefault),
+                      LuminaFaithDesignSystem.radiusDefault,
+                    ),
                   ),
                 ),
                 onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                      content: Text('Abriendo galería de sermones...')),
+                  const SnackBar(content: Text('Proximamente...')),
                 ),
                 child: Text(
                   'Explorar más mensajes',
@@ -395,14 +410,16 @@ class _HomeScreenState extends State<HomeScreen> {
           children: [
             Text(
               'Proyecto de Misión',
-              style: LuminaFaithDesignSystem.headlineSm
-                  .copyWith(fontWeight: FontWeight.bold),
+              style: LuminaFaithDesignSystem.headlineSm.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
             ),
             const SizedBox(height: 4),
             Text(
               'Ayúdanos a llevar esperanza a nuevas comunidades este mes.',
-              style: LuminaFaithDesignSystem.bodySm
-                  .copyWith(color: LuminaFaithDesignSystem.secondary),
+              style: LuminaFaithDesignSystem.bodySm.copyWith(
+                color: LuminaFaithDesignSystem.secondary,
+              ),
             ),
             const SizedBox(height: 16),
             Row(
@@ -410,8 +427,9 @@ class _HomeScreenState extends State<HomeScreen> {
               children: [
                 Text(
                   'Progreso de la meta',
-                  style: LuminaFaithDesignSystem.bodySm
-                      .copyWith(fontWeight: FontWeight.w600),
+                  style: LuminaFaithDesignSystem.bodySm.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
                 Text(
                   '${(_fundraisingProgress * 100).toInt()}%',
@@ -424,8 +442,9 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             const SizedBox(height: 8),
             ClipRRect(
-              borderRadius:
-                  BorderRadius.circular(LuminaFaithDesignSystem.radiusFull),
+              borderRadius: BorderRadius.circular(
+                LuminaFaithDesignSystem.radiusFull,
+              ),
               child: SizedBox(
                 height: 10.0,
                 child: LinearProgressIndicator(
@@ -464,8 +483,11 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ),
                       const SizedBox(width: 4),
-                      const Icon(Icons.arrow_forward,
-                          size: 14, color: LuminaFaithDesignSystem.primary),
+                      const Icon(
+                        Icons.arrow_forward,
+                        size: 14,
+                        color: LuminaFaithDesignSystem.primary,
+                      ),
                     ],
                   ),
                 ),
