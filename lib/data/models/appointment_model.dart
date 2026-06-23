@@ -10,12 +10,13 @@ class AssigneeSummaryModel extends AssigneeSummary {
   });
 
   factory AssigneeSummaryModel.fromJson(Map<String, dynamic> json) {
+    // API returns flat object: {id, first_name, last_name, email, phone, is_pastor}
     final attrs = (json['attributes'] as Map<String, dynamic>?) ?? json;
+    final fullName = attrs['full_name'] as String? ??
+        '${attrs['first_name'] ?? ''} ${attrs['last_name'] ?? ''}'.trim();
     return AssigneeSummaryModel(
-      id: (json['id'] as Object?) != null
-          ? int.tryParse(json['id'].toString()) ?? 0
-          : 0,
-      fullName: attrs['full_name'] as String? ?? '',
+      id: int.tryParse(json['id'].toString()) ?? 0,
+      fullName: fullName,
       email: attrs['email'] as String?,
       phone: attrs['phone'] as String?,
       isPastor: attrs['is_pastor'] as bool? ?? false,
@@ -80,8 +81,14 @@ class AppointmentModel extends Appointment {
     final attrs = (json['attributes'] as Map<String, dynamic>?) ?? json;
     final id = int.tryParse(json['id'].toString()) ?? 0;
 
-    final rawCategory = attrs['category'] as Map<String, dynamic>?;
-    final rawAssignee = attrs['assignee'] as Map<String, dynamic>?;
+    // Both category and assignee are wrapped in an extra {"data": ...} key
+    final rawCategoryWrapper = attrs['category'] as Map<String, dynamic>?;
+    final rawCategory =
+        rawCategoryWrapper?['data'] as Map<String, dynamic>?;
+
+    final rawAssigneeWrapper = attrs['assignee'] as Map<String, dynamic>?;
+    final rawAssignee =
+        rawAssigneeWrapper?['data'] as Map<String, dynamic>?;
 
     AppointmentCategoryModel? category;
     if (rawCategory != null) {
