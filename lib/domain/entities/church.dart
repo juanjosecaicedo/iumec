@@ -1,4 +1,5 @@
 import 'church_service.dart';
+import 'church_social_links.dart';
 
 class Church {
   final String id;
@@ -12,6 +13,7 @@ class Church {
   final String? longitude;
   final String? color;
   final List<ChurchService> services;
+  final ChurchSocialLinks socialLinks;
 
   const Church({
     required this.id,
@@ -25,6 +27,7 @@ class Church {
     this.longitude,
     this.color,
     this.services = const [],
+    this.socialLinks = const ChurchSocialLinks(),
   });
 
   String get typeLabel {

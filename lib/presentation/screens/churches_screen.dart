@@ -1,9 +1,11 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../core/di/injection.dart';
 import '../../design_system.dart';
 import '../../domain/entities/church.dart';
 import '../../domain/entities/church_service.dart';
+import '../../domain/entities/church_social_links.dart';
 import '../../domain/usecases/get_churches_paged_usecase.dart';
 import '../providers/church_selector_provider.dart';
 
@@ -364,6 +366,10 @@ class _ChurchCard extends StatelessWidget {
                   const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
                   _ServicesSection(services: church.services),
                 ],
+                if (church.socialLinks.hasAny) ...[
+                  const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
+                  _SocialLinksRow(links: church.socialLinks),
+                ],
               ],
             ),
           ),
@@ -437,6 +443,58 @@ class _ServicesSection extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _SocialLinksRow extends StatelessWidget {
+  final ChurchSocialLinks links;
+  const _SocialLinksRow({required this.links});
+
+  Future<void> _open(String url) async {
+    final uri = Uri.tryParse(url);
+    if (uri == null) return;
+    await launchUrl(uri, mode: LaunchMode.externalApplication);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final entries = <(IconData, String)>[
+      if (links.websiteUrl != null) (Icons.language, links.websiteUrl!),
+      if (links.facebookUrl != null) (Icons.facebook, links.facebookUrl!),
+      if (links.instagramUrl != null)
+        (Icons.camera_alt_outlined, links.instagramUrl!),
+      if (links.tiktokUrl != null) (Icons.music_note, links.tiktokUrl!),
+      if (links.youtubeUrl != null)
+        (Icons.play_circle_outline, links.youtubeUrl!),
+    ];
+
+    return Row(
+      children: entries
+          .map(
+            (e) => Padding(
+              padding: const EdgeInsets.only(right: 6),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(
+                  LuminaFaithDesignSystem.radiusFull,
+                ),
+                onTap: () => _open(e.$2),
+                child: Container(
+                  padding: const EdgeInsets.all(6),
+                  decoration: BoxDecoration(
+                    color: LuminaFaithDesignSystem.primary.withAlpha(20),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    e.$1,
+                    size: 16,
+                    color: LuminaFaithDesignSystem.primary,
+                  ),
+                ),
+              ),
+            ),
+          )
+          .toList(),
     );
   }
 }

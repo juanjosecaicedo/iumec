@@ -1,5 +1,6 @@
 import '../../domain/entities/church.dart';
 import 'church_service_model.dart';
+import 'church_social_links_model.dart';
 
 class ChurchModel extends Church {
   const ChurchModel({
@@ -14,11 +15,13 @@ class ChurchModel extends Church {
     super.longitude,
     super.color,
     super.services,
+    super.socialLinks,
   });
 
   factory ChurchModel.fromJson(Map<String, dynamic> json) {
     final attrs = (json['attributes'] as Map<String, dynamic>?) ?? {};
     final rawServices = attrs['services'] as List<dynamic>? ?? [];
+    final rawMetaData = attrs['metaData'] as Map<String, dynamic>?;
     return ChurchModel(
       id: json['id'] as String,
       name: attrs['name'] as String? ?? 'Iglesia ${json['id']}',
@@ -33,6 +36,9 @@ class ChurchModel extends Church {
       services: rawServices
           .map((s) => ChurchServiceModel.fromJson(s as Map<String, dynamic>))
           .toList(),
+      socialLinks: rawMetaData != null
+          ? ChurchSocialLinksModel.fromJson(rawMetaData)
+          : const ChurchSocialLinksModel(),
     );
   }
 }

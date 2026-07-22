@@ -90,9 +90,9 @@ class _HomeScreenState extends State<HomeScreen> {
                       _sectionTitle('Acciones Rápidas'),
                       _buildQuickActions(),
                       const SizedBox(height: LuminaFaithDesignSystem.spaceLg),
-                      _sectionTitle('Último Mensaje'),
+                      /* _sectionTitle('Último Mensaje'),
                       _buildLatestSermon(),
-                      /*const SizedBox(height: LuminaFaithDesignSystem.spaceLg),
+                     const SizedBox(height: LuminaFaithDesignSystem.spaceLg),
                       _sectionTitle('Proyecto de Misión'),
                       _buildMissionProjectCard(),*/
                     ],
