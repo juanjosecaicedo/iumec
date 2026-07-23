@@ -114,9 +114,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                       child: TextField(
                         controller: searchCtrl,
                         autofocus: true,
-                        decoration: const InputDecoration(
-                          hintText: 'Buscar país...',
-                          prefixIcon: Icon(Icons.search),
+                        decoration: LuminaFaithDesignSystem.fieldDecoration(
+                          hint: 'Buscar país...',
+                          icon: Icons.search,
                         ),
                         onChanged: (q) {
                           final query = q.toLowerCase();
@@ -313,9 +313,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                   textCapitalization: TextCapitalization.words,
                   validator: (v) =>
                       (v == null || v.trim().isEmpty) ? 'Requerido' : null,
-                  decoration: const InputDecoration(
-                    labelText: 'Nombres *',
-                    prefixIcon: Icon(Icons.person_outline),
+                  decoration: LuminaFaithDesignSystem.fieldDecoration(
+                    label: 'Nombres *',
+                    icon: Icons.person_outline,
                   ),
                 ),
                 TextFormField(
@@ -323,9 +323,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                   textCapitalization: TextCapitalization.words,
                   validator: (v) =>
                       (v == null || v.trim().isEmpty) ? 'Requerido' : null,
-                  decoration: const InputDecoration(
-                    labelText: 'Apellidos *',
-                    prefixIcon: Icon(Icons.person_outline),
+                  decoration: LuminaFaithDesignSystem.fieldDecoration(
+                    label: 'Apellidos *',
+                    icon: Icons.person_outline,
                   ),
                 ),
               ]),
@@ -333,9 +333,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
               _row(isWide, [
                 DropdownButtonFormField<String>(
                   initialValue: _documentType,
-                  decoration: const InputDecoration(
-                    labelText: 'Tipo de documento',
-                    prefixIcon: Icon(Icons.badge_outlined),
+                  decoration: LuminaFaithDesignSystem.fieldDecoration(
+                    label: 'Tipo de documento',
+                    icon: Icons.badge_outlined,
                   ),
                   dropdownColor: LuminaFaithDesignSystem.surfaceContainerLowest,
                   items: const [
@@ -357,9 +357,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 TextFormField(
                   controller: _documentNumberCtrl,
                   keyboardType: TextInputType.number,
-                  decoration: const InputDecoration(
-                    labelText: 'Número de documento',
-                    prefixIcon: Icon(Icons.numbers_outlined),
+                  decoration: LuminaFaithDesignSystem.fieldDecoration(
+                    label: 'Número de documento',
+                    icon: Icons.numbers_outlined,
                   ),
                 ),
               ]),
@@ -377,9 +377,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 ),
                 DropdownButtonFormField<String>(
                   initialValue: _gender,
-                  decoration: const InputDecoration(
-                    labelText: 'Género',
-                    prefixIcon: Icon(Icons.wc_outlined),
+                  decoration: LuminaFaithDesignSystem.fieldDecoration(
+                    label: 'Género',
+                    icon: Icons.wc_outlined,
                   ),
                   dropdownColor: LuminaFaithDesignSystem.surfaceContainerLowest,
                   items: const [
@@ -392,9 +392,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
               const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
               DropdownButtonFormField<String>(
                 initialValue: _maritalStatus,
-                decoration: const InputDecoration(
-                  labelText: 'Estado civil',
-                  prefixIcon: Icon(Icons.favorite_outline),
+                decoration: LuminaFaithDesignSystem.fieldDecoration(
+                  label: 'Estado civil',
+                  icon: Icons.favorite_outline,
                 ),
                 dropdownColor: LuminaFaithDesignSystem.surfaceContainerLowest,
                 items: const [
@@ -430,18 +430,18 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                   }
                   return null;
                 },
-                decoration: const InputDecoration(
-                  labelText: 'Correo electrónico *',
-                  prefixIcon: Icon(Icons.mail_outline),
+                decoration: LuminaFaithDesignSystem.fieldDecoration(
+                  label: 'Correo electrónico *',
+                  icon: Icons.mail_outline,
                 ),
               ),
               const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
               TextFormField(
                 controller: _phoneCtrl,
                 keyboardType: TextInputType.phone,
-                decoration: InputDecoration(
-                  labelText: 'Teléfono',
-                  hintText: '300 000 0000',
+                decoration: LuminaFaithDesignSystem.fieldDecoration(
+                  label: 'Teléfono',
+                  hint: '300 000 0000',
                   floatingLabelBehavior: FloatingLabelBehavior.always,
                   prefix: GestureDetector(
                     onTap: _showCountryPicker,
@@ -468,9 +468,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
               TextFormField(
                 controller: _addressCtrl,
                 textCapitalization: TextCapitalization.sentences,
-                decoration: const InputDecoration(
-                  labelText: 'Dirección',
-                  prefixIcon: Icon(Icons.location_on_outlined),
+                decoration: LuminaFaithDesignSystem.fieldDecoration(
+                  label: 'Dirección',
+                  icon: Icons.location_on_outlined,
                 ),
               ),
 
@@ -561,10 +561,10 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 controller: _notesCtrl,
                 maxLines: 3,
                 textCapitalization: TextCapitalization.sentences,
-                decoration: const InputDecoration(
-                  labelText: 'Notas',
-                  hintText: 'Información adicional...',
-                  prefixIcon: Icon(Icons.notes_outlined),
+                decoration: LuminaFaithDesignSystem.fieldDecoration(
+                  label: 'Notas',
+                  hint: 'Información adicional...',
+                  icon: Icons.notes_outlined,
                   alignLabelWithHint: true,
                 ),
               ),
@@ -662,9 +662,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     controller: ctrl,
     readOnly: true,
     onTap: onTap,
-    decoration: InputDecoration(
-      labelText: label,
-      prefixIcon: Icon(icon),
+    decoration: LuminaFaithDesignSystem.fieldDecoration(
+      label: label,
+      icon: icon,
       suffixIcon: const Icon(Icons.calendar_month_outlined),
     ),
   );

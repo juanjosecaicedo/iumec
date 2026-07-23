@@ -149,6 +149,49 @@ class LuminaFaithDesignSystem {
     }
   }
 
+  // Shared field decoration (rounded, filled) used across every form in the app
+  static InputDecoration fieldDecoration({
+    String? label,
+    String? hint,
+    IconData? icon,
+    Widget? prefixIcon,
+    Widget? suffixIcon,
+    Widget? prefix,
+    String? errorText,
+    bool alignLabelWithHint = false,
+    FloatingLabelBehavior? floatingLabelBehavior,
+  }) {
+    final resolvedPrefixIcon =
+        prefixIcon ?? (icon != null ? Icon(icon, color: secondary) : null);
+    OutlineInputBorder border({
+      Color color = Colors.transparent,
+      double width = 1.0,
+    }) => OutlineInputBorder(
+      borderRadius: BorderRadius.circular(radiusMd),
+      borderSide: color == Colors.transparent
+          ? BorderSide.none
+          : BorderSide(color: color, width: width),
+    );
+
+    return InputDecoration(
+      labelText: label,
+      hintText: hint,
+      prefixIcon: resolvedPrefixIcon,
+      suffixIcon: suffixIcon,
+      prefix: prefix,
+      errorText: errorText,
+      alignLabelWithHint: alignLabelWithHint,
+      floatingLabelBehavior: floatingLabelBehavior,
+      filled: true,
+      fillColor: surfaceContainerLow,
+      border: border(),
+      enabledBorder: border(),
+      focusedBorder: border(color: primaryContainer, width: 2.0),
+      errorBorder: border(color: error),
+      focusedErrorBorder: border(color: error, width: 2.0),
+    );
+  }
+
   // Helper for internal card padding
   static double getCardPadding(BuildContext context) {
     final width = MediaQuery.of(context).size.width;

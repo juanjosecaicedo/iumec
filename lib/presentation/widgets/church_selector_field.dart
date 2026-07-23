@@ -75,12 +75,11 @@ class _ChurchSelectorFieldState extends State<ChurchSelectorField> {
           ),
           onTap: () => _openSelector(fieldState),
           child: InputDecorator(
-            decoration: InputDecoration(
-              labelText: widget.labelText,
-              prefixIcon: const Icon(Icons.church_outlined),
+            decoration: LuminaFaithDesignSystem.fieldDecoration(
+              label: widget.labelText,
+              icon: Icons.church_outlined,
               suffixIcon: const Icon(Icons.search_outlined),
               errorText: fieldState.errorText,
-              border: const OutlineInputBorder(),
             ),
             child: displayName == null
                 ? Text(
@@ -179,10 +178,9 @@ class _ChurchSelectorSheetState extends State<_ChurchSelectorSheet> {
                 controller: _searchCtrl,
                 autofocus: true,
                 textInputAction: TextInputAction.search,
-                decoration: const InputDecoration(
-                  hintText: 'Buscar iglesia por nombre...',
-                  prefixIcon: Icon(Icons.search_outlined),
-                  border: OutlineInputBorder(),
+                decoration: LuminaFaithDesignSystem.fieldDecoration(
+                  hint: 'Buscar iglesia por nombre...',
+                  icon: Icons.search_outlined,
                 ),
                 onChanged: _onSearchChanged,
               ),
@@ -256,16 +254,6 @@ class _ChurchTile extends StatelessWidget {
 
   const _ChurchTile({required this.church, required this.onTap});
 
-  Color get _dotColor {
-    final raw = church.color;
-    if (raw == null) return LuminaFaithDesignSystem.primary;
-    try {
-      return Color(int.parse(raw.replaceFirst('#', '0xFF')));
-    } catch (_) {
-      return LuminaFaithDesignSystem.primary;
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final subtitle = [
@@ -274,10 +262,12 @@ class _ChurchTile extends StatelessWidget {
     ].join(', ');
 
     return ListTile(
-      leading: CircleAvatar(
-        radius: 20,
-        backgroundColor: _dotColor.withValues(alpha: 0.15),
-        child: Icon(Icons.church_outlined, color: _dotColor, size: 20),
+      leading: const ClipOval(
+        child: SizedBox(
+          width: 40,
+          height: 40,
+          child: Image(image: AssetImage('assets/logo.png'), fit: BoxFit.cover),
+        ),
       ),
       title: Text(
         church.name,
@@ -365,10 +355,18 @@ class _EmptyView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(
-              Icons.church_outlined,
-              size: 48,
-              color: LuminaFaithDesignSystem.outlineVariant,
+            Opacity(
+              opacity: 0.5,
+              child: const ClipOval(
+                child: SizedBox(
+                  width: 48,
+                  height: 48,
+                  child: Image(
+                    image: AssetImage('assets/logo.png'),
+                    fit: BoxFit.cover,
+                  ),
+                ),
+              ),
             ),
             const SizedBox(height: 12),
             Text(

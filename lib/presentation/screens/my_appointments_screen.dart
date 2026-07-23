@@ -33,8 +33,7 @@ class _MyAppointmentsScreenState extends State<MyAppointmentsScreen> {
     super.dispose();
   }
 
-  int get _memberId =>
-      context.read<AppointmentSessionProvider>().profile!.id;
+  int get _memberId => context.read<AppointmentSessionProvider>().profile!.id;
 
   void _loadFirst() {
     context.read<MyAppointmentsProvider>().loadFirst(_memberId);
@@ -89,15 +88,16 @@ class _MyAppointmentsScreenState extends State<MyAppointmentsScreen> {
       context: context,
       builder: (_) => AlertDialog(
         title: const Text('Cambiar identificación'),
-        content: const Text(
-            '¿Deseas salir y buscar otro número de documento?'),
+        content: const Text('¿Deseas salir y buscar otro número de documento?'),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(context, false),
-              child: const Text('Cancelar')),
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancelar'),
+          ),
           TextButton(
-              onPressed: () => Navigator.pop(context, true),
-              child: const Text('Salir')),
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Salir'),
+          ),
         ],
       ),
     );
@@ -146,7 +146,9 @@ class _MyAppointmentsScreenState extends State<MyAppointmentsScreen> {
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
           child: Container(
-              color: LuminaFaithDesignSystem.cardBorderColor, height: 1),
+            color: LuminaFaithDesignSystem.cardBorderColor,
+            height: 1,
+          ),
         ),
       ),
       floatingActionButton: FloatingActionButton(
@@ -171,8 +173,11 @@ class _MyAppointmentsScreenState extends State<MyAppointmentsScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.cloud_off_outlined,
-                  size: 48, color: LuminaFaithDesignSystem.secondary),
+              const Icon(
+                Icons.cloud_off_outlined,
+                size: 48,
+                color: LuminaFaithDesignSystem.secondary,
+              ),
               const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
               Text(
                 list.error!,
@@ -197,8 +202,11 @@ class _MyAppointmentsScreenState extends State<MyAppointmentsScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.calendar_today_outlined,
-                  size: 64, color: LuminaFaithDesignSystem.secondary),
+              const Icon(
+                Icons.calendar_today_outlined,
+                size: 64,
+                color: LuminaFaithDesignSystem.secondary,
+              ),
               const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
               Text(
                 'Aún no tienes citas',

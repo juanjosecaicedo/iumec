@@ -296,8 +296,8 @@ class _NewAppointmentScreenState extends State<NewAppointmentScreen> {
                       _sectionLabel('Categoría'),
                       DropdownButtonFormField<AppointmentCategory>(
                         initialValue: _selectedCategory,
-                        decoration: const InputDecoration(
-                          hintText: 'Selecciona una categoría',
+                        decoration: LuminaFaithDesignSystem.fieldDecoration(
+                          hint: 'Selecciona una categoría',
                         ),
                         items: provider.categories
                             .map((c) => DropdownMenuItem(
@@ -359,9 +359,9 @@ class _NewAppointmentScreenState extends State<NewAppointmentScreen> {
                         _sectionLabel('Ubicación'),
                         TextField(
                           controller: _locationController,
-                          decoration: const InputDecoration(
-                            hintText: 'Ej: Oficina pastoral',
-                            prefixIcon: Icon(Icons.location_on_outlined),
+                          decoration: LuminaFaithDesignSystem.fieldDecoration(
+                            hint: 'Ej: Oficina pastoral',
+                            icon: Icons.location_on_outlined,
                           ),
                         ),
                         if (fieldErrors['location'] != null)
@@ -374,9 +374,9 @@ class _NewAppointmentScreenState extends State<NewAppointmentScreen> {
                         TextField(
                           controller: _linkController,
                           keyboardType: TextInputType.url,
-                          decoration: const InputDecoration(
-                            hintText: 'https://...',
-                            prefixIcon: Icon(Icons.link_outlined),
+                          decoration: LuminaFaithDesignSystem.fieldDecoration(
+                            hint: 'https://...',
+                            icon: Icons.link_outlined,
                           ),
                         ),
                         if (fieldErrors['meeting_link'] != null)
@@ -388,8 +388,8 @@ class _NewAppointmentScreenState extends State<NewAppointmentScreen> {
                       TextField(
                         controller: _notesController,
                         maxLines: 3,
-                        decoration: const InputDecoration(
-                          hintText: 'Cuéntanos en qué podemos ayudarte...',
+                        decoration: LuminaFaithDesignSystem.fieldDecoration(
+                          hint: 'Cuéntanos en qué podemos ayudarte...',
                         ),
                       ),
                       if (provider.error != null) ...[
@@ -501,19 +501,12 @@ class _PickerTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius:
-          BorderRadius.circular(LuminaFaithDesignSystem.radiusDefault),
+      borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusMd),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         decoration: BoxDecoration(
-          color: LuminaFaithDesignSystem.surfaceContainerLowest,
-          borderRadius:
-              const BorderRadius.vertical(
-                top: Radius.circular(LuminaFaithDesignSystem.radiusDefault)),
-          border: const Border(
-            bottom: BorderSide(
-                color: LuminaFaithDesignSystem.cardBorderColor, width: 1),
-          ),
+          color: LuminaFaithDesignSystem.surfaceContainerLow,
+          borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusMd),
         ),
         child: Row(
           children: [

@@ -102,10 +102,10 @@ class _ChurchesScreenState extends State<ChurchesScreen> {
                         controller: _searchCtrl,
                         onChanged: _onSearchChanged,
                         textInputAction: TextInputAction.search,
-                        decoration: const InputDecoration(
-                          labelText: 'Buscar iglesia, ciudad o tipo',
-                          hintText: 'Ej. Central, Bogotá, Congregación...',
-                          prefixIcon: Icon(Icons.search),
+                        decoration: LuminaFaithDesignSystem.fieldDecoration(
+                          label: 'Buscar iglesia, ciudad o tipo',
+                          hint: 'Ej. Central, Bogotá, Congregación...',
+                          icon: Icons.search,
                         ),
                       ),
                       const SizedBox(height: LuminaFaithDesignSystem.spaceLg),

@@ -75,10 +75,12 @@ class _DocumentLookupScreenState extends State<DocumentLookupScreen> {
                 width: 56,
                 height: 56,
                 decoration: BoxDecoration(
-                  color: LuminaFaithDesignSystem.primaryContainer
-                      .withValues(alpha: 0.15),
+                  color: LuminaFaithDesignSystem.primaryContainer.withValues(
+                    alpha: 0.15,
+                  ),
                   borderRadius: BorderRadius.circular(
-                      LuminaFaithDesignSystem.radiusMd),
+                    LuminaFaithDesignSystem.radiusMd,
+                  ),
                 ),
                 child: const Icon(
                   Icons.calendar_month,
@@ -105,10 +107,10 @@ class _DocumentLookupScreenState extends State<DocumentLookupScreen> {
                 controller: _controller,
                 keyboardType: TextInputType.number,
                 enabled: !isLoading && !_rateLimited,
-                decoration: const InputDecoration(
-                  labelText: 'Número de documento',
-                  hintText: 'Ej: 12345678',
-                  prefixIcon: Icon(Icons.badge_outlined),
+                decoration: LuminaFaithDesignSystem.fieldDecoration(
+                  label: 'Número de documento',
+                  hint: 'Ej: 12345678',
+                  icon: Icons.badge_outlined,
                 ),
                 onSubmitted: (_) => _submit(),
               ),
@@ -116,8 +118,11 @@ class _DocumentLookupScreenState extends State<DocumentLookupScreen> {
                 const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
                 Row(
                   children: [
-                    const Icon(Icons.error_outline,
-                        size: 16, color: LuminaFaithDesignSystem.error),
+                    const Icon(
+                      Icons.error_outline,
+                      size: 16,
+                      color: LuminaFaithDesignSystem.error,
+                    ),
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(

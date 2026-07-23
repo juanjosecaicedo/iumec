@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../../design_system.dart';
+import '../providers/auth_provider.dart';
+import '../providers/statistics_provider.dart';
+import '../widgets/member_growth_chart.dart';
 
 class HomeScreen extends StatefulWidget {
   final ValueChanged<int> onNavigateToTab;
@@ -11,6 +15,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   double _fundraisingProgress = 0.75;
+  bool _statsRequestedForSession = false;
 
   void _addDonation() {
     setState(() {
@@ -41,6 +46,19 @@ class _HomeScreenState extends State<HomeScreen> {
       context,
     );
     final bool isDesktop = MediaQuery.of(context).size.width > 800;
+    final auth = context.watch<AuthProvider>();
+    final stats = context.watch<StatisticsProvider>();
+
+    if (auth.isAuthenticated) {
+      if (!_statsRequestedForSession) {
+        _statsRequestedForSession = true;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) context.read<StatisticsProvider>().load();
+        });
+      }
+    } else {
+      _statsRequestedForSession = false;
+    }
 
     return SingleChildScrollView(
       child: Column(
@@ -60,6 +78,13 @@ class _HomeScreenState extends State<HomeScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
+                            if (auth.isAuthenticated) ...[
+                              _sectionTitle('Estadísticas'),
+                              _buildMemberStatsSection(stats),
+                              const SizedBox(
+                                height: LuminaFaithDesignSystem.spaceLg,
+                              ),
+                            ],
                             _sectionTitle('Acciones Rápidas'),
                             _buildQuickActions(),
                             const SizedBox(
@@ -87,6 +112,11 @@ class _HomeScreenState extends State<HomeScreen> {
                 : Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      if (auth.isAuthenticated) ...[
+                        _sectionTitle('Estadísticas'),
+                        _buildMemberStatsSection(stats),
+                        const SizedBox(height: LuminaFaithDesignSystem.spaceLg),
+                      ],
                       _sectionTitle('Acciones Rápidas'),
                       _buildQuickActions(),
                       const SizedBox(height: LuminaFaithDesignSystem.spaceLg),
@@ -99,6 +129,178 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildMemberStatsSection(StatisticsProvider stats) {
+    if (stats.status == StatisticsStatus.loading && stats.statistics == null) {
+      return const Padding(
+        padding: EdgeInsets.symmetric(
+          vertical: LuminaFaithDesignSystem.spaceMd,
+        ),
+        child: Center(child: CircularProgressIndicator()),
+      );
+    }
+
+    if (stats.status == StatisticsStatus.error && stats.statistics == null) {
+      return Card(
+        child: Padding(
+          padding: const EdgeInsets.all(LuminaFaithDesignSystem.spaceSm),
+          child: Row(
+            children: [
+              const Icon(
+                Icons.error_outline,
+                color: LuminaFaithDesignSystem.error,
+              ),
+              const SizedBox(width: LuminaFaithDesignSystem.spaceXs),
+              Expanded(
+                child: Text(
+                  stats.errorMessage ??
+                      'No se pudieron cargar las estadísticas.',
+                  style: LuminaFaithDesignSystem.bodySm,
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    final data = stats.statistics;
+    if (data == null) return const SizedBox.shrink();
+
+    final isPositiveGrowth = data.growthPercentage >= 0;
+    final growthSign = isPositiveGrowth ? '+' : '';
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: _statCard(
+                  icon: Icons.groups_outlined,
+                  label: 'Miembros totales',
+                  value: data.totalMembers.toString(),
+                ),
+              ),
+              const SizedBox(width: LuminaFaithDesignSystem.spaceXs),
+              Expanded(
+                child: _statCard(
+                  icon: Icons.person_add_alt_outlined,
+                  label: 'Nuevos este mes',
+                  value: data.totalMembersCurrentMonth.toString(),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: _statCard(
+                  icon: Icons.history_outlined,
+                  label: 'Mes anterior',
+                  value: data.totalMembersPreviousMonth.toString(),
+                ),
+              ),
+              const SizedBox(width: LuminaFaithDesignSystem.spaceXs),
+              Expanded(
+                child: _statCard(
+                  icon: isPositiveGrowth
+                      ? Icons.trending_up
+                      : Icons.trending_down,
+                  label: 'Crecimiento',
+                  value:
+                      '$growthSign${data.growthPercentage.toStringAsFixed(0)}%',
+                  accentColor: isPositiveGrowth
+                      ? LuminaFaithDesignSystem.primary
+                      : LuminaFaithDesignSystem.error,
+                  accentBg: isPositiveGrowth
+                      ? LuminaFaithDesignSystem.primaryContainer.withValues(
+                          alpha: 0.14,
+                        )
+                      : LuminaFaithDesignSystem.errorContainer,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(LuminaFaithDesignSystem.spaceSm),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Crecimiento de miembros',
+                  style: LuminaFaithDesignSystem.bodyLg.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: LuminaFaithDesignSystem.onBackground,
+                  ),
+                ),
+                const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
+                MemberGrowthChart(data: data.chartData),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _statCard({
+    required IconData icon,
+    required String label,
+    required String value,
+    Color? accentColor,
+    Color? accentBg,
+  }) {
+    final color = accentColor ?? LuminaFaithDesignSystem.primary;
+    final bg =
+        accentBg ??
+        LuminaFaithDesignSystem.primaryContainer.withValues(alpha: 0.1);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(LuminaFaithDesignSystem.spaceSm),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(8.0),
+              decoration: BoxDecoration(
+                color: bg,
+                borderRadius: BorderRadius.circular(
+                  LuminaFaithDesignSystem.radiusDefault,
+                ),
+              ),
+              child: Icon(icon, color: color, size: 22),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              value,
+              style: LuminaFaithDesignSystem.headlineMd.copyWith(
+                fontWeight: FontWeight.bold,
+                color: accentColor ?? LuminaFaithDesignSystem.onBackground,
+              ),
+            ),
+            const SizedBox(height: 2),
+            Text(
+              label,
+              style: LuminaFaithDesignSystem.bodySm.copyWith(
+                color: LuminaFaithDesignSystem.secondary,
+              ),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -120,7 +322,7 @@ class _HomeScreenState extends State<HomeScreen> {
       height: 280,
       decoration: const BoxDecoration(
         image: DecorationImage(
-          image: AssetImage('assets/images/forest_sunset.png'),
+          image: AssetImage('assets/images/forest_sunset_2.jpg'),
           fit: BoxFit.cover,
         ),
       ),

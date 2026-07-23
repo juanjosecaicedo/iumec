@@ -1,0 +1,70 @@
+import 'package:flutter/material.dart';
+import '../../design_system.dart';
+import '../../domain/entities/member_statistics.dart';
+
+class MemberGrowthChart extends StatelessWidget {
+  final List<MemberGrowthPoint> data;
+  const MemberGrowthChart({super.key, required this.data});
+
+  static const double _barMaxHeight = 110;
+
+  @override
+  Widget build(BuildContext context) {
+    if (data.isEmpty) return const SizedBox.shrink();
+
+    final maxMembers = data
+        .map((d) => d.members)
+        .fold<int>(0, (a, b) => a > b ? a : b);
+    final safeMax = maxMembers == 0 ? 1 : maxMembers;
+
+    return SizedBox(
+      height: _barMaxHeight + 44,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: data.map((point) {
+          final heightFactor = (point.members / safeMax).clamp(0.04, 1.0);
+          return Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Text(
+                    point.members.toString(),
+                    style: LuminaFaithDesignSystem.bodySm.copyWith(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      color: LuminaFaithDesignSystem.onBackground,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Container(
+                    height: _barMaxHeight * heightFactor,
+                    decoration: const BoxDecoration(
+                      color: LuminaFaithDesignSystem.primaryContainer,
+                      borderRadius: BorderRadius.vertical(
+                        top: Radius.circular(LuminaFaithDesignSystem.radiusSm),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    _shortMonth(point.month),
+                    style: LuminaFaithDesignSystem.bodySm.copyWith(
+                      fontSize: 11,
+                      color: LuminaFaithDesignSystem.secondary,
+                    ),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
+            ),
+          );
+        }).toList(),
+      ),
+    );
+  }
+
+  String _shortMonth(String month) =>
+      month.length > 3 ? month.substring(0, 3) : month;
+}
