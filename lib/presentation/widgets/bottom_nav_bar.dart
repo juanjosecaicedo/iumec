@@ -33,8 +33,8 @@ class BottomNavBar extends StatelessWidget {
           _NavItem(
             index: 1,
             currentIndex: currentIndex,
-            activeIcon: Icons.church,
-            inactiveIcon: Icons.church_outlined,
+            activeIcon: Icons.add_home_work,
+            inactiveIcon: Icons.add_home_work_outlined,
             label: 'Iglesias',
             onTap: onTap,
           ),

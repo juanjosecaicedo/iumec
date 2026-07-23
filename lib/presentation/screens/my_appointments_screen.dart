@@ -173,12 +173,22 @@ class _MyAppointmentsScreenState extends State<MyAppointmentsScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(
-                Icons.cloud_off_outlined,
-                size: 48,
-                color: LuminaFaithDesignSystem.secondary,
+              Container(
+                width: 72,
+                height: 72,
+                decoration: BoxDecoration(
+                  color: LuminaFaithDesignSystem.secondary.withValues(
+                    alpha: 0.1,
+                  ),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  Icons.cloud_off_outlined,
+                  size: 32,
+                  color: LuminaFaithDesignSystem.secondary,
+                ),
               ),
-              const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
+              const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
               Text(
                 list.error!,
                 textAlign: TextAlign.center,
@@ -202,10 +212,20 @@ class _MyAppointmentsScreenState extends State<MyAppointmentsScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(
-                Icons.calendar_today_outlined,
-                size: 64,
-                color: LuminaFaithDesignSystem.secondary,
+              Container(
+                width: 88,
+                height: 88,
+                decoration: BoxDecoration(
+                  color: LuminaFaithDesignSystem.primaryContainer.withValues(
+                    alpha: 0.1,
+                  ),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  Icons.calendar_today_outlined,
+                  size: 40,
+                  color: LuminaFaithDesignSystem.primary,
+                ),
               ),
               const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
               Text(

@@ -12,84 +12,126 @@ class AppointmentCard extends StatelessWidget {
     required this.onTap,
   });
 
+  Color get _accentColor => appointment.category != null
+      ? _hexColor(appointment.category!.color)
+      : LuminaFaithDesignSystem.primary;
+
   @override
   Widget build(BuildContext context) {
-    return Card(
-      margin: const EdgeInsets.only(bottom: LuminaFaithDesignSystem.spaceXs),
+    final color = _accentColor;
+    return Container(
+      margin: const EdgeInsets.only(bottom: LuminaFaithDesignSystem.spaceSm),
+      decoration: BoxDecoration(
+        color: LuminaFaithDesignSystem.surfaceContainerLowest,
+        borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusLg),
+        border: Border.all(color: LuminaFaithDesignSystem.cardBorderColor),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.05),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusLg),
         child: Padding(
           padding: const EdgeInsets.all(LuminaFaithDesignSystem.spaceSm),
-          child: Column(
+          child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      AppointmentCard.formatDate(appointment.scheduledAt),
-                      style: LuminaFaithDesignSystem.labelMd.copyWith(
-                        color: LuminaFaithDesignSystem.onBackground,
-                      ),
-                    ),
-                  ),
-                  _StatusChip(
-                    status: appointment.status,
-                    label: appointment.statusLabel,
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  if (appointment.category != null) ...[
-                    _CategoryDot(color: appointment.category!.color),
-                    const SizedBox(width: 6),
-                    Expanded(
-                      child: Text(
-                        appointment.category!.name,
-                        style: LuminaFaithDesignSystem.bodySm.copyWith(
-                          fontWeight: FontWeight.w600,
-                          color: LuminaFaithDesignSystem.onBackground,
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                  ] else
-                    const Expanded(child: SizedBox()),
-                  const SizedBox(width: 8),
-                  _TypeChip(
-                    type: appointment.type,
-                    label: appointment.typeLabel,
-                  ),
-                ],
-              ),
-              if (appointment.assignee != null) ...[
-                const SizedBox(height: 8),
-                Row(
+              _DateBadge(date: appointment.scheduledAt, color: color),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Icon(
-                      Icons.person_outline,
-                      size: 14,
-                      color: LuminaFaithDesignSystem.secondary,
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: Text(
+                            appointment.category?.name ?? 'Cita',
+                            style: LuminaFaithDesignSystem.bodyLg.copyWith(
+                              fontWeight: FontWeight.bold,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        _StatusChip(
+                          status: appointment.status,
+                          label: appointment.statusLabel,
+                        ),
+                      ],
                     ),
-                    const SizedBox(width: 4),
-                    Text(
-                      appointment.assignee!.fullName,
-                      style: LuminaFaithDesignSystem.bodySm.copyWith(
-                        color: LuminaFaithDesignSystem.secondary,
+                    const SizedBox(height: 8),
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.access_time,
+                          size: 13,
+                          color: LuminaFaithDesignSystem.secondary,
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          _formatTime(appointment.scheduledAt),
+                          style: LuminaFaithDesignSystem.bodySm.copyWith(
+                            color: LuminaFaithDesignSystem.secondary,
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        _TypeChip(
+                          type: appointment.type,
+                          label: appointment.typeLabel,
+                        ),
+                      ],
+                    ),
+                    if (appointment.assignee != null) ...[
+                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          const Icon(
+                            Icons.person_outline,
+                            size: 14,
+                            color: LuminaFaithDesignSystem.secondary,
+                          ),
+                          const SizedBox(width: 4),
+                          Expanded(
+                            child: Text(
+                              appointment.assignee!.fullName,
+                              style: LuminaFaithDesignSystem.bodySm.copyWith(
+                                color: LuminaFaithDesignSystem.secondary,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
+                    ],
                   ],
                 ),
-              ],
+              ),
+              Icon(
+                Icons.chevron_right,
+                color: LuminaFaithDesignSystem.secondary,
+                size: 20,
+              ),
             ],
           ),
         ),
       ),
     );
+  }
+
+  static String _formatTime(DateTime dt) {
+    final h = dt.hour % 12 == 0 ? 12 : dt.hour % 12;
+    final mi = dt.minute.toString().padLeft(2, '0');
+    final amPm = dt.hour >= 12 ? 'PM' : 'AM';
+    return '$h:$mi $amPm';
   }
 
   static String formatDate(DateTime dt) {
@@ -125,26 +167,70 @@ class AppointmentCard extends StatelessWidget {
   }
 }
 
-class _CategoryDot extends StatelessWidget {
-  final String color;
-  const _CategoryDot({required this.color});
+Color _hexColor(String hex) {
+  final h = hex.replaceFirst('#', '');
+  if (h.length == 6) {
+    return Color(int.parse('FF$h', radix: 16));
+  }
+  return LuminaFaithDesignSystem.primary;
+}
+
+class _DateBadge extends StatelessWidget {
+  final DateTime date;
+  final Color color;
+  const _DateBadge({required this.date, required this.color});
+
+  static const _months = [
+    'ENE',
+    'FEB',
+    'MAR',
+    'ABR',
+    'MAY',
+    'JUN',
+    'JUL',
+    'AGO',
+    'SEP',
+    'OCT',
+    'NOV',
+    'DIC',
+  ];
 
   @override
   Widget build(BuildContext context) {
-    final c = _hexColor(color);
     return Container(
-      width: 10,
-      height: 10,
-      decoration: BoxDecoration(color: c, shape: BoxShape.circle),
+      width: 52,
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(
+          LuminaFaithDesignSystem.radiusDefault,
+        ),
+        border: Border.all(color: color.withValues(alpha: 0.25)),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            _months[date.month - 1],
+            style: TextStyle(
+              fontSize: 10,
+              fontWeight: FontWeight.bold,
+              color: color,
+              letterSpacing: 0.5,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            '${date.day}',
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: color,
+            ),
+          ),
+        ],
+      ),
     );
-  }
-
-  static Color _hexColor(String hex) {
-    final h = hex.replaceFirst('#', '');
-    if (h.length == 6) {
-      return Color(int.parse('FF$h', radix: 16));
-    }
-    return LuminaFaithDesignSystem.primary;
   }
 }
 
@@ -207,18 +293,26 @@ class _TypeChip extends StatelessWidget {
     final icon = type == AppointmentType.inPerson
         ? Icons.location_on_outlined
         : Icons.videocam_outlined;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, size: 13, color: LuminaFaithDesignSystem.secondary),
-        const SizedBox(width: 3),
-        Text(
-          label,
-          style: LuminaFaithDesignSystem.bodySm.copyWith(
-            color: LuminaFaithDesignSystem.secondary,
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(
+        color: LuminaFaithDesignSystem.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusFull),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 12, color: LuminaFaithDesignSystem.secondary),
+          const SizedBox(width: 4),
+          Text(
+            label,
+            style: LuminaFaithDesignSystem.bodySm.copyWith(
+              fontSize: 11,
+              color: LuminaFaithDesignSystem.secondary,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

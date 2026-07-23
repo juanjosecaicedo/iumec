@@ -28,9 +28,9 @@ class _AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<AppointmentDetailProvider>().load(
-            id: widget.appointmentId,
-            memberId: widget.memberId,
-          );
+        id: widget.appointmentId,
+        memberId: widget.memberId,
+      );
     });
   }
 
@@ -40,7 +40,8 @@ class _AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
       builder: (_) => AlertDialog(
         title: const Text('Cancelar cita'),
         content: const Text(
-            '¿Estás seguro de que deseas cancelar esta cita? Esta acción no se puede deshacer.'),
+          '¿Estás seguro de que deseas cancelar esta cita? Esta acción no se puede deshacer.',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
@@ -92,13 +93,16 @@ class _AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
         scrolledUnderElevation: 0,
         title: Text(
           'Detalle de cita',
-          style: LuminaFaithDesignSystem.headlineSm
-              .copyWith(fontWeight: FontWeight.bold),
+          style: LuminaFaithDesignSystem.headlineSm.copyWith(
+            fontWeight: FontWeight.bold,
+          ),
         ),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
           child: Container(
-              color: LuminaFaithDesignSystem.cardBorderColor, height: 1),
+            color: LuminaFaithDesignSystem.cardBorderColor,
+            height: 1,
+          ),
         ),
       ),
       body: _buildBody(provider),
@@ -117,19 +121,31 @@ class _AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.error_outline,
-                  size: 48, color: LuminaFaithDesignSystem.error),
-              const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
-              Text(provider.error ?? 'Error desconocido.',
-                  textAlign: TextAlign.center,
-                  style: LuminaFaithDesignSystem.bodyMd),
+              Container(
+                width: 72,
+                height: 72,
+                decoration: BoxDecoration(
+                  color: LuminaFaithDesignSystem.error.withValues(alpha: 0.1),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  Icons.error_outline,
+                  size: 32,
+                  color: LuminaFaithDesignSystem.error,
+                ),
+              ),
+              const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
+              Text(
+                provider.error ?? 'Error desconocido.',
+                textAlign: TextAlign.center,
+                style: LuminaFaithDesignSystem.bodyMd,
+              ),
               const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
               OutlinedButton(
-                onPressed: () => context
-                    .read<AppointmentDetailProvider>()
-                    .load(
-                        id: widget.appointmentId,
-                        memberId: widget.memberId),
+                onPressed: () => context.read<AppointmentDetailProvider>().load(
+                  id: widget.appointmentId,
+                  memberId: widget.memberId,
+                ),
                 child: const Text('Reintentar'),
               ),
             ],
@@ -148,6 +164,8 @@ class _AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          _HeroSummary(appointment: a),
+          const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
           _InfoSection(
             title: 'Información general',
             children: [
@@ -173,7 +191,9 @@ class _AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
                 icon: Icons.info_outline,
                 label: 'Estado',
                 valueWidget: _StatusBadge(
-                    status: a.status, label: a.statusLabel),
+                  status: a.status,
+                  label: a.statusLabel,
+                ),
               ),
             ],
           ),
@@ -196,8 +216,7 @@ class _AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
               ],
             ),
           ],
-          if (a.type == AppointmentType.inPerson &&
-              a.location != null) ...[
+          if (a.type == AppointmentType.inPerson && a.location != null) ...[
             const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
             _InfoSection(
               title: 'Ubicación',
@@ -210,8 +229,7 @@ class _AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
               ],
             ),
           ],
-          if (a.type == AppointmentType.virtual &&
-              a.meetingLink != null) ...[
+          if (a.type == AppointmentType.virtual && a.meetingLink != null) ...[
             const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
             _InfoSection(
               title: 'Enlace de reunión',
@@ -231,8 +249,7 @@ class _AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
               children: [
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 4),
-                  child: Text(a.notes!,
-                      style: LuminaFaithDesignSystem.bodyMd),
+                  child: Text(a.notes!, style: LuminaFaithDesignSystem.bodyMd),
                 ),
               ],
             ),
@@ -245,10 +262,12 @@ class _AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
               children: [
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 4),
-                  child: Text(a.rejectionReason!,
-                      style: LuminaFaithDesignSystem.bodyMd.copyWith(
-                        color: LuminaFaithDesignSystem.error,
-                      )),
+                  child: Text(
+                    a.rejectionReason!,
+                    style: LuminaFaithDesignSystem.bodyMd.copyWith(
+                      color: LuminaFaithDesignSystem.error,
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -261,8 +280,10 @@ class _AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
               children: [
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 4),
-                  child: Text(a.absenceReason!,
-                      style: LuminaFaithDesignSystem.bodyMd),
+                  child: Text(
+                    a.absenceReason!,
+                    style: LuminaFaithDesignSystem.bodyMd,
+                  ),
                 ),
               ],
             ),
@@ -275,7 +296,9 @@ class _AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
                 style: OutlinedButton.styleFrom(
                   foregroundColor: LuminaFaithDesignSystem.error,
                   side: const BorderSide(
-                      color: LuminaFaithDesignSystem.error, width: 1.5),
+                    color: LuminaFaithDesignSystem.error,
+                    width: 1.5,
+                  ),
                   minimumSize: const Size.fromHeight(48),
                 ),
                 onPressed: isCancelling ? null : _cancel,
@@ -284,15 +307,114 @@ class _AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
                         width: 16,
                         height: 16,
                         child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: LuminaFaithDesignSystem.error))
+                          strokeWidth: 2,
+                          color: LuminaFaithDesignSystem.error,
+                        ),
+                      )
                     : const Icon(Icons.cancel_outlined),
-                label: Text(
-                    isCancelling ? 'Cancelando...' : 'Cancelar cita'),
+                label: Text(isCancelling ? 'Cancelando...' : 'Cancelar cita'),
               ),
             ),
           ],
           const SizedBox(height: LuminaFaithDesignSystem.spaceLg),
+        ],
+      ),
+    );
+  }
+}
+
+class _HeroSummary extends StatelessWidget {
+  final Appointment appointment;
+  const _HeroSummary({required this.appointment});
+
+  @override
+  Widget build(BuildContext context) {
+    final color = appointment.category != null
+        ? _InfoRow._hexColor(appointment.category!.color)
+        : LuminaFaithDesignSystem.primary;
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(LuminaFaithDesignSystem.spaceMd),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [color, color.withValues(alpha: 0.75)],
+        ),
+        borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusLg),
+        boxShadow: [
+          BoxShadow(
+            color: color.withValues(alpha: 0.3),
+            blurRadius: 16,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 48,
+                height: 48,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.2),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  Icons.event_outlined,
+                  color: Colors.white,
+                  size: 24,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      appointment.category?.name ?? 'Cita',
+                      style: LuminaFaithDesignSystem.headlineSm.copyWith(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      AppointmentCard.formatDate(appointment.scheduledAt),
+                      style: LuminaFaithDesignSystem.bodySm.copyWith(
+                        color: Colors.white.withValues(alpha: 0.9),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.22),
+              borderRadius: BorderRadius.circular(
+                LuminaFaithDesignSystem.radiusFull,
+              ),
+            ),
+            child: Text(
+              appointment.statusLabel,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
         ],
       ),
     );
@@ -351,16 +473,33 @@ class _InfoRow extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: 18, color: LuminaFaithDesignSystem.secondary),
+          Container(
+            width: 30,
+            height: 30,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: LuminaFaithDesignSystem.secondary.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(
+                LuminaFaithDesignSystem.radiusSm,
+              ),
+            ),
+            child: Icon(
+              icon,
+              size: 15,
+              color: LuminaFaithDesignSystem.secondary,
+            ),
+          ),
           const SizedBox(width: 10),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(label,
-                    style: LuminaFaithDesignSystem.bodySm.copyWith(
-                      color: LuminaFaithDesignSystem.secondary,
-                    )),
+                Text(
+                  label,
+                  style: LuminaFaithDesignSystem.bodySm.copyWith(
+                    color: LuminaFaithDesignSystem.secondary,
+                  ),
+                ),
                 const SizedBox(height: 2),
                 if (valueWidget != null)
                   valueWidget!
@@ -419,27 +558,39 @@ class _StatusBadge extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
         color: bg,
-        borderRadius:
-            BorderRadius.circular(LuminaFaithDesignSystem.radiusFull),
+        borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusFull),
       ),
-      child: Text(label,
-          style: TextStyle(
-              color: fg, fontSize: 12, fontWeight: FontWeight.w600)),
+      child: Text(
+        label,
+        style: TextStyle(color: fg, fontSize: 12, fontWeight: FontWeight.w600),
+      ),
     );
   }
 
   static (Color, Color) _colors(AppointmentStatus s) => switch (s) {
-        AppointmentStatus.pending =>
-          (const Color(0xFFFEF3C7), const Color(0xFF92400E)),
-        AppointmentStatus.confirmed =>
-          (const Color(0xFFDBEAFE), const Color(0xFF1E40AF)),
-        AppointmentStatus.completed =>
-          (const Color(0xFFDCFCE7), const Color(0xFF166534)),
-        AppointmentStatus.cancelled =>
-          (const Color(0xFFF3F4F6), const Color(0xFF6B7280)),
-        AppointmentStatus.rejected =>
-          (const Color(0xFFFEE2E2), const Color(0xFF991B1B)),
-        AppointmentStatus.absent =>
-          (const Color(0xFFFED7AA), const Color(0xFF9A3412)),
-      };
+    AppointmentStatus.pending => (
+      const Color(0xFFFEF3C7),
+      const Color(0xFF92400E),
+    ),
+    AppointmentStatus.confirmed => (
+      const Color(0xFFDBEAFE),
+      const Color(0xFF1E40AF),
+    ),
+    AppointmentStatus.completed => (
+      const Color(0xFFDCFCE7),
+      const Color(0xFF166534),
+    ),
+    AppointmentStatus.cancelled => (
+      const Color(0xFFF3F4F6),
+      const Color(0xFF6B7280),
+    ),
+    AppointmentStatus.rejected => (
+      const Color(0xFFFEE2E2),
+      const Color(0xFF991B1B),
+    ),
+    AppointmentStatus.absent => (
+      const Color(0xFFFED7AA),
+      const Color(0xFF9A3412),
+    ),
+  };
 }

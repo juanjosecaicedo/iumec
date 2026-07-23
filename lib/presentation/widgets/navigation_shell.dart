@@ -54,7 +54,10 @@ class _NavigationShellState extends State<NavigationShell> {
               child: SizedBox(
                 width: 30,
                 height: 30,
-                child: Image(image: AssetImage('logo.png'), fit: BoxFit.cover),
+                child: Image(
+                  image: AssetImage('assets/logo.png'),
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
             const SizedBox(width: 8),

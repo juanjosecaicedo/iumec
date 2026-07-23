@@ -5,6 +5,7 @@ import '../../design_system.dart';
 import '../../domain/entities/register_member_params.dart';
 import '../providers/registration_provider.dart';
 import '../widgets/church_selector_field.dart';
+import '../widgets/gradient_header.dart';
 
 class RegistrationScreen extends StatefulWidget {
   const RegistrationScreen({super.key});
@@ -250,38 +251,28 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     final provider = context.watch<RegistrationProvider>();
 
     return Scaffold(
+      backgroundColor: LuminaFaithDesignSystem.surfaceContainerLowest,
       body: SingleChildScrollView(
-        child: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: margin,
-            vertical: LuminaFaithDesignSystem.spaceLg,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Registro',
-                style: LuminaFaithDesignSystem.labelMd.copyWith(
-                  color: LuminaFaithDesignSystem.primary,
-                ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const GradientHeader(
+              title: 'Únete a la Comunidad',
+              subtitle:
+                  'Conéctate de manera activa. Regístrate para recibir '
+                  'devocionales, invitaciones a eventos y noticias de '
+                  'nuestras iglesias y misiones.',
+            ),
+            Transform.translate(
+              offset: const Offset(0, -28),
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: margin),
+                child: provider.status == RegistrationStatus.success
+                    ? _buildSuccess(provider)
+                    : _buildForm(provider),
               ),
-              const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
-              Text(
-                'Únete a la Comunidad',
-                style: LuminaFaithDesignSystem.headlineLg,
-              ),
-              const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
-              Text(
-                'Conéctate de manera activa. Regístrate para recibir devocionales, invitaciones a eventos y noticias de nuestras iglesias y misiones.',
-                style: LuminaFaithDesignSystem.bodyLg,
-              ),
-              const SizedBox(height: LuminaFaithDesignSystem.spaceLg),
-              if (provider.status == RegistrationStatus.success)
-                _buildSuccess(provider)
-              else
-                _buildForm(provider),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
