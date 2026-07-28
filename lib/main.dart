@@ -6,6 +6,7 @@ import 'core/di/injection.dart';
 import 'design_system.dart';
 import 'presentation/providers/app_config_provider.dart';
 import 'presentation/providers/auth_provider.dart';
+import 'presentation/widgets/app_upgrade_alert.dart';
 import 'presentation/widgets/navigation_shell.dart';
 
 void main() async {
@@ -31,7 +32,7 @@ class IumecApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         title: 'IUMEC',
         theme: LuminaFaithDesignSystem.themeData,
-        home: const NavigationShell(),
+        home: AppUpgradeAlert(child: const NavigationShell()),
         supportedLocales: const [Locale('es', 'CO')],
         localizationsDelegates: const [
           GlobalMaterialLocalizations.delegate,
