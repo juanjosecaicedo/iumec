@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 import '../../core/di/injection.dart';
+import '../../core/utils/url_launcher_util.dart';
 import '../../design_system.dart';
 import '../../domain/entities/church.dart';
 import '../../domain/entities/church_service.dart';
@@ -230,9 +230,7 @@ class _ErrorState extends StatelessWidget {
               width: 72,
               height: 72,
               decoration: BoxDecoration(
-                color: LuminaFaithDesignSystem.secondary.withValues(
-                  alpha: 0.1,
-                ),
+                color: LuminaFaithDesignSystem.secondary.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
@@ -276,9 +274,7 @@ class _EmptyState extends StatelessWidget {
               width: 72,
               height: 72,
               decoration: BoxDecoration(
-                color: LuminaFaithDesignSystem.secondary.withValues(
-                  alpha: 0.1,
-                ),
+                color: LuminaFaithDesignSystem.secondary.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
@@ -578,12 +574,6 @@ class _SocialLinksRow extends StatelessWidget {
   final Color accentColor;
   const _SocialLinksRow({required this.links, required this.accentColor});
 
-  Future<void> _open(String url) async {
-    final uri = Uri.tryParse(url);
-    if (uri == null) return;
-    await launchUrl(uri, mode: LaunchMode.externalApplication);
-  }
-
   @override
   Widget build(BuildContext context) {
     final entries = <(IconData, String)>[
@@ -605,7 +595,7 @@ class _SocialLinksRow extends StatelessWidget {
                 borderRadius: BorderRadius.circular(
                   LuminaFaithDesignSystem.radiusFull,
                 ),
-                onTap: () => _open(e.$2),
+                onTap: () => openExternalUrl(e.$2),
                 child: Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(

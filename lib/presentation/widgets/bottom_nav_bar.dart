@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../design_system.dart';
 
+/// Floating pill-shaped bottom navigation bar with a raised center button
+/// for "Inicio" (Home), matching the app's brand design reference.
 class BottomNavBar extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
@@ -11,118 +13,213 @@ class BottomNavBar extends StatelessWidget {
     required this.onTap,
   });
 
+  static const double _barHeight = 64;
+  static const double _centerButtonSize = 60;
+  static const double _stackHeight = 94;
+
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        color: Color(0xFFF3F4F5),
-        border: Border(top: BorderSide(color: Color(0xFFE0E0E0), width: 1.0)),
-      ),
-      padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 16.0),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
-        children: [
-          _NavItem(
-            index: 0,
-            currentIndex: currentIndex,
-            activeIcon: Icons.home,
-            inactiveIcon: Icons.home_outlined,
-            label: 'Inicio',
-            onTap: onTap,
-          ),
-          _NavItem(
-            index: 1,
-            currentIndex: currentIndex,
-            activeIcon: Icons.add_home_work,
-            inactiveIcon: Icons.add_home_work_outlined,
-            label: 'Iglesias',
-            onTap: onTap,
-          ),
-          _NavItem(
-            index: 2,
-            currentIndex: currentIndex,
-            activeIcon: Icons.person,
-            inactiveIcon: Icons.person_outline,
-            label: 'Registro',
-            onTap: onTap,
-          ),
-          _NavItem(
-            index: 3,
-            currentIndex: currentIndex,
-            activeIcon: Icons.calendar_month,
-            inactiveIcon: Icons.calendar_month_outlined,
-            label: 'Mis Citas',
-            onTap: onTap,
-          ),
-        ],
+    final isHomeSelected = currentIndex == 0;
+    final systemNavInset = MediaQuery.of(context).padding.bottom;
+
+    return Padding(
+      padding: EdgeInsets.fromLTRB(16, 0, 16, 16 + systemNavInset),
+      child: SizedBox(
+        height: _stackHeight,
+        child: Stack(
+          clipBehavior: Clip.none,
+          alignment: Alignment.bottomCenter,
+          children: [
+            Container(
+              height: _barHeight,
+              decoration: BoxDecoration(
+                color: LuminaFaithDesignSystem.surfaceContainerLowest,
+                borderRadius: BorderRadius.circular(
+                  LuminaFaithDesignSystem.radiusFull,
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.08),
+                    blurRadius: 20,
+                    offset: const Offset(0, 8),
+                  ),
+                ],
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        _NavIcon(
+                          index: 1,
+                          currentIndex: currentIndex,
+                          icon: Icons.home_work_outlined,
+                          activeIcon: Icons.home_work,
+                          label: 'Iglesias',
+                          onTap: onTap,
+                        ),
+                        _NavIcon(
+                          index: 2,
+                          currentIndex: currentIndex,
+                          icon: Icons.person_outline,
+                          activeIcon: Icons.person,
+                          label: 'Registro',
+                          onTap: onTap,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: _centerButtonSize),
+                  Expanded(
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        _NavIcon(
+                          index: 3,
+                          currentIndex: currentIndex,
+                          icon: Icons.calendar_month_outlined,
+                          activeIcon: Icons.calendar_month,
+                          label: 'Mis Citas',
+                          onTap: onTap,
+                        ),
+                        _NavIcon(
+                          index: 4,
+                          currentIndex: currentIndex,
+                          icon: Icons.event_available_outlined,
+                          activeIcon: Icons.event_available,
+                          label: 'Asistencia',
+                          onTap: onTap,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Positioned(
+              top: 15,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Semantics(
+                    label: 'Inicio',
+                    button: true,
+                    selected: isHomeSelected,
+                    child: GestureDetector(
+                      onTap: () => onTap(0),
+                      behavior: HitTestBehavior.opaque,
+                      child: Container(
+                        width: _centerButtonSize,
+                        height: _centerButtonSize,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: LuminaFaithDesignSystem.primary,
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color:
+                                LuminaFaithDesignSystem.surfaceContainerLowest,
+                            width: 4,
+                          ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: LuminaFaithDesignSystem.primary.withValues(
+                                alpha: 0.35,
+                              ),
+                              blurRadius: 12,
+                              offset: const Offset(0, 4),
+                            ),
+                          ],
+                        ),
+                        child: const Icon(
+                          Icons.home_rounded,
+                          color: Colors.white,
+                          size: 28,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  AnimatedOpacity(
+                    opacity: isHomeSelected ? 1 : 0,
+                    duration: const Duration(milliseconds: 150),
+                    child: const _Dot(),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
 }
 
-class _NavItem extends StatelessWidget {
+class _NavIcon extends StatelessWidget {
   final int index;
   final int currentIndex;
-  final IconData? activeIcon;
-  final IconData? inactiveIcon;
-  final Widget? iconWidget;
+  final IconData icon;
+  final IconData activeIcon;
   final String label;
   final ValueChanged<int> onTap;
 
-  const _NavItem({
+  const _NavIcon({
     required this.index,
     required this.currentIndex,
-    this.activeIcon,
-    this.inactiveIcon,
-    this.iconWidget,
+    required this.icon,
+    required this.activeIcon,
     required this.label,
     required this.onTap,
-  }) : assert(
-         iconWidget != null || (activeIcon != null && inactiveIcon != null),
-       );
+  });
 
   @override
   Widget build(BuildContext context) {
     final isSelected = currentIndex == index;
-    final icon = iconWidget != null
-        ? Opacity(opacity: isSelected ? 1.0 : 0.5, child: iconWidget)
-        : Icon(
-            isSelected ? activeIcon : inactiveIcon,
-            color: isSelected
-                ? const Color(0xFF082100)
-                : LuminaFaithDesignSystem.secondary,
-            size: 22,
-          );
-    return GestureDetector(
-      onTap: () => onTap(index),
-      behavior: HitTestBehavior.opaque,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 8.0),
-        decoration: BoxDecoration(
-          color: isSelected
-              ? LuminaFaithDesignSystem.primaryContainer
-              : Colors.transparent,
-          borderRadius: BorderRadius.circular(
-            LuminaFaithDesignSystem.radiusDefault,
+    return Semantics(
+      label: label,
+      button: true,
+      selected: isSelected,
+      child: GestureDetector(
+        onTap: () => onTap(index),
+        behavior: HitTestBehavior.opaque,
+        child: SizedBox(
+          width: 44,
+          height: 44,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                isSelected ? activeIcon : icon,
+                size: 24,
+                color: isSelected
+                    ? LuminaFaithDesignSystem.primary
+                    : LuminaFaithDesignSystem.secondary.withValues(alpha: 0.6),
+              ),
+              const SizedBox(height: 4),
+              AnimatedOpacity(
+                opacity: isSelected ? 1 : 0,
+                duration: const Duration(milliseconds: 150),
+                child: const _Dot(),
+              ),
+            ],
           ),
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            icon,
-            const SizedBox(height: 4),
-            Text(
-              label,
-              style: TextStyle(
-                color: isSelected
-                    ? const Color(0xFF082100)
-                    : LuminaFaithDesignSystem.secondary,
-                fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                fontSize: 11.0,
-              ),
-            ),
-          ],
-        ),
+      ),
+    );
+  }
+}
+
+class _Dot extends StatelessWidget {
+  const _Dot();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 5,
+      height: 5,
+      decoration: const BoxDecoration(
+        color: LuminaFaithDesignSystem.primary,
+        shape: BoxShape.circle,
       ),
     );
   }

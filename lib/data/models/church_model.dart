@@ -21,7 +21,7 @@ class ChurchModel extends Church {
   factory ChurchModel.fromJson(Map<String, dynamic> json) {
     final attrs = (json['attributes'] as Map<String, dynamic>?) ?? {};
     final rawServices = attrs['services'] as List<dynamic>? ?? [];
-    final rawMetaData = attrs['metaData'] as Map<String, dynamic>?;
+    final rawMetaData = attrs['meta_data'] as Map<String, dynamic>?;
     return ChurchModel(
       id: json['id'] as String,
       name: attrs['name'] as String? ?? 'Iglesia ${json['id']}',

@@ -19,13 +19,13 @@ class ChurchService {
 
   String get dayName {
     const days = {
-      1: 'Domingo',
-      2: 'Lunes',
-      3: 'Martes',
-      4: 'Miércoles',
-      5: 'Jueves',
-      6: 'Viernes',
-      7: 'Sábado',
+      1: 'Lunes',
+      2: 'Martes',
+      3: 'Miércoles',
+      4: 'Jueves',
+      5: 'Viernes',
+      6: 'Sábado',
+      7: 'Domingo',
     };
     return days[day] ?? 'Día $day';
   }

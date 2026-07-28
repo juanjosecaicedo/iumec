@@ -4,6 +4,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:provider/provider.dart';
 import 'core/di/injection.dart';
 import 'design_system.dart';
+import 'presentation/providers/app_config_provider.dart';
 import 'presentation/providers/auth_provider.dart';
 import 'presentation/widgets/navigation_shell.dart';
 
@@ -19,8 +20,13 @@ class IumecApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider.value(
-      value: sl<AuthProvider>()..restoreSession(),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider.value(
+          value: sl<AuthProvider>()..restoreSession(),
+        ),
+        ChangeNotifierProvider.value(value: sl<AppConfigProvider>()..load()),
+      ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         title: 'IUMEC',

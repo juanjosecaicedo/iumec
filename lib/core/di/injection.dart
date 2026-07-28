@@ -1,40 +1,57 @@
 import 'package:get_it/get_it.dart';
 import 'package:http/http.dart' as http;
+import '../../data/repositories/app_config_repository_impl.dart';
 import '../../data/repositories/appointment_repository_impl.dart';
+import '../../data/repositories/attendance_repository_impl.dart';
 import '../../data/repositories/auth_repository_impl.dart';
 import '../../data/repositories/church_repository_impl.dart';
 import '../../data/repositories/member_repository_impl.dart';
 import '../../data/repositories/statistics_repository_impl.dart';
+import '../../data/sources/local/app_config_local_data_source.dart';
+import '../../data/sources/remote/app_config_remote_data_source.dart';
 import '../../data/sources/remote/appointment_remote_data_source.dart';
+import '../../data/sources/remote/attendance_remote_data_source.dart';
 import '../../data/sources/remote/auth_remote_data_source.dart';
 import '../../data/sources/remote/church_remote_data_source.dart';
 import '../../data/sources/remote/member_remote_data_source.dart';
 import '../../data/sources/remote/statistics_remote_data_source.dart';
+import '../../domain/repositories/app_config_repository.dart';
 import '../../domain/repositories/appointment_repository.dart';
+import '../../domain/repositories/attendance_repository.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../../domain/repositories/church_repository.dart';
 import '../../domain/repositories/member_repository.dart';
 import '../../domain/repositories/statistics_repository.dart';
 import '../../domain/usecases/cancel_appointment_usecase.dart';
 import '../../domain/usecases/create_appointment_usecase.dart';
+import '../../domain/usecases/create_attendance_usecase.dart';
+import '../../domain/usecases/get_app_config_usecase.dart';
 import '../../domain/usecases/get_appointment_categories_usecase.dart';
 import '../../domain/usecases/get_appointment_detail_usecase.dart';
 import '../../domain/usecases/get_appointments_paged_usecase.dart';
+import '../../domain/usecases/get_attendance_detail_usecase.dart';
+import '../../domain/usecases/get_attendances_paged_usecase.dart';
 import '../../domain/usecases/get_available_slots_usecase.dart';
 import '../../domain/usecases/get_churches_paged_usecase.dart';
 import '../../domain/usecases/get_churches_usecase.dart';
 import '../../domain/usecases/get_current_user_usecase.dart';
 import '../../domain/usecases/get_member_statistics_usecase.dart';
+import '../../domain/usecases/get_pending_events_usecase.dart';
+import '../../domain/usecases/get_pending_services_usecase.dart';
 import '../../domain/usecases/login_usecase.dart';
 import '../../domain/usecases/logout_usecase.dart';
 import '../../domain/usecases/lookup_member_usecase.dart';
 import '../../domain/usecases/register_member_usecase.dart';
+import '../../presentation/providers/app_config_provider.dart';
 import '../../presentation/providers/appointment_detail_provider.dart';
-import '../../presentation/providers/appointment_session_provider.dart';
+import '../../presentation/providers/attendance_detail_provider.dart';
 import '../../presentation/providers/auth_provider.dart';
 import '../../presentation/providers/churches_provider.dart';
+import '../../presentation/providers/member_session_provider.dart';
 import '../../presentation/providers/my_appointments_provider.dart';
+import '../../presentation/providers/my_attendances_provider.dart';
 import '../../presentation/providers/new_appointment_provider.dart';
+import '../../presentation/providers/pending_attendance_provider.dart';
 import '../../presentation/providers/registration_provider.dart';
 import '../../presentation/providers/statistics_provider.dart';
 import '../utils/token_storage.dart';
@@ -48,24 +65,39 @@ void setupDependencies() {
   // Token storage (shared by any repository needing the Bearer token)
   sl.registerLazySingleton(() => const TokenStorage());
 
+  // ── Local data sources ───────────────────────────────────────────────────
+  sl.registerLazySingleton(() => const AppConfigLocalDataSource());
+
   // ── Remote data sources ──────────────────────────────────────────────────
+  sl.registerLazySingleton(() => AppConfigRemoteDataSource(sl()));
   sl.registerLazySingleton(() => ChurchRemoteDataSource(sl()));
   sl.registerLazySingleton(() => MemberRemoteDataSource(sl()));
   sl.registerLazySingleton(() => AppointmentRemoteDataSource(sl()));
+  sl.registerLazySingleton(() => AttendanceRemoteDataSource(sl()));
   sl.registerLazySingleton(() => AuthRemoteDataSource(sl()));
   sl.registerLazySingleton(() => StatisticsRemoteDataSource(sl()));
 
   // ── Repository implementations ───────────────────────────────────────────
+  sl.registerLazySingleton<AppConfigRepository>(
+    () => AppConfigRepositoryImpl(sl(), sl()),
+  );
   sl.registerLazySingleton<ChurchRepository>(() => ChurchRepositoryImpl(sl()));
   sl.registerLazySingleton<MemberRepository>(() => MemberRepositoryImpl(sl()));
   sl.registerLazySingleton<AppointmentRepository>(
-      () => AppointmentRepositoryImpl(sl()));
+    () => AppointmentRepositoryImpl(sl()),
+  );
+  sl.registerLazySingleton<AttendanceRepository>(
+    () => AttendanceRepositoryImpl(sl()),
+  );
   sl.registerLazySingleton<AuthRepository>(
-      () => AuthRepositoryImpl(sl(), sl()));
+    () => AuthRepositoryImpl(sl(), sl()),
+  );
   sl.registerLazySingleton<StatisticsRepository>(
-      () => StatisticsRepositoryImpl(sl(), sl()));
+    () => StatisticsRepositoryImpl(sl(), sl()),
+  );
 
   // ── Use cases ────────────────────────────────────────────────────────────
+  sl.registerLazySingleton(() => GetAppConfigUseCase(sl()));
   sl.registerLazySingleton(() => GetChurchesUseCase(sl()));
   sl.registerLazySingleton(() => GetChurchesPagedUseCase(sl()));
   sl.registerLazySingleton(() => RegisterMemberUseCase(sl()));
@@ -82,20 +114,39 @@ void setupDependencies() {
   sl.registerLazySingleton(() => GetAppointmentCategoriesUseCase(sl()));
   sl.registerLazySingleton(() => GetAvailableSlotsUseCase(sl()));
 
+  sl.registerLazySingleton(() => GetPendingEventsUseCase(sl()));
+  sl.registerLazySingleton(() => GetPendingServicesUseCase(sl()));
+  sl.registerLazySingleton(() => GetAttendancesPagedUseCase(sl()));
+  sl.registerLazySingleton(() => GetAttendanceDetailUseCase(sl()));
+  sl.registerLazySingleton(() => CreateAttendanceUseCase(sl()));
+
   // ── Providers ────────────────────────────────────────────────────────────
+  // AppConfigProvider: singleton (app-wide configuration, loaded once)
+  sl.registerLazySingleton(() => AppConfigProvider(sl()));
+
   // ChurchesProvider: singleton (loaded once across all screens)
   sl.registerLazySingleton(() => ChurchesProvider(sl()));
 
   // RegistrationProvider: factory (fresh per screen)
   sl.registerFactory(() => RegistrationProvider(sl()));
 
-  // Appointments: session + list are singletons (survive tab switches)
-  sl.registerLazySingleton(() => AppointmentSessionProvider(sl()));
+  // Shared member identification session: used by both the appointments and
+  // attendance tabs so identifying once carries over to the other.
+  sl.registerLazySingleton(() => MemberSessionProvider(sl()));
+
+  // Appointments: list is a singleton (survives tab switches)
   sl.registerLazySingleton(() => MyAppointmentsProvider(sl()));
 
   // Per-screen appointment providers
   sl.registerFactory(() => AppointmentDetailProvider(sl(), sl()));
   sl.registerFactory(() => NewAppointmentProvider(sl(), sl(), sl()));
+
+  // Attendance: list is a singleton (survives tab switches)
+  sl.registerLazySingleton(() => MyAttendancesProvider(sl()));
+
+  // Per-screen attendance providers
+  sl.registerFactory(() => AttendanceDetailProvider(sl()));
+  sl.registerFactory(() => PendingAttendanceProvider(sl(), sl(), sl()));
 
   // AuthProvider: singleton (session state survives across the whole app)
   sl.registerLazySingleton(() => AuthProvider(sl(), sl(), sl()));

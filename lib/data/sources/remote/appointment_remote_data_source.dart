@@ -17,6 +17,7 @@ class AppointmentRemoteDataSource {
 
   static const _base =
       '${ApiConstants.baseUrl}/api/v1/public/member/appointments';
+  static const lookup = '${ApiConstants.baseUrl}/api/v1/public/member/lookup';
 
   static const _headers = {
     'Accept': 'application/json',
@@ -27,7 +28,7 @@ class AppointmentRemoteDataSource {
   Future<MemberProfile> lookupMember(String documentNumber) async {
     try {
       final uri = Uri.parse(
-        '$_base/lookup',
+        lookup,
       ).replace(queryParameters: {'document_number': documentNumber});
       final response = await _client.get(uri, headers: _headers);
       if (response.statusCode == 200) {

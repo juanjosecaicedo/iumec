@@ -22,7 +22,7 @@ class MemberGrowthChart extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: data.map((point) {
-          final heightFactor = (point.members / safeMax).clamp(0.04, 1.0);
+          final heightFactor = (point.newMembers / safeMax).clamp(0.04, 1.0);
           return Expanded(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -30,7 +30,7 @@ class MemberGrowthChart extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   Text(
-                    point.members.toString(),
+                    point.newMembers.toString(),
                     style: LuminaFaithDesignSystem.bodySm.copyWith(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,

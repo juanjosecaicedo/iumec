@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../core/utils/url_launcher_util.dart';
 import '../../design_system.dart';
+import '../../domain/entities/app_config.dart';
+import '../providers/app_config_provider.dart';
 import '../providers/auth_provider.dart';
 import '../providers/statistics_provider.dart';
 import '../widgets/member_growth_chart.dart';
@@ -48,6 +51,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final bool isDesktop = MediaQuery.of(context).size.width > 800;
     final auth = context.watch<AuthProvider>();
     final stats = context.watch<StatisticsProvider>();
+    final appConfig = context.watch<AppConfigProvider>().config;
 
     if (auth.isAuthenticated) {
       if (!_statsRequestedForSession) {
@@ -86,7 +90,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                             ],
                             _sectionTitle('Acciones Rápidas'),
-                            _buildQuickActions(),
+                            _buildQuickActions(appConfig),
                             const SizedBox(
                               height: LuminaFaithDesignSystem.spaceLg,
                             ),
@@ -118,7 +122,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         const SizedBox(height: LuminaFaithDesignSystem.spaceLg),
                       ],
                       _sectionTitle('Acciones Rápidas'),
-                      _buildQuickActions(),
+                      _buildQuickActions(appConfig),
                       const SizedBox(height: LuminaFaithDesignSystem.spaceLg),
                       /* _sectionTitle('Último Mensaje'),
                       _buildLatestSermon(),
@@ -403,9 +407,76 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildQuickActions() {
+  Widget _buildQuickActions(AppConfig? appConfig) {
+    void openOrNotify(String? url) {
+      if (url == null || url.isEmpty) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('Proximamente...')));
+        return;
+      }
+      openExternalUrl(url);
+    }
+
     return Column(
       children: [
+        _actionCard(
+          icon: Icons.language,
+          title: 'Sitio Web',
+          subtitle: 'Visita nuestro sitio web para más información.',
+          onTap: () => openOrNotify(appConfig?.websiteUrl),
+        ),
+
+        const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
+
+        Row(
+          children: [
+            Expanded(
+              child: _actionCard(
+                icon: Icons.facebook_outlined,
+                title: 'Facebook',
+                subtitle: '',
+
+                iconColor: Colors.blue,
+                decorationColor: Colors.blue[50],
+                onTap: () => openOrNotify(appConfig?.facebookUrl),
+              ),
+            ),
+            const SizedBox(width: LuminaFaithDesignSystem.spaceSm),
+            Expanded(
+              child: _actionCard(
+                icon: Icons.play_circle_outline,
+                title: 'Youtube',
+                iconColor: Colors.red,
+                decorationColor: Colors.red[50],
+                subtitle: '',
+
+                onTap: () => openOrNotify(appConfig?.youtubeUrl),
+              ),
+            ),
+            const SizedBox(width: LuminaFaithDesignSystem.spaceSm),
+            Expanded(
+              child: _actionCard(
+                icon: Icons.camera_alt_outlined,
+                title: 'Instagram',
+                decorationColor: Colors.pink[50],
+                iconGradient: const LinearGradient(
+                  colors: <Color>[
+                    Color(0xFFf9ce34),
+                    Color(0xFFee2a7b),
+                    Color(0xFF6228d7),
+                  ],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                subtitle: '',
+                onTap: () => openOrNotify(appConfig?.instagramUrl),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
+
         _actionCard(
           icon: Icons.calendar_today,
           title: 'Próximos Eventos',
@@ -448,48 +519,77 @@ class _HomeScreenState extends State<HomeScreen> {
     required String title,
     required String subtitle,
     required VoidCallback onTap,
+    double? titleSize,
+    Color? decorationColor,
+    Color? iconColor,
+    Gradient? iconGradient,
   }) {
-    return Card(
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusLg),
-        child: Padding(
-          padding: const EdgeInsets.all(LuminaFaithDesignSystem.spaceSm),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                padding: const EdgeInsets.all(8.0),
-                decoration: BoxDecoration(
-                  color: LuminaFaithDesignSystem.primaryContainer.withValues(
-                    alpha: 0.1,
+    final Widget iconWidget = Icon(
+      icon,
+      color: iconGradient == null
+          ? (iconColor ?? LuminaFaithDesignSystem.primary)
+          : Colors.white,
+      size: 24,
+    );
+    return SizedBox(
+      width: double.infinity,
+      child: Card(
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusLg),
+          child: Padding(
+            padding: const EdgeInsets.all(LuminaFaithDesignSystem.spaceSm),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(8.0),
+                  decoration: BoxDecoration(
+                    color:
+                        decorationColor ??
+                        LuminaFaithDesignSystem.primaryContainer.withValues(
+                          alpha: 0.1,
+                        ),
+                    borderRadius: BorderRadius.circular(
+                      LuminaFaithDesignSystem.radiusDefault,
+                    ),
                   ),
-                  borderRadius: BorderRadius.circular(
-                    LuminaFaithDesignSystem.radiusDefault,
+                  child: iconGradient == null
+                      ? iconWidget
+                      : ShaderMask(
+                          blendMode: BlendMode.srcIn,
+                          shaderCallback: (bounds) =>
+                              iconGradient.createShader(bounds),
+                          child: iconWidget,
+                        ),
+                ),
+                const SizedBox(height: 12),
+
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    title,
+                    style: LuminaFaithDesignSystem.bodyLg.copyWith(
+                      fontWeight: FontWeight.bold,
+                      fontSize:
+                          titleSize ?? LuminaFaithDesignSystem.bodyLg.fontSize,
+                      color: LuminaFaithDesignSystem.onBackground,
+                    ),
                   ),
                 ),
-                child: Icon(
-                  icon,
-                  color: LuminaFaithDesignSystem.primary,
-                  size: 24,
-                ),
-              ),
-              const SizedBox(height: 12),
-              Text(
-                title,
-                style: LuminaFaithDesignSystem.bodyLg.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: LuminaFaithDesignSystem.onBackground,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                subtitle,
-                style: LuminaFaithDesignSystem.bodySm.copyWith(
-                  color: LuminaFaithDesignSystem.secondary,
-                ),
-              ),
-            ],
+
+                if (subtitle.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    subtitle,
+                    style: LuminaFaithDesignSystem.bodySm.copyWith(
+                      color: LuminaFaithDesignSystem.secondary,
+                    ),
+                  ),
+                ],
+              ],
+            ),
           ),
         ),
       ),

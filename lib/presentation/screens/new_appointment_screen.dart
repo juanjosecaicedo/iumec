@@ -280,211 +280,218 @@ class _NewAppointmentScreenState extends State<NewAppointmentScreen> {
 
     return Scaffold(
       backgroundColor: LuminaFaithDesignSystem.surfaceContainerLowest,
-      body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const GradientHeader(
-              title: 'Nueva cita',
-              subtitle: 'Completa los datos para agendar tu cita',
-              showBackButton: true,
-            ),
-            Transform.translate(
-              offset: const Offset(0, -28),
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: margin),
-                child: Card(
-                  child: Padding(
-                    padding: EdgeInsets.all(
-                      LuminaFaithDesignSystem.getCardPadding(context),
-                    ),
-                    child: isLoadingCats
-                        ? const Padding(
-                            padding: EdgeInsets.symmetric(vertical: 80),
-                            child: Center(child: CircularProgressIndicator()),
-                          )
-                        : provider.status == NewAppointmentStatus.error &&
-                              provider.categories.isEmpty
-                        ? _buildCategoriesError(provider)
-                        : Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              _sectionLabel('Categoría'),
-                              DropdownButtonFormField<AppointmentCategory>(
-                                initialValue: _selectedCategory,
-                                decoration:
-                                    LuminaFaithDesignSystem.fieldDecoration(
-                                      hint: 'Selecciona una categoría',
-                                    ),
-                                items: provider.categories
-                                    .map(
-                                      (c) => DropdownMenuItem(
-                                        value: c,
-                                        child: Text(c.name),
-                                      ),
-                                    )
-                                    .toList(),
-                                onChanged: (v) =>
-                                    setState(() => _selectedCategory = v),
-                              ),
-                              if (fieldErrors['appointment_category_id'] !=
-                                  null)
-                                _fieldError(
-                                  fieldErrors['appointment_category_id']!.first,
-                                ),
-                              const SizedBox(
-                                height: LuminaFaithDesignSystem.spaceSm,
-                              ),
-                              _sectionLabel('Tipo de cita'),
-                              SegmentedButton<AppointmentType>(
-                                segments: const [
-                                  ButtonSegment(
-                                    value: AppointmentType.inPerson,
-                                    label: Text('Presencial'),
-                                    icon: Icon(Icons.location_on_outlined),
-                                  ),
-                                  ButtonSegment(
-                                    value: AppointmentType.virtual,
-                                    label: Text('Virtual'),
-                                    icon: Icon(Icons.videocam_outlined),
-                                  ),
-                                ],
-                                selected: {_selectedType},
-                                onSelectionChanged: (s) =>
-                                    setState(() => _selectedType = s.first),
-                              ),
-                              const SizedBox(
-                                height: LuminaFaithDesignSystem.spaceSm,
-                              ),
-                              _sectionLabel('Fecha'),
-                              _PickerTile(
-                                icon: Icons.calendar_today_outlined,
-                                label: _selectedDate != null
-                                    ? _formatDate(_selectedDate!)
-                                    : 'Seleccionar fecha',
-                                onTap: _pickDate,
-                                hasValue: _selectedDate != null,
-                              ),
-                              if (fieldErrors['scheduled_at'] != null)
-                                _fieldError(fieldErrors['scheduled_at']!.first),
-                              const SizedBox(
-                                height: LuminaFaithDesignSystem.spaceXs,
-                              ),
-                              _sectionLabel('Hora'),
-                              _PickerTile(
-                                icon: Icons.access_time_outlined,
-                                label: _selectedTime != null
-                                    ? _selectedTime!.format(context)
-                                    : 'Seleccionar hora',
-                                onTap: _pickTime,
-                                hasValue: _selectedTime != null,
-                                loadingSlots:
-                                    provider.status ==
-                                    NewAppointmentStatus.loadingSlots,
-                              ),
-                              const SizedBox(
-                                height: LuminaFaithDesignSystem.spaceSm,
-                              ),
-                              if (_selectedType ==
-                                  AppointmentType.inPerson) ...[
-                                _sectionLabel('Ubicación'),
-                                TextField(
-                                  controller: _locationController,
+      body: SafeArea(
+        bottom: false,
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const GradientHeader(
+                title: 'Nueva cita',
+                subtitle: 'Completa los datos para agendar tu cita',
+                showBackButton: true,
+              ),
+              Transform.translate(
+                offset: const Offset(0, -28),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: margin),
+                  child: Card(
+                    child: Padding(
+                      padding: EdgeInsets.all(
+                        LuminaFaithDesignSystem.getCardPadding(context),
+                      ),
+                      child: isLoadingCats
+                          ? const Padding(
+                              padding: EdgeInsets.symmetric(vertical: 80),
+                              child: Center(child: CircularProgressIndicator()),
+                            )
+                          : provider.status == NewAppointmentStatus.error &&
+                                provider.categories.isEmpty
+                          ? _buildCategoriesError(provider)
+                          : Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                _sectionLabel('Categoría'),
+                                DropdownButtonFormField<AppointmentCategory>(
+                                  initialValue: _selectedCategory,
                                   decoration:
                                       LuminaFaithDesignSystem.fieldDecoration(
-                                        hint: 'Ej: Oficina pastoral',
-                                        icon: Icons.location_on_outlined,
+                                        hint: 'Selecciona una categoría',
                                       ),
+                                  items: provider.categories
+                                      .map(
+                                        (c) => DropdownMenuItem(
+                                          value: c,
+                                          child: Text(c.name),
+                                        ),
+                                      )
+                                      .toList(),
+                                  onChanged: (v) =>
+                                      setState(() => _selectedCategory = v),
                                 ),
-                                if (fieldErrors['location'] != null)
-                                  _fieldError(fieldErrors['location']!.first),
-                                const SizedBox(
-                                  height: LuminaFaithDesignSystem.spaceSm,
-                                ),
-                              ],
-                              if (_selectedType == AppointmentType.virtual) ...[
-                                _sectionLabel('Enlace de reunión'),
-                                TextField(
-                                  controller: _linkController,
-                                  keyboardType: TextInputType.url,
-                                  decoration:
-                                      LuminaFaithDesignSystem.fieldDecoration(
-                                        hint: 'https://...',
-                                        icon: Icons.link_outlined,
-                                      ),
-                                ),
-                                if (fieldErrors['meeting_link'] != null)
+                                if (fieldErrors['appointment_category_id'] !=
+                                    null)
                                   _fieldError(
-                                    fieldErrors['meeting_link']!.first,
+                                    fieldErrors['appointment_category_id']!
+                                        .first,
                                   ),
                                 const SizedBox(
                                   height: LuminaFaithDesignSystem.spaceSm,
                                 ),
-                              ],
-                              _sectionLabel('Notas (opcional)'),
-                              TextField(
-                                controller: _notesController,
-                                maxLines: 3,
-                                decoration:
-                                    LuminaFaithDesignSystem.fieldDecoration(
-                                      hint:
-                                          'Cuéntanos en qué podemos ayudarte...',
+                                _sectionLabel('Tipo de cita'),
+                                SegmentedButton<AppointmentType>(
+                                  segments: const [
+                                    ButtonSegment(
+                                      value: AppointmentType.inPerson,
+                                      label: Text('Presencial'),
+                                      icon: Icon(Icons.location_on_outlined),
                                     ),
-                              ),
-                              if (provider.error != null) ...[
+                                    ButtonSegment(
+                                      value: AppointmentType.virtual,
+                                      label: Text('Virtual'),
+                                      icon: Icon(Icons.videocam_outlined),
+                                    ),
+                                  ],
+                                  selected: {_selectedType},
+                                  onSelectionChanged: (s) =>
+                                      setState(() => _selectedType = s.first),
+                                ),
+                                const SizedBox(
+                                  height: LuminaFaithDesignSystem.spaceSm,
+                                ),
+                                _sectionLabel('Fecha'),
+                                _PickerTile(
+                                  icon: Icons.calendar_today_outlined,
+                                  label: _selectedDate != null
+                                      ? _formatDate(_selectedDate!)
+                                      : 'Seleccionar fecha',
+                                  onTap: _pickDate,
+                                  hasValue: _selectedDate != null,
+                                ),
+                                if (fieldErrors['scheduled_at'] != null)
+                                  _fieldError(
+                                    fieldErrors['scheduled_at']!.first,
+                                  ),
                                 const SizedBox(
                                   height: LuminaFaithDesignSystem.spaceXs,
                                 ),
-                                Row(
-                                  children: [
-                                    const Icon(
-                                      Icons.error_outline,
-                                      size: 16,
-                                      color: LuminaFaithDesignSystem.error,
+                                _sectionLabel('Hora'),
+                                _PickerTile(
+                                  icon: Icons.access_time_outlined,
+                                  label: _selectedTime != null
+                                      ? _selectedTime!.format(context)
+                                      : 'Seleccionar hora',
+                                  onTap: _pickTime,
+                                  hasValue: _selectedTime != null,
+                                  loadingSlots:
+                                      provider.status ==
+                                      NewAppointmentStatus.loadingSlots,
+                                ),
+                                const SizedBox(
+                                  height: LuminaFaithDesignSystem.spaceSm,
+                                ),
+                                if (_selectedType ==
+                                    AppointmentType.inPerson) ...[
+                                  _sectionLabel('Ubicación'),
+                                  TextField(
+                                    controller: _locationController,
+                                    decoration:
+                                        LuminaFaithDesignSystem.fieldDecoration(
+                                          hint: 'Ej: Oficina pastoral',
+                                          icon: Icons.location_on_outlined,
+                                        ),
+                                  ),
+                                  if (fieldErrors['location'] != null)
+                                    _fieldError(fieldErrors['location']!.first),
+                                  const SizedBox(
+                                    height: LuminaFaithDesignSystem.spaceSm,
+                                  ),
+                                ],
+                                if (_selectedType ==
+                                    AppointmentType.virtual) ...[
+                                  _sectionLabel('Enlace de reunión'),
+                                  TextField(
+                                    controller: _linkController,
+                                    keyboardType: TextInputType.url,
+                                    decoration:
+                                        LuminaFaithDesignSystem.fieldDecoration(
+                                          hint: 'https://...',
+                                          icon: Icons.link_outlined,
+                                        ),
+                                  ),
+                                  if (fieldErrors['meeting_link'] != null)
+                                    _fieldError(
+                                      fieldErrors['meeting_link']!.first,
                                     ),
-                                    const SizedBox(width: 6),
-                                    Expanded(
-                                      child: Text(
-                                        provider.error!,
-                                        style: LuminaFaithDesignSystem.bodySm
-                                            .copyWith(
-                                              color:
-                                                  LuminaFaithDesignSystem.error,
-                                            ),
+                                  const SizedBox(
+                                    height: LuminaFaithDesignSystem.spaceSm,
+                                  ),
+                                ],
+                                _sectionLabel('Notas (opcional)'),
+                                TextField(
+                                  controller: _notesController,
+                                  maxLines: 3,
+                                  decoration:
+                                      LuminaFaithDesignSystem.fieldDecoration(
+                                        hint:
+                                            'Cuéntanos en qué podemos ayudarte...',
                                       ),
-                                    ),
-                                  ],
+                                ),
+                                if (provider.error != null) ...[
+                                  const SizedBox(
+                                    height: LuminaFaithDesignSystem.spaceXs,
+                                  ),
+                                  Row(
+                                    children: [
+                                      const Icon(
+                                        Icons.error_outline,
+                                        size: 16,
+                                        color: LuminaFaithDesignSystem.error,
+                                      ),
+                                      const SizedBox(width: 6),
+                                      Expanded(
+                                        child: Text(
+                                          provider.error!,
+                                          style: LuminaFaithDesignSystem.bodySm
+                                              .copyWith(
+                                                color: LuminaFaithDesignSystem
+                                                    .error,
+                                              ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                                const SizedBox(
+                                  height: LuminaFaithDesignSystem.spaceLg,
+                                ),
+                                SizedBox(
+                                  width: double.infinity,
+                                  child: ElevatedButton(
+                                    onPressed: isSubmitting ? null : _submit,
+                                    child: isSubmitting
+                                        ? const SizedBox(
+                                            height: 20,
+                                            width: 20,
+                                            child: CircularProgressIndicator(
+                                              strokeWidth: 2,
+                                              color: Colors.white,
+                                            ),
+                                          )
+                                        : const Text('Solicitar cita'),
+                                  ),
+                                ),
+                                const SizedBox(
+                                  height: LuminaFaithDesignSystem.spaceLg,
                                 ),
                               ],
-                              const SizedBox(
-                                height: LuminaFaithDesignSystem.spaceLg,
-                              ),
-                              SizedBox(
-                                width: double.infinity,
-                                child: ElevatedButton(
-                                  onPressed: isSubmitting ? null : _submit,
-                                  child: isSubmitting
-                                      ? const SizedBox(
-                                          height: 20,
-                                          width: 20,
-                                          child: CircularProgressIndicator(
-                                            strokeWidth: 2,
-                                            color: Colors.white,
-                                          ),
-                                        )
-                                      : const Text('Solicitar cita'),
-                                ),
-                              ),
-                              const SizedBox(
-                                height: LuminaFaithDesignSystem.spaceLg,
-                              ),
-                            ],
-                          ),
+                            ),
+                    ),
                   ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

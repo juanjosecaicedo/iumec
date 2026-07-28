@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../core/di/injection.dart';
 import '../../design_system.dart';
-import '../../presentation/providers/appointment_session_provider.dart';
 import '../../presentation/providers/auth_provider.dart';
+import '../../presentation/providers/member_session_provider.dart';
 import '../../presentation/providers/my_appointments_provider.dart';
+import '../../presentation/providers/my_attendances_provider.dart';
 import '../../presentation/providers/registration_provider.dart';
 import '../../presentation/providers/statistics_provider.dart';
 import '../screens/churches_screen.dart';
@@ -12,6 +13,7 @@ import '../screens/home_screen.dart';
 import '../screens/login_screen.dart';
 import '../screens/registration_screen.dart';
 import 'appointments_tab_shell.dart';
+import 'attendance_tab_shell.dart';
 import 'bottom_nav_bar.dart';
 
 class NavigationShell extends StatefulWidget {
@@ -162,8 +164,7 @@ class _NavigationShellState extends State<NavigationShell> {
           ),
         ),
       ),
-      body: IndexedStack(
-        index: _currentIndex,
+      body: Stack(
         children: [
           ChangeNotifierProvider(
             create: (_) => sl<StatisticsProvider>(),
@@ -177,13 +178,35 @@ class _NavigationShellState extends State<NavigationShell> {
           MultiProvider(
             providers: [
               ChangeNotifierProvider.value(
-                value: sl<AppointmentSessionProvider>(),
+                value: sl<MemberSessionProvider>(),
               ),
               ChangeNotifierProvider.value(value: sl<MyAppointmentsProvider>()),
             ],
             child: const AppointmentsTabShell(),
           ),
-        ],
+          MultiProvider(
+            providers: [
+              ChangeNotifierProvider.value(
+                value: sl<MemberSessionProvider>(),
+              ),
+              ChangeNotifierProvider.value(value: sl<MyAttendancesProvider>()),
+            ],
+            child: const AttendanceTabShell(),
+          ),
+        ].asMap().entries.map((entry) {
+          final isActive = entry.key == _currentIndex;
+          return Positioned.fill(
+            child: IgnorePointer(
+              ignoring: !isActive,
+              child: AnimatedOpacity(
+                opacity: isActive ? 1.0 : 0.0,
+                duration: const Duration(milliseconds: 220),
+                curve: Curves.easeInOut,
+                child: entry.value,
+              ),
+            ),
+          );
+        }).toList(),
       ),
       bottomNavigationBar: BottomNavBar(
         currentIndex: _currentIndex,

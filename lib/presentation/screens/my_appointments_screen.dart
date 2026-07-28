@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../design_system.dart';
 import '../providers/appointment_detail_provider.dart';
-import '../providers/appointment_session_provider.dart';
+import '../providers/member_session_provider.dart';
 import '../providers/my_appointments_provider.dart';
 import '../providers/new_appointment_provider.dart';
 import '../widgets/appointment_card.dart';
@@ -33,7 +33,7 @@ class _MyAppointmentsScreenState extends State<MyAppointmentsScreen> {
     super.dispose();
   }
 
-  int get _memberId => context.read<AppointmentSessionProvider>().profile!.id;
+  int get _memberId => context.read<MemberSessionProvider>().profile!.id;
 
   void _loadFirst() {
     context.read<MyAppointmentsProvider>().loadFirst(_memberId);
@@ -103,13 +103,13 @@ class _MyAppointmentsScreenState extends State<MyAppointmentsScreen> {
     );
     if (confirmed == true && mounted) {
       context.read<MyAppointmentsProvider>().reset();
-      context.read<AppointmentSessionProvider>().clearSession();
+      context.read<MemberSessionProvider>().clearSession();
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final session = context.watch<AppointmentSessionProvider>();
+    final session = context.watch<MemberSessionProvider>();
     final list = context.watch<MyAppointmentsProvider>();
     final profile = session.profile;
 

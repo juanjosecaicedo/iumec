@@ -1,20 +1,21 @@
 import 'dart:convert';
-import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/errors/failures.dart';
 import '../../data/models/member_profile_model.dart';
 import '../../domain/entities/member_profile.dart';
 import '../../domain/usecases/lookup_member_usecase.dart';
+import 'member_lookup_session.dart';
 
-enum SessionStatus { idle, loading, identified, error }
-
-class AppointmentSessionProvider extends ChangeNotifier {
+/// Single shared "identify yourself by document number" session, used by
+/// both the appointments and attendance tabs so identifying once carries
+/// over to the other feature instead of asking twice.
+class MemberSessionProvider extends MemberLookupSession {
   final LookupMemberUseCase _lookupMember;
 
-  AppointmentSessionProvider(this._lookupMember);
+  MemberSessionProvider(this._lookupMember);
 
-  static const _profileKey = 'appointment_session_profile';
-  static const _timestampKey = 'appointment_session_ts';
+  static const _profileKey = 'member_session_profile';
+  static const _timestampKey = 'member_session_ts';
   static const _sessionTtlMinutes = 30;
 
   MemberProfile? _profile;
@@ -23,11 +24,16 @@ class AppointmentSessionProvider extends ChangeNotifier {
   bool _initialized = false;
 
   MemberProfile? get profile => _profile;
+  @override
   SessionStatus get status => _status;
+  @override
   String? get error => _error;
+  @override
   bool get isIdentified => _profile != null;
+  @override
   bool get initialized => _initialized;
 
+  @override
   Future<void> init() async {
     if (_initialized) return;
     final prefs = await SharedPreferences.getInstance();
@@ -51,6 +57,7 @@ class AppointmentSessionProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  @override
   Future<void> lookup(String documentNumber) async {
     if (_status == SessionStatus.loading) return;
     _status = SessionStatus.loading;
@@ -80,6 +87,7 @@ class AppointmentSessionProvider extends ChangeNotifier {
     }
   }
 
+  @override
   Future<void> clearSession() async {
     final prefs = await SharedPreferences.getInstance();
     await _clearPrefs(prefs);
@@ -103,8 +111,7 @@ class AppointmentSessionProvider extends ChangeNotifier {
       'church_id': p.churchId,
     };
     await prefs.setString(_profileKey, jsonEncode(map));
-    await prefs.setInt(
-        _timestampKey, DateTime.now().millisecondsSinceEpoch);
+    await prefs.setInt(_timestampKey, DateTime.now().millisecondsSinceEpoch);
   }
 
   Future<void> _clearPrefs(SharedPreferences prefs) async {
