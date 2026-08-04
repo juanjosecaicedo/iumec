@@ -205,6 +205,10 @@ class _NewAppointmentScreenState extends State<NewAppointmentScreen> {
       _showError('Ingresa el enlace de la reunión virtual.');
       return;
     }
+    if (_notesController.text.trim().isEmpty) {
+      _showError('Ingresa una nota para la cita.');
+      return;
+    }
 
     final scheduledAt = DateTime(
       _selectedDate!.year,
@@ -427,7 +431,7 @@ class _NewAppointmentScreenState extends State<NewAppointmentScreen> {
                                     height: LuminaFaithDesignSystem.spaceSm,
                                   ),
                                 ],
-                                _sectionLabel('Notas (opcional)'),
+                                _sectionLabel('Notas'),
                                 TextField(
                                   controller: _notesController,
                                   maxLines: 3,
@@ -437,6 +441,8 @@ class _NewAppointmentScreenState extends State<NewAppointmentScreen> {
                                             'Cuéntanos en qué podemos ayudarte...',
                                       ),
                                 ),
+                                if (fieldErrors['notes'] != null)
+                                  _fieldError(fieldErrors['notes']!.first),
                                 if (provider.error != null) ...[
                                   const SizedBox(
                                     height: LuminaFaithDesignSystem.spaceXs,
