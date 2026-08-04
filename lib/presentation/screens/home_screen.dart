@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import '../../core/utils/url_launcher_util.dart';
 import '../../design_system.dart';
@@ -6,6 +7,7 @@ import '../../domain/entities/app_config.dart';
 import '../providers/app_config_provider.dart';
 import '../providers/auth_provider.dart';
 import '../providers/statistics_provider.dart';
+import '../providers/volunteering_config_provider.dart';
 import '../widgets/member_growth_chart.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -52,6 +54,8 @@ class _HomeScreenState extends State<HomeScreen> {
     final auth = context.watch<AuthProvider>();
     final stats = context.watch<StatisticsProvider>();
     final appConfig = context.watch<AppConfigProvider>().config;
+    final volunteeringEnabled =
+        context.watch<VolunteeringConfigProvider>().config?.enabled ?? false;
 
     if (auth.isAuthenticated) {
       if (!_statsRequestedForSession) {
@@ -90,7 +94,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                             ],
                             _sectionTitle('Acciones Rápidas'),
-                            _buildQuickActions(appConfig),
+                            _buildQuickActions(appConfig, volunteeringEnabled),
                             const SizedBox(
                               height: LuminaFaithDesignSystem.spaceLg,
                             ),
@@ -122,7 +126,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         const SizedBox(height: LuminaFaithDesignSystem.spaceLg),
                       ],
                       _sectionTitle('Acciones Rápidas'),
-                      _buildQuickActions(appConfig),
+                      _buildQuickActions(appConfig, volunteeringEnabled),
                       const SizedBox(height: LuminaFaithDesignSystem.spaceLg),
                       /* _sectionTitle('Último Mensaje'),
                       _buildLatestSermon(),
@@ -407,7 +411,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildQuickActions(AppConfig? appConfig) {
+  Widget _buildQuickActions(AppConfig? appConfig, bool volunteeringEnabled) {
     void openOrNotify(String? url) {
       if (url == null || url.isEmpty) {
         ScaffoldMessenger.of(
@@ -426,6 +430,16 @@ class _HomeScreenState extends State<HomeScreen> {
           subtitle: 'Visita nuestro sitio web para más información.',
           onTap: () => openOrNotify(appConfig?.websiteUrl),
         ),
+
+        if (volunteeringEnabled) ...[
+          const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
+          _actionCard(
+            icon: LucideIcons.heartHandshake,
+            title: 'Voluntariado',
+            subtitle: 'Descubre oportunidades para servir y vincúlate.',
+            onTap: () => widget.onNavigateToTab(5),
+          ),
+        ],
 
         const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
 

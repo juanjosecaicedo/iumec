@@ -15,6 +15,10 @@ import '../../data/sources/remote/auth_remote_data_source.dart';
 import '../../data/sources/remote/church_remote_data_source.dart';
 import '../../data/sources/remote/member_remote_data_source.dart';
 import '../../data/sources/remote/statistics_remote_data_source.dart';
+import '../../data/sources/remote/volunteer_remote_data_source.dart';
+import '../../data/sources/remote/volunteering_config_remote_data_source.dart';
+import '../../data/repositories/volunteer_repository_impl.dart';
+import '../../data/repositories/volunteering_config_repository_impl.dart';
 import '../../domain/repositories/app_config_repository.dart';
 import '../../domain/repositories/appointment_repository.dart';
 import '../../domain/repositories/attendance_repository.dart';
@@ -22,9 +26,13 @@ import '../../domain/repositories/auth_repository.dart';
 import '../../domain/repositories/church_repository.dart';
 import '../../domain/repositories/member_repository.dart';
 import '../../domain/repositories/statistics_repository.dart';
+import '../../domain/repositories/volunteer_repository.dart';
+import '../../domain/repositories/volunteering_config_repository.dart';
 import '../../domain/usecases/cancel_appointment_usecase.dart';
+import '../../domain/usecases/cancel_volunteer_enrollment_usecase.dart';
 import '../../domain/usecases/create_appointment_usecase.dart';
 import '../../domain/usecases/create_attendance_usecase.dart';
+import '../../domain/usecases/create_volunteer_enrollment_usecase.dart';
 import '../../domain/usecases/get_app_config_usecase.dart';
 import '../../domain/usecases/get_appointment_categories_usecase.dart';
 import '../../domain/usecases/get_appointment_detail_usecase.dart';
@@ -38,6 +46,10 @@ import '../../domain/usecases/get_current_user_usecase.dart';
 import '../../domain/usecases/get_member_statistics_usecase.dart';
 import '../../domain/usecases/get_pending_events_usecase.dart';
 import '../../domain/usecases/get_pending_services_usecase.dart';
+import '../../domain/usecases/get_volunteer_enrollments_paged_usecase.dart';
+import '../../domain/usecases/get_volunteer_opportunities_paged_usecase.dart';
+import '../../domain/usecases/get_volunteer_opportunity_detail_usecase.dart';
+import '../../domain/usecases/get_volunteering_config_usecase.dart';
 import '../../domain/usecases/login_usecase.dart';
 import '../../domain/usecases/logout_usecase.dart';
 import '../../domain/usecases/lookup_member_usecase.dart';
@@ -50,10 +62,14 @@ import '../../presentation/providers/churches_provider.dart';
 import '../../presentation/providers/member_session_provider.dart';
 import '../../presentation/providers/my_appointments_provider.dart';
 import '../../presentation/providers/my_attendances_provider.dart';
+import '../../presentation/providers/my_volunteer_enrollments_provider.dart';
 import '../../presentation/providers/new_appointment_provider.dart';
 import '../../presentation/providers/pending_attendance_provider.dart';
 import '../../presentation/providers/registration_provider.dart';
 import '../../presentation/providers/statistics_provider.dart';
+import '../../presentation/providers/volunteer_opportunities_provider.dart';
+import '../../presentation/providers/volunteer_opportunity_detail_provider.dart';
+import '../../presentation/providers/volunteering_config_provider.dart';
 import '../utils/token_storage.dart';
 
 final sl = GetIt.instance;
@@ -76,6 +92,8 @@ void setupDependencies() {
   sl.registerLazySingleton(() => AttendanceRemoteDataSource(sl()));
   sl.registerLazySingleton(() => AuthRemoteDataSource(sl()));
   sl.registerLazySingleton(() => StatisticsRemoteDataSource(sl()));
+  sl.registerLazySingleton(() => VolunteerRemoteDataSource(sl()));
+  sl.registerLazySingleton(() => VolunteeringConfigRemoteDataSource(sl()));
 
   // ── Repository implementations ───────────────────────────────────────────
   sl.registerLazySingleton<AppConfigRepository>(
@@ -94,6 +112,12 @@ void setupDependencies() {
   );
   sl.registerLazySingleton<StatisticsRepository>(
     () => StatisticsRepositoryImpl(sl(), sl()),
+  );
+  sl.registerLazySingleton<VolunteerRepository>(
+    () => VolunteerRepositoryImpl(sl()),
+  );
+  sl.registerLazySingleton<VolunteeringConfigRepository>(
+    () => VolunteeringConfigRepositoryImpl(sl()),
   );
 
   // ── Use cases ────────────────────────────────────────────────────────────
@@ -119,6 +143,13 @@ void setupDependencies() {
   sl.registerLazySingleton(() => GetAttendancesPagedUseCase(sl()));
   sl.registerLazySingleton(() => GetAttendanceDetailUseCase(sl()));
   sl.registerLazySingleton(() => CreateAttendanceUseCase(sl()));
+
+  sl.registerLazySingleton(() => GetVolunteerOpportunitiesPagedUseCase(sl()));
+  sl.registerLazySingleton(() => GetVolunteerOpportunityDetailUseCase(sl()));
+  sl.registerLazySingleton(() => GetVolunteerEnrollmentsPagedUseCase(sl()));
+  sl.registerLazySingleton(() => CreateVolunteerEnrollmentUseCase(sl()));
+  sl.registerLazySingleton(() => CancelVolunteerEnrollmentUseCase(sl()));
+  sl.registerLazySingleton(() => GetVolunteeringConfigUseCase(sl()));
 
   // ── Providers ────────────────────────────────────────────────────────────
   // AppConfigProvider: singleton (app-wide configuration, loaded once)
@@ -153,4 +184,15 @@ void setupDependencies() {
 
   // StatisticsProvider: factory (fresh per Home screen mount)
   sl.registerFactory(() => StatisticsProvider(sl()));
+
+  // VolunteeringConfigProvider: singleton (in-memory, short-TTL config
+  // gate loaded at boot and refreshed on re-entering the Voluntariado tab)
+  sl.registerLazySingleton(() => VolunteeringConfigProvider(sl()));
+
+  // Volunteer opportunities/enrollments: singletons (survive tab switches)
+  sl.registerLazySingleton(() => VolunteerOpportunitiesProvider(sl()));
+  sl.registerLazySingleton(() => MyVolunteerEnrollmentsProvider(sl(), sl()));
+
+  // Per-screen volunteer opportunity detail provider
+  sl.registerFactory(() => VolunteerOpportunityDetailProvider(sl(), sl()));
 }

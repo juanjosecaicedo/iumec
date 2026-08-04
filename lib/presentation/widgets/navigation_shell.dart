@@ -6,8 +6,11 @@ import '../../presentation/providers/auth_provider.dart';
 import '../../presentation/providers/member_session_provider.dart';
 import '../../presentation/providers/my_appointments_provider.dart';
 import '../../presentation/providers/my_attendances_provider.dart';
+import '../../presentation/providers/my_volunteer_enrollments_provider.dart';
 import '../../presentation/providers/registration_provider.dart';
 import '../../presentation/providers/statistics_provider.dart';
+import '../../presentation/providers/volunteer_opportunities_provider.dart';
+import '../../presentation/providers/volunteering_config_provider.dart';
 import '../screens/churches_screen.dart';
 import '../screens/home_screen.dart';
 import '../screens/login_screen.dart';
@@ -15,6 +18,9 @@ import '../screens/registration_screen.dart';
 import 'appointments_tab_shell.dart';
 import 'attendance_tab_shell.dart';
 import 'bottom_nav_bar.dart';
+import 'volunteering_tab_shell.dart';
+
+const _volunteeringTabIndex = 5;
 
 class NavigationShell extends StatefulWidget {
   const NavigationShell({super.key});
@@ -26,7 +32,12 @@ class NavigationShell extends StatefulWidget {
 class _NavigationShellState extends State<NavigationShell> {
   int _currentIndex = 0;
 
-  void _onTabChanged(int index) => setState(() => _currentIndex = index);
+  void _onTabChanged(int index) {
+    setState(() => _currentIndex = index);
+    if (index == _volunteeringTabIndex) {
+      sl<VolunteeringConfigProvider>().ensureLoaded();
+    }
+  }
 
   String _initials(String name) {
     final parts = name
@@ -165,48 +176,67 @@ class _NavigationShellState extends State<NavigationShell> {
         ),
       ),
       body: Stack(
-        children: [
-          ChangeNotifierProvider(
-            create: (_) => sl<StatisticsProvider>(),
-            child: HomeScreen(onNavigateToTab: _onTabChanged),
-          ),
-          const ChurchesScreen(),
-          ChangeNotifierProvider(
-            create: (_) => sl<RegistrationProvider>(),
-            child: const RegistrationScreen(),
-          ),
-          MultiProvider(
-            providers: [
-              ChangeNotifierProvider.value(
-                value: sl<MemberSessionProvider>(),
+        children:
+            [
+              ChangeNotifierProvider(
+                create: (_) => sl<StatisticsProvider>(),
+                child: HomeScreen(onNavigateToTab: _onTabChanged),
               ),
-              ChangeNotifierProvider.value(value: sl<MyAppointmentsProvider>()),
-            ],
-            child: const AppointmentsTabShell(),
-          ),
-          MultiProvider(
-            providers: [
-              ChangeNotifierProvider.value(
-                value: sl<MemberSessionProvider>(),
+              const ChurchesScreen(),
+              ChangeNotifierProvider(
+                create: (_) => sl<RegistrationProvider>(),
+                child: const RegistrationScreen(),
               ),
-              ChangeNotifierProvider.value(value: sl<MyAttendancesProvider>()),
-            ],
-            child: const AttendanceTabShell(),
-          ),
-        ].asMap().entries.map((entry) {
-          final isActive = entry.key == _currentIndex;
-          return Positioned.fill(
-            child: IgnorePointer(
-              ignoring: !isActive,
-              child: AnimatedOpacity(
-                opacity: isActive ? 1.0 : 0.0,
-                duration: const Duration(milliseconds: 220),
-                curve: Curves.easeInOut,
-                child: entry.value,
+              MultiProvider(
+                providers: [
+                  ChangeNotifierProvider.value(
+                    value: sl<MemberSessionProvider>(),
+                  ),
+                  ChangeNotifierProvider.value(
+                    value: sl<MyAppointmentsProvider>(),
+                  ),
+                ],
+                child: const AppointmentsTabShell(),
               ),
-            ),
-          );
-        }).toList(),
+              MultiProvider(
+                providers: [
+                  ChangeNotifierProvider.value(
+                    value: sl<MemberSessionProvider>(),
+                  ),
+                  ChangeNotifierProvider.value(
+                    value: sl<MyAttendancesProvider>(),
+                  ),
+                ],
+                child: const AttendanceTabShell(),
+              ),
+              MultiProvider(
+                providers: [
+                  ChangeNotifierProvider.value(
+                    value: sl<MemberSessionProvider>(),
+                  ),
+                  ChangeNotifierProvider.value(
+                    value: sl<VolunteerOpportunitiesProvider>(),
+                  ),
+                  ChangeNotifierProvider.value(
+                    value: sl<MyVolunteerEnrollmentsProvider>(),
+                  ),
+                ],
+                child: const VolunteeringTabShell(),
+              ),
+            ].asMap().entries.map((entry) {
+              final isActive = entry.key == _currentIndex;
+              return Positioned.fill(
+                child: IgnorePointer(
+                  ignoring: !isActive,
+                  child: AnimatedOpacity(
+                    opacity: isActive ? 1.0 : 0.0,
+                    duration: const Duration(milliseconds: 220),
+                    curve: Curves.easeInOut,
+                    child: entry.value,
+                  ),
+                ),
+              );
+            }).toList(),
       ),
       bottomNavigationBar: BottomNavBar(
         currentIndex: _currentIndex,
