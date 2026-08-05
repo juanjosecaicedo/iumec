@@ -47,12 +47,15 @@ class _NewAttendanceScreenState extends State<NewAttendanceScreen> {
 
   Future<void> _registerService(PendingService service) async {
     final now = DateTime.now();
+    final daysSinceServiceDay = (now.weekday - service.day) % 7;
+    final initialDate = now.subtract(Duration(days: daysSinceServiceDay));
     final picked = await showDatePicker(
       context: context,
-      initialDate: now,
+      initialDate: initialDate,
       firstDate: now.subtract(const Duration(days: 30)),
       lastDate: now,
       locale: const Locale('es', 'CO'),
+      selectableDayPredicate: (date) => date.weekday == service.day,
     );
     if (picked == null || !mounted) return;
 
@@ -235,6 +238,7 @@ class _NewAttendanceScreenState extends State<NewAttendanceScreen> {
               onTap: () => _registerEvent(provider.events[i]),
             );
           }
+
           return _PendingServiceTile(
             service: provider.services[i],
             onTap: () => _registerService(provider.services[i]),
