@@ -159,8 +159,19 @@ class _OpportunitiesTabState extends State<_OpportunitiesTab> {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => ChangeNotifierProvider(
-          create: (_) => sl<VolunteerOpportunityDetailProvider>(),
+        builder: (_) => MultiProvider(
+          providers: [
+            // Re-provide the tab-scoped singleton: routes pushed via
+            // Navigator.push land in the root Navigator's overlay, which
+            // sits outside the MultiProvider that wraps this tab, so it
+            // wouldn't otherwise be visible to _EnrollSection.
+            ChangeNotifierProvider.value(
+              value: sl<MyVolunteerEnrollmentsProvider>(),
+            ),
+            ChangeNotifierProvider(
+              create: (_) => sl<VolunteerOpportunityDetailProvider>(),
+            ),
+          ],
           child: VolunteerOpportunityDetailScreen(
             opportunityId: opportunityId,
             memberId: widget.memberIdOf(),
@@ -434,7 +445,7 @@ class _EnrollmentCard extends StatelessWidget {
     if (config == null || !config.allowSelfWithdrawal) {
       return (allowed: false, reason: null);
     }
-    final start = enrollment.opportunityStartDate;
+    final start = enrollment.opportunity?.startDate;
     if (start == null) {
       // Can't compute the notice window without the opportunity's
       // start_date; leave it enabled and let the server's 422 (if the
@@ -485,6 +496,7 @@ class _EnrollmentCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (bg, fg) = _statusColors;
+    final o = enrollment.opportunity;
 
     return Container(
       margin: const EdgeInsets.only(bottom: LuminaFaithDesignSystem.spaceSm),
@@ -502,8 +514,7 @@ class _EnrollmentCard extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  enrollment.opportunityTitle ??
-                      'Vinculación #${enrollment.id}',
+                  o?.title ?? 'Vinculación #${enrollment.id}',
                   style: LuminaFaithDesignSystem.bodyLg.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
@@ -534,6 +545,60 @@ class _EnrollmentCard extends StatelessWidget {
               ),
             ],
           ),
+          if (o != null) ...[
+            const SizedBox(height: 8),
+            Wrap(
+              //mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              spacing: LuminaFaithDesignSystem.spaceXs,
+              runSpacing: LuminaFaithDesignSystem.spaceXs,
+              children: [
+                _InfoChip(
+                  icon: Icons.event_outlined,
+                  label: o.startDate != null
+                      ? (o.endDate != null
+                            ? '${VolunteerOpportunityCard.formatDate(o.startDate!)} - ${VolunteerOpportunityCard.formatDate(o.endDate!)}'
+                            : VolunteerOpportunityCard.formatDate(o.startDate!))
+                      : 'Sin fecha',
+                ),
+                _InfoChip(
+                  icon: Icons.groups_outlined,
+                  label: '${o.volunteersNeeded} voluntarios',
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+
+            if (o.requiredSkills.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: o.requiredSkills
+                    .map(
+                      (s) => Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 3,
+                        ),
+                        decoration: BoxDecoration(
+                          color: LuminaFaithDesignSystem.surfaceContainerLow,
+                          borderRadius: BorderRadius.circular(
+                            LuminaFaithDesignSystem.radiusFull,
+                          ),
+                        ),
+                        child: Text(
+                          s,
+                          style: LuminaFaithDesignSystem.bodySm.copyWith(
+                            fontSize: 11,
+                            color: LuminaFaithDesignSystem.secondary,
+                          ),
+                        ),
+                      ),
+                    )
+                    .toList(),
+              ),
+            ],
+          ],
           if (enrollment.rejectionReason != null) ...[
             const SizedBox(height: 6),
             Text(
@@ -564,10 +629,25 @@ class _EnrollmentCard extends StatelessWidget {
                 }
                 final window = _cancelWindow(config);
                 if (!window.allowed) {
-                  return Text(
-                    window.reason ?? '',
-                    style: LuminaFaithDesignSystem.bodySm.copyWith(
-                      color: LuminaFaithDesignSystem.secondary,
+                  return Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 3,
+                    ),
+                    decoration: BoxDecoration(
+                      color: LuminaFaithDesignSystem.warningContainer.withAlpha(
+                        50,
+                      ),
+                      borderRadius: BorderRadius.circular(
+                        LuminaFaithDesignSystem.radiusDefault,
+                      ),
+                    ),
+                    child: Text(
+                      window.reason ?? '',
+                      style: LuminaFaithDesignSystem.bodySm.copyWith(
+                        color: LuminaFaithDesignSystem.warning,
+                        fontSize: 12,
+                      ),
                     ),
                   );
                 }
@@ -588,6 +668,36 @@ class _EnrollmentCard extends StatelessWidget {
               },
             ),
           ],
+        ],
+      ),
+    );
+  }
+}
+
+class _InfoChip extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  const _InfoChip({required this.icon, required this.label});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: LuminaFaithDesignSystem.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusFull),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 11, color: LuminaFaithDesignSystem.secondary),
+          const SizedBox(width: 6),
+          Text(
+            label,
+            style: LuminaFaithDesignSystem.bodySm.copyWith(
+              color: LuminaFaithDesignSystem.secondary,
+            ),
+          ),
         ],
       ),
     );

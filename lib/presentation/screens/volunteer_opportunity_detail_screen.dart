@@ -155,11 +155,9 @@ class _VolunteerOpportunityDetailScreenState
               ),
               const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
               OutlinedButton(
-                onPressed: () =>
-                    context.read<VolunteerOpportunityDetailProvider>().load(
-                      id: widget.opportunityId,
-                      memberId: widget.memberId,
-                    ),
+                onPressed: () => context
+                    .read<VolunteerOpportunityDetailProvider>()
+                    .load(id: widget.opportunityId, memberId: widget.memberId),
                 child: const Text('Reintentar'),
               ),
             ],
@@ -196,10 +194,7 @@ class _VolunteerOpportunityDetailScreenState
                     : 'Sin fecha',
               ),
               if (o.timeCommitment != null)
-                _InfoChip(
-                  icon: Icons.access_time,
-                  label: o.timeCommitment!,
-                ),
+                _InfoChip(icon: Icons.access_time, label: o.timeCommitment!),
               _InfoChip(
                 icon: Icons.groups_outlined,
                 label: o.isFull
@@ -316,7 +311,8 @@ class _EnrollSection extends StatelessWidget {
       return _StatusBanner(
         icon: Icons.check_circle_outline,
         color: LuminaFaithDesignSystem.primary,
-        message: 'Ya estás vinculado a esta oportunidad: '
+        message:
+            'Ya estás vinculado a esta oportunidad: '
             '${existing.first.statusLabel}.',
       );
     }
@@ -333,8 +329,7 @@ class _EnrollSection extends StatelessWidget {
       disabledReason = 'Ya estás vinculado a otra oportunidad activa.';
     }
 
-    final willWaitlist =
-        enforceCapacity && opportunity.isFull && allowWaitlist;
+    final willWaitlist = enforceCapacity && opportunity.isFull && allowWaitlist;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -384,9 +379,7 @@ class _EnrollSection extends StatelessWidget {
         SizedBox(
           width: double.infinity,
           child: ElevatedButton(
-            onPressed: (disabledReason != null || enrolling)
-                ? null
-                : onEnroll,
+            onPressed: (disabledReason != null || enrolling) ? null : onEnroll,
             child: enrolling
                 ? const SizedBox(
                     height: 20,

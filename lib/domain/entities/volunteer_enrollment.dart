@@ -1,3 +1,5 @@
+import 'volunteer_opportunity.dart';
+
 enum VolunteerEnrollmentStatus {
   pending,
   approved,
@@ -23,9 +25,7 @@ class VolunteerEnrollment {
   final String? rejectionReason;
   final DateTime? withdrawnAt;
   final String? notes;
-  final int? opportunityId;
-  final String? opportunityTitle;
-  final DateTime? opportunityStartDate;
+  final VolunteerOpportunity? opportunity;
 
   const VolunteerEnrollment({
     required this.id,
@@ -37,10 +37,10 @@ class VolunteerEnrollment {
     this.rejectionReason,
     this.withdrawnAt,
     this.notes,
-    this.opportunityId,
-    this.opportunityTitle,
-    this.opportunityStartDate,
+    this.opportunity,
   });
+
+  int? get opportunityId => opportunity?.id;
 
   bool get isActive =>
       status == VolunteerEnrollmentStatus.pending ||

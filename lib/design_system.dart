@@ -26,6 +26,11 @@ class LuminaFaithDesignSystem {
   static const Color errorContainer = Color(0xFFFFDAD6);
   static const Color onErrorContainer = Color(0xFF93000A);
 
+  static const Color warning = Color(0xFFF59E0B); // Orange color
+  static const Color onWarning = Color(0xFFFFFFFF);
+  static const Color warningContainer = Color(0xFFFFE0B2);
+  static const Color onWarningContainer = Color(0xFFE65100);
+
   static const Color background = Color(0xFFF8F9FA);
   static const Color onBackground = Color(0xFF191C1D);
 

@@ -1,4 +1,5 @@
 import '../../domain/entities/volunteer_enrollment.dart';
+import 'volunteer_opportunity_model.dart';
 
 class VolunteerEnrollmentModel extends VolunteerEnrollment {
   const VolunteerEnrollmentModel({
@@ -11,9 +12,7 @@ class VolunteerEnrollmentModel extends VolunteerEnrollment {
     super.rejectionReason,
     super.withdrawnAt,
     super.notes,
-    super.opportunityId,
-    super.opportunityTitle,
-    super.opportunityStartDate,
+    super.opportunity,
   });
 
   static DateTime? _parseDate(String? raw) {
@@ -24,13 +23,12 @@ class VolunteerEnrollmentModel extends VolunteerEnrollment {
   factory VolunteerEnrollmentModel.fromJson(Map<String, dynamic> json) {
     final attrs = (json['attributes'] as Map<String, dynamic>?) ?? json;
 
-    // The related opportunity may (or may not) come nested, mirroring the
-    // category/assignee nesting used by appointments. Parsed defensively:
-    // if the backend omits it, the fields below simply stay null and the
-    // UI falls back to the server's validation as the source of truth.
-    final oppWrapper = attrs['volunteer_opportunity'] as Map<String, dynamic>?;
-    final opp = (oppWrapper?['data'] as Map<String, dynamic>?) ?? oppWrapper;
-    final oppAttrs = (opp?['attributes'] as Map<String, dynamic>?) ?? opp;
+    // The API nests the related opportunity as a full JSON:API resource
+    // under `attributes.opportunity.data`. Parsed defensively: if it's ever
+    // missing, `opportunity` stays null and the UI falls back to the
+    // server's validation as the source of truth.
+    final oppWrapper = attrs['opportunity'] as Map<String, dynamic>?;
+    final opp = oppWrapper?['data'] as Map<String, dynamic>?;
 
     return VolunteerEnrollmentModel(
       id: int.tryParse(json['id'].toString()) ?? 0,
@@ -44,11 +42,7 @@ class VolunteerEnrollmentModel extends VolunteerEnrollment {
       rejectionReason: attrs['rejection_reason'] as String?,
       withdrawnAt: _parseDate(attrs['withdrawn_at'] as String?),
       notes: attrs['notes'] as String?,
-      opportunityId: opp != null
-          ? int.tryParse(opp['id'].toString())
-          : (attrs['volunteer_opportunity_id'] as num?)?.toInt(),
-      opportunityTitle: oppAttrs?['title'] as String?,
-      opportunityStartDate: _parseDate(oppAttrs?['start_date'] as String?),
+      opportunity: opp != null ? VolunteerOpportunityModel.fromJson(opp) : null,
     );
   }
 }
