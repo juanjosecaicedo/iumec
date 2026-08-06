@@ -114,7 +114,7 @@ class AppointmentRemoteDataSource {
     CreateAppointmentParams params,
   ) async {
     try {
-      String _fmt(DateTime dt) {
+      String fmt(DateTime dt) {
         final y = dt.year.toString().padLeft(4, '0');
         final mo = dt.month.toString().padLeft(2, '0');
         final d = dt.day.toString().padLeft(2, '0');
@@ -127,7 +127,7 @@ class AppointmentRemoteDataSource {
         'member_id': params.memberId,
         'appointment_category_id': params.appointmentCategoryId,
         'type': params.type,
-        'scheduled_at': _fmt(params.scheduledAt),
+        'scheduled_at': fmt(params.scheduledAt),
         if (params.notes != null) 'notes': params.notes,
         if (params.location != null) 'location': params.location,
         if (params.meetingLink != null) 'meeting_link': params.meetingLink,
