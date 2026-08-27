@@ -323,6 +323,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
               const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
               _row(isWide, [
                 DropdownButtonFormField<String>(
+                  isExpanded: true,
                   initialValue: _documentType,
                   decoration: LuminaFaithDesignSystem.fieldDecoration(
                     label: 'Tipo de documento',

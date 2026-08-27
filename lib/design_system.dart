@@ -308,7 +308,7 @@ class LuminaFaithDesignSystem {
           elevation: 0,
           backgroundColor: primaryContainer, // Solid Green (#4DB806)
           foregroundColor: onPrimary, // White text
-          minimumSize: const Size.fromHeight(48.0),
+          minimumSize: const Size(0, 48.0),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(radiusDefault), // 8px radius
           ),
@@ -325,7 +325,7 @@ class LuminaFaithDesignSystem {
           elevation: 0,
           backgroundColor: Colors.transparent, // transparent background
           foregroundColor: primaryContainer, // Green text
-          minimumSize: const Size.fromHeight(48.0),
+          minimumSize: const Size(0, 48.0),
           side: const BorderSide(
             color: primaryContainer,
             width: 2.0,

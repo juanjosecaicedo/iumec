@@ -8,6 +8,7 @@ import '../../domain/entities/church_service.dart';
 import '../../domain/entities/church_social_links.dart';
 import '../../domain/usecases/get_churches_paged_usecase.dart';
 import '../providers/church_selector_provider.dart';
+import 'church/church_detail_screen.dart';
 
 class ChurchesScreen extends StatefulWidget {
   const ChurchesScreen({super.key});
@@ -248,7 +249,7 @@ class _ErrorState extends StatelessWidget {
             const SizedBox(height: 16),
             OutlinedButton.icon(
               onPressed: onRetry,
-              icon: const Icon(Icons.refresh),
+              icon: const Icon(Icons.refresh, size: 18),
               label: const Text('Reintentar'),
             ),
           ],
@@ -327,139 +328,148 @@ class _ChurchCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = _parseColor();
-    return Container(
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        color: LuminaFaithDesignSystem.surfaceContainerLowest,
-        borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusLg),
-        border: Border.all(color: LuminaFaithDesignSystem.cardBorderColor),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 16,
-            offset: const Offset(0, 6),
-          ),
-        ],
+    return InkWell(
+      onTap: () => Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => ChurchDetailScreen(church: church),
+        ),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // ── Colored header: avatar + name + type chip ──────────────────
-          Container(
-            padding: const EdgeInsets.all(LuminaFaithDesignSystem.spaceSm),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  color.withValues(alpha: 0.14),
-                  color.withValues(alpha: 0.03),
+      borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusLg),
+      child: Container(
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(
+          color: LuminaFaithDesignSystem.surfaceContainerLowest,
+          borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusLg),
+          border: Border.all(color: LuminaFaithDesignSystem.cardBorderColor),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.05),
+              blurRadius: 16,
+              offset: const Offset(0, 6),
+            ),
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // ── Colored header: avatar + name + type chip ──────────────────
+            Container(
+              padding: const EdgeInsets.all(LuminaFaithDesignSystem.spaceSm),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    color.withValues(alpha: 0.14),
+                    color.withValues(alpha: 0.03),
+                  ],
+                ),
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: 48,
+                    height: 48,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: color,
+                      shape: BoxShape.circle,
+                      boxShadow: [
+                        BoxShadow(
+                          color: color.withValues(alpha: 0.35),
+                          blurRadius: 10,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                    child: Text(
+                      _initial,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          church.name,
+                          style: LuminaFaithDesignSystem.headlineSm.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        const SizedBox(height: 6),
+                        _TypeChip(label: church.typeLabel, color: color),
+                      ],
+                    ),
+                  ),
                 ],
               ),
             ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  width: 48,
-                  height: 48,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: color,
-                    shape: BoxShape.circle,
-                    boxShadow: [
-                      BoxShadow(
-                        color: color.withValues(alpha: 0.35),
-                        blurRadius: 10,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
-                  ),
-                  child: Text(
-                    _initial,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        church.name,
-                        style: LuminaFaithDesignSystem.headlineSm.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      const SizedBox(height: 6),
-                      _TypeChip(label: church.typeLabel, color: color),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
 
-          // ── Body: details, services, social links ───────────────────────
-          Padding(
-            padding: const EdgeInsets.all(LuminaFaithDesignSystem.spaceMd),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (church.city != null || church.state != null)
-                  _InfoRow(
-                    icon: Icons.location_city_outlined,
-                    text: [
-                      church.city,
-                      church.state,
-                    ].whereType<String>().join(', '),
-                    iconColor: color,
-                  ),
-                if (church.address != null) ...[
-                  const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
-                  _InfoRow(
-                    icon: Icons.location_on_outlined,
-                    text: church.address!,
-                    iconColor: LuminaFaithDesignSystem.secondary,
-                  ),
+            // ── Body: details, services, social links ───────────────────────
+            Padding(
+              padding: const EdgeInsets.all(LuminaFaithDesignSystem.spaceMd),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (church.city != null || church.state != null)
+                    _InfoRow(
+                      icon: Icons.location_city_outlined,
+                      text: [
+                        church.city,
+                        church.state,
+                      ].whereType<String>().join(', '),
+                      iconColor: color,
+                    ),
+                  if (church.address != null) ...[
+                    const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
+                    _InfoRow(
+                      icon: Icons.location_on_outlined,
+                      text: church.address!,
+                      iconColor: LuminaFaithDesignSystem.secondary,
+                    ),
+                  ],
+                  if (church.email != null) ...[
+                    const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
+                    _InfoRow(
+                      icon: Icons.mail_outline,
+                      text: church.email!,
+                      iconColor: LuminaFaithDesignSystem.secondary,
+                    ),
+                  ],
+                  if (church.services.isNotEmpty) ...[
+                    const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
+                    Divider(
+                      height: 1,
+                      color: LuminaFaithDesignSystem.cardBorderColor,
+                    ),
+                    const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
+                    _ServicesSection(
+                      services: church.services,
+                      accentColor: color,
+                    ),
+                  ],
+                  if (church.socialLinks.hasAny) ...[
+                    const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
+                    _SocialLinksRow(
+                      links: church.socialLinks,
+                      accentColor: color,
+                    ),
+                  ],
                 ],
-                if (church.email != null) ...[
-                  const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
-                  _InfoRow(
-                    icon: Icons.mail_outline,
-                    text: church.email!,
-                    iconColor: LuminaFaithDesignSystem.secondary,
-                  ),
-                ],
-                if (church.services.isNotEmpty) ...[
-                  const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
-                  Divider(
-                    height: 1,
-                    color: LuminaFaithDesignSystem.cardBorderColor,
-                  ),
-                  const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
-                  _ServicesSection(
-                    services: church.services,
-                    accentColor: color,
-                  ),
-                ],
-                if (church.socialLinks.hasAny) ...[
-                  const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
-                  _SocialLinksRow(
-                    links: church.socialLinks,
-                    accentColor: color,
-                  ),
-                ],
-              ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

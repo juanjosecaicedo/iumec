@@ -9,6 +9,7 @@ import '../providers/auth_provider.dart';
 import '../providers/statistics_provider.dart';
 import '../providers/volunteering_config_provider.dart';
 import '../widgets/member_growth_chart.dart';
+import 'events/event_list_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   final ValueChanged<int> onNavigateToTab;
@@ -496,9 +497,10 @@ class _HomeScreenState extends State<HomeScreen> {
           title: 'Próximos Eventos',
           subtitle:
               'Mantente al tanto de todas nuestras actividades y reuniones.',
-          onTap: () => ScaffoldMessenger.of(
+          onTap: () => Navigator.push(
             context,
-          ).showSnackBar(const SnackBar(content: Text('Proximamente...'))),
+            MaterialPageRoute(builder: (_) => const EventListScreen()),
+          ),
         ),
         const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
         Row(

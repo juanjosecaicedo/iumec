@@ -1,5 +1,8 @@
 import 'package:get_it/get_it.dart';
 import 'package:http/http.dart' as http;
+import '../../services/event_api_service.dart';
+import '../../presentation/providers/events_provider.dart';
+import '../../presentation/providers/my_event_registrations_provider.dart';
 import '../../data/repositories/app_config_repository_impl.dart';
 import '../../data/repositories/appointment_repository_impl.dart';
 import '../../data/repositories/attendance_repository_impl.dart';
@@ -84,7 +87,8 @@ void setupDependencies() {
   // ── Local data sources ───────────────────────────────────────────────────
   sl.registerLazySingleton(() => const AppConfigLocalDataSource());
 
-  // ── Remote data sources ──────────────────────────────────────────────────
+  // Remote data sources & services
+  sl.registerLazySingleton(() => EventApiService(sl()));
   sl.registerLazySingleton(() => AppConfigRemoteDataSource(sl()));
   sl.registerLazySingleton(() => ChurchRemoteDataSource(sl()));
   sl.registerLazySingleton(() => MemberRemoteDataSource(sl()));
@@ -175,6 +179,9 @@ void setupDependencies() {
   // Attendance: list is a singleton (survives tab switches)
   sl.registerLazySingleton(() => MyAttendancesProvider(sl()));
 
+  // Event Registrations: per screen/tab provider
+  sl.registerFactory(() => MyEventRegistrationsProvider(sl()));
+
   // Per-screen attendance providers
   sl.registerFactory(() => AttendanceDetailProvider(sl()));
   sl.registerFactory(() => PendingAttendanceProvider(sl(), sl(), sl()));
@@ -195,4 +202,7 @@ void setupDependencies() {
 
   // Per-screen volunteer opportunity detail provider
   sl.registerFactory(() => VolunteerOpportunityDetailProvider(sl(), sl()));
+
+  // Events & Inscriptions provider
+  sl.registerFactory(() => EventsProvider(sl()));
 }
