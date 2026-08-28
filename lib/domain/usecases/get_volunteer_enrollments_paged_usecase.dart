@@ -1,3 +1,4 @@
+import 'package:injectable/injectable.dart';
 import '../entities/volunteer_enrollment_page.dart';
 import '../repositories/volunteer_repository.dart';
 
@@ -13,6 +14,7 @@ class GetVolunteerEnrollmentsPagedParams {
   });
 }
 
+@lazySingleton
 class GetVolunteerEnrollmentsPagedUseCase {
   final VolunteerRepository _repository;
   const GetVolunteerEnrollmentsPagedUseCase(this._repository);

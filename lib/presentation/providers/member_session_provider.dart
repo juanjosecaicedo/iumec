@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/errors/failures.dart';
 import '../../data/models/member_profile_model.dart';
@@ -9,6 +10,7 @@ import 'member_lookup_session.dart';
 /// Single shared "identify yourself by document number" session, used by
 /// both the appointments and attendance tabs so identifying once carries
 /// over to the other feature instead of asking twice.
+@lazySingleton
 class MemberSessionProvider extends MemberLookupSession {
   final LookupMemberUseCase _lookupMember;
 

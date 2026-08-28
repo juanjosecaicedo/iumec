@@ -1,8 +1,10 @@
 import 'package:flutter/foundation.dart';
+import 'package:injectable/injectable.dart';
 import '../../core/errors/failures.dart';
 import '../../domain/entities/church.dart';
 import '../../domain/usecases/get_churches_usecase.dart';
 
+@lazySingleton
 class ChurchesProvider extends ChangeNotifier {
   final GetChurchesUseCase _getChurches;
 

@@ -1,8 +1,10 @@
 import 'package:flutter/foundation.dart';
+import 'package:injectable/injectable.dart';
 import '../../core/errors/failures.dart';
 import '../../domain/entities/appointment.dart';
 import '../../domain/usecases/get_appointments_paged_usecase.dart';
 
+@lazySingleton
 class MyAppointmentsProvider extends ChangeNotifier {
   final GetAppointmentsPagedUseCase _getAppointments;
 

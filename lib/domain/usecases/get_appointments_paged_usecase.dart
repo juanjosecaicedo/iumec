@@ -1,3 +1,4 @@
+import 'package:injectable/injectable.dart';
 import '../entities/appointment_page.dart';
 import '../repositories/appointment_repository.dart';
 
@@ -13,6 +14,7 @@ class GetAppointmentsPagedParams {
   });
 }
 
+@lazySingleton
 class GetAppointmentsPagedUseCase {
   final AppointmentRepository _repository;
   const GetAppointmentsPagedUseCase(this._repository);

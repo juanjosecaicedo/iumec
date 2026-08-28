@@ -1,10 +1,12 @@
 import 'package:flutter/foundation.dart';
+import 'package:injectable/injectable.dart';
 import '../../core/errors/failures.dart';
 import '../../domain/entities/register_member_params.dart';
 import '../../domain/usecases/register_member_usecase.dart';
 
 enum RegistrationStatus { idle, loading, success, error }
 
+@injectable
 class RegistrationProvider extends ChangeNotifier {
   final RegisterMemberUseCase _registerMember;
 

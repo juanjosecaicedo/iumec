@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:injectable/injectable.dart';
 import '../../core/errors/failures.dart';
 import '../../domain/entities/attendance.dart';
 import '../../domain/entities/create_attendance_params.dart';
@@ -10,6 +11,7 @@ enum PendingAttendanceStatus { idle, loading, loaded, error }
 
 enum RegisterAttendanceStatus { idle, submitting, success, error }
 
+@injectable
 class PendingAttendanceProvider extends ChangeNotifier {
   final GetPendingEventsUseCase _getPendingEvents;
   final GetPendingServicesUseCase _getPendingServices;

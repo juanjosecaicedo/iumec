@@ -1,3 +1,4 @@
+import 'package:injectable/injectable.dart';
 import '../entities/attendance_page.dart';
 import '../repositories/attendance_repository.dart';
 
@@ -13,6 +14,7 @@ class GetAttendancesPagedParams {
   });
 }
 
+@lazySingleton
 class GetAttendancesPagedUseCase {
   final AttendanceRepository _repository;
   const GetAttendancesPagedUseCase(this._repository);

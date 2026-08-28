@@ -1,6 +1,8 @@
+import 'package:injectable/injectable.dart';
 import '../entities/volunteer_opportunity.dart';
 import '../repositories/volunteer_repository.dart';
 
+@lazySingleton
 class GetVolunteerOpportunityDetailUseCase {
   final VolunteerRepository _repository;
   const GetVolunteerOpportunityDetailUseCase(this._repository);

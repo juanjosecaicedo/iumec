@@ -1,10 +1,12 @@
 import 'package:flutter/foundation.dart';
+import 'package:injectable/injectable.dart';
 import '../../core/errors/failures.dart';
 import '../../domain/entities/member_statistics.dart';
 import '../../domain/usecases/get_member_statistics_usecase.dart';
 
 enum StatisticsStatus { idle, loading, loaded, error }
 
+@injectable
 class StatisticsProvider extends ChangeNotifier {
   final GetMemberStatisticsUseCase _getMemberStatistics;
   StatisticsProvider(this._getMemberStatistics);

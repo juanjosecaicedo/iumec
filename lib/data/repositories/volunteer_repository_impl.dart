@@ -1,3 +1,4 @@
+import 'package:injectable/injectable.dart';
 import '../../domain/entities/create_volunteer_enrollment_params.dart';
 import '../../domain/entities/volunteer_enrollment.dart';
 import '../../domain/entities/volunteer_enrollment_page.dart';
@@ -6,6 +7,7 @@ import '../../domain/entities/volunteer_opportunity_page.dart';
 import '../../domain/repositories/volunteer_repository.dart';
 import '../sources/remote/volunteer_remote_data_source.dart';
 
+@LazySingleton(as: VolunteerRepository)
 class VolunteerRepositoryImpl implements VolunteerRepository {
   final VolunteerRemoteDataSource _remote;
   const VolunteerRepositoryImpl(this._remote);

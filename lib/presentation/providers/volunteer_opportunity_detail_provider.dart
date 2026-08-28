@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:injectable/injectable.dart';
 import '../../core/errors/failures.dart';
 import '../../domain/entities/create_volunteer_enrollment_params.dart';
 import '../../domain/entities/volunteer_enrollment.dart';
@@ -8,6 +9,7 @@ import '../../domain/usecases/get_volunteer_opportunity_detail_usecase.dart';
 
 enum DetailStatus { idle, loading, loaded, enrolling, enrolled, error }
 
+@injectable
 class VolunteerOpportunityDetailProvider extends ChangeNotifier {
   final GetVolunteerOpportunityDetailUseCase _getDetail;
   final CreateVolunteerEnrollmentUseCase _createEnrollment;

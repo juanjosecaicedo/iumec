@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:injectable/injectable.dart';
 import 'package:http/http.dart' as http;
 import '../../../core/constants/api_constants.dart';
 import '../../../core/errors/failures.dart';
@@ -6,6 +7,7 @@ import '../../../domain/entities/create_attendance_params.dart';
 import '../../models/attendance_model.dart';
 import '../../models/attendance_page_model.dart';
 
+@lazySingleton
 class AttendanceRemoteDataSource {
   final http.Client _client;
   const AttendanceRemoteDataSource(this._client);

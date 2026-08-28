@@ -1,6 +1,8 @@
+import 'package:injectable/injectable.dart';
 import '../entities/user.dart';
 import '../repositories/auth_repository.dart';
 
+@lazySingleton
 class LoginUseCase {
   final AuthRepository _repository;
   const LoginUseCase(this._repository);

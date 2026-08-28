@@ -1,10 +1,12 @@
 import 'dart:convert';
+import 'package:injectable/injectable.dart';
 import 'package:http/http.dart' as http;
 import '../../../core/constants/api_constants.dart';
 import '../../../core/errors/failures.dart';
 import '../../models/login_response_model.dart';
 import '../../models/user_model.dart';
 
+@lazySingleton
 class AuthRemoteDataSource {
   final http.Client _client;
   const AuthRemoteDataSource(this._client);

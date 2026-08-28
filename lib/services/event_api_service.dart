@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:injectable/injectable.dart';
 import 'package:http/http.dart' as http;
 import '../core/constants/api_constants.dart';
 import '../core/errors/failures.dart';
@@ -6,6 +7,7 @@ import '../domain/entities/my_event_registration.dart';
 import '../domain/entities/public_event.dart';
 import '../domain/entities/public_registration_response.dart';
 
+@lazySingleton
 class EventApiService {
   final http.Client _client;
 

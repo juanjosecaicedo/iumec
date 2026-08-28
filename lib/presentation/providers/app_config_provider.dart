@@ -1,8 +1,10 @@
 import 'package:flutter/foundation.dart';
+import 'package:injectable/injectable.dart';
 import '../../core/errors/failures.dart';
 import '../../domain/entities/app_config.dart';
 import '../../domain/usecases/get_app_config_usecase.dart';
 
+@lazySingleton
 class AppConfigProvider extends ChangeNotifier {
   final GetAppConfigUseCase _getAppConfig;
   AppConfigProvider(this._getAppConfig);

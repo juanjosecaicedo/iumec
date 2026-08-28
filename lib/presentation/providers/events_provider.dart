@@ -1,10 +1,12 @@
 import 'package:flutter/foundation.dart';
+import 'package:injectable/injectable.dart';
 import '../../domain/entities/public_event.dart';
 import '../../domain/entities/public_registration_response.dart';
 import '../../services/event_api_service.dart';
 
 enum EventsStatus { initial, loading, loaded, error }
 
+@injectable
 class EventsProvider extends ChangeNotifier {
   final EventApiService _apiService;
 

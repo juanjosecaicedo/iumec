@@ -1,9 +1,11 @@
 import 'dart:convert';
+import 'package:injectable/injectable.dart';
 import 'package:http/http.dart' as http;
 import '../../../core/constants/api_constants.dart';
 import '../../../core/errors/failures.dart';
 import '../../models/member_statistics_model.dart';
 
+@lazySingleton
 class StatisticsRemoteDataSource {
   final http.Client _client;
   const StatisticsRemoteDataSource(this._client);

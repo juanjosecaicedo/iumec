@@ -1,3 +1,4 @@
+import 'package:injectable/injectable.dart';
 import '../../domain/entities/appointment.dart';
 import '../../domain/entities/appointment_page.dart';
 import '../../domain/entities/booked_slot.dart';
@@ -6,6 +7,7 @@ import '../../domain/entities/member_profile.dart';
 import '../../domain/repositories/appointment_repository.dart';
 import '../sources/remote/appointment_remote_data_source.dart';
 
+@LazySingleton(as: AppointmentRepository)
 class AppointmentRepositoryImpl implements AppointmentRepository {
   final AppointmentRemoteDataSource _remote;
   const AppointmentRepositoryImpl(this._remote);

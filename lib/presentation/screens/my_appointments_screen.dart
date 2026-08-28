@@ -152,6 +152,7 @@ class _MyAppointmentsScreenState extends State<MyAppointmentsScreen> {
         ),
       ),
       floatingActionButton: FloatingActionButton(
+        heroTag: 'my_appointments_fab',
         onPressed: _openNew,
         backgroundColor: LuminaFaithDesignSystem.primaryContainer,
         foregroundColor: Colors.white,

@@ -1,9 +1,11 @@
+import 'package:injectable/injectable.dart';
 import '../../domain/entities/attendance.dart';
 import '../../domain/entities/attendance_page.dart';
 import '../../domain/entities/create_attendance_params.dart';
 import '../../domain/repositories/attendance_repository.dart';
 import '../sources/remote/attendance_remote_data_source.dart';
 
+@LazySingleton(as: AttendanceRepository)
 class AttendanceRepositoryImpl implements AttendanceRepository {
   final AttendanceRemoteDataSource _remote;
   const AttendanceRepositoryImpl(this._remote);

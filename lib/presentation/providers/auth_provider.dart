@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:injectable/injectable.dart';
 import '../../core/errors/failures.dart';
 import '../../domain/entities/user.dart';
 import '../../domain/usecases/get_current_user_usecase.dart';
@@ -7,6 +8,7 @@ import '../../domain/usecases/logout_usecase.dart';
 
 enum AuthStatus { unknown, unauthenticated, authenticating, authenticated, error }
 
+@lazySingleton
 class AuthProvider extends ChangeNotifier {
   final LoginUseCase _login;
   final GetCurrentUserUseCase _getCurrentUser;

@@ -1,9 +1,11 @@
+import 'package:injectable/injectable.dart';
 import '../../core/errors/failures.dart';
 import '../../core/utils/token_storage.dart';
 import '../../domain/entities/user.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../sources/remote/auth_remote_data_source.dart';
 
+@LazySingleton(as: AuthRepository)
 class AuthRepositoryImpl implements AuthRepository {
   final AuthRemoteDataSource _remoteSource;
   final TokenStorage _tokenStorage;

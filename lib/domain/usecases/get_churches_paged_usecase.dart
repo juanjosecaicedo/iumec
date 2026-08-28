@@ -1,3 +1,4 @@
+import 'package:injectable/injectable.dart';
 import '../entities/church_page.dart';
 import '../repositories/church_repository.dart';
 
@@ -13,6 +14,7 @@ class GetChurchesPagedParams {
   });
 }
 
+@lazySingleton
 class GetChurchesPagedUseCase {
   final ChurchRepository _repository;
   const GetChurchesPagedUseCase(this._repository);

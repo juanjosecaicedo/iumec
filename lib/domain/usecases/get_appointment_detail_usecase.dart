@@ -1,6 +1,8 @@
+import 'package:injectable/injectable.dart';
 import '../entities/appointment.dart';
 import '../repositories/appointment_repository.dart';
 
+@lazySingleton
 class GetAppointmentDetailUseCase {
   final AppointmentRepository _repository;
   const GetAppointmentDetailUseCase(this._repository);

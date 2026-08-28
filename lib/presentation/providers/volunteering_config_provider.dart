@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:injectable/injectable.dart';
 import '../../core/errors/failures.dart';
 import '../../domain/entities/volunteering_config.dart';
 import '../../domain/usecases/get_volunteering_config_usecase.dart';
@@ -7,6 +8,7 @@ import '../../domain/usecases/get_volunteering_config_usecase.dart';
 /// only with a short TTL: an admin can flip these flags anytime, so unlike
 /// [AppConfigProvider] this is not persisted to SharedPreferences and gets
 /// refreshed whenever the member re-enters the Voluntariado tab.
+@lazySingleton
 class VolunteeringConfigProvider extends ChangeNotifier {
   final GetVolunteeringConfigUseCase _getConfig;
   VolunteeringConfigProvider(this._getConfig);

@@ -308,6 +308,7 @@ class _EventListScreenState extends State<EventListScreen> {
           },
         ),
         floatingActionButton: FloatingActionButton.extended(
+          heroTag: 'event_list_fab',
           onPressed: () {
             Navigator.push(
               context,

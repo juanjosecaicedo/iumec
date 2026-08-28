@@ -23,7 +23,6 @@ class NewAppointmentScreen extends StatefulWidget {
 class _NewAppointmentScreenState extends State<NewAppointmentScreen> {
   final _notesController = TextEditingController();
   final _locationController = TextEditingController();
-  final _linkController = TextEditingController();
 
   AppointmentCategory? _selectedCategory;
   AppointmentType _selectedType = AppointmentType.inPerson;
@@ -42,7 +41,6 @@ class _NewAppointmentScreenState extends State<NewAppointmentScreen> {
   void dispose() {
     _notesController.dispose();
     _locationController.dispose();
-    _linkController.dispose();
     super.dispose();
   }
 
@@ -200,11 +198,6 @@ class _NewAppointmentScreenState extends State<NewAppointmentScreen> {
       _showError('Ingresa la ubicación para la cita presencial.');
       return;
     }
-    if (_selectedType == AppointmentType.virtual &&
-        _linkController.text.trim().isEmpty) {
-      _showError('Ingresa el enlace de la reunión virtual.');
-      return;
-    }
     if (_notesController.text.trim().isEmpty) {
       _showError('Ingresa una nota para la cita.');
       return;
@@ -229,9 +222,7 @@ class _NewAppointmentScreenState extends State<NewAppointmentScreen> {
       location: _selectedType == AppointmentType.inPerson
           ? _locationController.text.trim()
           : null,
-      meetingLink: _selectedType == AppointmentType.virtual
-          ? _linkController.text.trim()
-          : null,
+      meetingLink: null,
     );
 
     final success = await context.read<NewAppointmentProvider>().submit(params);
@@ -413,20 +404,78 @@ class _NewAppointmentScreenState extends State<NewAppointmentScreen> {
                                 ],
                                 if (_selectedType ==
                                     AppointmentType.virtual) ...[
-                                  _sectionLabel('Enlace de reunión'),
-                                  TextField(
-                                    controller: _linkController,
-                                    keyboardType: TextInputType.url,
-                                    decoration:
-                                        LuminaFaithDesignSystem.fieldDecoration(
-                                          hint: 'https://...',
-                                          icon: Icons.link_outlined,
-                                        ),
-                                  ),
-                                  if (fieldErrors['meeting_link'] != null)
-                                    _fieldError(
-                                      fieldErrors['meeting_link']!.first,
+                                  Container(
+                                    width: double.infinity,
+                                    padding: const EdgeInsets.all(
+                                      LuminaFaithDesignSystem.spaceMd,
                                     ),
+                                    decoration: BoxDecoration(
+                                      color: const Color(0xFFEFF6FF),
+                                      borderRadius: BorderRadius.circular(
+                                        LuminaFaithDesignSystem.radiusDefault,
+                                      ),
+                                      border: Border.all(
+                                        color: const Color(0xFFBFDBFE),
+                                      ),
+                                    ),
+                                    child: Row(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Container(
+                                          padding: const EdgeInsets.all(10),
+                                          decoration: BoxDecoration(
+                                            color: const Color(0xFFDBEAFE),
+                                            borderRadius: BorderRadius.circular(
+                                              10,
+                                            ),
+                                          ),
+                                          child: const Icon(
+                                            Icons.videocam_outlined,
+                                            color: Color(0xFF2563EB),
+                                            size: 22,
+                                          ),
+                                        ),
+                                        const SizedBox(
+                                          width:
+                                              LuminaFaithDesignSystem.spaceSm,
+                                        ),
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Text(
+                                                'Enlace de reunión virtual',
+                                                style: LuminaFaithDesignSystem
+                                                    .bodySm
+                                                    .copyWith(
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                      color: const Color(
+                                                        0xFF1E3A8A,
+                                                      ),
+                                                    ),
+                                              ),
+                                              const SizedBox(height: 4),
+                                              Text(
+                                                'Un usuario administrador asignará y compartirá el enlace para tu cita virtual una vez confirmada la solicitud.',
+                                                style: LuminaFaithDesignSystem
+                                                    .bodySm
+                                                    .copyWith(
+                                                      color: const Color(
+                                                        0xFF2563EB,
+                                                      ),
+                                                      fontSize: 12.5,
+                                                      height: 1.35,
+                                                    ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
                                   const SizedBox(
                                     height: LuminaFaithDesignSystem.spaceSm,
                                   ),

@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:injectable/injectable.dart';
 import '../../core/errors/failures.dart';
 import '../../domain/entities/appointment.dart';
 import '../../domain/entities/booked_slot.dart';
@@ -17,6 +18,7 @@ enum NewAppointmentStatus {
   error,
 }
 
+@injectable
 class NewAppointmentProvider extends ChangeNotifier {
   final CreateAppointmentUseCase _create;
   final GetAppointmentCategoriesUseCase _getCategories;

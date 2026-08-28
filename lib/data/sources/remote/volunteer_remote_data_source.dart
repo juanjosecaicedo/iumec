@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:injectable/injectable.dart';
 import 'package:http/http.dart' as http;
 import '../../../core/constants/api_constants.dart';
 import '../../../core/errors/failures.dart';
@@ -8,6 +9,7 @@ import '../../models/volunteer_enrollment_page_model.dart';
 import '../../models/volunteer_opportunity_model.dart';
 import '../../models/volunteer_opportunity_page_model.dart';
 
+@lazySingleton
 class VolunteerRemoteDataSource {
   final http.Client _client;
   const VolunteerRemoteDataSource(this._client);

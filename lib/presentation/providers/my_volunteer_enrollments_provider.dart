@@ -1,9 +1,11 @@
 import 'package:flutter/foundation.dart';
+import 'package:injectable/injectable.dart';
 import '../../core/errors/failures.dart';
 import '../../domain/entities/volunteer_enrollment.dart';
 import '../../domain/usecases/cancel_volunteer_enrollment_usecase.dart';
 import '../../domain/usecases/get_volunteer_enrollments_paged_usecase.dart';
 
+@lazySingleton
 class MyVolunteerEnrollmentsProvider extends ChangeNotifier {
   final GetVolunteerEnrollmentsPagedUseCase _getEnrollments;
   final CancelVolunteerEnrollmentUseCase _cancel;

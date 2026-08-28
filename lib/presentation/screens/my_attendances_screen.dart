@@ -153,6 +153,7 @@ class _MyAttendancesScreenState extends State<MyAttendancesScreen> {
         ),
       ),
       floatingActionButton: FloatingActionButton(
+        heroTag: 'my_attendances_fab',
         onPressed: _openNew,
         backgroundColor: LuminaFaithDesignSystem.primaryContainer,
         foregroundColor: Colors.white,

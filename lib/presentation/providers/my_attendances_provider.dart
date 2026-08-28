@@ -1,8 +1,10 @@
 import 'package:flutter/foundation.dart';
+import 'package:injectable/injectable.dart';
 import '../../core/errors/failures.dart';
 import '../../domain/entities/attendance.dart';
 import '../../domain/usecases/get_attendances_paged_usecase.dart';
 
+@lazySingleton
 class MyAttendancesProvider extends ChangeNotifier {
   final GetAttendancesPagedUseCase _getAttendances;
 

@@ -1,7 +1,9 @@
 import 'dart:convert';
+import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../models/app_config_model.dart';
 
+@lazySingleton
 class AppConfigLocalDataSource {
   const AppConfigLocalDataSource();
 

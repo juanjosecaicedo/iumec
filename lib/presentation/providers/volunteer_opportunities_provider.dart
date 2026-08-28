@@ -1,8 +1,10 @@
 import 'package:flutter/foundation.dart';
+import 'package:injectable/injectable.dart';
 import '../../core/errors/failures.dart';
 import '../../domain/entities/volunteer_opportunity.dart';
 import '../../domain/usecases/get_volunteer_opportunities_paged_usecase.dart';
 
+@lazySingleton
 class VolunteerOpportunitiesProvider extends ChangeNotifier {
   final GetVolunteerOpportunitiesPagedUseCase _getOpportunities;
 

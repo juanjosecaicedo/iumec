@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:injectable/injectable.dart';
 import '../../core/errors/failures.dart';
 import '../../domain/entities/appointment.dart';
 import '../../domain/usecases/cancel_appointment_usecase.dart';
@@ -6,6 +7,7 @@ import '../../domain/usecases/get_appointment_detail_usecase.dart';
 
 enum DetailStatus { idle, loading, loaded, cancelling, cancelled, error }
 
+@injectable
 class AppointmentDetailProvider extends ChangeNotifier {
   final GetAppointmentDetailUseCase _getDetail;
   final CancelAppointmentUseCase _cancel;

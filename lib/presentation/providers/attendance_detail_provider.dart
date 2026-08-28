@@ -1,10 +1,12 @@
 import 'package:flutter/foundation.dart';
+import 'package:injectable/injectable.dart';
 import '../../core/errors/failures.dart';
 import '../../domain/entities/attendance.dart';
 import '../../domain/usecases/get_attendance_detail_usecase.dart';
 
 enum AttendanceDetailStatus { idle, loading, loaded, error }
 
+@injectable
 class AttendanceDetailProvider extends ChangeNotifier {
   final GetAttendanceDetailUseCase _getDetail;
 
