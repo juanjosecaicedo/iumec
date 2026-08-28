@@ -12,6 +12,7 @@ class Church {
   final String? latitude;
   final String? longitude;
   final String? color;
+  final String? logoUrl;
   final List<ChurchService> services;
   final ChurchSocialLinks socialLinks;
 
@@ -26,6 +27,7 @@ class Church {
     this.latitude,
     this.longitude,
     this.color,
+    this.logoUrl,
     this.services = const [],
     this.socialLinks = const ChurchSocialLinks(),
   });

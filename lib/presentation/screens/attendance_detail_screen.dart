@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_html/flutter_html.dart';
 import 'package:provider/provider.dart';
 import '../../design_system.dart';
 import '../../domain/entities/attendance.dart';
@@ -256,8 +257,15 @@ class _InfoRow extends StatelessWidget {
 
   const _InfoRow({required this.icon, required this.label, this.value});
 
+  bool get _containsHtml {
+    if (value == null) return false;
+    return RegExp(r'<[^>]+>').hasMatch(value!);
+  }
+
   @override
   Widget build(BuildContext context) {
+    final val = value ?? '—';
+
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
@@ -287,13 +295,30 @@ class _InfoRow extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 2),
-                Text(
-                  value ?? '—',
-                  style: LuminaFaithDesignSystem.bodyMd.copyWith(
-                    color: LuminaFaithDesignSystem.onBackground,
-                    fontWeight: FontWeight.w500,
+                if (_containsHtml)
+                  Html(
+                    data: val,
+                    style: {
+                      "body": Style(
+                        margin: Margins.zero,
+                        padding: HtmlPaddings.zero,
+                        fontSize: FontSize(14.0),
+                        color: LuminaFaithDesignSystem.onBackground,
+                        fontFamily: 'Inter',
+                      ),
+                      "p": Style(
+                        margin: Margins.only(bottom: 4),
+                      ),
+                    },
+                  )
+                else
+                  Text(
+                    val,
+                    style: LuminaFaithDesignSystem.bodyMd.copyWith(
+                      color: LuminaFaithDesignSystem.onBackground,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
-                ),
               ],
             ),
           ),

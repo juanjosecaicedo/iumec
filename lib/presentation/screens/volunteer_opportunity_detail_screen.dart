@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_html/flutter_html.dart';
 import 'package:provider/provider.dart';
 import '../../design_system.dart';
 import '../../domain/entities/create_volunteer_enrollment_params.dart';
@@ -237,7 +238,24 @@ class _VolunteerOpportunityDetailScreenState
               ),
             ),
             const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
-            Text(o.description!, style: LuminaFaithDesignSystem.bodyMd),
+            if (RegExp(r'<[^>]+>').hasMatch(o.description!))
+              Html(
+                data: o.description!,
+                style: {
+                  "body": Style(
+                    margin: Margins.zero,
+                    padding: HtmlPaddings.zero,
+                    fontSize: FontSize(14.0),
+                    color: LuminaFaithDesignSystem.onBackground,
+                    fontFamily: 'Inter',
+                  ),
+                  "p": Style(
+                    margin: Margins.only(bottom: 4),
+                  ),
+                },
+              )
+            else
+              Text(o.description!, style: LuminaFaithDesignSystem.bodyMd),
           ],
           const SizedBox(height: LuminaFaithDesignSystem.spaceLg),
           _EnrollSection(

@@ -6,6 +6,7 @@ import '../../design_system.dart';
 import '../../domain/entities/church.dart';
 import '../../domain/usecases/get_churches_paged_usecase.dart';
 import '../providers/church_selector_provider.dart';
+import 'church_avatar.dart';
 
 class ChurchSelectorField extends StatefulWidget {
   final String? initialValue;
@@ -261,13 +262,23 @@ class _ChurchTile extends StatelessWidget {
       if (church.state != null) church.state!,
     ].join(', ');
 
+    Color parseColor() {
+      try {
+        final hex = church.color?.replaceAll('#', '') ?? '2A6C00';
+        return Color(int.parse('FF$hex', radix: 16));
+      } catch (_) {
+        return LuminaFaithDesignSystem.primary;
+      }
+    }
+
     return ListTile(
-      leading: const ClipOval(
-        child: SizedBox(
-          width: 40,
-          height: 40,
-          child: Image(image: AssetImage('assets/logo.png'), fit: BoxFit.cover),
-        ),
+      leading: ChurchAvatar(
+        churchName: church.name,
+        logoUrl: church.logoUrl,
+        backgroundColor: parseColor(),
+        radius: 20,
+        fontSize: 16,
+        showShadow: false,
       ),
       title: Text(
         church.name,

@@ -4,6 +4,7 @@ import '../../../core/di/injection.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/church.dart';
 import '../../providers/events_provider.dart';
+import '../../widgets/church_avatar.dart';
 import '../../widgets/events/event_card_widget.dart';
 import '../events/event_detail_screen.dart';
 import '../events/event_list_screen.dart';
@@ -92,17 +93,12 @@ class _ChurchDetailScreenState extends State<ChurchDetailScreen> {
                   children: [
                     Row(
                       children: [
-                        CircleAvatar(
-                          radius: 28,
+                        ChurchAvatar(
+                          churchName: church.name,
+                          logoUrl: church.logoUrl,
                           backgroundColor: color,
-                          child: Text(
-                            church.name.isNotEmpty ? church.name[0].toUpperCase() : 'I',
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 24,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
+                          radius: 28,
+                          fontSize: 24,
                         ),
                         const SizedBox(width: 14),
                         Expanded(
@@ -210,9 +206,11 @@ class _ChurchDetailScreenState extends State<ChurchDetailScreen> {
                           children: [
                             Icon(Icons.event_note, color: LuminaFaithDesignSystem.secondary),
                             SizedBox(width: 12),
-                            Text(
-                              'No hay eventos programados en esta sede.',
-                              style: TextStyle(color: LuminaFaithDesignSystem.secondary),
+                            Expanded(
+                              child: Text(
+                                'No hay eventos programados en esta sede.',
+                                style: TextStyle(color: LuminaFaithDesignSystem.secondary),
+                              ),
                             ),
                           ],
                         ),

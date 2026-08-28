@@ -8,6 +8,7 @@ import '../../domain/entities/church_service.dart';
 import '../../domain/entities/church_social_links.dart';
 import '../../domain/usecases/get_churches_paged_usecase.dart';
 import '../providers/church_selector_provider.dart';
+import '../widgets/church_avatar.dart';
 import 'church/church_detail_screen.dart';
 
 class ChurchesScreen extends StatefulWidget {
@@ -139,7 +140,7 @@ class _ChurchesScreenState extends State<ChurchesScreen> {
                   padding: EdgeInsets.symmetric(horizontal: margin),
                   sliver: SliverList.separated(
                     itemCount: provider.churches.length,
-                    separatorBuilder: (_, __) =>
+                    separatorBuilder: (_, _) =>
                         const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
                     itemBuilder: (_, i) =>
                         _ChurchCard(church: provider.churches[i]),
@@ -322,18 +323,13 @@ class _ChurchCard extends StatelessWidget {
     }
   }
 
-  String get _initial =>
-      church.name.trim().isNotEmpty ? church.name.trim()[0].toUpperCase() : '?';
-
   @override
   Widget build(BuildContext context) {
     final color = _parseColor();
     return InkWell(
       onTap: () => Navigator.push(
         context,
-        MaterialPageRoute(
-          builder: (_) => ChurchDetailScreen(church: church),
-        ),
+        MaterialPageRoute(builder: (_) => ChurchDetailScreen(church: church)),
       ),
       borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusLg),
       child: Container(
@@ -369,29 +365,12 @@ class _ChurchCard extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
-                    width: 48,
-                    height: 48,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: color,
-                      shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(
-                          color: color.withValues(alpha: 0.35),
-                          blurRadius: 10,
-                          offset: const Offset(0, 4),
-                        ),
-                      ],
-                    ),
-                    child: Text(
-                      _initial,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
+                  ChurchAvatar(
+                    churchName: church.name,
+                    logoUrl: church.logoUrl,
+                    backgroundColor: color,
+                    radius: 24,
+                    fontSize: 20,
                   ),
                   const SizedBox(width: 12),
                   Expanded(
