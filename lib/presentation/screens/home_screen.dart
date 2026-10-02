@@ -1,15 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
+import '../../core/di/injection.dart';
 import '../../core/utils/url_launcher_util.dart';
 import '../../design_system.dart';
 import '../../domain/entities/app_config.dart';
 import '../providers/app_config_provider.dart';
 import '../providers/auth_provider.dart';
+import '../providers/member_session_provider.dart';
+import '../providers/news_provider.dart';
 import '../providers/statistics_provider.dart';
 import '../providers/volunteering_config_provider.dart';
 import '../widgets/member_growth_chart.dart';
 import 'events/event_list_screen.dart';
+import 'news/news_list_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   final ValueChanged<int> onNavigateToTab;
@@ -489,6 +493,30 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
           ],
+        ),
+        const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
+
+        _actionCard(
+          icon: LucideIcons.newspaper,
+          title: 'Noticias y Novedades',
+          subtitle:
+              'Mantente informado con los comunicados y anuncios oficiales.',
+          onTap: () => Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => MultiProvider(
+                providers: [
+                  ChangeNotifierProvider.value(
+                    value: sl<MemberSessionProvider>(),
+                  ),
+                  ChangeNotifierProvider.value(
+                    value: sl<NewsProvider>(),
+                  ),
+                ],
+                child: const NewsListScreen(),
+              ),
+            ),
+          ),
         ),
         const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
 

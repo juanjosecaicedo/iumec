@@ -23,6 +23,7 @@ import 'package:iumec/data/repositories/attendance_repository_impl.dart'
 import 'package:iumec/data/repositories/auth_repository_impl.dart' as _i244;
 import 'package:iumec/data/repositories/church_repository_impl.dart' as _i18;
 import 'package:iumec/data/repositories/member_repository_impl.dart' as _i165;
+import 'package:iumec/data/repositories/news_repository_impl.dart' as _i348;
 import 'package:iumec/data/repositories/statistics_repository_impl.dart'
     as _i211;
 import 'package:iumec/data/repositories/volunteer_repository_impl.dart'
@@ -43,6 +44,8 @@ import 'package:iumec/data/sources/remote/church_remote_data_source.dart'
     as _i175;
 import 'package:iumec/data/sources/remote/member_remote_data_source.dart'
     as _i390;
+import 'package:iumec/data/sources/remote/news_remote_data_source.dart'
+    as _i424;
 import 'package:iumec/data/sources/remote/statistics_remote_data_source.dart'
     as _i905;
 import 'package:iumec/data/sources/remote/volunteer_remote_data_source.dart'
@@ -55,6 +58,7 @@ import 'package:iumec/domain/repositories/attendance_repository.dart' as _i614;
 import 'package:iumec/domain/repositories/auth_repository.dart' as _i8;
 import 'package:iumec/domain/repositories/church_repository.dart' as _i636;
 import 'package:iumec/domain/repositories/member_repository.dart' as _i210;
+import 'package:iumec/domain/repositories/news_repository.dart' as _i1039;
 import 'package:iumec/domain/repositories/statistics_repository.dart' as _i1000;
 import 'package:iumec/domain/repositories/volunteer_repository.dart' as _i1056;
 import 'package:iumec/domain/repositories/volunteering_config_repository.dart'
@@ -84,6 +88,8 @@ import 'package:iumec/domain/usecases/get_churches_usecase.dart' as _i70;
 import 'package:iumec/domain/usecases/get_current_user_usecase.dart' as _i227;
 import 'package:iumec/domain/usecases/get_member_statistics_usecase.dart'
     as _i504;
+import 'package:iumec/domain/usecases/get_news_detail_usecase.dart' as _i238;
+import 'package:iumec/domain/usecases/get_news_paged_usecase.dart' as _i502;
 import 'package:iumec/domain/usecases/get_pending_events_usecase.dart' as _i333;
 import 'package:iumec/domain/usecases/get_pending_services_usecase.dart'
     as _i940;
@@ -121,6 +127,8 @@ import 'package:iumec/presentation/providers/my_volunteer_enrollments_provider.d
     as _i207;
 import 'package:iumec/presentation/providers/new_appointment_provider.dart'
     as _i11;
+import 'package:iumec/presentation/providers/news_detail_provider.dart' as _i44;
+import 'package:iumec/presentation/providers/news_provider.dart' as _i213;
 import 'package:iumec/presentation/providers/pending_attendance_provider.dart'
     as _i580;
 import 'package:iumec/presentation/providers/registration_provider.dart'
@@ -166,6 +174,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i390.MemberRemoteDataSource>(
       () => _i390.MemberRemoteDataSource(gh<_i519.Client>()),
     );
+    gh.lazySingleton<_i424.NewsRemoteDataSource>(
+      () => _i424.NewsRemoteDataSource(gh<_i519.Client>()),
+    );
     gh.lazySingleton<_i905.StatisticsRemoteDataSource>(
       () => _i905.StatisticsRemoteDataSource(gh<_i519.Client>()),
     );
@@ -177,6 +188,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i179.EventApiService>(
       () => _i179.EventApiService(gh<_i519.Client>()),
+    );
+    gh.lazySingleton<_i1039.NewsRepository>(
+      () => _i348.NewsRepositoryImpl(gh<_i424.NewsRemoteDataSource>()),
     );
     gh.lazySingleton<_i1000.StatisticsRepository>(
       () => _i211.StatisticsRepositoryImpl(
@@ -260,6 +274,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i261.VolunteeringConfigRepository>(),
       ),
     );
+    gh.lazySingleton<_i238.GetNewsDetailUseCase>(
+      () => _i238.GetNewsDetailUseCase(gh<_i1039.NewsRepository>()),
+    );
+    gh.lazySingleton<_i502.GetNewsPagedUseCase>(
+      () => _i502.GetNewsPagedUseCase(gh<_i1039.NewsRepository>()),
+    );
     gh.factory<_i1030.StatisticsProvider>(
       () => _i1030.StatisticsProvider(gh<_i504.GetMemberStatisticsUseCase>()),
     );
@@ -342,6 +362,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i1055.LogoutUseCase>(
       () => _i1055.LogoutUseCase(gh<_i8.AuthRepository>()),
     );
+    gh.factory<_i44.NewsDetailProvider>(
+      () => _i44.NewsDetailProvider(gh<_i238.GetNewsDetailUseCase>()),
+    );
     gh.lazySingleton<_i23.MemberSessionProvider>(
       () => _i23.MemberSessionProvider(gh<_i406.LookupMemberUseCase>()),
     );
@@ -375,6 +398,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i940.GetPendingServicesUseCase>(),
         gh<_i429.CreateAttendanceUseCase>(),
       ),
+    );
+    gh.lazySingleton<_i213.NewsProvider>(
+      () => _i213.NewsProvider(gh<_i502.GetNewsPagedUseCase>()),
     );
     gh.lazySingleton<_i726.RegisterMemberUseCase>(
       () => _i726.RegisterMemberUseCase(gh<_i210.MemberRepository>()),
