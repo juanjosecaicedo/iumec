@@ -1,6 +1,7 @@
 import 'package:injectable/injectable.dart';
 import '../../domain/entities/church.dart';
 import '../../domain/entities/church_page.dart';
+import '../../domain/entities/church_planning_result.dart';
 import '../../domain/repositories/church_repository.dart';
 import '../sources/remote/church_remote_data_source.dart';
 
@@ -21,5 +22,18 @@ class ChurchRepositoryImpl implements ChurchRepository {
     page: page,
     perPage: perPage,
     search: search,
+  );
+
+  @override
+  Future<ChurchPlanningResult> getChurchPlanning({
+    required int churchId,
+    required String documentNumber,
+    int? year,
+    int? month,
+  }) => _remoteSource.getChurchPlanning(
+    churchId: churchId,
+    documentNumber: documentNumber,
+    year: year,
+    month: month,
   );
 }

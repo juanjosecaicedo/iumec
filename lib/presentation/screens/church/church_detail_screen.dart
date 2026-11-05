@@ -4,7 +4,9 @@ import '../../../core/di/injection.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/church.dart';
 import '../../providers/events_provider.dart';
+import '../../providers/member_session_provider.dart';
 import '../../widgets/church_avatar.dart';
+import '../../widgets/church_planning_calendar_widget.dart';
 import '../../widgets/events/event_card_widget.dart';
 import '../events/event_detail_screen.dart';
 import '../events/event_list_screen.dart';
@@ -24,6 +26,7 @@ class _ChurchDetailScreenState extends State<ChurchDetailScreen> {
   @override
   void initState() {
     super.initState();
+    sl<MemberSessionProvider>().init();
     _eventsProvider = EventsProvider(sl());
     _eventsProvider.loadEvents(
       churchId: int.tryParse(widget.church.id),
@@ -51,8 +54,11 @@ class _ChurchDetailScreenState extends State<ChurchDetailScreen> {
     final color = _parseColor();
     final margin = LuminaFaithDesignSystem.getPageMargin(context);
 
-    return ChangeNotifierProvider.value(
-      value: _eventsProvider,
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider.value(value: _eventsProvider),
+        ChangeNotifierProvider.value(value: sl<MemberSessionProvider>()),
+      ],
       child: Scaffold(
         backgroundColor: LuminaFaithDesignSystem.background,
         appBar: AppBar(
@@ -241,6 +247,30 @@ class _ChurchDetailScreenState extends State<ChurchDetailScreen> {
                         );
                       },
                     ),
+                  );
+                },
+              ),
+
+              // Section: Planeación de la iglesia (Visible solo para miembros de esta iglesia)
+              Consumer<MemberSessionProvider>(
+                builder: (context, session, _) {
+                  final profile = session.profile;
+                  final isMemberOfThisChurch = profile != null &&
+                      profile.churchId != null &&
+                      profile.churchId.toString() == church.id;
+
+                  if (!isMemberOfThisChurch) {
+                    return const SizedBox.shrink();
+                  }
+
+                  return Column(
+                    children: [
+                      const SizedBox(height: 24),
+                      ChurchPlanningCalendarWidget(
+                        church: church,
+                        documentNumber: profile.documentNumber,
+                      ),
+                    ],
                   );
                 },
               ),

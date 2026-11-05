@@ -83,6 +83,8 @@ import 'package:iumec/domain/usecases/get_attendances_paged_usecase.dart'
     as _i906;
 import 'package:iumec/domain/usecases/get_available_slots_usecase.dart'
     as _i528;
+import 'package:iumec/domain/usecases/get_church_planning_usecase.dart'
+    as _i321;
 import 'package:iumec/domain/usecases/get_churches_paged_usecase.dart' as _i924;
 import 'package:iumec/domain/usecases/get_churches_usecase.dart' as _i70;
 import 'package:iumec/domain/usecases/get_current_user_usecase.dart' as _i227;
@@ -111,6 +113,8 @@ import 'package:iumec/presentation/providers/appointment_detail_provider.dart'
 import 'package:iumec/presentation/providers/attendance_detail_provider.dart'
     as _i2;
 import 'package:iumec/presentation/providers/auth_provider.dart' as _i643;
+import 'package:iumec/presentation/providers/church_planning_provider.dart'
+    as _i482;
 import 'package:iumec/presentation/providers/church_selector_provider.dart'
     as _i786;
 import 'package:iumec/presentation/providers/churches_provider.dart' as _i910;
@@ -380,6 +384,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i528.GetAvailableSlotsUseCase>(),
       ),
     );
+    gh.lazySingleton<_i321.GetChurchPlanningUseCase>(
+      () => _i321.GetChurchPlanningUseCase(gh<_i636.ChurchRepository>()),
+    );
     gh.lazySingleton<_i924.GetChurchesPagedUseCase>(
       () => _i924.GetChurchesPagedUseCase(gh<_i636.ChurchRepository>()),
     );
@@ -421,6 +428,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i604.RegistrationProvider>(
       () => _i604.RegistrationProvider(gh<_i726.RegisterMemberUseCase>()),
+    );
+    gh.factory<_i482.ChurchPlanningProvider>(
+      () => _i482.ChurchPlanningProvider(gh<_i321.GetChurchPlanningUseCase>()),
     );
     gh.factory<_i786.ChurchSelectorProvider>(
       () => _i786.ChurchSelectorProvider(gh<_i924.GetChurchesPagedUseCase>()),

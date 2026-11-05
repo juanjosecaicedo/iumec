@@ -3,6 +3,7 @@ import 'package:injectable/injectable.dart';
 import 'package:http/http.dart' as http;
 import '../core/constants/api_constants.dart';
 import '../core/errors/failures.dart';
+import '../domain/entities/church_planning_result.dart';
 import '../domain/entities/my_event_registration.dart';
 import '../domain/entities/public_event.dart';
 import '../domain/entities/public_registration_response.dart';
@@ -184,6 +185,53 @@ class EventApiService {
     } catch (e) {
       throw NetworkFailure(
         'Error de red al completar la inscripción: ${e.toString()}',
+      );
+    }
+  }
+
+  /// Consultar la planeación de eventos de una iglesia para el miembro en `/api/v1/public/churches/$churchId/planning`
+  Future<ChurchPlanningResult> fetchChurchPlanning({
+    required int churchId,
+    required String documentNumber,
+    int? year,
+    int? month,
+  }) async {
+    try {
+      final queryParams = <String, String>{
+        'document_number': documentNumber.trim(),
+        if (year != null) 'year': year.toString(),
+        if (month != null) 'month': month.toString(),
+      };
+
+      final uri = Uri.parse(
+        '${ApiConstants.baseUrl}/api/v1/public/churches/$churchId/planning',
+      ).replace(queryParameters: queryParams);
+
+      final response = await _client.get(uri, headers: _headers);
+
+      if (response.statusCode == 200) {
+        final body = jsonDecode(response.body) as Map<String, dynamic>;
+        return ChurchPlanningResult.fromJson(body);
+      } else if (response.statusCode == 403) {
+        String msg = 'El miembro no pertenece a esta iglesia.';
+        try {
+          final body = jsonDecode(response.body) as Map<String, dynamic>;
+          if (body['message'] != null) msg = body['message'].toString();
+        } catch (_) {}
+        return ChurchPlanningResult(enabled: false, message: msg);
+      }
+
+      String errorMsg = 'Error ${response.statusCode} al obtener la planeación de la iglesia.';
+      try {
+        final body = jsonDecode(response.body) as Map<String, dynamic>;
+        if (body['message'] != null) errorMsg = body['message'].toString();
+      } catch (_) {}
+      throw ServerFailure(errorMsg);
+    } on ServerFailure {
+      rethrow;
+    } catch (e) {
+      throw NetworkFailure(
+        'Error de conexión al consultar la planeación: ${e.toString()}',
       );
     }
   }
