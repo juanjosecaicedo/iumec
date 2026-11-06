@@ -23,18 +23,22 @@ class GradientHeader extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.fromLTRB(
         showBackButton ? 4 : 20,
-        showBackButton ? 4 : 24,
+        showBackButton ? 8 : 24,
         20,
-        64,
+        48,
       ),
       decoration: const BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            LuminaFaithDesignSystem.primary,
-            LuminaFaithDesignSystem.primaryContainer,
+            Color(0xFF1E5200),
+            Color(0xFF2A6C00),
+            Color(0xFF164100),
           ],
+        ),
+        borderRadius: BorderRadius.vertical(
+          bottom: Radius.circular(28),
         ),
       ),
       child: Column(
@@ -51,9 +55,9 @@ class GradientHeader extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Container(
-                  width: 60,
-                  height: 60,
-                  padding: const EdgeInsets.all(4),
+                  width: 48,
+                  height: 48,
+                  padding: const EdgeInsets.all(3),
                   decoration: BoxDecoration(
                     color: Colors.white.withValues(alpha: 0.18),
                     shape: BoxShape.circle,
@@ -71,6 +75,7 @@ class GradientHeader extends StatelessWidget {
                   style: LuminaFaithDesignSystem.headlineLg.copyWith(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
+                    fontSize: 24,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -78,6 +83,8 @@ class GradientHeader extends StatelessWidget {
                   subtitle,
                   style: LuminaFaithDesignSystem.bodyMd.copyWith(
                     color: Colors.white.withValues(alpha: 0.88),
+                    fontSize: 13,
+                    height: 1.4,
                   ),
                 ),
               ],

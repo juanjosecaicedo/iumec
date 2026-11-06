@@ -3,10 +3,13 @@ import 'package:provider/provider.dart';
 import '../../core/di/injection.dart';
 import '../../design_system.dart';
 import '../../presentation/providers/auth_provider.dart';
+import '../../presentation/providers/churches_provider.dart';
+import '../../presentation/providers/events_provider.dart';
 import '../../presentation/providers/member_session_provider.dart';
 import '../../presentation/providers/my_appointments_provider.dart';
 import '../../presentation/providers/my_attendances_provider.dart';
 import '../../presentation/providers/my_volunteer_enrollments_provider.dart';
+import '../../presentation/providers/news_provider.dart';
 import '../../presentation/providers/registration_provider.dart';
 import '../../presentation/providers/statistics_provider.dart';
 import '../../presentation/providers/volunteer_opportunities_provider.dart';
@@ -54,6 +57,8 @@ class _NavigationShellState extends State<NavigationShell> {
   Widget build(BuildContext context) {
     final auth = context.watch<AuthProvider>();
     final user = auth.user;
+    final memberSession = context.watch<MemberSessionProvider>();
+    final member = memberSession.profile;
 
     return Scaffold(
       appBar: AppBar(
@@ -85,25 +90,39 @@ class _NavigationShellState extends State<NavigationShell> {
           ],
         ),
         actions: [
-          /*IconButton(
-                icon: const Icon(Icons.notifications_none_outlined,
-                    color: LuminaFaithDesignSystem.onBackground),
-                onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                      content: Text('No hay nuevas notificaciones.')),
-                ),
-                tooltip: 'Notificaciones',
-              ),*/
           if (user != null)
             PopupMenuButton<String>(
-              tooltip: 'Cuenta',
+              tooltip: 'Cuenta Administrador',
               onSelected: (value) {
                 if (value == 'logout') {
                   context.read<AuthProvider>().logout();
                 }
               },
-              itemBuilder: (context) => const [
+              itemBuilder: (context) => [
                 PopupMenuItem(
+                  enabled: false,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        user.name,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: LuminaFaithDesignSystem.onBackground,
+                        ),
+                      ),
+                      const Text(
+                        'Administrador / Pastor',
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: LuminaFaithDesignSystem.primary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const PopupMenuDivider(),
+                const PopupMenuItem(
                   value: 'logout',
                   child: Row(
                     children: [
@@ -154,16 +173,139 @@ class _NavigationShellState extends State<NavigationShell> {
                 ],
               ),
             )
-          else
-            IconButton(
-              icon: const Icon(
-                Icons.account_circle_outlined,
-                color: LuminaFaithDesignSystem.onBackground,
+          else if (member != null)
+            PopupMenuButton<String>(
+              tooltip: 'Sesión de Miembro',
+              onSelected: (value) {
+                if (value == 'clear_member') {
+                  context.read<MemberSessionProvider>().clearSession();
+                }
+              },
+              itemBuilder: (context) => [
+                PopupMenuItem(
+                  enabled: false,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        member.fullName,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: LuminaFaithDesignSystem.onBackground,
+                        ),
+                      ),
+                      Text(
+                        'Doc: ${member.documentNumber}',
+                        style: const TextStyle(
+                          fontSize: 11,
+                          color: LuminaFaithDesignSystem.secondary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const PopupMenuDivider(),
+                const PopupMenuItem(
+                  value: 'clear_member',
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.exit_to_app,
+                        size: 18,
+                        color: LuminaFaithDesignSystem.error,
+                      ),
+                      SizedBox(width: 8),
+                      Text('Cambiar documento'),
+                    ],
+                  ),
+                ),
+              ],
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                  color: LuminaFaithDesignSystem.primaryContainer.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(
+                    color: LuminaFaithDesignSystem.primaryContainer.withValues(alpha: 0.3),
+                  ),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    CircleAvatar(
+                      radius: 12,
+                      backgroundColor: LuminaFaithDesignSystem.primary,
+                      child: Text(
+                        _initials(member.fullName),
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 80),
+                      child: Text(
+                        member.firstName,
+                        style: LuminaFaithDesignSystem.bodySm.copyWith(
+                          color: LuminaFaithDesignSystem.primary,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 12,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 1,
+                      ),
+                    ),
+                    const Icon(
+                      Icons.arrow_drop_down,
+                      size: 16,
+                      color: LuminaFaithDesignSystem.primary,
+                    ),
+                  ],
+                ),
               ),
-              onPressed: () => Navigator.of(
-                context,
-              ).push(MaterialPageRoute(builder: (_) => const LoginScreen())),
-              tooltip: 'Iniciar sesión',
+            )
+          else
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 10),
+              child: InkWell(
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => const LoginScreen()),
+                ),
+                borderRadius: BorderRadius.circular(20),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 5,
+                  ),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF1F5F9),
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                  ),
+                  child: const Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.person_outline,
+                        size: 15,
+                        color: Color(0xFF475569),
+                      ),
+                      SizedBox(width: 5),
+                      Text(
+                        'Identificarme',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xFF334155),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             ),
           const SizedBox(width: 8),
         ],
@@ -178,8 +320,27 @@ class _NavigationShellState extends State<NavigationShell> {
       body: Stack(
         children:
             [
-              ChangeNotifierProvider(
-                create: (_) => sl<StatisticsProvider>(),
+              MultiProvider(
+                providers: [
+                  ChangeNotifierProvider(
+                    create: (_) {
+                      final p = sl<StatisticsProvider>();
+                      if (auth.isAuthenticated) {
+                        p.load();
+                      }
+                      return p;
+                    },
+                  ),
+                  ChangeNotifierProvider(
+                    create: (_) => sl<EventsProvider>()..loadEvents(),
+                  ),
+                  ChangeNotifierProvider.value(
+                    value: sl<ChurchesProvider>()..loadChurches(),
+                  ),
+                  ChangeNotifierProvider.value(
+                    value: sl<NewsProvider>(),
+                  ),
+                ],
                 child: HomeScreen(onNavigateToTab: _onTabChanged),
               ),
               const ChurchesScreen(),

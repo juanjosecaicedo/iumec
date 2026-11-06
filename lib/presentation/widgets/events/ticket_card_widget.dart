@@ -41,7 +41,7 @@ class TicketCardWidget extends StatelessWidget {
               child: Image.network(
                 event.imageUrl!,
                 fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => _buildTicketHeaderFallback(),
+                errorBuilder: (_, _, _) => _buildTicketHeaderFallback(),
               ),
             )
           else
@@ -93,10 +93,7 @@ class TicketCardWidget extends StatelessWidget {
                       ),
                     ),
                     Expanded(
-                      child: _ticketField(
-                        'Horario',
-                        event.formattedTime,
-                      ),
+                      child: _ticketField('Horario', event.formattedTime),
                     ),
                   ],
                 ),
@@ -110,10 +107,7 @@ class TicketCardWidget extends StatelessWidget {
                       ),
                     ),
                     Expanded(
-                      child: _ticketField(
-                        'Ubicación',
-                        event.modalityLabel,
-                      ),
+                      child: _ticketField('Ubicación', event.modalityLabel),
                     ),
                   ],
                 ),
@@ -132,8 +126,8 @@ class TicketCardWidget extends StatelessWidget {
                 final codeText = registration.registrationCode.isNotEmpty
                     ? registration.registrationCode
                     : (registration.id > 0
-                        ? 'REG-${registration.id.toString().padLeft(6, '0')}'
-                        : 'REG-IUMEC');
+                          ? 'REG-${registration.id.toString().padLeft(6, '0')}'
+                          : 'REG-IUMEC');
 
                 return Column(
                   children: [
@@ -171,11 +165,19 @@ class TicketCardWidget extends StatelessWidget {
                     ),
                     const SizedBox(height: 6),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 8,
+                      ),
                       decoration: BoxDecoration(
                         color: const Color(0xFFE8F5E9),
-                        borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusDefault),
-                        border: Border.all(color: const Color(0xFF2E7D32), width: 1.0),
+                        borderRadius: BorderRadius.circular(
+                          LuminaFaithDesignSystem.radiusDefault,
+                        ),
+                        border: Border.all(
+                          color: const Color(0xFF2E7D32),
+                          width: 1.0,
+                        ),
                       ),
                       child: Text(
                         codeText,

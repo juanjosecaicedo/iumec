@@ -6,6 +6,7 @@ import 'core/di/injection.dart';
 import 'design_system.dart';
 import 'presentation/providers/app_config_provider.dart';
 import 'presentation/providers/auth_provider.dart';
+import 'presentation/providers/member_session_provider.dart';
 import 'presentation/providers/volunteering_config_provider.dart';
 import 'presentation/widgets/app_upgrade_alert.dart';
 import 'presentation/widgets/navigation_shell.dart';
@@ -26,6 +27,9 @@ class IumecApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider.value(
           value: sl<AuthProvider>()..restoreSession(),
+        ),
+        ChangeNotifierProvider.value(
+          value: sl<MemberSessionProvider>()..init(),
         ),
         ChangeNotifierProvider.value(value: sl<AppConfigProvider>()..load()),
         ChangeNotifierProvider.value(

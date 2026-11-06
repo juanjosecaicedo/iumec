@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import '../../design_system.dart';
 
-/// Floating pill-shaped bottom navigation bar with a raised center button
-/// for "Inicio" (Home), matching the app's brand design reference.
+/// Floating pill-shaped bottom navigation bar with a raised center action button
+/// for "Registro" (Member Registration) and clean access to Inicio, Iglesias,
+/// Citas, and Asistencia.
 class BottomNavBar extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
@@ -14,16 +15,16 @@ class BottomNavBar extends StatelessWidget {
   });
 
   static const double _barHeight = 64;
-  static const double _centerButtonSize = 60;
-  static const double _stackHeight = 94;
+  static const double _centerButtonSize = 58;
+  static const double _stackHeight = 90;
 
   @override
   Widget build(BuildContext context) {
-    final isHomeSelected = currentIndex == 0;
+    final isCenterSelected = currentIndex == 2;
     final systemNavInset = MediaQuery.of(context).padding.bottom;
 
     return Padding(
-      padding: EdgeInsets.fromLTRB(16, 0, 16, 16 + systemNavInset),
+      padding: EdgeInsets.fromLTRB(16, 0, 16, 12 + systemNavInset),
       child: SizedBox(
         height: _stackHeight,
         child: Stack(
@@ -35,7 +36,7 @@ class BottomNavBar extends StatelessWidget {
               decoration: BoxDecoration(
                 color: LuminaFaithDesignSystem.surfaceContainerLowest,
                 borderRadius: BorderRadius.circular(
-                  LuminaFaithDesignSystem.radiusFull,
+                  LuminaFaithDesignSystem.radiusLg,
                 ),
                 boxShadow: [
                   BoxShadow(
@@ -44,33 +45,40 @@ class BottomNavBar extends StatelessWidget {
                     offset: const Offset(0, 8),
                   ),
                 ],
+                border: Border.all(
+                  color: LuminaFaithDesignSystem.cardBorderColor.withValues(
+                    alpha: 0.7,
+                  ),
+                ),
               ),
               child: Row(
                 children: [
+                  // Left side items: Inicio (0) & Iglesias (1)
                   Expanded(
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
                         _NavIcon(
+                          index: 0,
+                          currentIndex: currentIndex,
+                          icon: Icons.home_outlined,
+                          activeIcon: Icons.home_rounded,
+                          label: 'Inicio',
+                          onTap: onTap,
+                        ),
+                        _NavIcon(
                           index: 1,
                           currentIndex: currentIndex,
                           icon: Icons.home_work_outlined,
                           activeIcon: Icons.home_work,
-                          label: 'Iglesias',
-                          onTap: onTap,
-                        ),
-                        _NavIcon(
-                          index: 2,
-                          currentIndex: currentIndex,
-                          icon: Icons.person_outline,
-                          activeIcon: Icons.person,
-                          label: 'Registro',
+                          label: 'Sedes',
                           onTap: onTap,
                         ),
                       ],
                     ),
                   ),
                   const SizedBox(width: _centerButtonSize),
+                  // Right side items: Citas (3) & Asistencia (4)
                   Expanded(
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -80,7 +88,7 @@ class BottomNavBar extends StatelessWidget {
                           currentIndex: currentIndex,
                           icon: Icons.calendar_month_outlined,
                           activeIcon: Icons.calendar_month,
-                          label: 'Mis Citas',
+                          label: 'Citas',
                           onTap: onTap,
                         ),
                         _NavIcon(
@@ -97,51 +105,59 @@ class BottomNavBar extends StatelessWidget {
                 ],
               ),
             ),
+            // Raised Center Button: Registro (2)
             Positioned(
-              top: 15,
+              top: 16,
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Semantics(
-                    label: 'Inicio',
+                    label: 'Registro',
                     button: true,
-                    selected: isHomeSelected,
+                    selected: isCenterSelected,
                     child: GestureDetector(
-                      onTap: () => onTap(0),
+                      onTap: () => onTap(2),
                       behavior: HitTestBehavior.opaque,
                       child: Container(
                         width: _centerButtonSize,
                         height: _centerButtonSize,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
-                          color: LuminaFaithDesignSystem.primary,
+                          gradient: const LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: [
+                              LuminaFaithDesignSystem.primary,
+                              LuminaFaithDesignSystem.primaryContainer,
+                            ],
+                          ),
                           shape: BoxShape.circle,
                           border: Border.all(
                             color:
                                 LuminaFaithDesignSystem.surfaceContainerLowest,
-                            width: 4,
+                            width: 3.5,
                           ),
                           boxShadow: [
                             BoxShadow(
                               color: LuminaFaithDesignSystem.primary.withValues(
                                 alpha: 0.35,
                               ),
-                              blurRadius: 12,
-                              offset: const Offset(0, 4),
+                              blurRadius: 14,
+                              offset: const Offset(0, 5),
                             ),
                           ],
                         ),
                         child: const Icon(
-                          Icons.home_rounded,
+                          Icons.person_add_rounded,
                           color: Colors.white,
-                          size: 28,
+                          size: 24,
                         ),
                       ),
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 3),
                   AnimatedOpacity(
-                    opacity: isHomeSelected ? 1 : 0,
+                    opacity: isCenterSelected ? 1 : 0,
                     duration: const Duration(milliseconds: 150),
                     child: const _Dot(),
                   ),
@@ -183,19 +199,36 @@ class _NavIcon extends StatelessWidget {
         onTap: () => onTap(index),
         behavior: HitTestBehavior.opaque,
         child: SizedBox(
-          width: 44,
-          height: 44,
+          width: 52,
+          height: 52,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(
                 isSelected ? activeIcon : icon,
-                size: 24,
+                size: 23,
                 color: isSelected
                     ? LuminaFaithDesignSystem.primary
-                    : LuminaFaithDesignSystem.secondary.withValues(alpha: 0.6),
+                    : LuminaFaithDesignSystem.secondary.withValues(alpha: 0.7),
               ),
-              const SizedBox(height: 4),
+              const SizedBox(height: 2),
+              ExcludeSemantics(
+                child: Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 10,
+                    fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+                    color: isSelected
+                        ? LuminaFaithDesignSystem.primary
+                        : LuminaFaithDesignSystem.secondary.withValues(
+                            alpha: 0.8,
+                          ),
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              const SizedBox(height: 2),
               AnimatedOpacity(
                 opacity: isSelected ? 1 : 0,
                 duration: const Duration(milliseconds: 150),
@@ -215,8 +248,8 @@ class _Dot extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 5,
-      height: 5,
+      width: 4,
+      height: 4,
       decoration: const BoxDecoration(
         color: LuminaFaithDesignSystem.primary,
         shape: BoxShape.circle,

@@ -29,3 +29,11 @@ class TooManyRequestsFailure extends Failure {
   const TooManyRequestsFailure(
       [super.message = 'Demasiados intentos. Espera un momento.']);
 }
+
+class TwoFactorRequiredFailure extends Failure {
+  final String challengeToken;
+  const TwoFactorRequiredFailure(
+    this.challengeToken, [
+    super.message = 'Se requiere autenticación de dos factores.',
+  ]);
+}

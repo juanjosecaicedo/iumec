@@ -3,6 +3,7 @@ import 'package:flutter_html/flutter_html.dart';
 import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
+import '../../../core/utils/url_launcher_util.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/news.dart';
 import '../../providers/news_detail_provider.dart';
@@ -257,43 +258,67 @@ class _NewsDetailScreenState extends State<NewsDetailScreen> {
                   const SizedBox(height: 16),
                   const Divider(color: LuminaFaithDesignSystem.cardBorderColor),
                   const SizedBox(height: 16),
-                  if (RegExp(r'<[^>]+>').hasMatch(news.content))
-                    Html(
-                      data: news.content,
-                      style: {
-                        "body": Style(
-                          margin: Margins.zero,
-                          padding: HtmlPaddings.zero,
-                          fontSize: FontSize(15.5),
-                          color: LuminaFaithDesignSystem.onBackground,
-                          fontFamily: 'Inter',
-                          lineHeight: const LineHeight(1.6),
-                        ),
-                        "p": Style(
-                          margin: Margins.only(bottom: 12),
-                          lineHeight: const LineHeight(1.6),
-                        ),
-                        "span": Style(
-                          fontSize: FontSize(15.5),
-                          lineHeight: const LineHeight(1.6),
-                        ),
-                        "strong": Style(fontWeight: FontWeight.bold),
-                        "a": Style(
-                          color: LuminaFaithDesignSystem.primary,
-                          textDecoration: TextDecoration.underline,
-                        ),
-                      },
-                    )
-                  else
-                    Text(
-                      news.content,
-                      style: LuminaFaithDesignSystem.bodyLg.copyWith(
+                  Html(
+                    data: _normalizeHtml(news.content),
+                    style: {
+                      "body": Style(
+                        margin: Margins.zero,
+                        padding: HtmlPaddings.zero,
+                        fontSize: FontSize(15.5),
                         color: LuminaFaithDesignSystem.onBackground,
-                        fontSize: 16,
-                        height: 1.6,
-                        letterSpacing: 0.2,
+                        fontFamily: 'Inter',
+                        lineHeight: const LineHeight(1.6),
                       ),
-                    ),
+                      "p": Style(
+                        margin: Margins.only(bottom: 12),
+                        lineHeight: const LineHeight(1.6),
+                      ),
+                      "span": Style(
+                        fontSize: FontSize(15.5),
+                        lineHeight: const LineHeight(1.6),
+                      ),
+                      "strong": Style(fontWeight: FontWeight.bold),
+                      "b": Style(fontWeight: FontWeight.bold),
+                      "em": Style(fontStyle: FontStyle.italic),
+                      "i": Style(fontStyle: FontStyle.italic),
+                      "h1": Style(
+                        fontSize: FontSize(22),
+                        fontWeight: FontWeight.bold,
+                        margin: Margins.only(bottom: 12, top: 16),
+                      ),
+                      "h2": Style(
+                        fontSize: FontSize(19),
+                        fontWeight: FontWeight.bold,
+                        margin: Margins.only(bottom: 10, top: 14),
+                      ),
+                      "h3": Style(
+                        fontSize: FontSize(17),
+                        fontWeight: FontWeight.bold,
+                        margin: Margins.only(bottom: 8, top: 12),
+                      ),
+                      "ul": Style(margin: Margins.only(bottom: 12, left: 16)),
+                      "ol": Style(margin: Margins.only(bottom: 12, left: 16)),
+                      "li": Style(margin: Margins.only(bottom: 6)),
+                      "blockquote": Style(
+                        margin: Margins.symmetric(vertical: 12),
+                        padding: HtmlPaddings.symmetric(horizontal: 14, vertical: 8),
+                        backgroundColor: const Color(0xFFF1F5F9),
+                        border: const Border(
+                          left: BorderSide(
+                            color: LuminaFaithDesignSystem.primary,
+                            width: 4,
+                          ),
+                        ),
+                      ),
+                      "a": Style(
+                        color: LuminaFaithDesignSystem.primary,
+                        textDecoration: TextDecoration.underline,
+                      ),
+                    },
+                    onLinkTap: (url, attributes, element) {
+                      if (url != null) openExternalUrl(url);
+                    },
+                  ),
                   const SizedBox(height: 32),
                 ],
               ),
@@ -302,6 +327,21 @@ class _NewsDetailScreenState extends State<NewsDetailScreen> {
         ),
       ),
     );
+  }
+
+  static String _normalizeHtml(String raw) {
+    if (raw.isEmpty) return '';
+    var text = raw;
+    if (text.contains('&amp;lt;') || text.contains('&amp;gt;')) {
+      text = text.replaceAll('&amp;', '&');
+    }
+    return text
+        .replaceAll('&lt;', '<')
+        .replaceAll('&gt;', '>')
+        .replaceAll('&quot;', '"')
+        .replaceAll('&#39;', "'")
+        .replaceAll('&amp;', '&')
+        .replaceAll('&nbsp;', ' ');
   }
 
   Widget _buildFallbackHeader(Color accentColor) {

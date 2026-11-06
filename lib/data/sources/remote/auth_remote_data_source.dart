@@ -35,6 +35,14 @@ class AuthRemoteDataSource {
         return LoginResponseModel.fromJson(body);
       }
 
+      if (response.statusCode == 428) {
+        final body = jsonDecode(response.body) as Map<String, dynamic>;
+        final challengeToken = body['2fa_challenge_token'] as String? ?? '';
+        final message = body['message'] as String? ??
+            'Se requiere autenticación de dos factores.';
+        throw TwoFactorRequiredFailure(challengeToken, message);
+      }
+
       String msg = 'Error al iniciar sesión (${response.statusCode})';
       try {
         final json = jsonDecode(response.body) as Map<String, dynamic>;
@@ -42,6 +50,49 @@ class AuthRemoteDataSource {
       } catch (_) {}
 
       if (response.statusCode == 401 || response.statusCode == 422) {
+        throw ValidationFailure(msg);
+      }
+      throw ServerFailure(msg);
+    } on Failure {
+      rethrow;
+    } catch (_) {
+      throw const NetworkFailure();
+    }
+  }
+
+  Future<LoginResponseModel> verify2Fa({
+    required String challengeToken,
+    required String code,
+    String deviceName = 'mobile',
+  }) async {
+    try {
+      final response = await _client.post(
+        Uri.parse('${ApiConstants.baseUrl}/api/v1/auth/2fa/verify'),
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $challengeToken',
+        },
+        body: jsonEncode({
+          'code': code.trim(),
+          'device_name': deviceName,
+        }),
+      );
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        final body = jsonDecode(response.body) as Map<String, dynamic>;
+        return LoginResponseModel.fromJson(body);
+      }
+
+      String msg = 'Código de verificación incorrecto (${response.statusCode})';
+      try {
+        final json = jsonDecode(response.body) as Map<String, dynamic>;
+        msg = json['message'] as String? ?? msg;
+      } catch (_) {}
+
+      if (response.statusCode == 422 ||
+          response.statusCode == 400 ||
+          response.statusCode == 401) {
         throw ValidationFailure(msg);
       }
       throw ServerFailure(msg);

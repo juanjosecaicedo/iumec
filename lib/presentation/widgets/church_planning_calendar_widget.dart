@@ -67,8 +67,18 @@ class _ChurchPlanningCalendarWidgetState
         return StatefulBuilder(
           builder: (ctx, setModalState) {
             final months = [
-              'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
-              'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+              'Enero',
+              'Febrero',
+              'Marzo',
+              'Abril',
+              'Mayo',
+              'Junio',
+              'Julio',
+              'Agosto',
+              'Septiembre',
+              'Octubre',
+              'Noviembre',
+              'Diciembre',
             ];
 
             return Padding(
@@ -100,8 +110,7 @@ class _ChurchPlanningCalendarWidgetState
                     children: [
                       IconButton(
                         icon: const Icon(Icons.chevron_left),
-                        onPressed: () =>
-                            setModalState(() => selectedYear -= 1),
+                        onPressed: () => setModalState(() => selectedYear -= 1),
                       ),
                       Text(
                         selectedYear.toString(),
@@ -112,8 +121,7 @@ class _ChurchPlanningCalendarWidgetState
                       ),
                       IconButton(
                         icon: const Icon(Icons.chevron_right),
-                        onPressed: () =>
-                            setModalState(() => selectedYear += 1),
+                        onPressed: () => setModalState(() => selectedYear += 1),
                       ),
                     ],
                   ),
@@ -125,11 +133,11 @@ class _ChurchPlanningCalendarWidgetState
                     physics: const NeverScrollableScrollPhysics(),
                     gridDelegate:
                         const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 3,
-                      childAspectRatio: 2.2,
-                      crossAxisSpacing: 8,
-                      mainAxisSpacing: 8,
-                    ),
+                          crossAxisCount: 3,
+                          childAspectRatio: 2.2,
+                          crossAxisSpacing: 8,
+                          mainAxisSpacing: 8,
+                        ),
                     itemCount: 12,
                     itemBuilder: (context, idx) {
                       final monthNum = idx + 1;
@@ -159,8 +167,9 @@ class _ChurchPlanningCalendarWidgetState
                               color: isSel
                                   ? Colors.white
                                   : LuminaFaithDesignSystem.onBackground,
-                              fontWeight:
-                                  isSel ? FontWeight.bold : FontWeight.w500,
+                              fontWeight: isSel
+                                  ? FontWeight.bold
+                                  : FontWeight.w500,
                               fontSize: 13,
                             ),
                           ),
@@ -288,8 +297,10 @@ class _ChurchPlanningCalendarWidgetState
     BuildContext context,
     ChurchPlanningProvider provider,
   ) {
-    final monthStr =
-        DateFormat('MMM', 'es').format(provider.displayedMonth).toLowerCase();
+    final monthStr = DateFormat(
+      'MMM',
+      'es',
+    ).format(provider.displayedMonth).toLowerCase();
     final yearStr = provider.displayedMonth.year.toString();
 
     return Row(
@@ -393,15 +404,13 @@ class _ChurchPlanningCalendarWidgetState
   Widget _buildMonthGrid(ChurchPlanningProvider provider, Color churchColor) {
     final displayed = provider.displayedMonth;
     final firstDayOfMonth = DateTime(displayed.year, displayed.month, 1);
-    final daysInMonth =
-        DateTime(displayed.year, displayed.month + 1, 0).day;
+    final daysInMonth = DateTime(displayed.year, displayed.month + 1, 0).day;
 
     // Domingo = 0 en la fila (Su = 0, Mo = 1, ... Sa = 6)
     final firstWeekdayOffset = firstDayOfMonth.weekday % 7;
 
     // Días del mes anterior para rellenar
-    final prevMonthLastDay =
-        DateTime(displayed.year, displayed.month, 0).day;
+    final prevMonthLastDay = DateTime(displayed.year, displayed.month, 0).day;
 
     final List<Widget> dayWidgets = [];
 
@@ -505,24 +514,24 @@ class _ChurchPlanningCalendarWidgetState
                   color: isSelected
                       ? Colors.white
                       : (isCurrentMonth
-                          ? LuminaFaithDesignSystem.onBackground
-                          : Colors.grey.shade400),
+                            ? LuminaFaithDesignSystem.onBackground
+                            : Colors.grey.shade400),
                 ),
               ),
 
               // Dot indicador de evento
               if (hasEvents)
                 Positioned(
-                  bottom: 3,
+                  bottom: 2,
                   child: Container(
-                    width: 4,
-                    height: 4,
+                    width: 5,
+                    height: 5,
                     decoration: BoxDecoration(
                       color: isSelected
                           ? Colors.white
                           : (isCurrentMonth
-                              ? Colors.black87
-                              : Colors.grey.shade400),
+                                ? Colors.green
+                                : Colors.grey.shade400),
                       shape: BoxShape.circle,
                     ),
                   ),
@@ -564,8 +573,10 @@ class _ChurchPlanningCalendarWidgetState
               ),
               if (selectedEvents.isNotEmpty)
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 2,
+                  ),
                   decoration: BoxDecoration(
                     color: Colors.black.withValues(alpha: 0.06),
                     borderRadius: BorderRadius.circular(12),
@@ -604,10 +615,7 @@ class _ChurchPlanningCalendarWidgetState
                   const SizedBox(width: 10),
                   Text(
                     'No hay eventos programados para este día.',
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: Colors.grey.shade600,
-                    ),
+                    style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
                   ),
                 ],
               ),
@@ -621,8 +629,9 @@ class _ChurchPlanningCalendarWidgetState
 
   Widget _buildEventCard(PublicEvent evt, Color churchColor) {
     final timeStart = DateFormat('HH:mm').format(evt.startDate);
-    final timeEnd =
-        evt.endDate != null ? DateFormat('HH:mm').format(evt.endDate!) : null;
+    final timeEnd = evt.endDate != null
+        ? DateFormat('HH:mm').format(evt.endDate!)
+        : null;
     final isDraft = evt.status.toLowerCase() == 'draft';
 
     return Container(
@@ -645,8 +654,7 @@ class _ChurchPlanningCalendarWidgetState
             children: [
               // Badge de Horario
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
                   color: Colors.black.withValues(alpha: 0.05),
                   borderRadius: BorderRadius.circular(6),
@@ -663,12 +671,9 @@ class _ChurchPlanningCalendarWidgetState
 
               // Badge de Estado
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 decoration: BoxDecoration(
-                  color: isDraft
-                      ? Colors.amber.shade50
-                      : Colors.blue.shade50,
+                  color: isDraft ? Colors.amber.shade50 : Colors.blue.shade50,
                   borderRadius: BorderRadius.circular(6),
                   border: Border.all(
                     color: isDraft
@@ -714,10 +719,7 @@ class _ChurchPlanningCalendarWidgetState
                 Expanded(
                   child: Text(
                     evt.location!,
-                    style: TextStyle(
-                      fontSize: 11,
-                      color: Colors.grey.shade600,
-                    ),
+                    style: TextStyle(fontSize: 11, color: Colors.grey.shade600),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -730,4 +732,3 @@ class _ChurchPlanningCalendarWidgetState
     );
   }
 }
-

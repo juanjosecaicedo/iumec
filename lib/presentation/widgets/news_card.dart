@@ -35,16 +35,19 @@ class NewsCard extends StatelessWidget {
 
   static String _extractPlainText(String htmlOrText) {
     if (htmlOrText.isEmpty) return '';
-    return htmlOrText
-        .replaceAll(RegExp(r'<[^>]*>'), ' ')
-        .replaceAll(RegExp(r'&nbsp;', caseSensitive: false), ' ')
-        .replaceAll(RegExp(r'&amp;', caseSensitive: false), '&')
-        .replaceAll(RegExp(r'&lt;', caseSensitive: false), '<')
-        .replaceAll(RegExp(r'&gt;', caseSensitive: false), '>')
-        .replaceAll(RegExp(r'&quot;', caseSensitive: false), '"')
-        .replaceAll(RegExp(r'&#39;', caseSensitive: false), "'")
-        .replaceAll(RegExp(r'\s+'), ' ')
-        .trim();
+    var text = htmlOrText;
+    if (text.contains('&amp;lt;') || text.contains('&amp;gt;')) {
+      text = text.replaceAll('&amp;', '&');
+    }
+    text = text
+        .replaceAll('&lt;', '<')
+        .replaceAll('&gt;', '>')
+        .replaceAll('&quot;', '"')
+        .replaceAll('&#39;', "'")
+        .replaceAll('&amp;', '&')
+        .replaceAll('&nbsp;', ' ');
+    text = text.replaceAll(RegExp(r'<[^>]*>'), ' ');
+    return text.replaceAll(RegExp(r'\s+'), ' ').trim();
   }
 
   @override

@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:iumec/core/di/injection.dart';
 import 'package:iumec/main.dart';
+import 'package:iumec/presentation/widgets/bottom_nav_bar.dart';
 
 void main() {
   setUpAll(() {
@@ -20,21 +21,22 @@ void main() {
     expect(find.text('Acciones Rápidas'), findsOneWidget);
 
     // Find the bottom navigation tabs
-    final inicioTab = find.bySemanticsLabel('Inicio');
-    final iglesiasTab = find.bySemanticsLabel('Iglesias');
-    final registroTab = find.bySemanticsLabel('Registro');
+    final navBarFinder = find.byType(BottomNavBar);
+    final inicioTab = find.descendant(of: navBarFinder, matching: find.bySemanticsLabel('Inicio'));
+    final sedesTab = find.descendant(of: navBarFinder, matching: find.bySemanticsLabel('Sedes'));
+    final registroTab = find.descendant(of: navBarFinder, matching: find.bySemanticsLabel('Registro'));
 
     expect(inicioTab, findsOneWidget);
-    expect(iglesiasTab, findsOneWidget);
+    expect(sedesTab, findsOneWidget);
     expect(registroTab, findsOneWidget);
 
-    // Tap "Iglesias" tab
-    await tester.tap(iglesiasTab);
+    // Tap "Sedes" tab
+    await tester.tap(sedesTab);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
 
-    // Verify Iglesias page loaded
-    expect(find.text('Nuestras Iglesias'), findsOneWidget);
+    // Verify Sedes page loaded
+    expect(find.text('Nuestras Sedes'), findsOneWidget);
 
     // Tap "Registro" tab
     await tester.tap(registroTab);

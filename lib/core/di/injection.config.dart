@@ -107,6 +107,7 @@ import 'package:iumec/domain/usecases/login_usecase.dart' as _i303;
 import 'package:iumec/domain/usecases/logout_usecase.dart' as _i1055;
 import 'package:iumec/domain/usecases/lookup_member_usecase.dart' as _i406;
 import 'package:iumec/domain/usecases/register_member_usecase.dart' as _i726;
+import 'package:iumec/domain/usecases/verify_2fa_usecase.dart' as _i316;
 import 'package:iumec/presentation/providers/app_config_provider.dart' as _i159;
 import 'package:iumec/presentation/providers/appointment_detail_provider.dart'
     as _i603;
@@ -366,6 +367,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i1055.LogoutUseCase>(
       () => _i1055.LogoutUseCase(gh<_i8.AuthRepository>()),
     );
+    gh.lazySingleton<_i316.Verify2FaUseCase>(
+      () => _i316.Verify2FaUseCase(gh<_i8.AuthRepository>()),
+    );
     gh.factory<_i44.NewsDetailProvider>(
       () => _i44.NewsDetailProvider(gh<_i238.GetNewsDetailUseCase>()),
     );
@@ -416,15 +420,16 @@ extension GetItInjectableX on _i174.GetIt {
       () =>
           _i97.MyAppointmentsProvider(gh<_i615.GetAppointmentsPagedUseCase>()),
     );
-    gh.lazySingleton<_i910.ChurchesProvider>(
-      () => _i910.ChurchesProvider(gh<_i70.GetChurchesUseCase>()),
-    );
     gh.lazySingleton<_i643.AuthProvider>(
       () => _i643.AuthProvider(
         gh<_i303.LoginUseCase>(),
         gh<_i227.GetCurrentUserUseCase>(),
         gh<_i1055.LogoutUseCase>(),
+        gh<_i316.Verify2FaUseCase>(),
       ),
+    );
+    gh.lazySingleton<_i910.ChurchesProvider>(
+      () => _i910.ChurchesProvider(gh<_i70.GetChurchesUseCase>()),
     );
     gh.factory<_i604.RegistrationProvider>(
       () => _i604.RegistrationProvider(gh<_i726.RegisterMemberUseCase>()),

@@ -17,6 +17,8 @@ class RegistrationScreen extends StatefulWidget {
 class _RegistrationScreenState extends State<RegistrationScreen> {
   final _formKey = GlobalKey<FormState>();
 
+  int _currentStep = 0;
+
   final _firstNameCtrl = TextEditingController();
   final _lastNameCtrl = TextEditingController();
   final _documentNumberCtrl = TextEditingController();
@@ -44,11 +46,6 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   bool _baptized = false;
 
   Country _selectedCountry = Country.colombia;
-
-  @override
-  void initState() {
-    super.initState();
-  }
 
   @override
   void dispose() {
@@ -177,8 +174,63 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     );
   }
 
+  bool _validateStep(int step) {
+    if (step == 0) {
+      if (_firstNameCtrl.text.trim().isEmpty ||
+          _lastNameCtrl.text.trim().isEmpty) {
+        _formKey.currentState?.validate();
+        return false;
+      }
+      return true;
+    }
+    if (step == 1) {
+      final email = _emailCtrl.text.trim();
+      final emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
+      if (email.isEmpty || !emailRegex.hasMatch(email)) {
+        _formKey.currentState?.validate();
+        return false;
+      }
+      if (_selectedChurchId == null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Por favor selecciona tu iglesia o sede IUMEC.'),
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+        return false;
+      }
+      return true;
+    }
+    return true;
+  }
+
+  void _nextStep() {
+    if (_validateStep(_currentStep)) {
+      if (_currentStep < 2) {
+        setState(() => _currentStep++);
+      }
+    }
+  }
+
+  void _prevStep() {
+    if (_currentStep > 0) {
+      setState(() => _currentStep--);
+    }
+  }
+
   void _submit() {
     if (!_formKey.currentState!.validate()) return;
+    if (_selectedChurchId == null) {
+      setState(() => _currentStep = 1);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Por favor selecciona tu iglesia o sede IUMEC.'),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+      return;
+    }
+
     final params = RegisterMemberParams(
       firstName: _firstNameCtrl.text.trim(),
       lastName: _lastNameCtrl.text.trim(),
@@ -231,6 +283,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
       c.clear();
     }
     setState(() {
+      _currentStep = 0;
       _documentType = null;
       _gender = null;
       _maritalStatus = null;
@@ -251,7 +304,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     final provider = context.watch<RegistrationProvider>();
 
     return Scaffold(
-      backgroundColor: LuminaFaithDesignSystem.surfaceContainerLowest,
+      backgroundColor: LuminaFaithDesignSystem.background,
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -259,12 +312,11 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
             const GradientHeader(
               title: 'Únete a la Comunidad',
               subtitle:
-                  'Conéctate de manera activa. Regístrate para recibir '
-                  'devocionales, invitaciones a eventos y noticias de '
-                  'nuestras iglesias y misiones.',
+                  'Regístrate oficialmente como miembro de IUMEC para recibir '
+                  'acompañamiento pastoral, invitaciones a eventos y vincularte a una sede.',
             ),
             Transform.translate(
-              offset: const Offset(0, -28),
+              offset: const Offset(0, -20),
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: margin),
                 child: provider.status == RegistrationStatus.success
@@ -272,8 +324,58 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                     : _buildForm(provider),
               ),
             ),
+            const SizedBox(height: LuminaFaithDesignSystem.spaceLg),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildStepIndicator() {
+    final steps = ['Datos Personales', 'Contacto y Sede', 'Fe y Bautismo'];
+    return Container(
+      margin: const EdgeInsets.only(bottom: 20),
+      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
+      decoration: BoxDecoration(
+        color: LuminaFaithDesignSystem.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusMd),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'Paso ${_currentStep + 1} de 3: ${steps[_currentStep]}',
+                style: LuminaFaithDesignSystem.labelMd.copyWith(
+                  color: LuminaFaithDesignSystem.primary,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 13,
+                ),
+              ),
+              Text(
+                '${((_currentStep + 1) / 3 * 100).round()}%',
+                style: LuminaFaithDesignSystem.bodySm.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: LuminaFaithDesignSystem.secondary,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(4),
+            child: LinearProgressIndicator(
+              value: (_currentStep + 1) / 3,
+              backgroundColor: Colors.black.withValues(alpha: 0.08),
+              valueColor: const AlwaysStoppedAnimation<Color>(
+                LuminaFaithDesignSystem.primaryContainer,
+              ),
+              minHeight: 6,
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -281,6 +383,12 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   Widget _buildForm(RegistrationProvider provider) {
     final isWide = MediaQuery.of(context).size.width > 600;
     return Card(
+      elevation: 2,
+      shadowColor: Colors.black.withValues(alpha: 0.08),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusLg),
+        side: const BorderSide(color: LuminaFaithDesignSystem.cardBorderColor),
+      ),
       child: Padding(
         padding: EdgeInsets.all(
           LuminaFaithDesignSystem.getCardPadding(context),
@@ -290,276 +398,304 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                'Formulario de Registro',
-                style: LuminaFaithDesignSystem.headlineSm,
-              ),
-              const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
+              _buildStepIndicator(),
 
-              // Datos Personales
-              _section('Datos Personales'),
-              _row(isWide, [
-                TextFormField(
-                  controller: _firstNameCtrl,
-                  textCapitalization: TextCapitalization.words,
-                  validator: (v) =>
-                      (v == null || v.trim().isEmpty) ? 'Requerido' : null,
-                  decoration: LuminaFaithDesignSystem.fieldDecoration(
-                    label: 'Nombres *',
-                    icon: Icons.person_outline,
-                  ),
-                ),
-                TextFormField(
-                  controller: _lastNameCtrl,
-                  textCapitalization: TextCapitalization.words,
-                  validator: (v) =>
-                      (v == null || v.trim().isEmpty) ? 'Requerido' : null,
-                  decoration: LuminaFaithDesignSystem.fieldDecoration(
-                    label: 'Apellidos *',
-                    icon: Icons.person_outline,
-                  ),
-                ),
-              ]),
-              const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
-              _row(isWide, [
-                DropdownButtonFormField<String>(
-                  isExpanded: true,
-                  initialValue: _documentType,
-                  decoration: LuminaFaithDesignSystem.fieldDecoration(
-                    label: 'Tipo de documento',
-                    icon: Icons.badge_outlined,
-                  ),
-                  dropdownColor: LuminaFaithDesignSystem.surfaceContainerLowest,
-                  items: const [
-                    DropdownMenuItem(
-                      value: 'national_id',
-                      child: Text('Cédula de ciudadanía'),
+              // STEP 1: Datos Personales
+              if (_currentStep == 0) ...[
+                _section('Identificación Básica'),
+                _row(isWide, [
+                  TextFormField(
+                    controller: _firstNameCtrl,
+                    textCapitalization: TextCapitalization.words,
+                    validator: (v) =>
+                        (v == null || v.trim().isEmpty) ? 'Requerido' : null,
+                    decoration: LuminaFaithDesignSystem.fieldDecoration(
+                      label: 'Nombres *',
+                      icon: Icons.person_outline,
                     ),
-                    DropdownMenuItem(
-                      value: 'passport',
-                      child: Text('Pasaporte'),
-                    ),
-                    DropdownMenuItem(
-                      value: 'foreign_id',
-                      child: Text('Cédula de extranjería'),
-                    ),
-                  ],
-                  onChanged: (v) => setState(() => _documentType = v),
-                ),
-                TextFormField(
-                  controller: _documentNumberCtrl,
-                  keyboardType: TextInputType.number,
-                  decoration: LuminaFaithDesignSystem.fieldDecoration(
-                    label: 'Número de documento',
-                    icon: Icons.numbers_outlined,
                   ),
-                ),
-              ]),
-              const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
-              _row(isWide, [
-                _dateField(
-                  'Fecha de nacimiento',
-                  _birthDateCtrl,
-                  Icons.cake_outlined,
-                  () => _pickDate(
-                    _birthDate,
+                  TextFormField(
+                    controller: _lastNameCtrl,
+                    textCapitalization: TextCapitalization.words,
+                    validator: (v) =>
+                        (v == null || v.trim().isEmpty) ? 'Requerido' : null,
+                    decoration: LuminaFaithDesignSystem.fieldDecoration(
+                      label: 'Apellidos *',
+                      icon: Icons.person_outline,
+                    ),
+                  ),
+                ]),
+                const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
+                _row(isWide, [
+                  DropdownButtonFormField<String>(
+                    isExpanded: true,
+                    initialValue: _documentType,
+                    decoration: LuminaFaithDesignSystem.fieldDecoration(
+                      label: 'Tipo de documento',
+                      icon: Icons.badge_outlined,
+                    ),
+                    dropdownColor:
+                        LuminaFaithDesignSystem.surfaceContainerLowest,
+                    items: const [
+                      DropdownMenuItem(
+                        value: 'national_id',
+                        child: Text('Cédula de ciudadanía'),
+                      ),
+                      DropdownMenuItem(
+                        value: 'identity_card',
+                        child: Text('Tarjeta de identidad'),
+                      ),
+                      DropdownMenuItem(
+                        value: 'passport',
+                        child: Text('Pasaporte'),
+                      ),
+                      DropdownMenuItem(
+                        value: 'foreign_id',
+                        child: Text('Cédula de extranjería'),
+                      ),
+                    ],
+                    onChanged: (v) => setState(() => _documentType = v),
+                  ),
+                  TextFormField(
+                    controller: _documentNumberCtrl,
+                    keyboardType: TextInputType.number,
+                    decoration: LuminaFaithDesignSystem.fieldDecoration(
+                      label: 'Número de documento',
+                      icon: Icons.numbers_outlined,
+                    ),
+                  ),
+                ]),
+                const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
+                _row(isWide, [
+                  _dateField(
+                    'Fecha de nacimiento',
                     _birthDateCtrl,
-                    (d) => setState(() => _birthDate = d),
+                    Icons.cake_outlined,
+                    () => _pickDate(
+                      _birthDate,
+                      _birthDateCtrl,
+                      (d) => setState(() => _birthDate = d),
+                    ),
                   ),
-                ),
+                  DropdownButtonFormField<String>(
+                    initialValue: _gender,
+                    decoration: LuminaFaithDesignSystem.fieldDecoration(
+                      label: 'Género',
+                      icon: Icons.wc_outlined,
+                    ),
+                    dropdownColor:
+                        LuminaFaithDesignSystem.surfaceContainerLowest,
+                    items: const [
+                      DropdownMenuItem(value: 'male', child: Text('Masculino')),
+                      DropdownMenuItem(
+                        value: 'female',
+                        child: Text('Femenino'),
+                      ),
+                    ],
+                    onChanged: (v) => setState(() => _gender = v),
+                  ),
+                ]),
+                const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
                 DropdownButtonFormField<String>(
-                  initialValue: _gender,
+                  initialValue: _maritalStatus,
                   decoration: LuminaFaithDesignSystem.fieldDecoration(
-                    label: 'Género',
-                    icon: Icons.wc_outlined,
+                    label: 'Estado civil',
+                    icon: Icons.favorite_outline,
                   ),
                   dropdownColor: LuminaFaithDesignSystem.surfaceContainerLowest,
                   items: const [
-                    DropdownMenuItem(value: 'male', child: Text('Masculino')),
-                    DropdownMenuItem(value: 'female', child: Text('Femenino')),
+                    DropdownMenuItem(value: 'single', child: Text('Soltero/a')),
+                    DropdownMenuItem(value: 'married', child: Text('Casado/a')),
+                    DropdownMenuItem(
+                      value: 'divorced',
+                      child: Text('Divorciado/a'),
+                    ),
+                    DropdownMenuItem(value: 'widowed', child: Text('Viudo/a')),
+                    DropdownMenuItem(
+                      value: 'separated',
+                      child: Text('Separado/a'),
+                    ),
                   ],
-                  onChanged: (v) => setState(() => _gender = v),
+                  onChanged: (v) => setState(() => _maritalStatus = v),
                 ),
-              ]),
-              const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
-              DropdownButtonFormField<String>(
-                initialValue: _maritalStatus,
-                decoration: LuminaFaithDesignSystem.fieldDecoration(
-                  label: 'Estado civil',
-                  icon: Icons.favorite_outline,
-                ),
-                dropdownColor: LuminaFaithDesignSystem.surfaceContainerLowest,
-                items: const [
-                  DropdownMenuItem(value: 'single', child: Text('Soltero/a')),
-                  DropdownMenuItem(value: 'married', child: Text('Casado/a')),
-                  DropdownMenuItem(
-                    value: 'divorced',
-                    child: Text('Divorciado/a'),
-                  ),
-                  DropdownMenuItem(value: 'widowed', child: Text('Viudo/a')),
-                  DropdownMenuItem(
-                    value: 'separated',
-                    child: Text('Separado/a'),
-                  ),
-                ],
-                onChanged: (v) => setState(() => _maritalStatus = v),
-              ),
+              ],
 
-              // Contacto
-              const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
-              _section('Información de Contacto'),
-              TextFormField(
-                controller: _emailCtrl,
-                keyboardType: TextInputType.emailAddress,
-                validator: (v) {
-                  if (v == null || v.trim().isEmpty) {
-                    return 'El correo es requerido';
-                  }
-                  if (!RegExp(
-                    r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
-                  ).hasMatch(v.trim())) {
-                    return 'Correo inválido';
-                  }
-                  return null;
-                },
-                decoration: LuminaFaithDesignSystem.fieldDecoration(
-                  label: 'Correo electrónico *',
-                  icon: Icons.mail_outline,
+              // STEP 2: Contacto e Información de Sede
+              if (_currentStep == 1) ...[
+                _section('Información de Contacto'),
+                TextFormField(
+                  controller: _emailCtrl,
+                  keyboardType: TextInputType.emailAddress,
+                  validator: (v) {
+                    if (v == null || v.trim().isEmpty) {
+                      return 'El correo es requerido';
+                    }
+                    if (!RegExp(
+                      r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
+                    ).hasMatch(v.trim())) {
+                      return 'Correo inválido';
+                    }
+                    return null;
+                  },
+                  decoration: LuminaFaithDesignSystem.fieldDecoration(
+                    label: 'Correo electrónico *',
+                    icon: Icons.mail_outline,
+                  ),
                 ),
-              ),
-              const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
-              TextFormField(
-                controller: _phoneCtrl,
-                keyboardType: TextInputType.phone,
-                decoration: LuminaFaithDesignSystem.fieldDecoration(
-                  label: 'Teléfono',
-                  hint: '300 000 0000',
-                  floatingLabelBehavior: FloatingLabelBehavior.always,
-                  prefix: GestureDetector(
-                    onTap: _showCountryPicker,
-                    child: Padding(
-                      padding: const EdgeInsets.only(right: 8),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            '${_selectedCountry.flag}  ${_selectedCountry.dialCode}',
-                            style: const TextStyle(fontSize: 15),
-                          ),
-                          const Icon(Icons.arrow_drop_down, size: 18),
-                          const SizedBox(width: 4),
-                          const Text('|'),
-                          const SizedBox(width: 4),
-                        ],
+                const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
+                TextFormField(
+                  controller: _phoneCtrl,
+                  keyboardType: TextInputType.phone,
+                  decoration: LuminaFaithDesignSystem.fieldDecoration(
+                    label: 'Teléfono / WhatsApp',
+                    hint: '300 000 0000',
+                    floatingLabelBehavior: FloatingLabelBehavior.always,
+                    prefix: GestureDetector(
+                      onTap: _showCountryPicker,
+                      child: Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              '${_selectedCountry.flag}  ${_selectedCountry.dialCode}',
+                              style: const TextStyle(fontSize: 15),
+                            ),
+                            const Icon(Icons.arrow_drop_down, size: 18),
+                            const SizedBox(width: 4),
+                            const Text('|'),
+                            const SizedBox(width: 4),
+                          ],
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-              const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
-              TextFormField(
-                controller: _addressCtrl,
-                textCapitalization: TextCapitalization.sentences,
-                decoration: LuminaFaithDesignSystem.fieldDecoration(
-                  label: 'Dirección',
-                  icon: Icons.location_on_outlined,
+                const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
+                TextFormField(
+                  controller: _addressCtrl,
+                  textCapitalization: TextCapitalization.sentences,
+                  decoration: LuminaFaithDesignSystem.fieldDecoration(
+                    label: 'Dirección de residencia',
+                    icon: Icons.location_on_outlined,
+                  ),
                 ),
-              ),
+                const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
+                _section('Sede IUMEC'),
+                ChurchSelectorField(
+                  initialValue: _selectedChurchId,
+                  validator: (v) => v == null ? 'Selecciona tu iglesia' : null,
+                  onChanged: (v) => setState(() => _selectedChurchId = v),
+                ),
+              ],
 
-              // Iglesia
-              const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
-              _section('Información de la Iglesia'),
-              ChurchSelectorField(
-                initialValue: _selectedChurchId,
-                validator: (v) => v == null ? 'Selecciona tu iglesia' : null,
-                onChanged: (v) => setState(() => _selectedChurchId = v),
-              ),
-              const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
-              _dateField(
-                'Fecha de membresía',
-                _membershipDateCtrl,
-                Icons.calendar_today_outlined,
-                () => _pickDate(
-                  _membershipDate,
+              // STEP 3: Trayectoria Eclesial & Notas
+              if (_currentStep == 2) ...[
+                _section('Trayectoria de Fe'),
+                _dateField(
+                  'Fecha de ingreso a la congregación',
                   _membershipDateCtrl,
-                  (d) => setState(() => _membershipDate = d),
-                ),
-              ),
-              CheckboxListTile(
-                value: _madeDecision,
-                contentPadding: EdgeInsets.zero,
-                controlAffinity: ListTileControlAffinity.leading,
-                activeColor: LuminaFaithDesignSystem.primaryContainer,
-                title: Text(
-                  'Ha tomado una decisión de fe',
-                  style: LuminaFaithDesignSystem.bodyMd,
-                ),
-                onChanged: (v) => setState(() {
-                  _madeDecision = v ?? false;
-                  if (!_madeDecision) {
-                    _decisionDate = null;
-                    _decisionDateCtrl.clear();
-                  }
-                }),
-              ),
-              if (_madeDecision) ...[
-                _dateField(
-                  'Fecha de la decisión',
-                  _decisionDateCtrl,
-                  Icons.event_available_outlined,
+                  Icons.calendar_today_outlined,
                   () => _pickDate(
-                    _decisionDate,
+                    _membershipDate,
+                    _membershipDateCtrl,
+                    (d) => setState(() => _membershipDate = d),
+                  ),
+                ),
+                const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
+                Container(
+                  decoration: BoxDecoration(
+                    color: LuminaFaithDesignSystem.surfaceContainerLow,
+                    borderRadius: BorderRadius.circular(
+                      LuminaFaithDesignSystem.radiusMd,
+                    ),
+                  ),
+                  child: CheckboxListTile(
+                    value: _madeDecision,
+                    controlAffinity: ListTileControlAffinity.leading,
+                    activeColor: LuminaFaithDesignSystem.primary,
+                    title: Text(
+                      'He tomado profesión de fe / decisión por Cristo',
+                      style: LuminaFaithDesignSystem.bodySm.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    onChanged: (v) => setState(() {
+                      _madeDecision = v ?? false;
+                      if (!_madeDecision) {
+                        _decisionDate = null;
+                        _decisionDateCtrl.clear();
+                      }
+                    }),
+                  ),
+                ),
+                if (_madeDecision) ...[
+                  const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
+                  _dateField(
+                    'Fecha de la decisión',
                     _decisionDateCtrl,
-                    (d) => setState(() => _decisionDate = d),
+                    Icons.event_available_outlined,
+                    () => _pickDate(
+                      _decisionDate,
+                      _decisionDateCtrl,
+                      (d) => setState(() => _decisionDate = d),
+                    ),
+                  ),
+                ],
+                const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
+                Container(
+                  decoration: BoxDecoration(
+                    color: LuminaFaithDesignSystem.surfaceContainerLow,
+                    borderRadius: BorderRadius.circular(
+                      LuminaFaithDesignSystem.radiusMd,
+                    ),
+                  ),
+                  child: CheckboxListTile(
+                    value: _baptized,
+                    controlAffinity: ListTileControlAffinity.leading,
+                    activeColor: LuminaFaithDesignSystem.primary,
+                    title: Text(
+                      'He sido bautizado/a en agua',
+                      style: LuminaFaithDesignSystem.bodySm.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    onChanged: (v) => setState(() {
+                      _baptized = v ?? false;
+                      if (!_baptized) {
+                        _baptismDate = null;
+                        _baptismDateCtrl.clear();
+                      }
+                    }),
                   ),
                 ),
-                const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
-              ],
-              CheckboxListTile(
-                value: _baptized,
-                contentPadding: EdgeInsets.zero,
-                controlAffinity: ListTileControlAffinity.leading,
-                activeColor: LuminaFaithDesignSystem.primaryContainer,
-                title: Text(
-                  'Ha sido bautizado/a',
-                  style: LuminaFaithDesignSystem.bodyMd,
-                ),
-                onChanged: (v) => setState(() {
-                  _baptized = v ?? false;
-                  if (!_baptized) {
-                    _baptismDate = null;
-                    _baptismDateCtrl.clear();
-                  }
-                }),
-              ),
-              if (_baptized) ...[
-                _dateField(
-                  'Fecha de bautismo',
-                  _baptismDateCtrl,
-                  Icons.water_outlined,
-                  () => _pickDate(
-                    _baptismDate,
+                if (_baptized) ...[
+                  const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
+                  _dateField(
+                    'Fecha de bautismo',
                     _baptismDateCtrl,
-                    (d) => setState(() => _baptismDate = d),
+                    Icons.water_outlined,
+                    () => _pickDate(
+                      _baptismDate,
+                      _baptismDateCtrl,
+                      (d) => setState(() => _baptismDate = d),
+                    ),
+                  ),
+                ],
+                const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
+                _section('Notas o Peticiones (Opcional)'),
+                TextFormField(
+                  controller: _notesCtrl,
+                  maxLines: 3,
+                  textCapitalization: TextCapitalization.sentences,
+                  decoration: LuminaFaithDesignSystem.fieldDecoration(
+                    label: 'Notas adicionales',
+                    hint: 'Petición especial o información adicional...',
+                    icon: Icons.notes_outlined,
+                    alignLabelWithHint: true,
                   ),
                 ),
-                const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
               ],
-
-              // Notas
-              const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
-              _section('Notas Adicionales'),
-              TextFormField(
-                controller: _notesCtrl,
-                maxLines: 3,
-                textCapitalization: TextCapitalization.sentences,
-                decoration: LuminaFaithDesignSystem.fieldDecoration(
-                  label: 'Notas',
-                  hint: 'Información adicional...',
-                  icon: Icons.notes_outlined,
-                  alignLabelWithHint: true,
-                ),
-              ),
 
               const SizedBox(height: LuminaFaithDesignSystem.spaceLg),
 
@@ -595,20 +731,67 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
               ],
 
-              ElevatedButton(
-                onPressed: provider.status == RegistrationStatus.loading
-                    ? null
-                    : _submit,
-                child: provider.status == RegistrationStatus.loading
-                    ? const SizedBox(
-                        height: 20,
-                        width: 20,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: Colors.white,
+              // Navigation Stepper Buttons
+              Row(
+                children: [
+                  if (_currentStep > 0) ...[
+                    OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: 14,
                         ),
-                      )
-                    : const Text('Enviar Registro'),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(
+                            LuminaFaithDesignSystem.radiusMd,
+                          ),
+                        ),
+                      ),
+                      onPressed: provider.status == RegistrationStatus.loading
+                          ? null
+                          : _prevStep,
+                      child: const Text('Atrás'),
+                    ),
+                    const SizedBox(width: 12),
+                  ],
+                  Expanded(
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor:
+                            LuminaFaithDesignSystem.primaryContainer,
+                        foregroundColor: const Color(0xFF082100),
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(
+                            LuminaFaithDesignSystem.radiusMd,
+                          ),
+                        ),
+                        elevation: 1,
+                      ),
+                      onPressed: provider.status == RegistrationStatus.loading
+                          ? null
+                          : (_currentStep < 2 ? _nextStep : _submit),
+                      child: provider.status == RegistrationStatus.loading
+                          ? const SizedBox(
+                              height: 20,
+                              width: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: Color(0xFF082100),
+                              ),
+                            )
+                          : Text(
+                              _currentStep < 2
+                                  ? 'Siguiente paso'
+                                  : 'Completar Registro',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 15,
+                              ),
+                            ),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
@@ -623,6 +806,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
       label,
       style: LuminaFaithDesignSystem.labelMd.copyWith(
         color: LuminaFaithDesignSystem.primary,
+        fontWeight: FontWeight.bold,
       ),
     ),
   );
@@ -663,6 +847,10 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
 
   Widget _buildSuccess(RegistrationProvider provider) {
     return Card(
+      elevation: 2,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusLg),
+      ),
       child: Padding(
         padding: EdgeInsets.all(
           LuminaFaithDesignSystem.getCardPadding(context),
@@ -685,15 +873,24 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
             const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
             Text(
               'Gracias, ${_firstNameCtrl.text.trim()} ${_lastNameCtrl.text.trim()}. '
-              'Hemos registrado tus datos con éxito. '
-              'Pronto recibirás noticias en ${_emailCtrl.text.trim()}.',
+              'Tus datos han sido registrados en el sistema de la congregación IUMEC. '
+              'Te hemos enviado una confirmación a ${_emailCtrl.text.trim()}.',
               style: LuminaFaithDesignSystem.bodyMd,
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: LuminaFaithDesignSystem.spaceLg),
-            OutlinedButton(
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: LuminaFaithDesignSystem.primary,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(
+                    LuminaFaithDesignSystem.radiusDefault,
+                  ),
+                ),
+              ),
               onPressed: _reset,
-              child: const Text('Registrar otra persona'),
+              child: const Text('Registrar a otra persona'),
             ),
           ],
         ),

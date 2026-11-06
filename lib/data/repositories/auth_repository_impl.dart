@@ -26,6 +26,23 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+  Future<User> verify2Fa({
+    required String challengeToken,
+    required String code,
+  }) async {
+    final result = await _remoteSource.verify2Fa(
+      challengeToken: challengeToken,
+      code: code,
+    );
+    await _tokenStorage.saveToken(result.token);
+    try {
+      return await _remoteSource.getMe(result.token);
+    } catch (_) {
+      return result.user;
+    }
+  }
+
+  @override
   Future<User> getCurrentUser() async {
     final token = await _tokenStorage.readToken();
     if (token == null || token.isEmpty) {
