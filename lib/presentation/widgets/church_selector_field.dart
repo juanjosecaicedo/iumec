@@ -10,14 +10,18 @@ import 'church_avatar.dart';
 
 class ChurchSelectorField extends StatefulWidget {
   final String? initialValue;
+  final String? initialName;
   final ValueChanged<String?>? onChanged;
+  final ValueChanged<String?>? onNameChanged;
   final FormFieldValidator<String>? validator;
   final String labelText;
 
   const ChurchSelectorField({
     super.key,
     this.initialValue,
+    this.initialName,
     this.onChanged,
+    this.onNameChanged,
     this.validator,
     this.labelText = 'Iglesia local *',
   });
@@ -33,7 +37,16 @@ class _ChurchSelectorFieldState extends State<ChurchSelectorField> {
   @override
   void initState() {
     super.initState();
+    _selectedName = widget.initialName;
     _provider = ChurchSelectorProvider(sl<GetChurchesPagedUseCase>());
+  }
+
+  @override
+  void didUpdateWidget(covariant ChurchSelectorField oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.initialName != oldWidget.initialName && widget.initialName != null) {
+      _selectedName = widget.initialName;
+    }
   }
 
   @override
@@ -56,6 +69,7 @@ class _ChurchSelectorFieldState extends State<ChurchSelectorField> {
             setState(() => _selectedName = church.name);
             fieldState.didChange(church.id);
             widget.onChanged?.call(church.id);
+            widget.onNameChanged?.call(church.name);
             Navigator.pop(ctx);
           },
         ),
@@ -67,6 +81,7 @@ class _ChurchSelectorFieldState extends State<ChurchSelectorField> {
   Widget build(BuildContext context) {
     return FormField<String>(
       initialValue: widget.initialValue,
+      autovalidateMode: AutovalidateMode.onUserInteraction,
       validator: widget.validator,
       builder: (fieldState) {
         final displayName = fieldState.value != null ? _selectedName : null;
