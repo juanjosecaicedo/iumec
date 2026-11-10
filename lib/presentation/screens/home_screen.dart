@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:iumec/core/constants/app_constants.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import '../../core/di/injection.dart';
@@ -20,7 +21,8 @@ import '../providers/news_detail_provider.dart';
 import '../providers/news_provider.dart';
 import '../providers/statistics_provider.dart';
 import '../providers/volunteering_config_provider.dart';
-import '../widgets/member_growth_chart.dart';
+import '../widgets/statistics/admin_statistics_dashboard.dart';
+import '../widgets/statistics/statistics_formatters.dart';
 import 'events/event_detail_screen.dart';
 import 'events/event_list_screen.dart';
 import 'news/news_detail_screen.dart';
@@ -37,6 +39,8 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   bool _statsRequestedForSession = false;
   bool _showAdminMetrics = true;
+
+  get appName => AppConstants.appName;
 
   @override
   void initState() {
@@ -210,8 +214,11 @@ class _HomeScreenState extends State<HomeScreen> {
           if (mounted) context.read<StatisticsProvider>().load();
         });
       }
-    } else {
+    } else if (_statsRequestedForSession) {
       _statsRequestedForSession = false;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) context.read<StatisticsProvider>().reset();
+      });
     }
 
     final member = memberSession.profile;
@@ -271,8 +278,15 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: [
                   // 2. Panel Administrativo (Toggled from the top admin bar)
                   if (auth.isAuthenticated && _showAdminMetrics) ...[
-                    _sectionHeader('Panel Administrativo', () => stats.load()),
-                    _buildMemberStatsSection(stats),
+                    _sectionHeader(
+                      'Panel Administrativo',
+                      () => stats.load(),
+                      actionLabel: 'Actualizar',
+                    ),
+                    AdminStatisticsDashboard(
+                      stats: stats,
+                      churches: churchesProvider.churches,
+                    ),
                     const SizedBox(height: LuminaFaithDesignSystem.spaceLg),
                   ],
 
@@ -297,6 +311,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   // 5. Featured News / Community Announcement Card (REAL GraceOS news)
                   _sectionHeader(
                     'Noticias & Anuncios',
+
                     () => Navigator.push(
                       context,
                       MaterialPageRoute(
@@ -417,8 +432,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   overflow: TextOverflow.ellipsis,
                 ),
                 Text(
-                  stats.statistics != null
-                      ? '${stats.statistics!.totalMembers} miembros registrados'
+                  stats.systemStatistics != null
+                      ? '${StatisticsFormatters.formatInt(stats.systemStatistics!.members.totalMembers)} miembros • ${StatisticsFormatters.formatInt(stats.systemStatistics!.eventAttendance.activeMembers)} activos'
                       : 'Pastores & Líderes IUMEC',
                   style: const TextStyle(
                     color: Color(0xFF94A3B8),
@@ -453,178 +468,6 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
         ],
-      ),
-    );
-  }
-
-  // ── Admin Member Statistics Section (Exact Original Design from Image 2) ──
-  Widget _buildMemberStatsSection(StatisticsProvider stats) {
-    if (stats.status == StatisticsStatus.loading && stats.statistics == null) {
-      return const Padding(
-        padding: EdgeInsets.symmetric(
-          vertical: LuminaFaithDesignSystem.spaceMd,
-        ),
-        child: Center(child: CircularProgressIndicator()),
-      );
-    }
-
-    if (stats.status == StatisticsStatus.error && stats.statistics == null) {
-      return Card(
-        child: Padding(
-          padding: const EdgeInsets.all(LuminaFaithDesignSystem.spaceSm),
-          child: Row(
-            children: [
-              const Icon(
-                Icons.error_outline,
-                color: LuminaFaithDesignSystem.error,
-              ),
-              const SizedBox(width: LuminaFaithDesignSystem.spaceXs),
-              Expanded(
-                child: Text(
-                  stats.errorMessage ??
-                      'No se pudieron cargar las estadísticas.',
-                  style: LuminaFaithDesignSystem.bodySm,
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
-    }
-
-    final data = stats.statistics;
-    if (data == null) return const SizedBox.shrink();
-
-    final isPositiveGrowth = data.growthPercentage >= 0;
-    final growthSign = isPositiveGrowth ? '+' : '';
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(
-                child: _statCard(
-                  icon: Icons.groups_outlined,
-                  label: 'Miembros totales',
-                  value: data.totalMembers.toString(),
-                ),
-              ),
-              const SizedBox(width: LuminaFaithDesignSystem.spaceXs),
-              Expanded(
-                child: _statCard(
-                  icon: Icons.person_add_alt_outlined,
-                  label: 'Nuevos este mes',
-                  value: data.totalMembersCurrentMonth.toString(),
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(
-                child: _statCard(
-                  icon: Icons.history_outlined,
-                  label: 'Mes anterior',
-                  value: data.totalMembersPreviousMonth.toString(),
-                ),
-              ),
-              const SizedBox(width: LuminaFaithDesignSystem.spaceXs),
-              Expanded(
-                child: _statCard(
-                  icon: isPositiveGrowth
-                      ? Icons.trending_up
-                      : Icons.trending_down,
-                  label: 'Crecimiento',
-                  value:
-                      '$growthSign${data.growthPercentage.toStringAsFixed(0)}%',
-                  accentColor: isPositiveGrowth
-                      ? LuminaFaithDesignSystem.primary
-                      : LuminaFaithDesignSystem.error,
-                  accentBg: isPositiveGrowth
-                      ? LuminaFaithDesignSystem.primaryContainer.withValues(
-                          alpha: 0.14,
-                        )
-                      : LuminaFaithDesignSystem.errorContainer,
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(LuminaFaithDesignSystem.spaceSm),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Crecimiento de miembros',
-                  style: LuminaFaithDesignSystem.bodyLg.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: LuminaFaithDesignSystem.onBackground,
-                  ),
-                ),
-                const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
-                MemberGrowthChart(data: data.chartData),
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _statCard({
-    required IconData icon,
-    required String label,
-    required String value,
-    Color? accentColor,
-    Color? accentBg,
-  }) {
-    final color = accentColor ?? LuminaFaithDesignSystem.primary;
-    final bg =
-        accentBg ??
-        LuminaFaithDesignSystem.primaryContainer.withValues(alpha: 0.1);
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(LuminaFaithDesignSystem.spaceSm),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              padding: const EdgeInsets.all(8.0),
-              decoration: BoxDecoration(
-                color: bg,
-                borderRadius: BorderRadius.circular(
-                  LuminaFaithDesignSystem.radiusDefault,
-                ),
-              ),
-              child: Icon(icon, color: color, size: 22),
-            ),
-            const SizedBox(height: 12),
-            Text(
-              value,
-              style: LuminaFaithDesignSystem.headlineMd.copyWith(
-                fontWeight: FontWeight.bold,
-                color: accentColor ?? LuminaFaithDesignSystem.onBackground,
-              ),
-            ),
-            const SizedBox(height: 2),
-            Text(
-              label,
-              style: LuminaFaithDesignSystem.bodySm.copyWith(
-                color: LuminaFaithDesignSystem.secondary,
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }
@@ -1420,7 +1263,7 @@ class _HomeScreenState extends State<HomeScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Boletín & Comunicados IUMEC',
+                  'Boletín & Comunicados $appName',
                   style: LuminaFaithDesignSystem.labelMd.copyWith(
                     fontWeight: FontWeight.bold,
                     fontSize: 13,
@@ -1518,7 +1361,7 @@ class _HomeScreenState extends State<HomeScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Canales Oficiales IUMEC',
+                'Canales Oficiales $appName',
                 style: LuminaFaithDesignSystem.headlineSm.copyWith(
                   fontWeight: FontWeight.bold,
                   fontSize: 14,
@@ -1610,7 +1453,11 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   // ── Section Header Helper ─────────────────────────────────────────────────
-  Widget _sectionHeader(String title, VoidCallback? onAction) {
+  Widget _sectionHeader(
+    String title,
+    VoidCallback? onAction, {
+    String actionLabel = 'Ver todos',
+  }) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10, top: 4),
       child: Row(
@@ -1620,14 +1467,14 @@ class _HomeScreenState extends State<HomeScreen> {
             title,
             style: LuminaFaithDesignSystem.headlineSm.copyWith(
               fontWeight: FontWeight.bold,
-              fontSize: 15,
+              fontSize: 12,
             ),
           ),
           if (onAction != null)
             GestureDetector(
               onTap: onAction,
               child: Text(
-                'Ver todos',
+                actionLabel,
                 style: LuminaFaithDesignSystem.labelMd.copyWith(
                   color: LuminaFaithDesignSystem.primary,
                   fontWeight: FontWeight.bold,

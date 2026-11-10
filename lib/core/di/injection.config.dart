@@ -77,6 +77,7 @@ import 'package:iumec/domain/usecases/get_appointment_detail_usecase.dart'
     as _i572;
 import 'package:iumec/domain/usecases/get_appointments_paged_usecase.dart'
     as _i615;
+import 'package:iumec/domain/usecases/get_area_charts_usecase.dart' as _i587;
 import 'package:iumec/domain/usecases/get_attendance_detail_usecase.dart'
     as _i933;
 import 'package:iumec/domain/usecases/get_attendances_paged_usecase.dart'
@@ -95,6 +96,8 @@ import 'package:iumec/domain/usecases/get_news_paged_usecase.dart' as _i502;
 import 'package:iumec/domain/usecases/get_pending_events_usecase.dart' as _i333;
 import 'package:iumec/domain/usecases/get_pending_services_usecase.dart'
     as _i940;
+import 'package:iumec/domain/usecases/get_system_statistics_usecase.dart'
+    as _i1019;
 import 'package:iumec/domain/usecases/get_volunteer_enrollments_paged_usecase.dart'
     as _i19;
 import 'package:iumec/domain/usecases/get_volunteer_opportunities_paged_usecase.dart'
@@ -223,8 +226,15 @@ extension GetItInjectableX on _i174.GetIt {
       () =>
           _i355.VolunteerRepositoryImpl(gh<_i538.VolunteerRemoteDataSource>()),
     );
+    gh.lazySingleton<_i587.GetAreaChartsUseCase>(
+      () => _i587.GetAreaChartsUseCase(gh<_i1000.StatisticsRepository>()),
+    );
     gh.lazySingleton<_i504.GetMemberStatisticsUseCase>(
       () => _i504.GetMemberStatisticsUseCase(gh<_i1000.StatisticsRepository>()),
+    );
+    gh.lazySingleton<_i1019.GetSystemStatisticsUseCase>(
+      () =>
+          _i1019.GetSystemStatisticsUseCase(gh<_i1000.StatisticsRepository>()),
     );
     gh.lazySingleton<_i15.CancelVolunteerEnrollmentUseCase>(
       () => _i15.CancelVolunteerEnrollmentUseCase(
@@ -286,7 +296,10 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i502.GetNewsPagedUseCase(gh<_i1039.NewsRepository>()),
     );
     gh.factory<_i1030.StatisticsProvider>(
-      () => _i1030.StatisticsProvider(gh<_i504.GetMemberStatisticsUseCase>()),
+      () => _i1030.StatisticsProvider(
+        gh<_i1019.GetSystemStatisticsUseCase>(),
+        gh<_i587.GetAreaChartsUseCase>(),
+      ),
     );
     gh.factory<_i691.VolunteerOpportunityDetailProvider>(
       () => _i691.VolunteerOpportunityDetailProvider(

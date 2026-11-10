@@ -4,7 +4,7 @@ import '../../core/errors/failures.dart';
 import '../../domain/entities/volunteering_config.dart';
 import '../../domain/usecases/get_volunteering_config_usecase.dart';
 
-/// Holds `data.volunteering` from `GET /api/v1/configurations`, in-memory
+/// Holds volunteering configuration from `GET /api/v1/configurations`, in-memory
 /// only with a short TTL: an admin can flip these flags anytime, so unlike
 /// [AppConfigProvider] this is not persisted to SharedPreferences and gets
 /// refreshed whenever the member re-enters the Voluntariado tab.

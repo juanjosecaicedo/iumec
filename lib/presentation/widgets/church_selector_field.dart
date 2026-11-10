@@ -15,6 +15,10 @@ class ChurchSelectorField extends StatefulWidget {
   final ValueChanged<String?>? onNameChanged;
   final FormFieldValidator<String>? validator;
   final String labelText;
+  final String placeholderText;
+  final bool allowClear;
+  final String allChurchesLabel;
+  final Set<int>? allowedChurchIds;
 
   const ChurchSelectorField({
     super.key,
@@ -24,6 +28,10 @@ class ChurchSelectorField extends StatefulWidget {
     this.onNameChanged,
     this.validator,
     this.labelText = 'Iglesia local *',
+    this.placeholderText = 'Toca para seleccionar...',
+    this.allowClear = false,
+    this.allChurchesLabel = 'Todas las sedes',
+    this.allowedChurchIds,
   });
 
   @override
@@ -31,6 +39,7 @@ class ChurchSelectorField extends StatefulWidget {
 }
 
 class _ChurchSelectorFieldState extends State<ChurchSelectorField> {
+  final _fieldKey = GlobalKey<FormFieldState<String>>();
   late final ChurchSelectorProvider _provider;
   String? _selectedName;
 
@@ -44,7 +53,19 @@ class _ChurchSelectorFieldState extends State<ChurchSelectorField> {
   @override
   void didUpdateWidget(covariant ChurchSelectorField oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.initialName != oldWidget.initialName && widget.initialName != null) {
+    if (widget.initialValue != oldWidget.initialValue) {
+      if (widget.initialValue == null) {
+        _selectedName = null;
+      } else if (widget.initialName != null) {
+        _selectedName = widget.initialName;
+      }
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _fieldKey.currentState?.value != widget.initialValue) {
+          _fieldKey.currentState?.didChange(widget.initialValue);
+        }
+      });
+    } else if (widget.initialName != oldWidget.initialName &&
+        widget.initialName != null) {
       _selectedName = widget.initialName;
     }
   }
@@ -53,6 +74,13 @@ class _ChurchSelectorFieldState extends State<ChurchSelectorField> {
   void dispose() {
     _provider.dispose();
     super.dispose();
+  }
+
+  void _clearSelection(FormFieldState<String> fieldState) {
+    setState(() => _selectedName = null);
+    fieldState.didChange(null);
+    widget.onChanged?.call(null);
+    widget.onNameChanged?.call(null);
   }
 
   void _openSelector(FormFieldState<String> fieldState) {
@@ -65,6 +93,15 @@ class _ChurchSelectorFieldState extends State<ChurchSelectorField> {
       builder: (ctx) => ChangeNotifierProvider<ChurchSelectorProvider>.value(
         value: _provider,
         child: _ChurchSelectorSheet(
+          allowClear: widget.allowClear,
+          allChurchesLabel: widget.allChurchesLabel,
+          allowedChurchIds: widget.allowedChurchIds,
+          onClearSelected: widget.allowClear
+              ? () {
+                  _clearSelection(fieldState);
+                  Navigator.pop(ctx);
+                }
+              : null,
           onSelected: (church) {
             setState(() => _selectedName = church.name);
             fieldState.didChange(church.id);
@@ -80,11 +117,13 @@ class _ChurchSelectorFieldState extends State<ChurchSelectorField> {
   @override
   Widget build(BuildContext context) {
     return FormField<String>(
+      key: _fieldKey,
       initialValue: widget.initialValue,
       autovalidateMode: AutovalidateMode.onUserInteraction,
       validator: widget.validator,
       builder: (fieldState) {
         final displayName = fieldState.value != null ? _selectedName : null;
+        final canClear = widget.allowClear && fieldState.value != null;
         return InkWell(
           borderRadius: BorderRadius.circular(
             LuminaFaithDesignSystem.radiusDefault,
@@ -93,16 +132,23 @@ class _ChurchSelectorFieldState extends State<ChurchSelectorField> {
           child: InputDecorator(
             decoration: LuminaFaithDesignSystem.fieldDecoration(
               label: widget.labelText,
-              icon: Icons.church_outlined,
-              suffixIcon: const Icon(Icons.search_outlined),
+              icon: Icons.home_work_outlined,
+              suffixIcon: canClear
+                  ? IconButton(
+                      tooltip: 'Limpiar selección',
+                      icon: const Icon(Icons.close, size: 18),
+                      onPressed: () => _clearSelection(fieldState),
+                    )
+                  : const Icon(Icons.search_outlined),
               errorText: fieldState.errorText,
             ),
             child: displayName == null
                 ? Text(
-                    'Toca para seleccionar...',
+                    widget.placeholderText,
                     style: LuminaFaithDesignSystem.bodyMd.copyWith(
                       color: LuminaFaithDesignSystem.onSurfaceVariant,
                     ),
+                    overflow: TextOverflow.ellipsis,
                   )
                 : Text(
                     displayName,
@@ -120,8 +166,18 @@ class _ChurchSelectorFieldState extends State<ChurchSelectorField> {
 
 class _ChurchSelectorSheet extends StatefulWidget {
   final ValueChanged<Church> onSelected;
+  final bool allowClear;
+  final String allChurchesLabel;
+  final VoidCallback? onClearSelected;
+  final Set<int>? allowedChurchIds;
 
-  const _ChurchSelectorSheet({required this.onSelected});
+  const _ChurchSelectorSheet({
+    required this.onSelected,
+    this.allowClear = false,
+    this.allChurchesLabel = 'Todas las sedes',
+    this.onClearSelected,
+    this.allowedChurchIds,
+  });
 
   @override
   State<_ChurchSelectorSheet> createState() => _ChurchSelectorSheetState();
@@ -217,7 +273,30 @@ class _ChurchSelectorSheetState extends State<_ChurchSelectorSheet> {
                     );
                   }
 
-                  if (provider.churches.isEmpty) {
+                  final allowed = widget.allowedChurchIds;
+                  final churches = (allowed != null && allowed.isNotEmpty)
+                      ? provider.churches.where((c) {
+                          final id = int.tryParse(c.id);
+                          return id != null && allowed.contains(id);
+                        }).toList()
+                      : provider.churches;
+
+                  if (churches.isEmpty &&
+                      provider.hasMore &&
+                      !provider.isLoadingMore &&
+                      provider.error == null) {
+                    WidgetsBinding.instance.addPostFrameCallback((_) {
+                      if (mounted) provider.loadMore();
+                    });
+                    return const Center(child: CircularProgressIndicator());
+                  }
+
+                  final showAllOption =
+                      widget.allowClear &&
+                      widget.onClearSelected != null &&
+                      _searchCtrl.text.trim().isEmpty;
+
+                  if (churches.isEmpty && !showAllOption) {
                     return _EmptyView(
                       query: _searchCtrl.text,
                       onClear: () {
@@ -227,8 +306,11 @@ class _ChurchSelectorSheetState extends State<_ChurchSelectorSheet> {
                     );
                   }
 
+                  final headerOffset = showAllOption ? 1 : 0;
                   final itemCount =
-                      provider.churches.length + (provider.hasMore ? 1 : 0);
+                      headerOffset +
+                      churches.length +
+                      (provider.hasMore ? 1 : 0);
 
                   return NotificationListener<ScrollNotification>(
                     onNotification: _onScroll,
@@ -236,7 +318,37 @@ class _ChurchSelectorSheetState extends State<_ChurchSelectorSheet> {
                       controller: scrollCtrl,
                       itemCount: itemCount,
                       itemBuilder: (ctx, i) {
-                        if (i == provider.churches.length) {
+                        if (showAllOption && i == 0) {
+                          return ListTile(
+                            leading: CircleAvatar(
+                              radius: 20,
+                              backgroundColor: LuminaFaithDesignSystem.primary
+                                  .withValues(alpha: 0.12),
+                              child: const Icon(
+                                Icons.domain_outlined,
+                                color: LuminaFaithDesignSystem.primary,
+                                size: 20,
+                              ),
+                            ),
+                            title: Text(
+                              widget.allChurchesLabel,
+                              style: LuminaFaithDesignSystem.bodyMd.copyWith(
+                                fontWeight: FontWeight.w700,
+                                color: LuminaFaithDesignSystem.primary,
+                              ),
+                            ),
+                            subtitle: Text(
+                              'Ver estadísticas consolidadas',
+                              style: LuminaFaithDesignSystem.bodySm.copyWith(
+                                color: LuminaFaithDesignSystem.onSurfaceVariant,
+                              ),
+                            ),
+                            onTap: widget.onClearSelected,
+                          );
+                        }
+
+                        final churchIndex = i - headerOffset;
+                        if (churchIndex == churches.length) {
                           return const Padding(
                             padding: EdgeInsets.symmetric(vertical: 16),
                             child: Center(
@@ -244,7 +356,7 @@ class _ChurchSelectorSheetState extends State<_ChurchSelectorSheet> {
                             ),
                           );
                         }
-                        final church = provider.churches[i];
+                        final church = churches[churchIndex];
                         return _ChurchTile(
                           church: church,
                           onTap: () => widget.onSelected(church),

@@ -24,8 +24,7 @@ class AppConfigRemoteDataSource {
       if (response.statusCode == 200) {
         final body = jsonDecode(response.body) as Map<String, dynamic>;
         final data = body['data'] as Map<String, dynamic>? ?? {};
-        final app = data['app'] as Map<String, dynamic>? ?? {};
-        return AppConfigModel.fromJson(app);
+        return AppConfigModel.fromJson(data);
       }
       throw ServerFailure(
         'Error ${response.statusCode} al cargar la configuración',

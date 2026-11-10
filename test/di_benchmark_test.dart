@@ -23,11 +23,14 @@ import 'package:iumec/domain/repositories/statistics_repository.dart';
 import 'package:iumec/domain/repositories/volunteer_repository.dart';
 import 'package:iumec/domain/repositories/volunteering_config_repository.dart';
 import 'package:iumec/domain/usecases/get_app_config_usecase.dart';
+import 'package:iumec/domain/usecases/get_area_charts_usecase.dart';
 import 'package:iumec/domain/usecases/get_churches_usecase.dart';
+import 'package:iumec/domain/usecases/get_system_statistics_usecase.dart';
 import 'package:iumec/domain/usecases/login_usecase.dart';
 import 'package:iumec/presentation/providers/auth_provider.dart';
 import 'package:iumec/presentation/providers/events_provider.dart';
 import 'package:iumec/presentation/providers/registration_provider.dart';
+import 'package:iumec/presentation/providers/statistics_provider.dart';
 import 'package:iumec/services/event_api_service.dart';
 
 void main() {
@@ -69,6 +72,9 @@ void main() {
       expect(sl<GetAppConfigUseCase>(), isNotNull);
       expect(sl<GetChurchesUseCase>(), isNotNull);
       expect(sl<LoginUseCase>(), isNotNull);
+      expect(sl<GetSystemStatisticsUseCase>(), isNotNull);
+      expect(sl<GetAreaChartsUseCase>(), isNotNull);
+      expect(sl<StatisticsProvider>(), isNotNull);
     });
 
     test('Singletons return identical instances across multiple lookups', () {

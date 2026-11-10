@@ -12,17 +12,20 @@ class MemberGrowthChart extends StatelessWidget {
   Widget build(BuildContext context) {
     if (data.isEmpty) return const SizedBox.shrink();
 
-    final maxMembers = data
-        .map((d) => d.members)
+    final maxNewMembers = data
+        .map((d) => d.newMembers)
         .fold<int>(0, (a, b) => a > b ? a : b);
-    final safeMax = maxMembers == 0 ? 1 : maxMembers;
+    final safeMax = maxNewMembers == 0 ? 1 : maxNewMembers;
 
     return SizedBox(
       height: _barMaxHeight + 44,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: data.map((point) {
-          final heightFactor = (point.newMembers / safeMax).clamp(0.04, 1.0);
+          final isPeak = maxNewMembers > 0 && point.newMembers == maxNewMembers;
+          final heightFactor = point.newMembers == 0
+              ? 0.04
+              : (point.newMembers / safeMax).clamp(0.08, 1.0);
           return Expanded(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -33,16 +36,22 @@ class MemberGrowthChart extends StatelessWidget {
                     point.newMembers.toString(),
                     style: LuminaFaithDesignSystem.bodySm.copyWith(
                       fontSize: 11,
-                      fontWeight: FontWeight.w600,
-                      color: LuminaFaithDesignSystem.onBackground,
+                      fontWeight: FontWeight.w700,
+                      color: isPeak
+                          ? LuminaFaithDesignSystem.primary
+                          : LuminaFaithDesignSystem.onBackground,
                     ),
                   ),
                   const SizedBox(height: 4),
                   Container(
                     height: _barMaxHeight * heightFactor,
-                    decoration: const BoxDecoration(
-                      color: LuminaFaithDesignSystem.primaryContainer,
-                      borderRadius: BorderRadius.vertical(
+                    decoration: BoxDecoration(
+                      color: point.newMembers == 0
+                          ? const Color(0xFFE2E8F0)
+                          : (isPeak
+                                ? LuminaFaithDesignSystem.primary
+                                : LuminaFaithDesignSystem.primaryContainer),
+                      borderRadius: const BorderRadius.vertical(
                         top: Radius.circular(LuminaFaithDesignSystem.radiusSm),
                       ),
                     ),

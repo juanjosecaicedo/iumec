@@ -126,7 +126,8 @@ class _LoginScreenState extends State<LoginScreen> {
       Navigator.of(context).pop();
     } else {
       setState(() {
-        _memberError = session.error ?? 'No se encontró un miembro con este documento.';
+        _memberError =
+            session.error ?? 'No se encontró un miembro con este documento.';
       });
     }
   }
@@ -187,10 +188,11 @@ class _LoginScreenState extends State<LoginScreen> {
                       borderRadius: BorderRadius.circular(16),
                       boxShadow: [
                         BoxShadow(
-                          color: (is2FaRequired
-                                  ? const Color(0xFF0F766E)
-                                  : const Color(0xFF2A6C00))
-                              .withValues(alpha: 0.25),
+                          color:
+                              (is2FaRequired
+                                      ? const Color(0xFF0F766E)
+                                      : const Color(0xFF2A6C00))
+                                  .withValues(alpha: 0.25),
                           blurRadius: 12,
                           offset: const Offset(0, 4),
                         ),
@@ -241,10 +243,13 @@ class _LoginScreenState extends State<LoginScreen> {
                         children: [
                           Expanded(
                             child: GestureDetector(
-                              onTap: () => setState(() => _mode = AuthMode.member),
+                              onTap: () =>
+                                  setState(() => _mode = AuthMode.member),
                               child: AnimatedContainer(
                                 duration: const Duration(milliseconds: 200),
-                                padding: const EdgeInsets.symmetric(vertical: 10),
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 10,
+                                ),
                                 decoration: BoxDecoration(
                                   color: _mode == AuthMode.member
                                       ? Colors.white
@@ -253,7 +258,9 @@ class _LoginScreenState extends State<LoginScreen> {
                                   boxShadow: _mode == AuthMode.member
                                       ? [
                                           BoxShadow(
-                                            color: Colors.black.withValues(alpha: 0.06),
+                                            color: Colors.black.withValues(
+                                              alpha: 0.06,
+                                            ),
                                             blurRadius: 6,
                                             offset: const Offset(0, 2),
                                           ),
@@ -276,10 +283,13 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           Expanded(
                             child: GestureDetector(
-                              onTap: () => setState(() => _mode = AuthMode.admin),
+                              onTap: () =>
+                                  setState(() => _mode = AuthMode.admin),
                               child: AnimatedContainer(
                                 duration: const Duration(milliseconds: 200),
-                                padding: const EdgeInsets.symmetric(vertical: 10),
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 10,
+                                ),
                                 decoration: BoxDecoration(
                                   color: _mode == AuthMode.admin
                                       ? Colors.white
@@ -288,7 +298,9 @@ class _LoginScreenState extends State<LoginScreen> {
                                   boxShadow: _mode == AuthMode.admin
                                       ? [
                                           BoxShadow(
-                                            color: Colors.black.withValues(alpha: 0.06),
+                                            color: Colors.black.withValues(
+                                              alpha: 0.06,
+                                            ),
                                             blurRadius: 6,
                                             offset: const Offset(0, 2),
                                           ),
@@ -730,7 +742,10 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(14),
-                  borderSide: const BorderSide(color: Color(0xFF0F766E), width: 2),
+                  borderSide: const BorderSide(
+                    color: Color(0xFF0F766E),
+                    width: 2,
+                  ),
                 ),
               ),
             ),
@@ -769,7 +784,7 @@ class _LoginScreenState extends State<LoginScreen> {
               height: 48,
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF0F766E),
+                  backgroundColor: LuminaFaithDesignSystem.primary,
                   foregroundColor: Colors.white,
                   elevation: 1,
                   shape: RoundedRectangleBorder(
