@@ -16,6 +16,7 @@ class RegisterMemberParams {
   final bool baptized;
   final String? baptismDate;
   final String status;
+  final List<String> skills;
   final String? notes;
 
   const RegisterMemberParams({
@@ -36,6 +37,7 @@ class RegisterMemberParams {
     this.baptized = false,
     this.baptismDate,
     this.status = 'active',
+    this.skills = const [],
     this.notes,
   });
 }

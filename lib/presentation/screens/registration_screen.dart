@@ -6,6 +6,7 @@ import '../../domain/entities/register_member_params.dart';
 import '../providers/registration_provider.dart';
 import '../widgets/church_selector_field.dart';
 import '../widgets/gradient_header.dart';
+import '../widgets/skills_input_field.dart';
 
 class RegistrationScreen extends StatefulWidget {
   const RegistrationScreen({super.key});
@@ -25,6 +26,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   final _emailCtrl = TextEditingController();
   final _phoneCtrl = TextEditingController();
   final _addressCtrl = TextEditingController();
+  final _skillsCtrl = TextEditingController();
   final _notesCtrl = TextEditingController();
 
   final _birthDateCtrl = TextEditingController();
@@ -37,6 +39,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   String? _maritalStatus;
   String? _selectedChurchId;
   String? _selectedChurchName;
+  String _status = 'active';
+  final _statusFieldKey = GlobalKey<FormFieldState<String>>();
+  List<String> _skills = [];
 
   DateTime? _birthDate;
   DateTime? _membershipDate;
@@ -57,6 +62,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
       _emailCtrl,
       _phoneCtrl,
       _addressCtrl,
+      _skillsCtrl,
       _notesCtrl,
       _birthDateCtrl,
       _membershipDateCtrl,
@@ -258,6 +264,8 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
       baptismDate: _baptized && _baptismDate != null
           ? _fmt(_baptismDate!)
           : null,
+      status: _status,
+      skills: List.unmodifiable(_skills),
       notes: _notesCtrl.text.trim().isEmpty ? null : _notesCtrl.text.trim(),
     );
     context.read<RegistrationProvider>().submit(params);
@@ -272,6 +280,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
       _emailCtrl,
       _phoneCtrl,
       _addressCtrl,
+      _skillsCtrl,
       _notesCtrl,
       _birthDateCtrl,
       _membershipDateCtrl,
@@ -293,7 +302,10 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
       _baptismDate = null;
       _madeDecision = false;
       _baptized = false;
+      _status = 'active';
+      _skills = [];
     });
+    _statusFieldKey.currentState?.didChange('active');
     context.read<RegistrationProvider>().resetStatus();
   }
 
@@ -557,6 +569,10 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                             child: Text('Viudo/a'),
                           ),
                           DropdownMenuItem(
+                            value: 'free_union',
+                            child: Text('Unión libre'),
+                          ),
+                          DropdownMenuItem(
                             value: 'separated',
                             child: Text('Separado/a'),
                           ),
@@ -683,6 +699,40 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                         key: const ValueKey('field_membership_date'),
                       ),
                       const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
+                      DropdownButtonFormField<String>(
+                        key: _statusFieldKey,
+                        isExpanded: true,
+                        initialValue: _status,
+                        autovalidateMode: AutovalidateMode.onUserInteraction,
+                        validator: (v) =>
+                            (v == null || v.isEmpty) ? 'Requerido' : null,
+                        decoration: LuminaFaithDesignSystem.fieldDecoration(
+                          label: 'Estado del miembro *',
+                          icon: Icons.verified_user_outlined,
+                        ),
+                        dropdownColor:
+                            LuminaFaithDesignSystem.surfaceContainerLowest,
+                        items: const [
+                          DropdownMenuItem(
+                            value: 'active',
+                            child: Text('Activo'),
+                          ),
+                          DropdownMenuItem(
+                            value: 'inactive',
+                            child: Text('Inactivo'),
+                          ),
+                          DropdownMenuItem(
+                            value: 'transferred',
+                            child: Text('Trasladado'),
+                          ),
+                        ],
+                        onChanged: (v) {
+                          if (v != null) {
+                            setState(() => _status = v);
+                          }
+                        },
+                      ),
+                      const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
                       Material(
                         color: LuminaFaithDesignSystem.surfaceContainerLow,
                         borderRadius: BorderRadius.circular(
@@ -772,6 +822,15 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                           key: const ValueKey('field_baptism_date'),
                         ),
                       ],
+                      const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
+                      _section('Habilidades y Dones (Opcional)'),
+                      SkillsInputField(
+                        key: const ValueKey('field_skills'),
+                        controller: _skillsCtrl,
+                        skills: _skills,
+                        onChanged: (updated) =>
+                            setState(() => _skills = updated),
+                      ),
                       const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
                       _section('Notas o Peticiones (Opcional)'),
                       TextFormField(

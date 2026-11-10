@@ -113,7 +113,7 @@ import 'package:iumec/domain/usecases/register_member_usecase.dart' as _i726;
 import 'package:iumec/domain/usecases/verify_2fa_usecase.dart' as _i316;
 import 'package:iumec/presentation/providers/app_config_provider.dart' as _i159;
 import 'package:iumec/presentation/providers/appointment_detail_provider.dart'
-    as _i603;
+    as _i604;
 import 'package:iumec/presentation/providers/attendance_detail_provider.dart'
     as _i2;
 import 'package:iumec/presentation/providers/auth_provider.dart' as _i643;
@@ -140,7 +140,7 @@ import 'package:iumec/presentation/providers/news_provider.dart' as _i213;
 import 'package:iumec/presentation/providers/pending_attendance_provider.dart'
     as _i580;
 import 'package:iumec/presentation/providers/registration_provider.dart'
-    as _i604;
+    as _i603;
 import 'package:iumec/presentation/providers/statistics_provider.dart'
     as _i1030;
 import 'package:iumec/presentation/providers/volunteer_opportunities_provider.dart'
@@ -226,6 +226,12 @@ extension GetItInjectableX on _i174.GetIt {
       () =>
           _i355.VolunteerRepositoryImpl(gh<_i538.VolunteerRemoteDataSource>()),
     );
+    gh.lazySingleton<_i210.MemberRepository>(
+      () => _i165.MemberRepositoryImpl(
+        gh<_i390.MemberRemoteDataSource>(),
+        gh<_i1051.TokenStorage>(),
+      ),
+    );
     gh.lazySingleton<_i587.GetAreaChartsUseCase>(
       () => _i587.GetAreaChartsUseCase(gh<_i1000.StatisticsRepository>()),
     );
@@ -295,6 +301,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i502.GetNewsPagedUseCase>(
       () => _i502.GetNewsPagedUseCase(gh<_i1039.NewsRepository>()),
     );
+    gh.lazySingleton<_i726.RegisterMemberUseCase>(
+      () => _i726.RegisterMemberUseCase(gh<_i210.MemberRepository>()),
+    );
     gh.factory<_i1030.StatisticsProvider>(
       () => _i1030.StatisticsProvider(
         gh<_i1019.GetSystemStatisticsUseCase>(),
@@ -328,9 +337,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i2.AttendanceDetailProvider>(
       () =>
           _i2.AttendanceDetailProvider(gh<_i933.GetAttendanceDetailUseCase>()),
-    );
-    gh.lazySingleton<_i210.MemberRepository>(
-      () => _i165.MemberRepositoryImpl(gh<_i390.MemberRemoteDataSource>()),
     );
     gh.lazySingleton<_i362.MyAttendancesProvider>(
       () => _i362.MyAttendancesProvider(gh<_i906.GetAttendancesPagedUseCase>()),
@@ -371,6 +377,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i628.GetVolunteerOpportunitiesPagedUseCase>(),
       ),
     );
+    gh.factory<_i603.RegistrationProvider>(
+      () => _i603.RegistrationProvider(gh<_i726.RegisterMemberUseCase>()),
+    );
     gh.lazySingleton<_i227.GetCurrentUserUseCase>(
       () => _i227.GetCurrentUserUseCase(gh<_i8.AuthRepository>()),
     );
@@ -410,8 +419,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i70.GetChurchesUseCase>(
       () => _i70.GetChurchesUseCase(gh<_i636.ChurchRepository>()),
     );
-    gh.factory<_i603.AppointmentDetailProvider>(
-      () => _i603.AppointmentDetailProvider(
+    gh.factory<_i604.AppointmentDetailProvider>(
+      () => _i604.AppointmentDetailProvider(
         gh<_i572.GetAppointmentDetailUseCase>(),
         gh<_i280.CancelAppointmentUseCase>(),
       ),
@@ -425,9 +434,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i213.NewsProvider>(
       () => _i213.NewsProvider(gh<_i502.GetNewsPagedUseCase>()),
-    );
-    gh.lazySingleton<_i726.RegisterMemberUseCase>(
-      () => _i726.RegisterMemberUseCase(gh<_i210.MemberRepository>()),
     );
     gh.lazySingleton<_i97.MyAppointmentsProvider>(
       () =>
@@ -443,9 +449,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i910.ChurchesProvider>(
       () => _i910.ChurchesProvider(gh<_i70.GetChurchesUseCase>()),
-    );
-    gh.factory<_i604.RegistrationProvider>(
-      () => _i604.RegistrationProvider(gh<_i726.RegisterMemberUseCase>()),
     );
     gh.factory<_i482.ChurchPlanningProvider>(
       () => _i482.ChurchPlanningProvider(gh<_i321.GetChurchPlanningUseCase>()),
