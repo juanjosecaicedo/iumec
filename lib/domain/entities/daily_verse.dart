@@ -1,0 +1,124 @@
+class DailyVerseAppConfig {
+  final int storyDurationSeconds;
+  final bool videoAutoplay;
+  final bool metricsEnabled;
+  final String timezone;
+
+  const DailyVerseAppConfig({
+    this.storyDurationSeconds = 8,
+    this.videoAutoplay = true,
+    this.metricsEnabled = true,
+    this.timezone = 'America/Bogota',
+  });
+}
+
+class DailyVerse {
+  final int id;
+  final String sourceType; // 'daily_verse' | 'fallback'
+  final String? verseDate;
+  final String verseText;
+  final String referenceBook;
+  final int referenceChapter;
+  final String referenceVerses;
+  final String formattedReference;
+  final String bibleVersion;
+  final String? videoUrl;
+  final String? thumbnailUrl;
+  final int? videoDurationSeconds;
+  final String themeBackgroundType; // 'solid' | 'gradient'
+  final String themeBackgroundColor;
+  final String? themeBackgroundGradientEnd;
+  final String themeTextColor;
+  final String themeFont; // 'sans' | 'serif' | 'display' | 'mono'
+  final String themeAlignment; // 'left' | 'center' | 'right'
+  final int? memberId;
+  final String? memberName;
+  final int? memberChurchId;
+  final String? memberChurchName;
+  final DateTime? publishedAt;
+
+  const DailyVerse({
+    required this.id,
+    this.sourceType = 'daily_verse',
+    this.verseDate,
+    required this.verseText,
+    required this.referenceBook,
+    required this.referenceChapter,
+    required this.referenceVerses,
+    required this.formattedReference,
+    required this.bibleVersion,
+    this.videoUrl,
+    this.thumbnailUrl,
+    this.videoDurationSeconds,
+    this.themeBackgroundType = 'gradient',
+    this.themeBackgroundColor = '#1E3A8A',
+    this.themeBackgroundGradientEnd,
+    this.themeTextColor = '#FFFFFF',
+    this.themeFont = 'sans',
+    this.themeAlignment = 'center',
+    this.memberId,
+    this.memberName,
+    this.memberChurchId,
+    this.memberChurchName,
+    this.publishedAt,
+  });
+
+  bool get hasVideo => videoUrl != null && videoUrl!.trim().isNotEmpty;
+
+  bool get isGradient =>
+      themeBackgroundType == 'gradient' &&
+      themeBackgroundGradientEnd != null &&
+      themeBackgroundGradientEnd!.trim().isNotEmpty;
+
+  bool get isFallback => sourceType == 'fallback';
+
+  String get displayReference => formattedReference.trim().isNotEmpty
+      ? '$formattedReference · $bibleVersion'
+      : '$referenceBook $referenceChapter:$referenceVerses · $bibleVersion';
+}
+
+class DailyVerseToday {
+  final bool enabled;
+  final String source; // 'scheduled' | 'last_published' | 'fallback_library' | 'opted_out' | 'none'
+  final String date;
+  final DailyVerseAppConfig appConfig;
+  final DailyVerse? verse;
+
+  const DailyVerseToday({
+    required this.enabled,
+    required this.source,
+    required this.date,
+    this.appConfig = const DailyVerseAppConfig(),
+    this.verse,
+  });
+
+  bool get isOptedOut => !enabled || source == 'opted_out';
+  bool get hasVerse => enabled && verse != null;
+  bool get isPlanB =>
+      source == 'last_published' || source == 'fallback_library';
+}
+
+class RecordDailyVerseViewParams {
+  final int verseId;
+  final int storyIndex; // 1 | 2
+  final String sourceType; // 'daily_verse' | 'fallback'
+  final int? memberId;
+  final String? documentNumber;
+  final int? churchId;
+  final String? viewerIdentifier;
+  final int videoProgressPercent;
+  final String? idempotencyKey;
+
+  const RecordDailyVerseViewParams({
+    required this.verseId,
+    required this.storyIndex,
+    this.sourceType = 'daily_verse',
+    this.memberId,
+    this.documentNumber,
+    this.churchId,
+    this.viewerIdentifier,
+    this.videoProgressPercent = 0,
+    this.idempotencyKey,
+  });
+}
+

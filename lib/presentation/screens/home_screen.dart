@@ -14,6 +14,7 @@ import '../../domain/entities/member_profile.dart';
 import '../providers/app_config_provider.dart';
 import '../providers/auth_provider.dart';
 import '../providers/churches_provider.dart';
+import '../providers/daily_verse_provider.dart';
 import '../providers/events_provider.dart';
 import '../providers/member_session_provider.dart';
 import '../providers/my_appointments_provider.dart';
@@ -21,8 +22,10 @@ import '../providers/news_detail_provider.dart';
 import '../providers/news_provider.dart';
 import '../providers/statistics_provider.dart';
 import '../providers/volunteering_config_provider.dart';
+import '../widgets/daily_verse/daily_verse_home_card.dart';
 import '../widgets/statistics/admin_statistics_dashboard.dart';
 import '../widgets/statistics/statistics_formatters.dart';
+import 'daily_verse/daily_verse_story_screen.dart';
 import 'events/event_detail_screen.dart';
 import 'events/event_list_screen.dart';
 import 'news/news_detail_screen.dart';
@@ -39,6 +42,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   bool _statsRequestedForSession = false;
   bool _showAdminMetrics = true;
+  String? _lastVerseContextKey;
 
   get appName => AppConstants.appName;
 
@@ -50,6 +54,13 @@ class _HomeScreenState extends State<HomeScreen> {
         context.read<ChurchesProvider>().loadChurches();
         context.read<EventsProvider>().loadEvents();
         final member = context.read<MemberSessionProvider>().profile;
+        _lastVerseContextKey =
+            '${member?.id}|${member?.churchId}|${member?.documentNumber}';
+        context.read<DailyVerseProvider>().loadToday(
+          churchId: member?.churchId,
+          memberId: member?.id,
+          documentNumber: member?.documentNumber,
+        );
         context.read<NewsProvider>().loadFirst(
           documentNumber: member?.documentNumber,
         );
@@ -65,6 +76,14 @@ class _HomeScreenState extends State<HomeScreen> {
     futures.add(context.read<ChurchesProvider>().loadChurches());
     futures.add(context.read<EventsProvider>().loadEvents(forceRefresh: true));
     final member = context.read<MemberSessionProvider>().profile;
+    futures.add(
+      context.read<DailyVerseProvider>().loadToday(
+        churchId: member?.churchId,
+        memberId: member?.id,
+        documentNumber: member?.documentNumber,
+        forceRefresh: true,
+      ),
+    );
     futures.add(
       context.read<NewsProvider>().loadFirst(
         documentNumber: member?.documentNumber,
@@ -203,6 +222,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final churchesProvider = context.watch<ChurchesProvider>();
     final eventsProvider = context.watch<EventsProvider>();
     final newsProvider = context.watch<NewsProvider>();
+    final dailyVerseProvider = context.watch<DailyVerseProvider>();
     final appConfig = context.watch<AppConfigProvider>().config;
     final volunteeringEnabled =
         context.watch<VolunteeringConfigProvider>().config?.enabled ?? false;
@@ -222,6 +242,22 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     final member = memberSession.profile;
+    final currentVerseContextKey =
+        '${member?.id}|${member?.churchId}|${member?.documentNumber}';
+    if (_lastVerseContextKey != null &&
+        _lastVerseContextKey != currentVerseContextKey) {
+      _lastVerseContextKey = currentVerseContextKey;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          context.read<DailyVerseProvider>().loadToday(
+            churchId: member?.churchId,
+            memberId: member?.id,
+            documentNumber: member?.documentNumber,
+            forceRefresh: true,
+          );
+        }
+      });
+    }
     final nextServiceLabel = _getNextServiceLabel(churchesProvider.churches);
 
     return RefreshIndicator(
@@ -286,6 +322,38 @@ class _HomeScreenState extends State<HomeScreen> {
                     AdminStatisticsDashboard(
                       stats: stats,
                       churches: churchesProvider.churches,
+                    ),
+                    const SizedBox(height: LuminaFaithDesignSystem.spaceLg),
+                  ],
+
+                  // 2b. Daily Verse Card (Global platform verse, respects church opt-out & Plan B)
+                  if (!dailyVerseProvider.isOptedOut) ...[
+                    DailyVerseHomeCard(
+                      today: dailyVerseProvider.today,
+                      isLoading: dailyVerseProvider.loading,
+                      error: dailyVerseProvider.error,
+                      onRetry: () => context
+                          .read<DailyVerseProvider>()
+                          .loadToday(
+                            churchId: member?.churchId,
+                            memberId: member?.id,
+                            documentNumber: member?.documentNumber,
+                            forceRefresh: true,
+                          ),
+                      onOpenStory: (today) {
+                        if (!today.hasVerse) return;
+                        Navigator.of(context, rootNavigator: true).push(
+                          MaterialPageRoute<void>(
+                            fullscreenDialog: true,
+                            builder: (_) => DailyVerseStoryScreen(
+                              today: today,
+                              memberId: member?.id,
+                              documentNumber: member?.documentNumber,
+                              churchId: member?.churchId,
+                            ),
+                          ),
+                        );
+                      },
                     ),
                     const SizedBox(height: LuminaFaithDesignSystem.spaceLg),
                   ],

@@ -6,6 +6,7 @@ import 'core/di/injection.dart';
 import 'design_system.dart';
 import 'presentation/providers/app_config_provider.dart';
 import 'presentation/providers/auth_provider.dart';
+import 'presentation/providers/daily_verse_provider.dart';
 import 'presentation/providers/member_session_provider.dart';
 import 'presentation/providers/volunteering_config_provider.dart';
 import 'presentation/widgets/app_upgrade_alert.dart';
@@ -35,6 +36,7 @@ class IumecApp extends StatelessWidget {
         ChangeNotifierProvider.value(
           value: sl<VolunteeringConfigProvider>()..ensureLoaded(),
         ),
+        ChangeNotifierProvider.value(value: sl<DailyVerseProvider>()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,

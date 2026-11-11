@@ -1,0 +1,823 @@
+import 'dart:async';
+import 'dart:math' as math;
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:provider/provider.dart';
+import 'package:video_player/video_player.dart';
+import '../../../domain/entities/daily_verse.dart';
+import '../../providers/daily_verse_provider.dart';
+import '../../widgets/daily_verse/daily_verse_theme_helper.dart';
+import '../../widgets/daily_verse/daily_verse_video_player_factory.dart';
+
+typedef DailyVerseVideoControllerBuilder = Future<VideoPlayerController> Function(
+  DailyVerse verse,
+);
+
+class DailyVerseStoryScreen extends StatefulWidget {
+  final DailyVerseToday today;
+  final int? memberId;
+  final String? documentNumber;
+  final int? churchId;
+  final DailyVerseVideoControllerBuilder? videoControllerBuilder;
+
+  const DailyVerseStoryScreen({
+    super.key,
+    required this.today,
+    this.memberId,
+    this.documentNumber,
+    this.churchId,
+    this.videoControllerBuilder,
+  });
+
+  @override
+  State<DailyVerseStoryScreen> createState() => _DailyVerseStoryScreenState();
+}
+
+class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _story1Controller;
+  late final String _sessionKey;
+
+  DailyVerse get _verse => widget.today.verse!;
+  int get _storyCount => _verse.hasVideo ? 2 : 1;
+
+  int _currentIndex = 0;
+  bool _isHoldingPause = false;
+  double _dragOffsetY = 0;
+  bool _closing = false;
+
+  bool _story1Reported = false;
+  bool _story2Reported = false;
+  int _maxVideoProgressPercent = 0;
+  int _lastSentVideoProgressPercent = 0;
+
+  VideoPlayerController? _videoController;
+  bool _videoInitializing = false;
+  String? _videoError;
+  double _videoProgressFraction = 0.0;
+  bool _videoCompletedHandled = false;
+  bool _muted = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final durationSec = math.max(3, widget.today.appConfig.storyDurationSeconds);
+    _sessionKey =
+        'dv_${_verse.id}_${_verse.sourceType}_${DateTime.now().microsecondsSinceEpoch}';
+
+    _story1Controller = AnimationController(
+      vsync: this,
+      duration: Duration(seconds: durationSec),
+    )..addStatusListener((status) {
+        if (status == AnimationStatus.completed &&
+            _currentIndex == 0 &&
+            mounted &&
+            !_closing) {
+          if (_storyCount > 1) {
+            _goToStory(1);
+          } else {
+            _closeStory();
+          }
+        }
+      });
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _reportStoryOpen(1);
+      if (_verse.hasVideo && _verse.videoUrl != null) {
+        _safeProvider()?.prefetchVideo(_verse.videoUrl!);
+      }
+      _story1Controller.forward();
+    });
+  }
+
+  DailyVerseProvider? _safeProvider() {
+    try {
+      return context.read<DailyVerseProvider>();
+    } catch (_) {
+      return null;
+    }
+  }
+
+  void _reportStoryOpen(int storyIndex) {
+    if (storyIndex == 1 && _story1Reported) return;
+    if (storyIndex == 2 && _story2Reported) return;
+    if (storyIndex == 1) _story1Reported = true;
+    if (storyIndex == 2) _story2Reported = true;
+
+    _safeProvider()?.recordStoryOpen(
+      verse: _verse,
+      storyIndex: storyIndex,
+      sessionKey: _sessionKey,
+      memberId: widget.memberId,
+      documentNumber: widget.documentNumber,
+      churchId: widget.churchId,
+    );
+  }
+
+  void _flushVideoProgress() {
+    if (_maxVideoProgressPercent <= _lastSentVideoProgressPercent ||
+        _maxVideoProgressPercent <= 0) {
+      return;
+    }
+    _lastSentVideoProgressPercent = _maxVideoProgressPercent;
+    _safeProvider()?.reportVideoProgress(
+      verse: _verse,
+      progressPercent: _maxVideoProgressPercent,
+      memberId: widget.memberId,
+      documentNumber: widget.documentNumber,
+      churchId: widget.churchId,
+    );
+  }
+
+  Future<void> _initVideoIfNeeded() async {
+    if (!_verse.hasVideo || _verse.videoUrl == null) return;
+    if (_videoController != null && _videoController!.value.isInitialized) {
+      await _videoController!.seekTo(Duration.zero);
+      if (mounted && _currentIndex == 1 && !_isHoldingPause) {
+        if (widget.today.appConfig.videoAutoplay) {
+          await _videoController!.play();
+        }
+      }
+      return;
+    }
+
+    if (_videoInitializing) return;
+
+    setState(() {
+      _videoInitializing = true;
+      _videoError = null;
+      _videoProgressFraction = 0.0;
+      _videoCompletedHandled = false;
+    });
+
+    try {
+      final VideoPlayerController controller;
+      if (widget.videoControllerBuilder != null) {
+        controller = await widget.videoControllerBuilder!(_verse);
+      } else {
+        final localPath =
+            await _safeProvider()?.resolveVideoPath(_verse.videoUrl!);
+        controller = createDailyVerseVideoController(
+          networkUrl: _verse.videoUrl!,
+          cachedLocalPath: localPath,
+        );
+      }
+
+      if (!mounted) {
+        await controller.dispose();
+        return;
+      }
+
+      await controller.initialize();
+      await controller.setLooping(false);
+      await controller.setVolume(_muted ? 0.0 : 1.0);
+      controller.addListener(_onVideoTick);
+
+      if (!mounted) {
+        controller.removeListener(_onVideoTick);
+        await controller.dispose();
+        return;
+      }
+
+      setState(() {
+        _videoController = controller;
+        _videoInitializing = false;
+      });
+
+      if (_currentIndex == 1 &&
+          !_isHoldingPause &&
+          widget.today.appConfig.videoAutoplay) {
+        await controller.play();
+      }
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _videoInitializing = false;
+        _videoError = 'No pudimos reproducir el video en este momento.';
+      });
+    }
+  }
+
+  void _onVideoTick() {
+    final controller = _videoController;
+    if (controller == null || !controller.value.isInitialized || !mounted) {
+      return;
+    }
+    final durationMs = controller.value.duration.inMilliseconds;
+    if (durationMs <= 0) return;
+
+    final positionMs = controller.value.position.inMilliseconds;
+    final fraction = (positionMs / durationMs).clamp(0.0, 1.0);
+    final percent = (fraction * 100).round().clamp(0, 100);
+
+    if (percent > _maxVideoProgressPercent) {
+      _maxVideoProgressPercent = percent;
+    }
+
+    if ((fraction - _videoProgressFraction).abs() >= 0.005 ||
+        fraction >= 1.0) {
+      setState(() {
+        _videoProgressFraction = fraction;
+      });
+    }
+
+    if (positionMs >= durationMs - 150 &&
+        !_videoCompletedHandled &&
+        _currentIndex == 1 &&
+        !_isHoldingPause) {
+      _videoCompletedHandled = true;
+      _maxVideoProgressPercent = 100;
+      _flushVideoProgress();
+      _closeStory();
+    }
+  }
+
+  void _goToStory(int index) {
+    if (index < 0 || index >= _storyCount || _closing) return;
+
+    if (index == 0) {
+      _flushVideoProgress();
+      _videoController?.pause();
+      setState(() {
+        _currentIndex = 0;
+      });
+      _story1Controller.forward(from: 0.0);
+    } else if (index == 1) {
+      _story1Controller.stop();
+      setState(() {
+        _currentIndex = 1;
+      });
+      _reportStoryOpen(2);
+      unawaited(_initVideoIfNeeded());
+    }
+  }
+
+  void _pauseCurrentStory() {
+    if (_isHoldingPause || _closing) return;
+    setState(() => _isHoldingPause = true);
+    if (_currentIndex == 0) {
+      _story1Controller.stop();
+    } else {
+      _videoController?.pause();
+    }
+  }
+
+  void _resumeCurrentStory() {
+    if (!_isHoldingPause || _closing) return;
+    setState(() => _isHoldingPause = false);
+    if (_currentIndex == 0) {
+      _story1Controller.forward();
+    } else if (_videoController != null &&
+        _videoController!.value.isInitialized &&
+        !_videoCompletedHandled) {
+      _videoController!.play();
+    }
+  }
+
+  void _toggleMute() {
+    final nextMuted = !_muted;
+    setState(() => _muted = nextMuted);
+    _videoController?.setVolume(nextMuted ? 0.0 : 1.0);
+  }
+
+  void _toggleVideoPlayPause() {
+    final controller = _videoController;
+    if (controller == null || !controller.value.isInitialized) return;
+    setState(() {
+      if (controller.value.isPlaying) {
+        controller.pause();
+      } else {
+        controller.play();
+      }
+    });
+  }
+
+  void _handleTapUp(TapUpDetails details, double width) {
+    if (_closing || _dragOffsetY > 10) return;
+    final dx = details.localPosition.dx;
+    if (dx < width * 0.30) {
+      if (_currentIndex > 0) {
+        _goToStory(0);
+      } else {
+        _story1Controller.forward(from: 0.0);
+      }
+    } else {
+      if (_currentIndex == 0 && _storyCount > 1) {
+        _goToStory(1);
+      } else {
+        _closeStory();
+      }
+    }
+  }
+
+  void _closeStory() {
+    if (_closing) return;
+    _closing = true;
+    _story1Controller.stop();
+    _flushVideoProgress();
+    _videoController?.pause();
+    if (mounted) {
+      Navigator.of(context).maybePop();
+    }
+  }
+
+  @override
+  void dispose() {
+    _flushVideoProgress();
+    _story1Controller.dispose();
+    if (_videoController != null) {
+      _videoController!.removeListener(_onVideoTick);
+      _videoController!.dispose();
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final screenSize = MediaQuery.of(context).size;
+    final dragProgress = (_dragOffsetY / 300).clamp(0.0, 1.0);
+    final scale = 1.0 - (dragProgress * 0.08);
+    final bgOpacity = (1.0 - (dragProgress * 0.45)).clamp(0.3, 1.0);
+
+    return Scaffold(
+      backgroundColor: Colors.black.withValues(alpha: bgOpacity),
+      body: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTapUp: (details) => _handleTapUp(details, screenSize.width),
+        onLongPressStart: (_) => _pauseCurrentStory(),
+        onLongPressEnd: (_) => _resumeCurrentStory(),
+        onLongPressCancel: _resumeCurrentStory,
+        onVerticalDragStart: (_) {
+          if (_currentIndex == 0) {
+            _story1Controller.stop();
+          } else {
+            _videoController?.pause();
+          }
+        },
+        onVerticalDragUpdate: (details) {
+          if (details.delta.dy > 0 || _dragOffsetY > 0) {
+            setState(() {
+              _dragOffsetY = (_dragOffsetY + details.delta.dy).clamp(
+                0.0,
+                400.0,
+              );
+            });
+          }
+        },
+        onVerticalDragEnd: (details) {
+          final velocity = details.primaryVelocity ?? 0;
+          if (_dragOffsetY > 110 || velocity > 450) {
+            _closeStory();
+          } else {
+            setState(() => _dragOffsetY = 0);
+            if (!_isHoldingPause) {
+              if (_currentIndex == 0) {
+                _story1Controller.forward();
+              } else if (_videoController != null &&
+                  _videoController!.value.isInitialized &&
+                  widget.today.appConfig.videoAutoplay) {
+                _videoController!.play();
+              }
+            }
+          }
+        },
+        child: Transform.translate(
+          offset: Offset(0, _dragOffsetY),
+          child: Transform.scale(
+            scale: scale,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(_dragOffsetY > 4 ? 22 : 0),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  if (_currentIndex == 0)
+                    _buildVerseStorySlide()
+                  else
+                    _buildVideoStorySlide(),
+                  _buildTopOverlay(),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTopOverlay() {
+    final textColor = _currentIndex == 0
+        ? DailyVerseThemeHelper.parseHexColor(
+            _verse.themeTextColor,
+            fallback: Colors.white,
+          )
+        : Colors.white;
+
+    return SafeArea(
+      child: AnimatedOpacity(
+        duration: const Duration(milliseconds: 150),
+        opacity: _isHoldingPause ? 0.25 : 1.0,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                children: List.generate(_storyCount, (idx) {
+                  return Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                        right: idx < _storyCount - 1 ? 6 : 0,
+                      ),
+                      child: _buildProgressSegment(idx, textColor),
+                    ),
+                  );
+                }),
+              ),
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  CircleAvatar(
+                    radius: 17,
+                    backgroundColor: textColor.withValues(alpha: 0.2),
+                    child: Icon(
+                      LucideIcons.bookOpen,
+                      size: 16,
+                      color: textColor,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          _verse.memberName?.isNotEmpty == true
+                              ? _verse.memberName!
+                              : 'Versículo del día',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: textColor,
+                            fontSize: 13,
+                            fontWeight: FontWeight.bold,
+                            shadows: const [
+                              Shadow(color: Colors.black38, blurRadius: 4),
+                            ],
+                          ),
+                        ),
+                        Text(
+                          _verse.memberChurchName?.isNotEmpty == true
+                              ? '${_verse.memberChurchName!} · ${widget.today.date}'
+                              : widget.today.date,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: textColor.withValues(alpha: 0.85),
+                            fontSize: 11,
+                            shadows: const [
+                              Shadow(color: Colors.black38, blurRadius: 4),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (_currentIndex == 1 && _videoController != null)
+                    IconButton(
+                      tooltip: _muted ? 'Activar sonido' : 'Silenciar',
+                      onPressed: _toggleMute,
+                      icon: Icon(
+                        _muted ? LucideIcons.volumeX : LucideIcons.volume2,
+                        color: textColor,
+                        size: 20,
+                      ),
+                    ),
+                  IconButton(
+                    tooltip: 'Cerrar',
+                    onPressed: _closeStory,
+                    icon: Icon(
+                      LucideIcons.x,
+                      color: textColor,
+                      size: 22,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildProgressSegment(int idx, Color barColor) {
+    if (idx < _currentIndex) {
+      return _progressBarTrack(1.0, barColor);
+    }
+    if (idx > _currentIndex) {
+      return _progressBarTrack(0.0, barColor);
+    }
+    if (idx == 0) {
+      return AnimatedBuilder(
+        animation: _story1Controller,
+        builder: (_, _) => _progressBarTrack(
+          _story1Controller.value,
+          barColor,
+        ),
+      );
+    }
+    return _progressBarTrack(_videoProgressFraction, barColor);
+  }
+
+  Widget _progressBarTrack(double value, Color color) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(99),
+      child: SizedBox(
+        height: 3.5,
+        child: LinearProgressIndicator(
+          value: value.clamp(0.0, 1.0),
+          backgroundColor: color.withValues(alpha: 0.28),
+          valueColor: AlwaysStoppedAnimation<Color>(color),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildVerseStorySlide() {
+    final textColor = DailyVerseThemeHelper.parseHexColor(
+      _verse.themeTextColor,
+      fallback: Colors.white,
+    );
+    final align = DailyVerseThemeHelper.resolveTextAlign(_verse.themeAlignment);
+    final crossAlign = DailyVerseThemeHelper.resolveCrossAxisAlignment(
+      _verse.themeAlignment,
+    );
+    final verseStyle = DailyVerseThemeHelper.resolveVerseTextStyle(
+      fontKey: _verse.themeFont,
+      color: textColor,
+      fontSize: 24,
+      fontWeight: FontWeight.w700,
+      height: 1.45,
+    );
+
+    return Container(
+      decoration: DailyVerseThemeHelper.buildBackgroundDecoration(_verse),
+      child: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(28, 92, 28, 32),
+          child: Column(
+            children: [
+              Expanded(
+                child: Center(
+                  child: SingleChildScrollView(
+                    physics: const ClampingScrollPhysics(),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: crossAlign,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 5,
+                          ),
+                          decoration: BoxDecoration(
+                            color: textColor.withValues(alpha: 0.16),
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                          child: Text(
+                            widget.today.isPlanB
+                                ? 'VERSÍCULO DESTACADO'
+                                : 'VERSÍCULO DEL DÍA',
+                            style: TextStyle(
+                              color: textColor,
+                              fontSize: 11,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 1.0,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 24),
+                        SizedBox(
+                          width: double.infinity,
+                          child: Text(
+                            '“${_verse.verseText}”',
+                            textAlign: align,
+                            style: verseStyle,
+                          ),
+                        ),
+                        const SizedBox(height: 20),
+                        SizedBox(
+                          width: double.infinity,
+                          child: Text(
+                            _verse.displayReference,
+                            textAlign: align,
+                            style: TextStyle(
+                              color: textColor.withValues(alpha: 0.92),
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              AnimatedOpacity(
+                duration: const Duration(milliseconds: 150),
+                opacity: _isHoldingPause ? 0.0 : 0.85,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      _storyCount > 1 ? LucideIcons.play : LucideIcons.arrowDown,
+                      size: 14,
+                      color: textColor,
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      _storyCount > 1
+                          ? 'Mantén presionado para pausar · Toca para ver video'
+                          : 'Mantén presionado para pausar · Desliza para cerrar',
+                      style: TextStyle(
+                        color: textColor,
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildVideoStorySlide() {
+    final controller = _videoController;
+
+    return Container(
+      color: Colors.black,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          if (_verse.thumbnailUrl != null &&
+              _verse.thumbnailUrl!.trim().isNotEmpty &&
+              (controller == null || !controller.value.isInitialized))
+            CachedNetworkImage(
+              imageUrl: _verse.thumbnailUrl!,
+              fit: BoxFit.cover,
+              errorWidget: (_, _, _) => const SizedBox.shrink(),
+            ),
+          if (controller != null && controller.value.isInitialized)
+            Center(
+              child: AspectRatio(
+                aspectRatio: controller.value.aspectRatio > 0
+                    ? controller.value.aspectRatio
+                    : 9 / 16,
+                child: VideoPlayer(controller),
+              ),
+            ),
+          if (_videoInitializing)
+            const Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  CircularProgressIndicator(color: Colors.white),
+                  SizedBox(height: 12),
+                  Text(
+                    'Cargando video...',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          if (_videoError != null)
+            Center(
+              child: Container(
+                margin: const EdgeInsets.symmetric(horizontal: 28),
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: Colors.black.withValues(alpha: 0.78),
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(
+                    color: Colors.white.withValues(alpha: 0.2),
+                  ),
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      LucideIcons.circleAlert,
+                      color: Colors.white,
+                      size: 32,
+                    ),
+                    const SizedBox(height: 10),
+                    Text(
+                      _videoError!,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: Colors.white, fontSize: 14),
+                    ),
+                    const SizedBox(height: 14),
+                    ElevatedButton.icon(
+                      onPressed: () {
+                        setState(() {
+                          _videoController?.dispose();
+                          _videoController = null;
+                          _videoError = null;
+                        });
+                        _initVideoIfNeeded();
+                      },
+                      icon: const Icon(LucideIcons.refreshCw, size: 16),
+                      label: const Text('Reintentar'),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          if (controller != null &&
+              controller.value.isInitialized &&
+              !controller.value.isPlaying &&
+              !_isHoldingPause &&
+              !_videoCompletedHandled)
+            Center(
+              child: GestureDetector(
+                onTap: _toggleVideoPlayPause,
+                child: Container(
+                  width: 64,
+                  height: 64,
+                  decoration: BoxDecoration(
+                    color: Colors.black.withValues(alpha: 0.55),
+                    shape: BoxShape.circle,
+                    border: Border.all(color: Colors.white, width: 2),
+                  ),
+                  child: const Icon(
+                    LucideIcons.play,
+                    color: Colors.white,
+                    size: 28,
+                  ),
+                ),
+              ),
+            ),
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: IgnorePointer(
+              child: AnimatedOpacity(
+                duration: const Duration(milliseconds: 150),
+                opacity: _isHoldingPause ? 0.15 : 1.0,
+                child: Container(
+                  decoration: const BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [Colors.transparent, Colors.black87],
+                    ),
+                  ),
+                  padding: const EdgeInsets.fromLTRB(20, 48, 20, 28),
+                  child: SafeArea(
+                    top: false,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          _verse.displayReference,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 15,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          _verse.verseText,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: Colors.white.withValues(alpha: 0.9),
+                            fontSize: 13,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+

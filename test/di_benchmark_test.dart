@@ -9,6 +9,7 @@ import 'package:iumec/data/sources/remote/appointment_remote_data_source.dart';
 import 'package:iumec/data/sources/remote/attendance_remote_data_source.dart';
 import 'package:iumec/data/sources/remote/auth_remote_data_source.dart';
 import 'package:iumec/data/sources/remote/church_remote_data_source.dart';
+import 'package:iumec/data/sources/remote/daily_verse_remote_data_source.dart';
 import 'package:iumec/data/sources/remote/member_remote_data_source.dart';
 import 'package:iumec/data/sources/remote/statistics_remote_data_source.dart';
 import 'package:iumec/data/sources/remote/volunteer_remote_data_source.dart';
@@ -18,6 +19,8 @@ import 'package:iumec/domain/repositories/appointment_repository.dart';
 import 'package:iumec/domain/repositories/attendance_repository.dart';
 import 'package:iumec/domain/repositories/auth_repository.dart';
 import 'package:iumec/domain/repositories/church_repository.dart';
+import 'package:iumec/domain/repositories/daily_verse_repository.dart';
+import 'package:iumec/domain/repositories/daily_verse_video_cache.dart';
 import 'package:iumec/domain/repositories/member_repository.dart';
 import 'package:iumec/domain/repositories/statistics_repository.dart';
 import 'package:iumec/domain/repositories/volunteer_repository.dart';
@@ -26,8 +29,11 @@ import 'package:iumec/domain/usecases/get_app_config_usecase.dart';
 import 'package:iumec/domain/usecases/get_area_charts_usecase.dart';
 import 'package:iumec/domain/usecases/get_churches_usecase.dart';
 import 'package:iumec/domain/usecases/get_system_statistics_usecase.dart';
+import 'package:iumec/domain/usecases/get_today_daily_verse_usecase.dart';
 import 'package:iumec/domain/usecases/login_usecase.dart';
+import 'package:iumec/domain/usecases/record_daily_verse_view_usecase.dart';
 import 'package:iumec/presentation/providers/auth_provider.dart';
+import 'package:iumec/presentation/providers/daily_verse_provider.dart';
 import 'package:iumec/presentation/providers/events_provider.dart';
 import 'package:iumec/presentation/providers/registration_provider.dart';
 import 'package:iumec/presentation/providers/statistics_provider.dart';
@@ -49,6 +55,7 @@ void main() {
       expect(sl.isRegistered<AttendanceRemoteDataSource>(), isTrue);
       expect(sl.isRegistered<AuthRemoteDataSource>(), isTrue);
       expect(sl.isRegistered<ChurchRemoteDataSource>(), isTrue);
+      expect(sl.isRegistered<DailyVerseRemoteDataSource>(), isTrue);
       expect(sl.isRegistered<MemberRemoteDataSource>(), isTrue);
       expect(sl.isRegistered<StatisticsRemoteDataSource>(), isTrue);
       expect(sl.isRegistered<VolunteerRemoteDataSource>(), isTrue);
@@ -66,6 +73,8 @@ void main() {
       expect(sl<StatisticsRepository>(), isNotNull);
       expect(sl<VolunteerRepository>(), isNotNull);
       expect(sl<VolunteeringConfigRepository>(), isNotNull);
+      expect(sl<DailyVerseRepository>(), isNotNull);
+      expect(sl<DailyVerseVideoCache>(), isNotNull);
     });
 
     test('UseCases resolve correctly', () {
@@ -74,6 +83,9 @@ void main() {
       expect(sl<LoginUseCase>(), isNotNull);
       expect(sl<GetSystemStatisticsUseCase>(), isNotNull);
       expect(sl<GetAreaChartsUseCase>(), isNotNull);
+      expect(sl<GetTodayDailyVerseUseCase>(), isNotNull);
+      expect(sl<RecordDailyVerseViewUseCase>(), isNotNull);
+      expect(sl<DailyVerseProvider>(), isNotNull);
       expect(sl<StatisticsProvider>(), isNotNull);
     });
 

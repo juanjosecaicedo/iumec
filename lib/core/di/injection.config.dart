@@ -22,6 +22,8 @@ import 'package:iumec/data/repositories/attendance_repository_impl.dart'
     as _i845;
 import 'package:iumec/data/repositories/auth_repository_impl.dart' as _i244;
 import 'package:iumec/data/repositories/church_repository_impl.dart' as _i18;
+import 'package:iumec/data/repositories/daily_verse_repository_impl.dart'
+    as _i149;
 import 'package:iumec/data/repositories/member_repository_impl.dart' as _i165;
 import 'package:iumec/data/repositories/news_repository_impl.dart' as _i348;
 import 'package:iumec/data/repositories/statistics_repository_impl.dart'
@@ -32,6 +34,8 @@ import 'package:iumec/data/repositories/volunteering_config_repository_impl.dart
     as _i219;
 import 'package:iumec/data/sources/local/app_config_local_data_source.dart'
     as _i43;
+import 'package:iumec/data/sources/local/daily_verse_video_cache_impl.dart'
+    as _i26;
 import 'package:iumec/data/sources/remote/app_config_remote_data_source.dart'
     as _i273;
 import 'package:iumec/data/sources/remote/appointment_remote_data_source.dart'
@@ -42,6 +46,8 @@ import 'package:iumec/data/sources/remote/auth_remote_data_source.dart'
     as _i745;
 import 'package:iumec/data/sources/remote/church_remote_data_source.dart'
     as _i175;
+import 'package:iumec/data/sources/remote/daily_verse_remote_data_source.dart'
+    as _i178;
 import 'package:iumec/data/sources/remote/member_remote_data_source.dart'
     as _i390;
 import 'package:iumec/data/sources/remote/news_remote_data_source.dart'
@@ -57,6 +63,9 @@ import 'package:iumec/domain/repositories/appointment_repository.dart' as _i837;
 import 'package:iumec/domain/repositories/attendance_repository.dart' as _i614;
 import 'package:iumec/domain/repositories/auth_repository.dart' as _i8;
 import 'package:iumec/domain/repositories/church_repository.dart' as _i636;
+import 'package:iumec/domain/repositories/daily_verse_repository.dart' as _i563;
+import 'package:iumec/domain/repositories/daily_verse_video_cache.dart'
+    as _i918;
 import 'package:iumec/domain/repositories/member_repository.dart' as _i210;
 import 'package:iumec/domain/repositories/news_repository.dart' as _i1039;
 import 'package:iumec/domain/repositories/statistics_repository.dart' as _i1000;
@@ -84,6 +93,8 @@ import 'package:iumec/domain/usecases/get_attendances_paged_usecase.dart'
     as _i906;
 import 'package:iumec/domain/usecases/get_available_slots_usecase.dart'
     as _i528;
+import 'package:iumec/domain/usecases/get_cached_daily_verse_video_usecase.dart'
+    as _i87;
 import 'package:iumec/domain/usecases/get_church_planning_usecase.dart'
     as _i321;
 import 'package:iumec/domain/usecases/get_churches_paged_usecase.dart' as _i924;
@@ -98,6 +109,8 @@ import 'package:iumec/domain/usecases/get_pending_services_usecase.dart'
     as _i940;
 import 'package:iumec/domain/usecases/get_system_statistics_usecase.dart'
     as _i1019;
+import 'package:iumec/domain/usecases/get_today_daily_verse_usecase.dart'
+    as _i962;
 import 'package:iumec/domain/usecases/get_volunteer_enrollments_paged_usecase.dart'
     as _i19;
 import 'package:iumec/domain/usecases/get_volunteer_opportunities_paged_usecase.dart'
@@ -109,6 +122,8 @@ import 'package:iumec/domain/usecases/get_volunteering_config_usecase.dart'
 import 'package:iumec/domain/usecases/login_usecase.dart' as _i303;
 import 'package:iumec/domain/usecases/logout_usecase.dart' as _i1055;
 import 'package:iumec/domain/usecases/lookup_member_usecase.dart' as _i406;
+import 'package:iumec/domain/usecases/record_daily_verse_view_usecase.dart'
+    as _i721;
 import 'package:iumec/domain/usecases/register_member_usecase.dart' as _i726;
 import 'package:iumec/domain/usecases/verify_2fa_usecase.dart' as _i316;
 import 'package:iumec/presentation/providers/app_config_provider.dart' as _i159;
@@ -122,6 +137,8 @@ import 'package:iumec/presentation/providers/church_planning_provider.dart'
 import 'package:iumec/presentation/providers/church_selector_provider.dart'
     as _i786;
 import 'package:iumec/presentation/providers/churches_provider.dart' as _i910;
+import 'package:iumec/presentation/providers/daily_verse_provider.dart'
+    as _i477;
 import 'package:iumec/presentation/providers/events_provider.dart' as _i540;
 import 'package:iumec/presentation/providers/member_session_provider.dart'
     as _i23;
@@ -164,6 +181,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i43.AppConfigLocalDataSource>(
       () => const _i43.AppConfigLocalDataSource(),
     );
+    gh.lazySingleton<_i918.DailyVerseVideoCache>(
+      () => const _i26.DailyVerseVideoCacheImpl(),
+    );
     gh.lazySingleton<_i273.AppConfigRemoteDataSource>(
       () => _i273.AppConfigRemoteDataSource(gh<_i519.Client>()),
     );
@@ -178,6 +198,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i175.ChurchRemoteDataSource>(
       () => _i175.ChurchRemoteDataSource(gh<_i519.Client>()),
+    );
+    gh.lazySingleton<_i178.DailyVerseRemoteDataSource>(
+      () => _i178.DailyVerseRemoteDataSource(gh<_i519.Client>()),
     );
     gh.lazySingleton<_i390.MemberRemoteDataSource>(
       () => _i390.MemberRemoteDataSource(gh<_i519.Client>()),
@@ -267,6 +290,11 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i1056.VolunteerRepository>(),
       ),
     );
+    gh.lazySingleton<_i87.GetCachedDailyVerseVideoUseCase>(
+      () => _i87.GetCachedDailyVerseVideoUseCase(
+        gh<_i918.DailyVerseVideoCache>(),
+      ),
+    );
     gh.lazySingleton<_i539.AppConfigRepository>(
       () => _i487.AppConfigRepositoryImpl(
         gh<_i273.AppConfigRemoteDataSource>(),
@@ -279,6 +307,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i837.AppointmentRepository>(
       () => _i799.AppointmentRepositoryImpl(
         gh<_i98.AppointmentRemoteDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i563.DailyVerseRepository>(
+      () => _i149.DailyVerseRepositoryImpl(
+        gh<_i178.DailyVerseRemoteDataSource>(),
       ),
     );
     gh.lazySingleton<_i207.MyVolunteerEnrollmentsProvider>(
@@ -403,6 +436,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i84.GetVolunteeringConfigUseCase>(),
       ),
     );
+    gh.lazySingleton<_i962.GetTodayDailyVerseUseCase>(
+      () => _i962.GetTodayDailyVerseUseCase(gh<_i563.DailyVerseRepository>()),
+    );
+    gh.lazySingleton<_i721.RecordDailyVerseViewUseCase>(
+      () => _i721.RecordDailyVerseViewUseCase(gh<_i563.DailyVerseRepository>()),
+    );
     gh.factory<_i11.NewAppointmentProvider>(
       () => _i11.NewAppointmentProvider(
         gh<_i484.CreateAppointmentUseCase>(),
@@ -438,6 +477,13 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i97.MyAppointmentsProvider>(
       () =>
           _i97.MyAppointmentsProvider(gh<_i615.GetAppointmentsPagedUseCase>()),
+    );
+    gh.lazySingleton<_i477.DailyVerseProvider>(
+      () => _i477.DailyVerseProvider(
+        gh<_i962.GetTodayDailyVerseUseCase>(),
+        gh<_i721.RecordDailyVerseViewUseCase>(),
+        gh<_i87.GetCachedDailyVerseVideoUseCase>(),
+      ),
     );
     gh.lazySingleton<_i643.AuthProvider>(
       () => _i643.AuthProvider(

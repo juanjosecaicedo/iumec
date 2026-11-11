@@ -1,0 +1,190 @@
+import 'dart:async';
+import 'dart:math';
+import 'package:flutter/foundation.dart';
+import 'package:injectable/injectable.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import '../../core/errors/failures.dart';
+import '../../domain/entities/daily_verse.dart';
+import '../../domain/usecases/get_cached_daily_verse_video_usecase.dart';
+import '../../domain/usecases/get_today_daily_verse_usecase.dart';
+import '../../domain/usecases/record_daily_verse_view_usecase.dart';
+
+@lazySingleton
+class DailyVerseProvider extends ChangeNotifier {
+  final GetTodayDailyVerseUseCase _getTodayDailyVerse;
+  final RecordDailyVerseViewUseCase _recordDailyVerseView;
+  final GetCachedDailyVerseVideoUseCase _getCachedDailyVerseVideo;
+
+  DailyVerseProvider(
+    this._getTodayDailyVerse,
+    this._recordDailyVerseView,
+    this._getCachedDailyVerseVideo,
+  );
+
+  static const _viewerIdPrefKey = 'daily_verse_viewer_id';
+
+  DailyVerseToday? _today;
+  bool _loading = false;
+  String? _error;
+  String? _viewerIdentifier;
+  String? _lastContextSignature;
+
+  DailyVerseToday? get today => _today;
+  bool get loading => _loading;
+  String? get error => _error;
+  bool get isOptedOut => _today?.isOptedOut ?? false;
+  DailyVerse? get verse => _today?.verse;
+
+  Future<String> _resolveViewerIdentifier() async {
+    if (_viewerIdentifier != null) return _viewerIdentifier!;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final existing = prefs.getString(_viewerIdPrefKey);
+      if (existing != null && existing.trim().isNotEmpty) {
+        _viewerIdentifier = existing;
+        return existing;
+      }
+      final rng = Random.secure();
+      final bytes = List<int>.generate(16, (_) => rng.nextInt(256));
+      final generated = bytes
+          .map((b) => b.toRadixString(16).padLeft(2, '0'))
+          .join();
+      await prefs.setString(_viewerIdPrefKey, generated);
+      _viewerIdentifier = generated;
+      return generated;
+    } catch (_) {
+      _viewerIdentifier = 'app_${DateTime.now().microsecondsSinceEpoch}';
+      return _viewerIdentifier!;
+    }
+  }
+
+  Future<void> loadToday({
+    int? churchId,
+    int? memberId,
+    String? documentNumber,
+    bool forceRefresh = false,
+  }) async {
+    final signature = '$churchId|$memberId|$documentNumber';
+    if (_loading) return;
+    if (!forceRefresh &&
+        _today != null &&
+        _error == null &&
+        _lastContextSignature == signature) {
+      return;
+    }
+
+    _lastContextSignature = signature;
+    _loading = true;
+    _error = null;
+    notifyListeners();
+
+    try {
+      _today = await _getTodayDailyVerse(
+        GetTodayDailyVerseParams(
+          churchId: churchId,
+          memberId: memberId,
+          documentNumber: documentNumber,
+        ),
+      );
+    } on Failure catch (f) {
+      _error = f.message;
+    } catch (_) {
+      _error = 'No pudimos cargar el versículo del día.';
+    } finally {
+      _loading = false;
+      notifyListeners();
+    }
+  }
+
+  Future<String?> resolveVideoPath(String videoUrl) {
+    return _getCachedDailyVerseVideo(videoUrl);
+  }
+
+  void prefetchVideo(String videoUrl) {
+    if (videoUrl.trim().isEmpty) return;
+    unawaited(
+      _getCachedDailyVerseVideo(videoUrl, prefetchOnly: true).catchError((_) => null),
+    );
+  }
+
+  void recordStoryOpen({
+    required DailyVerse verse,
+    required int storyIndex,
+    required String sessionKey,
+    int? memberId,
+    String? documentNumber,
+    int? churchId,
+  }) {
+    final metricsEnabled = _today?.appConfig.metricsEnabled ?? true;
+    if (!metricsEnabled || verse.id <= 0) return;
+
+    unawaited(
+      _dispatchView(
+        verse: verse,
+        storyIndex: storyIndex,
+        videoProgressPercent: 0,
+        idempotencyKey: '${sessionKey}_s$storyIndex',
+        memberId: memberId,
+        documentNumber: documentNumber,
+        churchId: churchId,
+      ),
+    );
+  }
+
+  void reportVideoProgress({
+    required DailyVerse verse,
+    required int progressPercent,
+    int? memberId,
+    String? documentNumber,
+    int? churchId,
+  }) {
+    final metricsEnabled = _today?.appConfig.metricsEnabled ?? true;
+    final clamped = progressPercent.clamp(0, 100);
+    if (!metricsEnabled || verse.id <= 0 || clamped <= 0) return;
+
+    unawaited(
+      _dispatchView(
+        verse: verse,
+        storyIndex: 2,
+        videoProgressPercent: clamped,
+        idempotencyKey: null,
+        memberId: memberId,
+        documentNumber: documentNumber,
+        churchId: churchId,
+      ),
+    );
+  }
+
+  Future<void> _dispatchView({
+    required DailyVerse verse,
+    required int storyIndex,
+    required int videoProgressPercent,
+    required String? idempotencyKey,
+    int? memberId,
+    String? documentNumber,
+    int? churchId,
+  }) async {
+    try {
+      final viewerId = memberId == null && (documentNumber == null || documentNumber.isEmpty)
+          ? await _resolveViewerIdentifier()
+          : null;
+
+      await _recordDailyVerseView(
+        RecordDailyVerseViewParams(
+          verseId: verse.id,
+          storyIndex: storyIndex,
+          sourceType: verse.sourceType,
+          memberId: memberId,
+          documentNumber: documentNumber,
+          churchId: churchId,
+          viewerIdentifier: viewerId,
+          videoProgressPercent: videoProgressPercent,
+          idempotencyKey: idempotencyKey,
+        ),
+      );
+    } catch (_) {
+      // Non-blocking analytics: swallow network/server errors quietly
+    }
+  }
+}
+
