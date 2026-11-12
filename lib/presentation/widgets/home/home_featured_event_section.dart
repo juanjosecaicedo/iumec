@@ -1,0 +1,61 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../../design_system.dart';
+import '../../providers/events_provider.dart';
+import '../../screens/events/event_list_screen.dart';
+import 'home_featured_event_card.dart';
+import 'home_featured_event_empty_card.dart';
+import 'home_section_header.dart';
+
+class HomeFeaturedEventSection extends StatelessWidget {
+  final VoidCallback onViewChurches;
+  const HomeFeaturedEventSection({super.key, required this.onViewChurches});
+
+  @override
+  Widget build(BuildContext context) {
+    final eventsProvider = context.watch<EventsProvider>();
+
+    Widget content;
+    if (eventsProvider.status == EventsStatus.loading &&
+        eventsProvider.events.isEmpty) {
+      content = Container(
+        height: 72,
+        decoration: BoxDecoration(
+          color: LuminaFaithDesignSystem.surfaceContainerLowest,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: LuminaFaithDesignSystem.cardBorderColor),
+        ),
+        child: const Center(
+          child: SizedBox(
+            width: 20,
+            height: 20,
+            child: CircularProgressIndicator(strokeWidth: 2),
+          ),
+        ),
+      );
+    } else if (eventsProvider.events.isNotEmpty) {
+      content = HomeFeaturedEventCard(
+        event: eventsProvider.events.first,
+        eventsProvider: eventsProvider,
+      );
+    } else {
+      content = HomeFeaturedEventEmptyCard(onViewChurches: onViewChurches);
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        HomeSectionHeader(
+          title: 'Próximos Eventos',
+          onAction: () => Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const EventListScreen()),
+          ),
+        ),
+        content,
+        const SizedBox(height: LuminaFaithDesignSystem.spaceLg),
+      ],
+    );
+  }
+}
+

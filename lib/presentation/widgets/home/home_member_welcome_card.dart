@@ -1,0 +1,90 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../../core/di/injection.dart';
+import '../../../core/utils/home_formatters.dart';
+import '../../providers/churches_provider.dart';
+import '../../providers/member_session_provider.dart';
+import '../../providers/my_appointments_provider.dart';
+import 'home_surface_card.dart';
+
+class HomeMemberWelcomeCard extends StatelessWidget {
+  final VoidCallback onOpenAppointments;
+  const HomeMemberWelcomeCard({super.key, required this.onOpenAppointments});
+
+  @override
+  Widget build(BuildContext context) {
+    final member = context.watch<MemberSessionProvider>().profile;
+    if (member == null) return const SizedBox.shrink();
+    final churches = context.watch<ChurchesProvider>().churches;
+    final churchName = resolveMemberChurchName(member.churchId, churches);
+    final apptCount = sl<MyAppointmentsProvider>().items.length;
+    final apptLabel = apptCount > 0
+        ? 'Mis Citas ($apptCount) →'
+        : 'Mis Citas →';
+
+    return HomeSurfaceCard(
+      radius: 16,
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      child: Row(
+        children: [
+          CircleAvatar(
+            radius: 20,
+            backgroundColor: const Color(0xFF1E5200),
+            child: Text(
+              memberInitials(member),
+              style: const TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+                fontSize: 13,
+              ),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  member.fullName,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 13.5,
+                    color: Color(0xFF0F172A),
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  'C.C. ${member.documentNumber} • $churchName',
+                  style: const TextStyle(
+                    color: Color(0xFF64748B),
+                    fontSize: 11,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            ),
+          ),
+          InkWell(
+            onTap: onOpenAppointments,
+            borderRadius: BorderRadius.circular(8),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+              child: Text(
+                apptLabel,
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 12,
+                  color: Color(0xFF2A6C00),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

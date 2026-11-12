@@ -1,0 +1,82 @@
+import 'package:flutter/material.dart';
+import '../../../design_system.dart';
+
+class HomeHeroFooter extends StatelessWidget {
+  final String nextServiceLabel;
+  final VoidCallback onViewSchedules;
+
+  const HomeHeroFooter({
+    super.key,
+    required this.nextServiceLabel,
+    required this.onViewSchedules,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.only(top: 14),
+      decoration: BoxDecoration(
+        border: Border(
+          top: BorderSide(color: Colors.white.withValues(alpha: 0.15)),
+        ),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Expanded(
+            child: Row(
+              children: [
+                Container(
+                  width: 8,
+                  height: 8,
+                  decoration: const BoxDecoration(
+                    color: LuminaFaithDesignSystem.primaryContainer,
+                    shape: BoxShape.circle,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: RichText(
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    text: TextSpan(
+                      style: LuminaFaithDesignSystem.bodySm.copyWith(
+                        color: Colors.white.withValues(alpha: 0.9),
+                        fontSize: 12,
+                      ),
+                      children: [
+                        const TextSpan(text: 'Próximo Culto: '),
+                        TextSpan(
+                          text: nextServiceLabel,
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: LuminaFaithDesignSystem.primaryContainer,
+              foregroundColor: const Color(0xFF082100),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
+              elevation: 1,
+            ),
+            onPressed: onViewSchedules,
+            child: const Text(
+              'Ver Horarios',
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
