@@ -18,6 +18,7 @@ class DailyVerse {
   final String? verseDate;
   final String verseText;
   final String referenceBook;
+  final String? bookLabel;
   final int referenceChapter;
   final String referenceVerses;
   final String formattedReference;
@@ -43,6 +44,7 @@ class DailyVerse {
     this.verseDate,
     required this.verseText,
     required this.referenceBook,
+    this.bookLabel,
     required this.referenceChapter,
     required this.referenceVerses,
     required this.formattedReference,
@@ -72,9 +74,14 @@ class DailyVerse {
 
   bool get isFallback => sourceType == 'fallback';
 
+  String get displayBook =>
+      (bookLabel != null && bookLabel!.trim().isNotEmpty)
+          ? bookLabel!
+          : referenceBook;
+
   String get displayReference => formattedReference.trim().isNotEmpty
       ? '$formattedReference · $bibleVersion'
-      : '$referenceBook $referenceChapter:$referenceVerses · $bibleVersion';
+      : '$displayBook $referenceChapter:$referenceVerses · $bibleVersion';
 }
 
 class DailyVerseToday {

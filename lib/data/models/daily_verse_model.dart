@@ -36,6 +36,7 @@ class DailyVerseModel extends DailyVerse {
     super.verseDate,
     required super.verseText,
     required super.referenceBook,
+    super.bookLabel,
     required super.referenceChapter,
     required super.referenceVerses,
     required super.formattedReference,
@@ -67,6 +68,18 @@ class DailyVerseModel extends DailyVerse {
   factory DailyVerseModel.fromJson(Map<String, dynamic> json) {
     final attrs = (json['attributes'] as Map<String, dynamic>?) ?? json;
 
+    final bookData = attrs['book'];
+    String? resolvedBookLabel;
+    String resolvedReferenceBook = attrs['reference_book'] as String? ?? '';
+
+    if (bookData is Map<String, dynamic>) {
+      resolvedBookLabel = bookData['label'] as String?;
+      final bookVal = bookData['value'] as String?;
+      if (resolvedReferenceBook.isEmpty && bookVal != null) {
+        resolvedReferenceBook = bookVal;
+      }
+    }
+
     return DailyVerseModel(
       id:
           int.tryParse(json['id']?.toString() ?? '') ??
@@ -75,7 +88,8 @@ class DailyVerseModel extends DailyVerse {
       sourceType: attrs['source_type'] as String? ?? 'daily_verse',
       verseDate: attrs['verse_date'] as String?,
       verseText: attrs['verse_text'] as String? ?? '',
-      referenceBook: attrs['reference_book'] as String? ?? '',
+      referenceBook: resolvedReferenceBook,
+      bookLabel: resolvedBookLabel,
       referenceChapter: (attrs['reference_chapter'] as num?)?.toInt() ?? 1,
       referenceVerses: attrs['reference_verses']?.toString() ?? '',
       formattedReference: attrs['formatted_reference'] as String? ?? '',
@@ -112,6 +126,7 @@ class DailyVerseModel extends DailyVerse {
         'verse_date': verseDate,
         'verse_text': verseText,
         'reference_book': referenceBook,
+        if (bookLabel != null) 'book': {'value': referenceBook, 'label': bookLabel},
         'reference_chapter': referenceChapter,
         'reference_verses': referenceVerses,
         'formatted_reference': formattedReference,
@@ -183,6 +198,7 @@ class DailyVerseTodayModel extends DailyVerseToday {
                 verseDate: verse!.verseDate,
                 verseText: verse!.verseText,
                 referenceBook: verse!.referenceBook,
+                bookLabel: verse!.bookLabel,
                 referenceChapter: verse!.referenceChapter,
                 referenceVerses: verse!.referenceVerses,
                 formattedReference: verse!.formattedReference,

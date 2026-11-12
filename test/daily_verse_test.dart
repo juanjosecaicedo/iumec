@@ -135,6 +135,32 @@ void main() {
       expect(reparsed.verse?.id, 42);
     });
 
+    test('parses book key with value and label, displaying label in reference', () {
+      final json = {
+        'id': '99',
+        'type': 'daily_verses',
+        'attributes': {
+          'source_type': 'daily_verse',
+          'verse_text': 'En el principio...',
+          'reference_book': 'genesis',
+          'book': {
+            'value': 'genesis',
+            'label': 'Génesis',
+          },
+          'reference_chapter': 1,
+          'reference_verses': '1',
+          'formatted_reference': 'Génesis 1:1',
+          'bible_version': 'RVR1960',
+        },
+      };
+
+      final model = DailyVerseModel.fromJson(json);
+      expect(model.referenceBook, 'genesis');
+      expect(model.bookLabel, 'Génesis');
+      expect(model.displayBook, 'Génesis');
+      expect(model.displayReference, 'Génesis 1:1 · RVR1960');
+    });
+
     test('parses opted_out response cleanly with null verse', () {
       final json = {
         'data': null,
