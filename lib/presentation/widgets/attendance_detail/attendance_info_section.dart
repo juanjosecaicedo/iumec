@@ -1,0 +1,37 @@
+import 'package:flutter/material.dart';
+import '../../../design_system.dart';
+
+class AttendanceInfoSection extends StatelessWidget {
+  final String title;
+  final List<Widget> children;
+
+  const AttendanceInfoSection({
+    super.key,
+    required this.title,
+    required this.children,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(LuminaFaithDesignSystem.spaceSm),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              title,
+              style: LuminaFaithDesignSystem.labelMd.copyWith(
+                color: LuminaFaithDesignSystem.secondary,
+                letterSpacing: 0.5,
+              ),
+            ),
+            const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
+            ...children,
+          ],
+        ),
+      ),
+    );
+  }
+}
+
