@@ -244,7 +244,7 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
         ),
         if (stats.authorizedChurchIds.length > 1 ||
             authorizedChurches.length > 1) ...[
-          const SizedBox(height: 10),
+          const SizedBox(height: 8),
           ChurchSelectorField(
             key: const ValueKey('stats_church_selector'),
             labelText: 'Filtrar por sede',
@@ -383,7 +383,8 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
                   value: StatisticsFormatters.formatInt(
                     data.members.totalMembers,
                   ),
-                  subtitle: '+${data.members.totalMembersCurrentMonth} este mes',
+                  subtitle:
+                      '+${data.members.totalMembersCurrentMonth} este mes',
                   icon: Icons.groups_outlined,
                   iconColor: LuminaFaithDesignSystem.primary,
                   iconBgColor: const Color(0xFFE8F5E9),
