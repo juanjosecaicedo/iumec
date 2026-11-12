@@ -31,9 +31,7 @@ class _NewsListScreenState extends State<NewsListScreen> {
     final session = context.watch<MemberSessionProvider>();
 
     if (!session.initialized) {
-      return const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
-      );
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
     if (!session.isIdentified) {
@@ -83,9 +81,9 @@ class _NewsListViewState extends State<_NewsListView> {
     final profile = session.profile;
     if (profile != null) {
       context.read<NewsProvider>().loadFirst(
-            memberId: profile.id,
-            documentNumber: profile.documentNumber,
-          );
+        memberId: profile.id,
+        documentNumber: profile.documentNumber,
+      );
     }
   }
 
@@ -96,9 +94,9 @@ class _NewsListViewState extends State<_NewsListView> {
       final profile = session.profile;
       if (profile != null) {
         context.read<NewsProvider>().loadMore(
-              memberId: profile.id,
-              documentNumber: profile.documentNumber,
-            );
+          memberId: profile.id,
+          documentNumber: profile.documentNumber,
+        );
       }
     }
   }
@@ -108,9 +106,9 @@ class _NewsListViewState extends State<_NewsListView> {
     final profile = session.profile;
     if (profile != null) {
       await context.read<NewsProvider>().refresh(
-            memberId: profile.id,
-            documentNumber: profile.documentNumber,
-          );
+        memberId: profile.id,
+        documentNumber: profile.documentNumber,
+      );
     }
   }
 
@@ -118,20 +116,20 @@ class _NewsListViewState extends State<_NewsListView> {
     final session = context.read<MemberSessionProvider>();
     final profile = session.profile;
     context.read<NewsProvider>().setCategory(
-          category,
-          memberId: profile?.id,
-          documentNumber: profile?.documentNumber,
-        );
+      category,
+      memberId: profile?.id,
+      documentNumber: profile?.documentNumber,
+    );
   }
 
   void _onSearchSubmitted(String query) {
     final session = context.read<MemberSessionProvider>();
     final profile = session.profile;
     context.read<NewsProvider>().setSearchQuery(
-          query,
-          memberId: profile?.id,
-          documentNumber: profile?.documentNumber,
-        );
+      query,
+      memberId: profile?.id,
+      documentNumber: profile?.documentNumber,
+    );
   }
 
   void _logout() async {
@@ -260,8 +258,9 @@ class _NewsListViewState extends State<_NewsListView> {
                           color: isSelected
                               ? Colors.white
                               : LuminaFaithDesignSystem.onBackground,
-                          fontWeight:
-                              isSelected ? FontWeight.bold : FontWeight.normal,
+                          fontWeight: isSelected
+                              ? FontWeight.bold
+                              : FontWeight.normal,
                           fontSize: 13,
                         ),
                       ),
@@ -281,9 +280,7 @@ class _NewsListViewState extends State<_NewsListView> {
               ),
             ),
           ),
-          Expanded(
-            child: _buildBody(newsProvider),
-          ),
+          Expanded(child: _buildBody(newsProvider)),
         ],
       ),
     );
@@ -335,8 +332,9 @@ class _NewsListViewState extends State<_NewsListView> {
                 width: 80,
                 height: 80,
                 decoration: BoxDecoration(
-                  color: LuminaFaithDesignSystem.primaryContainer
-                      .withValues(alpha: 0.1),
+                  color: LuminaFaithDesignSystem.primaryContainer.withValues(
+                    alpha: 0.1,
+                  ),
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(
@@ -393,10 +391,7 @@ class _NewsListViewState extends State<_NewsListView> {
             );
           }
           final item = provider.items[index];
-          return NewsCard(
-            news: item,
-            onTap: () => _openDetail(item.id),
-          );
+          return NewsCard(news: item, onTap: () => _openDetail(item.id));
         },
       ),
     );

@@ -28,9 +28,7 @@ class _ChurchDetailScreenState extends State<ChurchDetailScreen> {
     super.initState();
     sl<MemberSessionProvider>().init();
     _eventsProvider = EventsProvider(sl());
-    _eventsProvider.loadEvents(
-      churchId: int.tryParse(widget.church.id),
-    );
+    _eventsProvider.loadEvents(churchId: int.tryParse(widget.church.id));
   }
 
   @override
@@ -65,7 +63,10 @@ class _ChurchDetailScreenState extends State<ChurchDetailScreen> {
           backgroundColor: LuminaFaithDesignSystem.surfaceContainerLowest,
           elevation: 0,
           leading: IconButton(
-            icon: const Icon(Icons.arrow_back, color: LuminaFaithDesignSystem.onBackground),
+            icon: const Icon(
+              Icons.arrow_back,
+              color: LuminaFaithDesignSystem.onBackground,
+            ),
             onPressed: () => Navigator.pop(context),
           ),
           title: Text(
@@ -113,16 +114,20 @@ class _ChurchDetailScreenState extends State<ChurchDetailScreen> {
                             children: [
                               Text(
                                 church.name,
-                                style: LuminaFaithDesignSystem.headlineMd.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                ),
+                                style: LuminaFaithDesignSystem.headlineMd
+                                    .copyWith(fontWeight: FontWeight.bold),
                               ),
                               const SizedBox(height: 4),
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 3,
+                                ),
                                 decoration: BoxDecoration(
                                   color: color.withValues(alpha: 0.2),
-                                  borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusFull),
+                                  borderRadius: BorderRadius.circular(
+                                    LuminaFaithDesignSystem.radiusFull,
+                                  ),
                                 ),
                                 child: Text(
                                   church.typeLabel.toUpperCase(),
@@ -143,12 +148,19 @@ class _ChurchDetailScreenState extends State<ChurchDetailScreen> {
                     if (church.city != null || church.state != null)
                       _infoRow(
                         Icons.location_city_outlined,
-                        [church.city, church.state].whereType<String>().join(', '),
+                        [
+                          church.city,
+                          church.state,
+                        ].whereType<String>().join(', '),
                         color,
                       ),
                     if (church.address != null) ...[
                       const SizedBox(height: 6),
-                      _infoRow(Icons.location_on_outlined, church.address!, color),
+                      _infoRow(
+                        Icons.location_on_outlined,
+                        church.address!,
+                        color,
+                      ),
                     ],
                     if (church.email != null) ...[
                       const SizedBox(height: 6),
@@ -200,22 +212,34 @@ class _ChurchDetailScreenState extends State<ChurchDetailScreen> {
 
                   if (provider.events.isEmpty) {
                     return Padding(
-                      padding: EdgeInsets.symmetric(horizontal: margin, vertical: 12),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: margin,
+                        vertical: 12,
+                      ),
                       child: Container(
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
                           color: LuminaFaithDesignSystem.surfaceContainerLowest,
-                          borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusDefault),
-                          border: Border.all(color: LuminaFaithDesignSystem.cardBorderColor),
+                          borderRadius: BorderRadius.circular(
+                            LuminaFaithDesignSystem.radiusDefault,
+                          ),
+                          border: Border.all(
+                            color: LuminaFaithDesignSystem.cardBorderColor,
+                          ),
                         ),
                         child: const Row(
                           children: [
-                            Icon(Icons.event_note, color: LuminaFaithDesignSystem.secondary),
+                            Icon(
+                              Icons.event_note,
+                              color: LuminaFaithDesignSystem.secondary,
+                            ),
                             SizedBox(width: 12),
                             Expanded(
                               child: Text(
                                 'No hay eventos programados en esta sede.',
-                                style: TextStyle(color: LuminaFaithDesignSystem.secondary),
+                                style: TextStyle(
+                                  color: LuminaFaithDesignSystem.secondary,
+                                ),
                               ),
                             ),
                           ],
@@ -255,7 +279,8 @@ class _ChurchDetailScreenState extends State<ChurchDetailScreen> {
               Consumer<MemberSessionProvider>(
                 builder: (context, session, _) {
                   final profile = session.profile;
-                  final isMemberOfThisChurch = profile != null &&
+                  final isMemberOfThisChurch =
+                      profile != null &&
                       profile.churchId != null &&
                       profile.churchId.toString() == church.id;
 
@@ -294,19 +319,32 @@ class _ChurchDetailScreenState extends State<ChurchDetailScreen> {
                       ...church.services.map(
                         (s) => Container(
                           margin: const EdgeInsets.only(bottom: 8),
-                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 10,
+                          ),
                           decoration: BoxDecoration(
-                            color: LuminaFaithDesignSystem.surfaceContainerLowest,
-                            borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusDefault),
-                            border: Border.all(color: LuminaFaithDesignSystem.cardBorderColor),
+                            color:
+                                LuminaFaithDesignSystem.surfaceContainerLowest,
+                            borderRadius: BorderRadius.circular(
+                              LuminaFaithDesignSystem.radiusDefault,
+                            ),
+                            border: Border.all(
+                              color: LuminaFaithDesignSystem.cardBorderColor,
+                            ),
                           ),
                           child: Row(
                             children: [
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 4,
+                                ),
                                 decoration: BoxDecoration(
                                   color: color,
-                                  borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusFull),
+                                  borderRadius: BorderRadius.circular(
+                                    LuminaFaithDesignSystem.radiusFull,
+                                  ),
                                 ),
                                 child: Text(
                                   s.dayName,
@@ -321,9 +359,8 @@ class _ChurchDetailScreenState extends State<ChurchDetailScreen> {
                               Expanded(
                                 child: Text(
                                   '${s.timeRange} — ${s.name}',
-                                  style: LuminaFaithDesignSystem.bodySm.copyWith(
-                                    fontWeight: FontWeight.w600,
-                                  ),
+                                  style: LuminaFaithDesignSystem.bodySm
+                                      .copyWith(fontWeight: FontWeight.w600),
                                 ),
                               ),
                             ],

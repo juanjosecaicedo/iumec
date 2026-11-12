@@ -41,9 +41,7 @@ class _AreaTrendChartCardState extends State<AreaTrendChartCard> {
   }
 
   List<String> get _visibleKeys {
-    final keys = _plottedKeys
-        .where((k) => !_hiddenSeries.contains(k))
-        .toList();
+    final keys = _plottedKeys.where((k) => !_hiddenSeries.contains(k)).toList();
     return keys.isEmpty ? _plottedKeys : keys;
   }
 
@@ -559,7 +557,8 @@ class _SplineAreaChartPainter extends CustomPainter {
       );
 
       final points = <Offset>[
-        for (int i = 0; i < count; i++) Offset(xAt(i), yAt(data[i].valueOf(key))),
+        for (int i = 0; i < count; i++)
+          Offset(xAt(i), yAt(data[i].valueOf(key))),
       ];
 
       final linePath = _buildSmoothPath(points);
@@ -569,14 +568,17 @@ class _SplineAreaChartPainter extends CustomPainter {
         ..close();
 
       final areaPaint = Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            color.withValues(alpha: 0.24),
-            color.withValues(alpha: 0.01),
-          ],
-        ).createShader(Rect.fromLTWH(leftAxisWidth, topPad, plotWidth, plotHeight));
+        ..shader =
+            LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                color.withValues(alpha: 0.24),
+                color.withValues(alpha: 0.01),
+              ],
+            ).createShader(
+              Rect.fromLTWH(leftAxisWidth, topPad, plotWidth, plotHeight),
+            );
 
       canvas.drawPath(areaPath, areaPaint);
 
@@ -591,7 +593,9 @@ class _SplineAreaChartPainter extends CustomPainter {
     }
 
     // Vertical crosshair for selected index
-    if (selectedIndex != null && selectedIndex! >= 0 && selectedIndex! < count) {
+    if (selectedIndex != null &&
+        selectedIndex! >= 0 &&
+        selectedIndex! < count) {
       final selX = xAt(selectedIndex!);
       final crosshairPaint = Paint()
         ..color = const Color(0xFF0F172A).withValues(alpha: 0.35)

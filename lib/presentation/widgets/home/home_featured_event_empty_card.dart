@@ -75,4 +75,3 @@ class HomeFeaturedEventEmptyCard extends StatelessWidget {
     );
   }
 }
-

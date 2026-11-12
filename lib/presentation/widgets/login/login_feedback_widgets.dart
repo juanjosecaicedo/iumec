@@ -1,0 +1,99 @@
+import 'package:flutter/material.dart';
+import '../../../design_system.dart';
+import '../../screens/registration_screen.dart';
+
+class LoginErrorContainer extends StatelessWidget {
+  final String message;
+  const LoginErrorContainer({super.key, required this.message});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(8),
+      decoration: BoxDecoration(
+        color: LuminaFaithDesignSystem.errorContainer,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Row(
+        children: [
+          const Icon(
+            Icons.error_outline,
+            color: LuminaFaithDesignSystem.error,
+            size: 16,
+          ),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Text(
+              message,
+              style: LuminaFaithDesignSystem.bodySm.copyWith(
+                color: LuminaFaithDesignSystem.onErrorContainer,
+                fontSize: 12,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class LoginRegisterPrompt extends StatelessWidget {
+  const LoginRegisterPrompt({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Wrap(
+        alignment: WrapAlignment.center,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Text(
+            '¿Aún no estás registrado? ',
+            style: LuminaFaithDesignSystem.bodySm.copyWith(
+              color: LuminaFaithDesignSystem.secondary,
+              fontSize: 12,
+            ),
+          ),
+          GestureDetector(
+            onTap: () => Navigator.of(context).pushReplacement(
+              MaterialPageRoute(builder: (_) => const RegistrationScreen()),
+            ),
+            child: Text(
+              'Regístrate aquí',
+              style: LuminaFaithDesignSystem.bodySm.copyWith(
+                color: LuminaFaithDesignSystem.primary,
+                fontWeight: FontWeight.bold,
+                fontSize: 12,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+InputDecoration twoFactorCodeDecoration() {
+  final border = OutlineInputBorder(
+    borderRadius: BorderRadius.circular(14),
+    borderSide: const BorderSide(color: Color(0xFFCBD5E1)),
+  );
+  return InputDecoration(
+    counterText: '',
+    hintText: '000000',
+    hintStyle: TextStyle(
+      fontSize: 22,
+      letterSpacing: 8,
+      color: Colors.grey.shade400,
+      fontFamily: 'monospace',
+    ),
+    filled: true,
+    fillColor: const Color(0xFFF8FAFC),
+    border: border,
+    enabledBorder: border,
+    focusedBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(14),
+      borderSide: const BorderSide(color: Color(0xFF0F766E), width: 2),
+    ),
+  );
+}

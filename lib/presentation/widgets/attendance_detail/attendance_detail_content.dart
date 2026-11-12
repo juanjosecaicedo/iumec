@@ -24,4 +24,3 @@ class AttendanceDetailContent extends StatelessWidget {
     );
   }
 }
-

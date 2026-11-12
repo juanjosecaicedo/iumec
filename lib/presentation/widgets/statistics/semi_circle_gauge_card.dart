@@ -269,4 +269,3 @@ class _SemiCircleGaugePainter extends CustomPainter {
   bool shouldRepaint(covariant _SemiCircleGaugePainter oldDelegate) =>
       oldDelegate.segments != segments;
 }
-

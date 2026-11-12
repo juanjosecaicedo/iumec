@@ -130,10 +130,11 @@ class _FinancialComparisonBarCardState
                       vertical: 2,
                     ),
                     decoration: BoxDecoration(
-                      color: (selected.isProfit
-                              ? const Color(0xFF10B981)
-                              : const Color(0xFFEF4444))
-                          .withValues(alpha: 0.2),
+                      color:
+                          (selected.isProfit
+                                  ? const Color(0xFF10B981)
+                                  : const Color(0xFFEF4444))
+                              .withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: Text(
@@ -423,4 +424,3 @@ class EventsByMonthBarCard extends StatelessWidget {
     );
   }
 }
-

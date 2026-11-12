@@ -240,4 +240,3 @@ class _SegmentedTicksRingPainter extends CustomPainter {
   bool shouldRepaint(covariant _SegmentedTicksRingPainter oldDelegate) =>
       oldDelegate.total != total || oldDelegate.items != items;
 }
-

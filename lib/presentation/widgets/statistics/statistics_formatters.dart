@@ -116,4 +116,3 @@ class StatisticsFormatters {
     return firstWord;
   }
 }
-

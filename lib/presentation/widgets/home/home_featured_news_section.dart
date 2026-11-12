@@ -47,4 +47,3 @@ class HomeFeaturedNewsSection extends StatelessWidget {
     );
   }
 }
-

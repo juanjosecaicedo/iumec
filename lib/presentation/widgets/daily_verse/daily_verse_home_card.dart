@@ -232,20 +232,21 @@ class DailyVerseHomeCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(20),
       child: Container(
         width: double.infinity,
-        decoration: DailyVerseThemeHelper.buildBackgroundDecoration(
-          verse,
-          borderRadius: BorderRadius.circular(20),
-        ).copyWith(
-          boxShadow: [
-            BoxShadow(
-              color: DailyVerseThemeHelper.parseHexColor(
-                verse.themeBackgroundColor,
-              ).withValues(alpha: 0.22),
-              blurRadius: 14,
-              offset: const Offset(0, 6),
+        decoration:
+            DailyVerseThemeHelper.buildBackgroundDecoration(
+              verse,
+              borderRadius: BorderRadius.circular(20),
+            ).copyWith(
+              boxShadow: [
+                BoxShadow(
+                  color: DailyVerseThemeHelper.parseHexColor(
+                    verse.themeBackgroundColor,
+                  ).withValues(alpha: 0.22),
+                  blurRadius: 14,
+                  offset: const Offset(0, 6),
+                ),
+              ],
             ),
-          ],
-        ),
         padding: const EdgeInsets.all(18),
         child: Column(
           crossAxisAlignment: crossAlign,
@@ -269,11 +270,7 @@ class DailyVerseHomeCard extends StatelessWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(
-                          LucideIcons.bookOpen,
-                          size: 13,
-                          color: textColor,
-                        ),
+                        Icon(LucideIcons.bookOpen, size: 13, color: textColor),
                         const SizedBox(width: 6),
                         Flexible(
                           child: Text(
@@ -307,14 +304,12 @@ class DailyVerseHomeCard extends StatelessWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(
-                          LucideIcons.play,
-                          size: 12,
-                          color: textColor,
-                        ),
+                        Icon(LucideIcons.play, size: 12, color: textColor),
                         const SizedBox(width: 4),
                         Text(
-                          durationLabel != null ? 'Video $durationLabel' : 'Video',
+                          durationLabel != null
+                              ? 'Video $durationLabel'
+                              : 'Video',
                           style: TextStyle(
                             color: textColor,
                             fontSize: 11,
@@ -446,4 +441,3 @@ class DailyVerseHomeCard extends StatelessWidget {
     );
   }
 }
-

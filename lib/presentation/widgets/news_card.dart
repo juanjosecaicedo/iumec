@@ -8,11 +8,7 @@ class NewsCard extends StatelessWidget {
   final News news;
   final VoidCallback onTap;
 
-  const NewsCard({
-    super.key,
-    required this.news,
-    required this.onTap,
-  });
+  const NewsCard({super.key, required this.news, required this.onTap});
 
   static String _formatDate(DateTime? dt) {
     if (dt == null) return '';
@@ -109,7 +105,8 @@ class NewsCard extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      if (news.category != null && news.category!.isNotEmpty) ...[
+                      if (news.category != null &&
+                          news.category!.isNotEmpty) ...[
                         Container(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 10,
@@ -146,10 +143,12 @@ class NewsCard extends StatelessWidget {
                               Expanded(
                                 child: Text(
                                   news.churchName!,
-                                  style: LuminaFaithDesignSystem.bodySm.copyWith(
-                                    color: LuminaFaithDesignSystem.secondary,
-                                    fontSize: 12,
-                                  ),
+                                  style: LuminaFaithDesignSystem.bodySm
+                                      .copyWith(
+                                        color:
+                                            LuminaFaithDesignSystem.secondary,
+                                        fontSize: 12,
+                                      ),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                 ),

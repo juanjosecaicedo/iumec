@@ -155,4 +155,3 @@ class _SkillsInputFieldState extends State<SkillsInputField> {
     );
   }
 }
-

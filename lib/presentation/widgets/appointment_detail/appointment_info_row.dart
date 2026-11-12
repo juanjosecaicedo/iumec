@@ -87,4 +87,3 @@ class AppointmentInfoRow extends StatelessWidget {
     );
   }
 }
-

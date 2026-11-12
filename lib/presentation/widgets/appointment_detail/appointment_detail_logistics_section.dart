@@ -66,4 +66,3 @@ class AppointmentDetailLogisticsSection extends StatelessWidget {
     );
   }
 }
-

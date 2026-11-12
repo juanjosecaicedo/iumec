@@ -44,4 +44,3 @@ class AppointmentDetailContent extends StatelessWidget {
     );
   }
 }
-

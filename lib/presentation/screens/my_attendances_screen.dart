@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../design_system.dart';
+import '../../domain/entities/attendance.dart';
 import '../providers/member_session_provider.dart';
 import '../providers/my_attendances_provider.dart';
 import '../widgets/attendance_card.dart';
-import '../../core/di/injection.dart';
-import '../providers/attendance_detail_provider.dart';
-import '../providers/pending_attendance_provider.dart';
-import 'attendance_detail_screen.dart';
-import 'new_attendance_screen.dart';
+import '../widgets/member_list/member_list_empty_view.dart';
+import '../widgets/member_list/member_list_navigation.dart';
+import '../widgets/member_list/member_list_scaffold.dart';
+import '../widgets/member_list/member_logout_dialog.dart';
+import '../widgets/member_list/member_paginated_list_view.dart';
 
 class MyAttendancesScreen extends StatefulWidget {
   const MyAttendancesScreen({super.key});
@@ -23,8 +23,15 @@ class _MyAttendancesScreenState extends State<MyAttendancesScreen> {
   @override
   void initState() {
     super.initState();
-    _scrollController.addListener(_onScroll);
-    WidgetsBinding.instance.addPostFrameCallback((_) => _loadFirst());
+    _scrollController.addListener(() {
+      if (_scrollController.position.pixels >=
+          _scrollController.position.maxScrollExtent - 200) {
+        context.read<MyAttendancesProvider>().loadMore(_memberId);
+      }
+    });
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => context.read<MyAttendancesProvider>().loadFirst(_memberId),
+    );
   }
 
   @override
@@ -35,74 +42,8 @@ class _MyAttendancesScreenState extends State<MyAttendancesScreen> {
 
   int get _memberId => context.read<MemberSessionProvider>().profile!.id;
 
-  void _loadFirst() {
-    context.read<MyAttendancesProvider>().loadFirst(_memberId);
-  }
-
-  void _onScroll() {
-    if (_scrollController.position.pixels >=
-        _scrollController.position.maxScrollExtent - 200) {
-      context.read<MyAttendancesProvider>().loadMore(_memberId);
-    }
-  }
-
-  Future<void> _refresh() =>
-      context.read<MyAttendancesProvider>().refresh(_memberId);
-
-  void _openDetail(int attendanceId) {
-    final memberId = _memberId;
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => ChangeNotifierProvider(
-          create: (_) => sl<AttendanceDetailProvider>(),
-          child: AttendanceDetailScreen(
-            attendanceId: attendanceId,
-            memberId: memberId,
-          ),
-        ),
-      ),
-    );
-  }
-
-  void _openNew() {
-    final listProvider = context.read<MyAttendancesProvider>();
-    final memberId = _memberId;
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => ChangeNotifierProvider(
-          create: (_) => sl<PendingAttendanceProvider>(),
-          child: NewAttendanceScreen(
-            memberId: memberId,
-            onCreated: () => listProvider.refresh(memberId),
-          ),
-        ),
-      ),
-    );
-  }
-
-  void _logout() async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (_) => AlertDialog(
-        title: const Text('Cambiar identificación'),
-        content: const Text(
-          '¿Deseas salir y buscar otro número de documento?',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancelar'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Salir'),
-          ),
-        ],
-      ),
-    );
-    if (confirmed == true && mounted) {
+  Future<void> _logout() async {
+    if (await showMemberLogoutDialog(context) == true && mounted) {
       context.read<MyAttendancesProvider>().reset();
       context.read<MemberSessionProvider>().clearSession();
     }
@@ -110,168 +51,40 @@ class _MyAttendancesScreenState extends State<MyAttendancesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final session = context.watch<MemberSessionProvider>();
+    final profile = context.watch<MemberSessionProvider>().profile;
     final list = context.watch<MyAttendancesProvider>();
-    final profile = session.profile;
 
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: LuminaFaithDesignSystem.surfaceContainerLowest,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Mi Asistencia',
-              style: LuminaFaithDesignSystem.headlineSm.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            if (profile != null)
-              Text(
-                profile.fullName,
-                style: LuminaFaithDesignSystem.bodySm.copyWith(
-                  color: LuminaFaithDesignSystem.secondary,
-                ),
-              ),
-          ],
+    return MemberListScaffold(
+      title: 'Mi Asistencia',
+      subtitle: profile?.fullName,
+      fabHeroTag: 'my_attendances_fab',
+      onLogout: _logout,
+      onAdd: () => openNewAttendanceScreen(context, memberId: _memberId),
+      body: MemberPaginatedListView<Attendance>(
+        loading: list.loading,
+        error: list.error,
+        items: list.items,
+        isEmpty: list.isEmpty,
+        hasMore: list.hasMore,
+        scrollController: _scrollController,
+        onRefresh: () =>
+            context.read<MyAttendancesProvider>().refresh(_memberId),
+        emptyView: MemberListEmptyView(
+          icon: Icons.event_available_outlined,
+          title: 'Aún no tienes asistencias',
+          subtitle:
+              'Registra tu asistencia a un evento o servicio con el botón +',
+          buttonLabel: 'Registrar mi asistencia',
+          onAction: () => openNewAttendanceScreen(context, memberId: _memberId),
         ),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.logout_outlined),
-            tooltip: 'Cambiar identificación',
-            onPressed: _logout,
-          ),
-        ],
-        bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(1),
-          child: Container(
-            color: LuminaFaithDesignSystem.cardBorderColor,
-            height: 1,
+        itemBuilder: (_, a) => AttendanceCard(
+          attendance: a,
+          onTap: () => openAttendanceDetailScreen(
+            context,
+            attendanceId: a.id,
+            memberId: _memberId,
           ),
         ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        heroTag: 'my_attendances_fab',
-        onPressed: _openNew,
-        backgroundColor: LuminaFaithDesignSystem.primaryContainer,
-        foregroundColor: Colors.white,
-        child: const Icon(Icons.add),
-      ),
-      body: _buildBody(list),
-    );
-  }
-
-  Widget _buildBody(MyAttendancesProvider list) {
-    if (list.loading) {
-      return const Center(child: CircularProgressIndicator());
-    }
-
-    if (list.error != null && list.items.isEmpty) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(LuminaFaithDesignSystem.spaceMd),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 72,
-                height: 72,
-                decoration: BoxDecoration(
-                  color: LuminaFaithDesignSystem.secondary.withValues(
-                    alpha: 0.1,
-                  ),
-                  shape: BoxShape.circle,
-                ),
-                child: const Icon(
-                  Icons.cloud_off_outlined,
-                  size: 32,
-                  color: LuminaFaithDesignSystem.secondary,
-                ),
-              ),
-              const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
-              Text(
-                list.error!,
-                textAlign: TextAlign.center,
-                style: LuminaFaithDesignSystem.bodyMd,
-              ),
-              const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
-              OutlinedButton(
-                onPressed: _refresh,
-                child: const Text('Reintentar'),
-              ),
-            ],
-          ),
-        ),
-      );
-    }
-
-    if (list.isEmpty) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(LuminaFaithDesignSystem.spaceMd),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 88,
-                height: 88,
-                decoration: BoxDecoration(
-                  color: LuminaFaithDesignSystem.primaryContainer.withValues(
-                    alpha: 0.1,
-                  ),
-                  shape: BoxShape.circle,
-                ),
-                child: const Icon(
-                  Icons.event_available_outlined,
-                  size: 40,
-                  color: LuminaFaithDesignSystem.primary,
-                ),
-              ),
-              const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
-              Text(
-                'Aún no tienes asistencias',
-                style: LuminaFaithDesignSystem.headlineSm.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
-              Text(
-                'Registra tu asistencia a un evento o servicio con el botón +',
-                style: LuminaFaithDesignSystem.bodyMd.copyWith(
-                  color: LuminaFaithDesignSystem.secondary,
-                ),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
-              ElevatedButton.icon(
-                onPressed: _openNew,
-                icon: const Icon(Icons.add),
-                label: const Text('Registrar mi asistencia'),
-              ),
-            ],
-          ),
-        ),
-      );
-    }
-
-    return RefreshIndicator(
-      onRefresh: _refresh,
-      child: ListView.builder(
-        controller: _scrollController,
-        padding: const EdgeInsets.all(LuminaFaithDesignSystem.spaceSm),
-        itemCount: list.items.length + (list.hasMore ? 1 : 0),
-        itemBuilder: (ctx, i) {
-          if (i >= list.items.length) {
-            return const Padding(
-              padding: EdgeInsets.symmetric(vertical: 16),
-              child: Center(child: CircularProgressIndicator()),
-            );
-          }
-          final a = list.items[i];
-          return AttendanceCard(attendance: a, onTap: () => _openDetail(a.id));
-        },
       ),
     );
   }

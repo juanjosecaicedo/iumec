@@ -39,4 +39,3 @@ Future<void> loadHomeData(BuildContext context, {bool refresh = false}) async {
 
   await Future.wait(futures);
 }
-

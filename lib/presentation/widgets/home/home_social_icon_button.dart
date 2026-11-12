@@ -40,4 +40,3 @@ class HomeSocialIconButton extends StatelessWidget {
     );
   }
 }
-

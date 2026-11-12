@@ -17,7 +17,7 @@ import 'package:iumec/domain/usecases/get_cached_daily_verse_video_usecase.dart'
 import 'package:iumec/domain/usecases/get_today_daily_verse_usecase.dart';
 import 'package:iumec/domain/usecases/record_daily_verse_view_usecase.dart';
 import 'package:iumec/presentation/providers/daily_verse_provider.dart';
-import 'package:iumec/presentation/screens/daily_verse/daily_verse_story_screen.dart';
+import 'package:iumec/presentation/daily_verse/daily_verse_story_screen.dart';
 import 'package:iumec/presentation/widgets/daily_verse/daily_verse_home_card.dart';
 
 class _FakeDailyVerseRepository implements DailyVerseRepository {
@@ -160,369 +160,388 @@ void main() {
   });
 
   group('DailyVerseRemoteDataSource', () {
-    test('calls /today without X-Church-Id and includes X-Public-Api-Key', () async {
-      final client = MockClient((request) async {
-        expect(request.url.path, '/api/v1/public/daily-verses/today');
-        expect(request.url.queryParameters['church_id'], '3');
-        expect(request.url.queryParameters['member_id'], '15');
-        expect(request.headers.containsKey('X-Church-Id'), isFalse);
-        expect(request.headers['X-Public-Api-Key'], isNotEmpty);
+    test(
+      'calls /today without X-Church-Id and includes X-Public-Api-Key',
+      () async {
+        final client = MockClient((request) async {
+          expect(request.url.path, '/api/v1/public/daily-verses/today');
+          expect(request.url.queryParameters['church_id'], '3');
+          expect(request.url.queryParameters['member_id'], '15');
+          expect(request.headers.containsKey('X-Church-Id'), isFalse);
+          expect(request.headers['X-Public-Api-Key'], isNotEmpty);
 
-        return http.Response(
-          jsonEncode({
-            'data': {
-              'id': '9',
-              'type': 'daily_verse_fallback_verses',
-              'attributes': {
-                'source_type': 'fallback',
-                'verse_text': 'Todo lo puedo en Cristo',
-                'reference_book': 'Filipenses',
-                'reference_chapter': 4,
-                'reference_verses': '13',
-                'formatted_reference': 'Filipenses 4:13',
-                'bible_version': 'NVI',
-                'theme_background_type': 'solid',
-                'theme_background_color': '#065F46',
-                'theme_text_color': '#FFFFFF',
-                'theme_font': 'sans',
-                'theme_alignment': 'left',
+          return http.Response(
+            jsonEncode({
+              'data': {
+                'id': '9',
+                'type': 'daily_verse_fallback_verses',
+                'attributes': {
+                  'source_type': 'fallback',
+                  'verse_text': 'Todo lo puedo en Cristo',
+                  'reference_book': 'Filipenses',
+                  'reference_chapter': 4,
+                  'reference_verses': '13',
+                  'formatted_reference': 'Filipenses 4:13',
+                  'bible_version': 'NVI',
+                  'theme_background_type': 'solid',
+                  'theme_background_color': '#065F46',
+                  'theme_text_color': '#FFFFFF',
+                  'theme_font': 'sans',
+                  'theme_alignment': 'left',
+                },
               },
-            },
-            'meta': {
-              'enabled': true,
-              'source': 'fallback_library',
-              'date': '2026-11-10',
-              'app_config': {
-                'story_duration_seconds': 8,
-                'video_autoplay': true,
-                'metrics_enabled': true,
-                'timezone': 'America/Bogota',
+              'meta': {
+                'enabled': true,
+                'source': 'fallback_library',
+                'date': '2026-11-10',
+                'app_config': {
+                  'story_duration_seconds': 8,
+                  'video_autoplay': true,
+                  'metrics_enabled': true,
+                  'timezone': 'America/Bogota',
+                },
               },
-            },
-          }),
-          200,
+            }),
+            200,
+          );
+        });
+
+        final ds = DailyVerseRemoteDataSource(client);
+        final repo = DailyVerseRepositoryImpl(ds);
+        final useCase = GetTodayDailyVerseUseCase(repo);
+
+        final res = await useCase(
+          const GetTodayDailyVerseParams(churchId: 3, memberId: 15),
         );
-      });
+        expect(res.isPlanB, isTrue);
+        expect(res.verse?.isFallback, isTrue);
+        expect(res.verse?.hasVideo, isFalse);
+      },
+    );
 
-      final ds = DailyVerseRemoteDataSource(client);
-      final repo = DailyVerseRepositoryImpl(ds);
-      final useCase = GetTodayDailyVerseUseCase(repo);
+    test(
+      'posts view open event with story_index and idempotency_key',
+      () async {
+        late Map<String, dynamic> sentBody;
+        final client = MockClient((request) async {
+          expect(request.method, 'POST');
+          expect(request.url.path, '/api/v1/public/daily-verses/9/views');
+          sentBody = jsonDecode(request.body) as Map<String, dynamic>;
+          return http.Response(
+            jsonEncode({'message': 'ok', 'queued': true}),
+            202,
+          );
+        });
 
-      final res = await useCase(
-        const GetTodayDailyVerseParams(churchId: 3, memberId: 15),
-      );
-      expect(res.isPlanB, isTrue);
-      expect(res.verse?.isFallback, isTrue);
-      expect(res.verse?.hasVideo, isFalse);
-    });
-
-    test('posts view open event with story_index and idempotency_key', () async {
-      late Map<String, dynamic> sentBody;
-      final client = MockClient((request) async {
-        expect(request.method, 'POST');
-        expect(request.url.path, '/api/v1/public/daily-verses/9/views');
-        sentBody = jsonDecode(request.body) as Map<String, dynamic>;
-        return http.Response(
-          jsonEncode({'message': 'ok', 'queued': true}),
-          202,
+        final ds = DailyVerseRemoteDataSource(client);
+        final useCase = RecordDailyVerseViewUseCase(
+          DailyVerseRepositoryImpl(ds),
         );
-      });
 
-      final ds = DailyVerseRemoteDataSource(client);
-      final useCase = RecordDailyVerseViewUseCase(DailyVerseRepositoryImpl(ds));
+        await useCase(
+          const RecordDailyVerseViewParams(
+            verseId: 9,
+            storyIndex: 2,
+            sourceType: 'daily_verse',
+            churchId: 4,
+            videoProgressPercent: 80,
+            idempotencyKey: 'session_1_s2',
+          ),
+        );
 
-      await useCase(
-        const RecordDailyVerseViewParams(
-          verseId: 9,
-          storyIndex: 2,
-          sourceType: 'daily_verse',
-          churchId: 4,
-          videoProgressPercent: 80,
-          idempotencyKey: 'session_1_s2',
-        ),
-      );
-
-      expect(sentBody['story_index'], 2);
-      expect(sentBody['church_id'], 4);
-      expect(sentBody['video_progress_percent'], 80);
-      expect(sentBody['idempotency_key'], 'session_1_s2');
-    });
+        expect(sentBody['story_index'], 2);
+        expect(sentBody['church_id'], 4);
+        expect(sentBody['video_progress_percent'], 80);
+        expect(sentBody['idempotency_key'], 'session_1_s2');
+      },
+    );
   });
 
   group('DailyVerseProvider & UI', () {
-    test('loadToday does not record views, and recordStoryOpen is non-blocking on errors', () async {
-      final repo = _FakeDailyVerseRepository()
-        ..nextToday = const DailyVerseToday(
-          enabled: true,
-          source: 'scheduled',
-          date: '2026-11-10',
-          appConfig: DailyVerseAppConfig(metricsEnabled: true),
-          verse: DailyVerse(
-            id: 5,
-            verseText: 'El Señor es mi luz',
-            referenceBook: 'Salmos',
-            referenceChapter: 27,
-            referenceVerses: '1',
-            formattedReference: 'Salmos 27:1',
-            bibleVersion: 'RVR1960',
+    test(
+      'loadToday does not record views, and recordStoryOpen is non-blocking on errors',
+      () async {
+        final repo = _FakeDailyVerseRepository()
+          ..nextToday = const DailyVerseToday(
+            enabled: true,
+            source: 'scheduled',
+            date: '2026-11-10',
+            appConfig: DailyVerseAppConfig(metricsEnabled: true),
+            verse: DailyVerse(
+              id: 5,
+              verseText: 'El Señor es mi luz',
+              referenceBook: 'Salmos',
+              referenceChapter: 27,
+              referenceVerses: '1',
+              formattedReference: 'Salmos 27:1',
+              bibleVersion: 'RVR1960',
+            ),
+          );
+        final provider = DailyVerseProvider(
+          GetTodayDailyVerseUseCase(repo),
+          RecordDailyVerseViewUseCase(repo),
+          GetCachedDailyVerseVideoUseCase(_FakeVideoCache()),
+        );
+
+        await provider.loadToday(churchId: 1);
+        expect(repo.getTodayCalls, 1);
+        expect(repo.recordedViews, isEmpty);
+
+        // Even if repo throws NetworkFailure, recordStoryOpen must not throw
+        repo.shouldThrowOnView = true;
+        provider.recordStoryOpen(
+          verse: provider.verse!,
+          storyIndex: 1,
+          sessionKey: 'sess_1',
+          churchId: 1,
+        );
+        await Future<void>.delayed(Duration.zero);
+      },
+    );
+
+    testWidgets(
+      'DailyVerseHomeCard hides on opt-out and renders active card with tap',
+      (tester) async {
+        var opened = false;
+
+        // Opted out renders SizedBox.shrink()
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: DailyVerseHomeCard(
+                today: const DailyVerseToday(
+                  enabled: false,
+                  source: 'opted_out',
+                  date: '2026-11-10',
+                ),
+                isLoading: false,
+                error: null,
+                onRetry: () {},
+                onOpenStory: (_) => opened = true,
+              ),
+            ),
           ),
         );
-      final provider = DailyVerseProvider(
-        GetTodayDailyVerseUseCase(repo),
-        RecordDailyVerseViewUseCase(repo),
-        GetCachedDailyVerseVideoUseCase(_FakeVideoCache()),
-      );
+        expect(find.text('Versículo del día'), findsNothing);
 
-      await provider.loadToday(churchId: 1);
-      expect(repo.getTodayCalls, 1);
-      expect(repo.recordedViews, isEmpty);
-
-      // Even if repo throws NetworkFailure, recordStoryOpen must not throw
-      repo.shouldThrowOnView = true;
-      provider.recordStoryOpen(
-        verse: provider.verse!,
-        storyIndex: 1,
-        sessionKey: 'sess_1',
-        churchId: 1,
-      );
-      await Future<void>.delayed(Duration.zero);
-    });
-
-    testWidgets('DailyVerseHomeCard hides on opt-out and renders active card with tap', (tester) async {
-      var opened = false;
-
-      // Opted out renders SizedBox.shrink()
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: DailyVerseHomeCard(
-              today: const DailyVerseToday(
-                enabled: false,
-                source: 'opted_out',
-                date: '2026-11-10',
+        // Empty state (Plan B = none)
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: DailyVerseHomeCard(
+                today: const DailyVerseToday(
+                  enabled: true,
+                  source: 'none',
+                  date: '2026-11-10',
+                ),
+                isLoading: false,
+                error: null,
+                onRetry: () {},
+                onOpenStory: (_) => opened = true,
               ),
-              isLoading: false,
-              error: null,
-              onRetry: () {},
-              onOpenStory: (_) => opened = true,
             ),
           ),
-        ),
-      );
-      expect(find.text('Versículo del día'), findsNothing);
+        );
+        expect(find.text('Sin versículo programado para hoy.'), findsOneWidget);
 
-      // Empty state (Plan B = none)
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: DailyVerseHomeCard(
-              today: const DailyVerseToday(
-                enabled: true,
-                source: 'none',
-                date: '2026-11-10',
+        // Active verse card
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: DailyVerseHomeCard(
+                today: const DailyVerseToday(
+                  enabled: true,
+                  source: 'scheduled',
+                  date: '2026-11-10',
+                  verse: DailyVerse(
+                    id: 1,
+                    verseText: 'Porque de tal manera amó Dios al mundo',
+                    referenceBook: 'Juan',
+                    referenceChapter: 3,
+                    referenceVerses: '16',
+                    formattedReference: 'Juan 3:16',
+                    bibleVersion: 'RVR1960',
+                    memberName: 'María López',
+                    memberChurchName: 'IUMEC Norte',
+                  ),
+                ),
+                isLoading: false,
+                error: null,
+                onRetry: () {},
+                onOpenStory: (_) => opened = true,
               ),
-              isLoading: false,
-              error: null,
-              onRetry: () {},
-              onOpenStory: (_) => opened = true,
             ),
           ),
-        ),
-      );
-      expect(find.text('Sin versículo programado para hoy.'), findsOneWidget);
+        );
 
-      // Active verse card
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: DailyVerseHomeCard(
-              today: const DailyVerseToday(
-                enabled: true,
-                source: 'scheduled',
-                date: '2026-11-10',
-                verse: DailyVerse(
-                  id: 1,
-                  verseText: 'Porque de tal manera amó Dios al mundo',
-                  referenceBook: 'Juan',
-                  referenceChapter: 3,
-                  referenceVerses: '16',
-                  formattedReference: 'Juan 3:16',
-                  bibleVersion: 'RVR1960',
-                  memberName: 'María López',
-                  memberChurchName: 'IUMEC Norte',
+        expect(
+          find.text('“Porque de tal manera amó Dios al mundo”'),
+          findsOneWidget,
+        );
+        expect(find.text('Juan 3:16 · RVR1960'), findsOneWidget);
+        expect(find.text('María López'), findsOneWidget);
+        expect(find.text('IUMEC Norte'), findsOneWidget);
+
+        await tester.tap(find.text('Leer historia'));
+        await tester.pump();
+        expect(opened, isTrue);
+      },
+    );
+
+    testWidgets(
+      'DailyVerseStoryScreen records Story 1 open and closes on swipe down',
+      (tester) async {
+        final repo = _FakeDailyVerseRepository()
+          ..nextToday = const DailyVerseToday(
+            enabled: true,
+            source: 'scheduled',
+            date: '2026-11-10',
+            appConfig: DailyVerseAppConfig(
+              storyDurationSeconds: 8,
+              metricsEnabled: true,
+            ),
+            verse: DailyVerse(
+              id: 77,
+              verseText: 'En el principio era el Verbo',
+              referenceBook: 'Juan',
+              referenceChapter: 1,
+              referenceVerses: '1',
+              formattedReference: 'Juan 1:1',
+              bibleVersion: 'RVR1960',
+              memberName: 'Ana Gómez',
+              memberChurchName: 'Sede Central',
+            ),
+          );
+
+        final provider = DailyVerseProvider(
+          GetTodayDailyVerseUseCase(repo),
+          RecordDailyVerseViewUseCase(repo),
+          GetCachedDailyVerseVideoUseCase(_FakeVideoCache()),
+        );
+        await provider.loadToday(churchId: 9);
+
+        await tester.pumpWidget(
+          ChangeNotifierProvider.value(
+            value: provider,
+            child: MaterialApp(
+              home: Builder(
+                builder: (context) => ElevatedButton(
+                  onPressed: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => DailyVerseStoryScreen(
+                          today: provider.today!,
+                          churchId: 9,
+                        ),
+                      ),
+                    );
+                  },
+                  child: const Text('Abrir'),
                 ),
               ),
-              isLoading: false,
-              error: null,
-              onRetry: () {},
-              onOpenStory: (_) => opened = true,
             ),
-          ),
-        ),
-      );
-
-      expect(
-        find.text('“Porque de tal manera amó Dios al mundo”'),
-        findsOneWidget,
-      );
-      expect(find.text('Juan 3:16 · RVR1960'), findsOneWidget);
-      expect(find.text('María López'), findsOneWidget);
-      expect(find.text('IUMEC Norte'), findsOneWidget);
-
-      await tester.tap(find.text('Leer historia'));
-      await tester.pump();
-      expect(opened, isTrue);
-    });
-
-    testWidgets('DailyVerseStoryScreen records Story 1 open and closes on swipe down', (tester) async {
-      final repo = _FakeDailyVerseRepository()
-        ..nextToday = const DailyVerseToday(
-          enabled: true,
-          source: 'scheduled',
-          date: '2026-11-10',
-          appConfig: DailyVerseAppConfig(
-            storyDurationSeconds: 8,
-            metricsEnabled: true,
-          ),
-          verse: DailyVerse(
-            id: 77,
-            verseText: 'En el principio era el Verbo',
-            referenceBook: 'Juan',
-            referenceChapter: 1,
-            referenceVerses: '1',
-            formattedReference: 'Juan 1:1',
-            bibleVersion: 'RVR1960',
-            memberName: 'Ana Gómez',
-            memberChurchName: 'Sede Central',
           ),
         );
 
-      final provider = DailyVerseProvider(
-        GetTodayDailyVerseUseCase(repo),
-        RecordDailyVerseViewUseCase(repo),
-        GetCachedDailyVerseVideoUseCase(_FakeVideoCache()),
-      );
-      await provider.loadToday(churchId: 9);
+        await tester.tap(find.text('Abrir'));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 350));
 
-      await tester.pumpWidget(
-        ChangeNotifierProvider.value(
-          value: provider,
-          child: MaterialApp(
-            home: Builder(
-              builder: (context) => ElevatedButton(
-                onPressed: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => DailyVerseStoryScreen(
-                        today: provider.today!,
-                        churchId: 9,
-                      ),
-                    ),
-                  );
-                },
-                child: const Text('Abrir'),
-              ),
+        expect(find.byType(DailyVerseStoryScreen), findsOneWidget);
+        expect(find.text('“En el principio era el Verbo”'), findsOneWidget);
+        expect(repo.recordedViews.length, 1);
+        expect(repo.recordedViews.first.storyIndex, 1);
+        expect(repo.recordedViews.first.verseId, 77);
+        expect(repo.recordedViews.first.churchId, 9);
+
+        // Long-press pause holds Story 1 open past its 8s duration without closing
+        final holdGesture = await tester.startGesture(
+          tester.getCenter(find.byType(DailyVerseStoryScreen)),
+        );
+        await tester.pump(const Duration(milliseconds: 600));
+        await tester.pump(const Duration(seconds: 9));
+        expect(find.byType(DailyVerseStoryScreen), findsOneWidget);
+        await holdGesture.up();
+        await tester.pump();
+
+        // Swipe down past threshold to dismiss story viewer
+        await tester.drag(
+          find.byType(DailyVerseStoryScreen),
+          const Offset(0, 240),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.byType(DailyVerseStoryScreen), findsNothing);
+      },
+    );
+
+    testWidgets(
+      'DailyVerseStoryScreen navigates Story 1 <-> Story 2 and records Story 2 open',
+      (tester) async {
+        final repo = _FakeDailyVerseRepository()
+          ..nextToday = const DailyVerseToday(
+            enabled: true,
+            source: 'scheduled',
+            date: '2026-11-10',
+            appConfig: DailyVerseAppConfig(
+              storyDurationSeconds: 5,
+              metricsEnabled: true,
             ),
-          ),
-        ),
-      );
+            verse: DailyVerse(
+              id: 88,
+              verseText: 'El Señor te bendiga y te guarde',
+              referenceBook: 'Números',
+              referenceChapter: 6,
+              referenceVerses: '24',
+              formattedReference: 'Números 6:24',
+              bibleVersion: 'RVR1960',
+              videoUrl: 'https://cdn.example.com/verse88.mp4',
+              videoDurationSeconds: 20,
+            ),
+          );
 
-      await tester.tap(find.text('Abrir'));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 350));
+        final videoCache = _FakeVideoCache();
+        final provider = DailyVerseProvider(
+          GetTodayDailyVerseUseCase(repo),
+          RecordDailyVerseViewUseCase(repo),
+          GetCachedDailyVerseVideoUseCase(videoCache),
+        );
+        await provider.loadToday(churchId: 5);
 
-      expect(find.byType(DailyVerseStoryScreen), findsOneWidget);
-      expect(find.text('“En el principio era el Verbo”'), findsOneWidget);
-      expect(repo.recordedViews.length, 1);
-      expect(repo.recordedViews.first.storyIndex, 1);
-      expect(repo.recordedViews.first.verseId, 77);
-      expect(repo.recordedViews.first.churchId, 9);
-
-      // Long-press pause holds Story 1 open past its 8s duration without closing
-      final holdGesture = await tester.startGesture(
-        tester.getCenter(find.byType(DailyVerseStoryScreen)),
-      );
-      await tester.pump(const Duration(milliseconds: 600));
-      await tester.pump(const Duration(seconds: 9));
-      expect(find.byType(DailyVerseStoryScreen), findsOneWidget);
-      await holdGesture.up();
-      await tester.pump();
-
-      // Swipe down past threshold to dismiss story viewer
-      await tester.drag(
-        find.byType(DailyVerseStoryScreen),
-        const Offset(0, 240),
-      );
-      await tester.pumpAndSettle();
-
-      expect(find.byType(DailyVerseStoryScreen), findsNothing);
-    });
-
-    testWidgets('DailyVerseStoryScreen navigates Story 1 <-> Story 2 and records Story 2 open', (tester) async {
-      final repo = _FakeDailyVerseRepository()
-        ..nextToday = const DailyVerseToday(
-          enabled: true,
-          source: 'scheduled',
-          date: '2026-11-10',
-          appConfig: DailyVerseAppConfig(
-            storyDurationSeconds: 5,
-            metricsEnabled: true,
-          ),
-          verse: DailyVerse(
-            id: 88,
-            verseText: 'El Señor te bendiga y te guarde',
-            referenceBook: 'Números',
-            referenceChapter: 6,
-            referenceVerses: '24',
-            formattedReference: 'Números 6:24',
-            bibleVersion: 'RVR1960',
-            videoUrl: 'https://cdn.example.com/verse88.mp4',
-            videoDurationSeconds: 20,
+        await tester.pumpWidget(
+          ChangeNotifierProvider.value(
+            value: provider,
+            child: MaterialApp(
+              home: DailyVerseStoryScreen(today: provider.today!, churchId: 5),
+            ),
           ),
         );
+        await tester.pump();
 
-      final videoCache = _FakeVideoCache();
-      final provider = DailyVerseProvider(
-        GetTodayDailyVerseUseCase(repo),
-        RecordDailyVerseViewUseCase(repo),
-        GetCachedDailyVerseVideoUseCase(videoCache),
-      );
-      await provider.loadToday(churchId: 5);
+        expect(find.text('“El Señor te bendiga y te guarde”'), findsOneWidget);
+        expect(videoCache.prefetchedUrls, [
+          'https://cdn.example.com/verse88.mp4',
+        ]);
+        expect(repo.recordedViews.map((e) => e.storyIndex).toList(), [1]);
 
-      await tester.pumpWidget(
-        ChangeNotifierProvider.value(
-          value: provider,
-          child: MaterialApp(
-            home: DailyVerseStoryScreen(
-              today: provider.today!,
-              churchId: 5,
-            ),
-          ),
-        ),
-      );
-      await tester.pump();
+        // Tap right (> 30% width) -> advances to Story 2 and records Story 2 open
+        final size = tester.getSize(find.byType(DailyVerseStoryScreen));
+        await tester.tapAt(Offset(size.width * 0.8, size.height * 0.5));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 50));
 
-      expect(find.text('“El Señor te bendiga y te guarde”'), findsOneWidget);
-      expect(videoCache.prefetchedUrls, ['https://cdn.example.com/verse88.mp4']);
-      expect(repo.recordedViews.map((e) => e.storyIndex).toList(), [1]);
+        expect(repo.recordedViews.map((e) => e.storyIndex).toList(), [1, 2]);
+        expect(
+          find.text('No pudimos reproducir el video en este momento.'),
+          findsOneWidget,
+        );
 
-      // Tap right (> 30% width) -> advances to Story 2 and records Story 2 open
-      final size = tester.getSize(find.byType(DailyVerseStoryScreen));
-      await tester.tapAt(Offset(size.width * 0.8, size.height * 0.5));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 50));
-
-      expect(repo.recordedViews.map((e) => e.storyIndex).toList(), [1, 2]);
-      expect(
-        find.text('No pudimos reproducir el video en este momento.'),
-        findsOneWidget,
-      );
-
-      // Tap left (< 30% width) -> goes back to Story 1 without duplicating Story 1 open
-      await tester.tapAt(Offset(size.width * 0.1, size.height * 0.5));
-      await tester.pump();
-      expect(find.text('“El Señor te bendiga y te guarde”'), findsOneWidget);
-      expect(repo.recordedViews.map((e) => e.storyIndex).toList(), [1, 2]);
-    });
+        // Tap left (< 30% width) -> goes back to Story 1 without duplicating Story 1 open
+        await tester.tapAt(Offset(size.width * 0.1, size.height * 0.5));
+        await tester.pump();
+        expect(find.text('“El Señor te bendiga y te guarde”'), findsOneWidget);
+        expect(repo.recordedViews.map((e) => e.storyIndex).toList(), [1, 2]);
+      },
+    );
   });
 }

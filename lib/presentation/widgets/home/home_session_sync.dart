@@ -64,4 +64,3 @@ class _HomeSessionSyncState extends State<HomeSessionSync> {
     return widget.child;
   }
 }
-

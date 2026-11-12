@@ -31,15 +31,9 @@ class GradientHeader extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [
-            Color(0xFF1E5200),
-            Color(0xFF2A6C00),
-            Color(0xFF164100),
-          ],
+          colors: [Color(0xFF1E5200), Color(0xFF2A6C00), Color(0xFF164100)],
         ),
-        borderRadius: BorderRadius.vertical(
-          bottom: Radius.circular(28),
-        ),
+        borderRadius: BorderRadius.vertical(bottom: Radius.circular(28)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

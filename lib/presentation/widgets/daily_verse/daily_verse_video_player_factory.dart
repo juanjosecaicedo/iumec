@@ -11,4 +11,3 @@ VideoPlayerController createDailyVerseVideoController({
     cachedLocalPath: cachedLocalPath,
   );
 }
-

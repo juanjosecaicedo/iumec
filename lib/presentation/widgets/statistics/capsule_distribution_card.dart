@@ -42,15 +42,17 @@ class CapsuleDistributionCard extends StatelessWidget {
     } else {
       for (final seg in segments) {
         final count = ((seg.count / total) * totalCapsules).round();
-        for (int i = 0; i < count && capsuleColors.length < totalCapsules; i++) {
+        for (
+          int i = 0;
+          i < count && capsuleColors.length < totalCapsules;
+          i++
+        ) {
           capsuleColors.add(seg.color);
         }
       }
       while (capsuleColors.length < totalCapsules) {
         capsuleColors.add(
-          segments.isNotEmpty
-              ? segments.last.color
-              : const Color(0xFFE2E8F0),
+          segments.isNotEmpty ? segments.last.color : const Color(0xFFE2E8F0),
         );
       }
     }

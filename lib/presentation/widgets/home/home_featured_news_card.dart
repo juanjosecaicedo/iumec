@@ -84,4 +84,3 @@ class HomeFeaturedNewsCard extends StatelessWidget {
     );
   }
 }
-

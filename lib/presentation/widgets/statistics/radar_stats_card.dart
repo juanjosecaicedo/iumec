@@ -292,4 +292,3 @@ class _RadarPolygonPainter extends CustomPainter {
   bool shouldRepaint(covariant _RadarPolygonPainter oldDelegate) =>
       oldDelegate.stats != stats || oldDelegate.maxValue != maxValue;
 }
-

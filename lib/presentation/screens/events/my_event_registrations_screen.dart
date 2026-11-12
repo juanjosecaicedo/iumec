@@ -9,10 +9,7 @@ import '../../widgets/events/registration_success_dialog.dart';
 class MyEventRegistrationsScreen extends StatefulWidget {
   final String documentNumber;
 
-  const MyEventRegistrationsScreen({
-    super.key,
-    required this.documentNumber,
-  });
+  const MyEventRegistrationsScreen({super.key, required this.documentNumber});
 
   @override
   State<MyEventRegistrationsScreen> createState() =>
@@ -26,8 +23,8 @@ class _MyEventRegistrationsScreenState
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<MyEventRegistrationsProvider>().fetchRegistrations(
-            widget.documentNumber,
-          );
+        widget.documentNumber,
+      );
     });
   }
 
@@ -145,9 +142,8 @@ class _MyEventRegistrationsScreenState
                             const SizedBox(height: 16),
                             Text(
                               'No tienes inscripciones activas',
-                              style: LuminaFaithDesignSystem.headlineSm.copyWith(
-                                fontWeight: FontWeight.bold,
-                              ),
+                              style: LuminaFaithDesignSystem.headlineSm
+                                  .copyWith(fontWeight: FontWeight.bold),
                               textAlign: TextAlign.center,
                             ),
                             const SizedBox(height: 8),
@@ -187,10 +183,7 @@ class _MyEventRegistrationsScreenState
     );
   }
 
-  Widget _buildRegistrationCard(
-    BuildContext context,
-    MyEventRegistration reg,
-  ) {
+  Widget _buildRegistrationCard(BuildContext context, MyEventRegistration reg) {
     final statusColor = _getStatusColor(reg.status);
 
     return Container(
@@ -234,8 +227,10 @@ class _MyEventRegistrationsScreenState
                   ),
                 ),
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
                   decoration: BoxDecoration(
                     color: statusColor.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(

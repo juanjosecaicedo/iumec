@@ -6,4 +6,3 @@ VideoPlayerController createPlatformDailyVerseVideoController({
 }) {
   return VideoPlayerController.networkUrl(Uri.parse(networkUrl));
 }
-

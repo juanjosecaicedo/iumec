@@ -301,7 +301,10 @@ class _NewsDetailScreenState extends State<NewsDetailScreen> {
                       "li": Style(margin: Margins.only(bottom: 6)),
                       "blockquote": Style(
                         margin: Margins.symmetric(vertical: 12),
-                        padding: HtmlPaddings.symmetric(horizontal: 14, vertical: 8),
+                        padding: HtmlPaddings.symmetric(
+                          horizontal: 14,
+                          vertical: 8,
+                        ),
                         backgroundColor: const Color(0xFFF1F5F9),
                         border: const Border(
                           left: BorderSide(

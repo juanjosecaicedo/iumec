@@ -76,4 +76,3 @@ class HomeFeaturedNewsEmptyCard extends StatelessWidget {
     );
   }
 }
-

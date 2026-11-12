@@ -99,8 +99,10 @@ class FeaturedHighlightCarousel extends StatelessWidget {
         physics: const BouncingScrollPhysics(),
         itemCount: cards.length,
         separatorBuilder: (_, _) => const SizedBox(width: 12),
-        itemBuilder: (context, index) =>
-            SizedBox(width: cardWidth, child: _FeaturedCard(data: cards[index])),
+        itemBuilder: (context, index) => SizedBox(
+          width: cardWidth,
+          child: _FeaturedCard(data: cards[index]),
+        ),
       ),
     );
   }
@@ -352,4 +354,3 @@ class _CircularProgressPainter extends CustomPainter {
       oldDelegate.progress != progress ||
       oldDelegate.activeColor != activeColor;
 }
-

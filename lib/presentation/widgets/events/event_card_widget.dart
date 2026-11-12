@@ -36,7 +36,9 @@ class EventCardWidget extends StatelessWidget {
         child: Container(
           decoration: BoxDecoration(
             color: LuminaFaithDesignSystem.surfaceContainerLowest,
-            borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusXl),
+            borderRadius: BorderRadius.circular(
+              LuminaFaithDesignSystem.radiusXl,
+            ),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withValues(alpha: 0.07),
@@ -44,7 +46,11 @@ class EventCardWidget extends StatelessWidget {
                 offset: const Offset(0, 6),
               ),
             ],
-            border: Border.all(color: LuminaFaithDesignSystem.cardBorderColor.withValues(alpha: 0.6)),
+            border: Border.all(
+              color: LuminaFaithDesignSystem.cardBorderColor.withValues(
+                alpha: 0.6,
+              ),
+            ),
           ),
           clipBehavior: Clip.antiAlias,
           child: Column(
@@ -62,10 +68,13 @@ class EventCardWidget extends StatelessWidget {
                             placeholder: (context, url) => Container(
                               color: LuminaFaithDesignSystem.surfaceContainer,
                               child: const Center(
-                                child: CircularProgressIndicator(strokeWidth: 2),
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
                               ),
                             ),
-                            errorWidget: (context, url, error) => _buildPlaceholderImage(),
+                            errorWidget: (context, url, error) =>
+                                _buildPlaceholderImage(),
                           )
                         : _buildPlaceholderImage(),
                   ),
@@ -101,15 +110,22 @@ class EventCardWidget extends StatelessWidget {
                     top: 12,
                     left: 12,
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 4,
+                      ),
                       decoration: BoxDecoration(
-                        color: event.isPaid ? LuminaFaithDesignSystem.primaryContainer : const Color(0xFF1B5E20),
-                        borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusFull),
+                        color: event.isPaid
+                            ? LuminaFaithDesignSystem.primaryContainer
+                            : const Color(0xFF1B5E20),
+                        borderRadius: BorderRadius.circular(
+                          LuminaFaithDesignSystem.radiusFull,
+                        ),
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withValues(alpha: 0.2),
                             blurRadius: 6,
-                          )
+                          ),
                         ],
                       ),
                       child: Text(
@@ -203,7 +219,9 @@ class EventCardWidget extends StatelessWidget {
       color: LuminaFaithDesignSystem.surfaceContainerLowest,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusLg),
-        side: BorderSide(color: LuminaFaithDesignSystem.cardBorderColor.withValues(alpha: 0.7)),
+        side: BorderSide(
+          color: LuminaFaithDesignSystem.cardBorderColor.withValues(alpha: 0.7),
+        ),
       ),
       child: InkWell(
         onTap: onTap,
@@ -214,7 +232,9 @@ class EventCardWidget extends StatelessWidget {
             children: [
               // Thumbnail Image
               ClipRRect(
-                borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusMd),
+                borderRadius: BorderRadius.circular(
+                  LuminaFaithDesignSystem.radiusMd,
+                ),
                 child: SizedBox(
                   width: 76,
                   height: 76,
@@ -228,7 +248,8 @@ class EventCardWidget extends StatelessWidget {
                               child: CircularProgressIndicator(strokeWidth: 2),
                             ),
                           ),
-                          errorWidget: (context, url, error) => _buildPlaceholderImage(),
+                          errorWidget: (context, url, error) =>
+                              _buildPlaceholderImage(),
                         )
                       : _buildPlaceholderImage(),
                 ),
@@ -243,9 +264,14 @@ class EventCardWidget extends StatelessWidget {
                     Row(
                       children: [
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 2,
+                          ),
                           decoration: BoxDecoration(
-                            color: LuminaFaithDesignSystem.primary.withValues(alpha: 0.1),
+                            color: LuminaFaithDesignSystem.primary.withValues(
+                              alpha: 0.1,
+                            ),
                             borderRadius: BorderRadius.circular(4),
                           ),
                           child: Text(

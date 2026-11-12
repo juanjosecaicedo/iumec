@@ -44,4 +44,3 @@ class HomeSectionHeader extends StatelessWidget {
     );
   }
 }
-

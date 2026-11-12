@@ -75,7 +75,9 @@ class _InscriptionBottomSheetState extends State<InscriptionBottomSheet> {
     final doc = _memberDocCtrl.text.trim();
     if (doc.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Por favor ingresa tu número de documento.')),
+        const SnackBar(
+          content: Text('Por favor ingresa tu número de documento.'),
+        ),
       );
       return;
     }
@@ -90,7 +92,9 @@ class _InscriptionBottomSheetState extends State<InscriptionBottomSheet> {
       eventId: widget.event.id,
       isMember: true,
       documentNumber: doc,
-      memberId: memberData != null ? int.tryParse(memberData['id']?.toString() ?? '0') : null,
+      memberId: memberData != null
+          ? int.tryParse(memberData['id']?.toString() ?? '0')
+          : null,
     );
 
     if (!mounted) return;
@@ -247,7 +251,9 @@ class _InscriptionBottomSheetState extends State<InscriptionBottomSheet> {
                       style: ElevatedButton.styleFrom(
                         backgroundColor: LuminaFaithDesignSystem.primary,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusDefault),
+                          borderRadius: BorderRadius.circular(
+                            LuminaFaithDesignSystem.radiusDefault,
+                          ),
                         ),
                       ),
                       child: provider.isLookingUpMember
@@ -269,12 +275,20 @@ class _InscriptionBottomSheetState extends State<InscriptionBottomSheet> {
                 Container(
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    color: LuminaFaithDesignSystem.errorContainer.withValues(alpha: 0.5),
-                    borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusDefault),
+                    color: LuminaFaithDesignSystem.errorContainer.withValues(
+                      alpha: 0.5,
+                    ),
+                    borderRadius: BorderRadius.circular(
+                      LuminaFaithDesignSystem.radiusDefault,
+                    ),
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.error_outline, size: 18, color: LuminaFaithDesignSystem.error),
+                      const Icon(
+                        Icons.error_outline,
+                        size: 18,
+                        color: LuminaFaithDesignSystem.error,
+                      ),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
@@ -293,10 +307,16 @@ class _InscriptionBottomSheetState extends State<InscriptionBottomSheet> {
                 Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: LuminaFaithDesignSystem.primaryContainer.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusLg),
+                    color: LuminaFaithDesignSystem.primaryContainer.withValues(
+                      alpha: 0.12,
+                    ),
+                    borderRadius: BorderRadius.circular(
+                      LuminaFaithDesignSystem.radiusLg,
+                    ),
                     border: Border.all(
-                      color: LuminaFaithDesignSystem.primary.withValues(alpha: 0.3),
+                      color: LuminaFaithDesignSystem.primary.withValues(
+                        alpha: 0.3,
+                      ),
                     ),
                   ),
                   child: Row(
@@ -311,7 +331,8 @@ class _InscriptionBottomSheetState extends State<InscriptionBottomSheet> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              provider.memberLookupResult!['full_name'] ?? 'Miembro Confirmado',
+                              provider.memberLookupResult!['full_name'] ??
+                                  'Miembro Confirmado',
                               style: LuminaFaithDesignSystem.bodyLg.copyWith(
                                 fontWeight: FontWeight.bold,
                               ),
@@ -338,7 +359,9 @@ class _InscriptionBottomSheetState extends State<InscriptionBottomSheet> {
                       backgroundColor: LuminaFaithDesignSystem.primaryContainer,
                       foregroundColor: const Color(0xFF082100),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusFull),
+                        borderRadius: BorderRadius.circular(
+                          LuminaFaithDesignSystem.radiusFull,
+                        ),
                       ),
                     ),
                     child: provider.isRegistering
@@ -380,7 +403,8 @@ class _InscriptionBottomSheetState extends State<InscriptionBottomSheet> {
                         icon: Icons.email_outlined,
                       ),
                       validator: (val) {
-                        if (val == null || val.trim().isEmpty) return 'Campo obligatorio';
+                        if (val == null || val.trim().isEmpty)
+                          return 'Campo obligatorio';
                         if (!val.contains('@')) return 'Correo no válido';
                         return null;
                       },
@@ -414,10 +438,13 @@ class _InscriptionBottomSheetState extends State<InscriptionBottomSheet> {
                             ? null
                             : () => _submitGuestRegistration(provider),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: LuminaFaithDesignSystem.primaryContainer,
+                          backgroundColor:
+                              LuminaFaithDesignSystem.primaryContainer,
                           foregroundColor: const Color(0xFF082100),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusFull),
+                            borderRadius: BorderRadius.circular(
+                              LuminaFaithDesignSystem.radiusFull,
+                            ),
                           ),
                         ),
                         child: provider.isRegistering
@@ -426,7 +453,9 @@ class _InscriptionBottomSheetState extends State<InscriptionBottomSheet> {
                                 widget.event.isPaid
                                     ? 'Inscribirme (${widget.event.formattedPrice})'
                                     : 'Inscribirme Gratis',
-                                style: const TextStyle(fontWeight: FontWeight.bold),
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                ),
                               ),
                       ),
                     ),

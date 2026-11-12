@@ -5,14 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import 'package:video_player/video_player.dart';
-import '../../../domain/entities/daily_verse.dart';
-import '../../providers/daily_verse_provider.dart';
-import '../../widgets/daily_verse/daily_verse_theme_helper.dart';
-import '../../widgets/daily_verse/daily_verse_video_player_factory.dart';
+import '../../domain/entities/daily_verse.dart';
+import '../providers/daily_verse_provider.dart';
+import '../widgets/daily_verse/daily_verse_theme_helper.dart';
+import '../widgets/daily_verse/daily_verse_video_player_factory.dart';
 
-typedef DailyVerseVideoControllerBuilder = Future<VideoPlayerController> Function(
-  DailyVerse verse,
-);
+typedef DailyVerseVideoControllerBuilder =
+    Future<VideoPlayerController> Function(DailyVerse verse);
 
 class DailyVerseStoryScreen extends StatefulWidget {
   final DailyVerseToday today;
@@ -62,25 +61,29 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
   @override
   void initState() {
     super.initState();
-    final durationSec = math.max(3, widget.today.appConfig.storyDurationSeconds);
+    final durationSec = math.max(
+      3,
+      widget.today.appConfig.storyDurationSeconds,
+    );
     _sessionKey =
         'dv_${_verse.id}_${_verse.sourceType}_${DateTime.now().microsecondsSinceEpoch}';
 
-    _story1Controller = AnimationController(
-      vsync: this,
-      duration: Duration(seconds: durationSec),
-    )..addStatusListener((status) {
-        if (status == AnimationStatus.completed &&
-            _currentIndex == 0 &&
-            mounted &&
-            !_closing) {
-          if (_storyCount > 1) {
-            _goToStory(1);
-          } else {
-            _closeStory();
+    _story1Controller =
+        AnimationController(
+          vsync: this,
+          duration: Duration(seconds: durationSec),
+        )..addStatusListener((status) {
+          if (status == AnimationStatus.completed &&
+              _currentIndex == 0 &&
+              mounted &&
+              !_closing) {
+            if (_storyCount > 1) {
+              _goToStory(1);
+            } else {
+              _closeStory();
+            }
           }
-        }
-      });
+        });
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
@@ -157,8 +160,9 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
       if (widget.videoControllerBuilder != null) {
         controller = await widget.videoControllerBuilder!(_verse);
       } else {
-        final localPath =
-            await _safeProvider()?.resolveVideoPath(_verse.videoUrl!);
+        final localPath = await _safeProvider()?.resolveVideoPath(
+          _verse.videoUrl!,
+        );
         controller = createDailyVerseVideoController(
           networkUrl: _verse.videoUrl!,
           cachedLocalPath: localPath,
@@ -216,8 +220,7 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
       _maxVideoProgressPercent = percent;
     }
 
-    if ((fraction - _videoProgressFraction).abs() >= 0.005 ||
-        fraction >= 1.0) {
+    if ((fraction - _videoProgressFraction).abs() >= 0.005 || fraction >= 1.0) {
       setState(() {
         _videoProgressFraction = fraction;
       });
@@ -497,11 +500,7 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
                   IconButton(
                     tooltip: 'Cerrar',
                     onPressed: _closeStory,
-                    icon: Icon(
-                      LucideIcons.x,
-                      color: textColor,
-                      size: 22,
-                    ),
+                    icon: Icon(LucideIcons.x, color: textColor, size: 22),
                   ),
                 ],
               ),
@@ -522,10 +521,7 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
     if (idx == 0) {
       return AnimatedBuilder(
         animation: _story1Controller,
-        builder: (_, _) => _progressBarTrack(
-          _story1Controller.value,
-          barColor,
-        ),
+        builder: (_, _) => _progressBarTrack(_story1Controller.value, barColor),
       );
     }
     return _progressBarTrack(_videoProgressFraction, barColor);
@@ -632,7 +628,9 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Icon(
-                      _storyCount > 1 ? LucideIcons.play : LucideIcons.arrowDown,
+                      _storyCount > 1
+                          ? LucideIcons.play
+                          : LucideIcons.arrowDown,
                       size: 14,
                       color: textColor,
                     ),
@@ -820,4 +818,3 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
     );
   }
 }
-

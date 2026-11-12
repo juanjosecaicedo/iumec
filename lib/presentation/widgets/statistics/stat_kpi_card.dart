@@ -141,9 +141,7 @@ class StatKpiCard extends StatelessWidget {
                           Icon(
                             pct == 0
                                 ? Icons.remove
-                                : (isUp
-                                      ? Icons.north_east
-                                      : Icons.south_east),
+                                : (isUp ? Icons.north_east : Icons.south_east),
                             size: 10,
                             color: trendColor,
                           ),
@@ -160,4 +158,3 @@ class StatKpiCard extends StatelessWidget {
     );
   }
 }
-

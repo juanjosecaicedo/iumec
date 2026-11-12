@@ -79,4 +79,3 @@ class HomeHeroFooter extends StatelessWidget {
     );
   }
 }
-

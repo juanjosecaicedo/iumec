@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../providers/daily_verse_provider.dart';
 import '../../providers/member_session_provider.dart';
-import '../../screens/daily_verse/daily_verse_story_screen.dart';
+import '../../daily_verse/daily_verse_story_screen.dart';
 import '../daily_verse/daily_verse_home_card.dart';
 
 class HomeDailyVerseSection extends StatelessWidget {

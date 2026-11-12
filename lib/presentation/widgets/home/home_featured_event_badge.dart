@@ -60,4 +60,3 @@ class HomeFeaturedEventBadge extends StatelessWidget {
     );
   }
 }
-

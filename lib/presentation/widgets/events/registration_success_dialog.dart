@@ -26,10 +26,8 @@ class RegistrationSuccessDialog extends StatefulWidget {
     return showDialog(
       context: context,
       barrierDismissible: true,
-      builder: (_) => RegistrationSuccessDialog(
-        event: event,
-        registration: registration,
-      ),
+      builder: (_) =>
+          RegistrationSuccessDialog(event: event, registration: registration),
     );
   }
 
@@ -38,8 +36,7 @@ class RegistrationSuccessDialog extends StatefulWidget {
       _RegistrationSuccessDialogState();
 }
 
-class _RegistrationSuccessDialogState
-    extends State<RegistrationSuccessDialog> {
+class _RegistrationSuccessDialogState extends State<RegistrationSuccessDialog> {
   final GlobalKey _ticketKey = GlobalKey();
   bool _isSaving = false;
 
@@ -177,7 +174,9 @@ class _RegistrationSuccessDialogState
                       )
                     : const Icon(Icons.download_rounded),
                 label: Text(
-                  _isSaving ? 'Guardando en galería...' : 'Guardar QR en Teléfono',
+                  _isSaving
+                      ? 'Guardando en galería...'
+                      : 'Guardar QR en Teléfono',
                   style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
                 style: ElevatedButton.styleFrom(
@@ -202,9 +201,7 @@ class _RegistrationSuccessDialogState
                 onPressed: () => Navigator.pop(context),
                 icon: const Icon(Icons.close_rounded),
                 label: const Text('Cerrar'),
-                style: TextButton.styleFrom(
-                  foregroundColor: Colors.white,
-                ),
+                style: TextButton.styleFrom(foregroundColor: Colors.white),
               ),
             ),
           ],

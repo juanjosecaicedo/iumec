@@ -223,10 +223,14 @@ class _NavigationShellState extends State<NavigationShell> {
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
-                  color: LuminaFaithDesignSystem.primaryContainer.withValues(alpha: 0.12),
+                  color: LuminaFaithDesignSystem.primaryContainer.withValues(
+                    alpha: 0.12,
+                  ),
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
-                    color: LuminaFaithDesignSystem.primaryContainer.withValues(alpha: 0.3),
+                    color: LuminaFaithDesignSystem.primaryContainer.withValues(
+                      alpha: 0.3,
+                    ),
                   ),
                 ),
                 child: Row(
@@ -271,9 +275,9 @@ class _NavigationShellState extends State<NavigationShell> {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 10),
               child: InkWell(
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => const LoginScreen()),
-                ),
+                onTap: () => Navigator.of(
+                  context,
+                ).push(MaterialPageRoute(builder: (_) => const LoginScreen())),
                 borderRadius: BorderRadius.circular(20),
                 child: Container(
                   padding: const EdgeInsets.symmetric(
@@ -337,9 +341,7 @@ class _NavigationShellState extends State<NavigationShell> {
                   ChangeNotifierProvider.value(
                     value: sl<ChurchesProvider>()..loadChurches(),
                   ),
-                  ChangeNotifierProvider.value(
-                    value: sl<NewsProvider>(),
-                  ),
+                  ChangeNotifierProvider.value(value: sl<NewsProvider>()),
                 ],
                 child: HomeScreen(onNavigateToTab: _onTabChanged),
               ),

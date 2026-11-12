@@ -46,4 +46,3 @@ class AttendanceDetailErrorView extends StatelessWidget {
     );
   }
 }
-

@@ -66,4 +66,3 @@ class HomeQuickActionButton extends StatelessWidget {
     );
   }
 }
-

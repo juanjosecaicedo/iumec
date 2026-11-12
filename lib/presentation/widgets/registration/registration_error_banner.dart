@@ -1,0 +1,35 @@
+import 'package:flutter/material.dart';
+import '../../../design_system.dart';
+
+class RegistrationErrorBanner extends StatelessWidget {
+  final String message;
+
+  const RegistrationErrorBanner({super.key, required this.message});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(LuminaFaithDesignSystem.spaceXs),
+      decoration: BoxDecoration(
+        color: LuminaFaithDesignSystem.errorContainer,
+        borderRadius: BorderRadius.circular(
+          LuminaFaithDesignSystem.radiusDefault,
+        ),
+      ),
+      child: Row(
+        children: [
+          const Icon(Icons.error_outline, color: LuminaFaithDesignSystem.error),
+          const SizedBox(width: LuminaFaithDesignSystem.spaceXs),
+          Expanded(
+            child: Text(
+              message,
+              style: LuminaFaithDesignSystem.bodySm.copyWith(
+                color: LuminaFaithDesignSystem.onErrorContainer,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

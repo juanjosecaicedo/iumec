@@ -63,4 +63,3 @@ class AppointmentDetailNotesSection extends StatelessWidget {
     );
   }
 }
-

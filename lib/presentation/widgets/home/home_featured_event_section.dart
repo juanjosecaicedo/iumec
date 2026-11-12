@@ -58,4 +58,3 @@ class HomeFeaturedEventSection extends StatelessWidget {
     );
   }
 }
-

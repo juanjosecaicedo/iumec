@@ -34,4 +34,3 @@ class AppointmentInfoSection extends StatelessWidget {
     );
   }
 }
-

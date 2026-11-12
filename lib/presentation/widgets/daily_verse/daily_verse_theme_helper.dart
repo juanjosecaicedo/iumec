@@ -3,7 +3,10 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../domain/entities/daily_verse.dart';
 
 class DailyVerseThemeHelper {
-  static Color parseHexColor(String? hex, {Color fallback = const Color(0xFF1E3A8A)}) {
+  static Color parseHexColor(
+    String? hex, {
+    Color fallback = const Color(0xFF1E3A8A),
+  }) {
     if (hex == null || hex.trim().isEmpty) return fallback;
     var clean = hex.trim().replaceAll('#', '');
     if (clean.length == 3) {
@@ -42,10 +45,7 @@ class DailyVerseThemeHelper {
       );
     }
 
-    return BoxDecoration(
-      borderRadius: borderRadius,
-      color: startColor,
-    );
+    return BoxDecoration(borderRadius: borderRadius, color: startColor);
   }
 
   static TextAlign resolveTextAlign(String alignment) {
@@ -106,4 +106,3 @@ class DailyVerseThemeHelper {
     }
   }
 }
-

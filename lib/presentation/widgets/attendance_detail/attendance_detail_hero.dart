@@ -77,4 +77,3 @@ class AttendanceDetailHero extends StatelessWidget {
     );
   }
 }
-

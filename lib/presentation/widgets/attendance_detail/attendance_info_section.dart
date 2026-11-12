@@ -34,4 +34,3 @@ class AttendanceInfoSection extends StatelessWidget {
     );
   }
 }
-
