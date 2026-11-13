@@ -35,6 +35,7 @@ lib/
 
 - **Widgets** nunca llaman HTTP directamente; solo consumen providers/bloc/cubit.
 - **Límite de líneas en presentación**: Los archivos de presentación (como `lib/presentation/screens/` y `lib/presentation/widgets/`, incluyendo sus subcarpetas) deben tener un **máximo de 100 líneas** por archivo. Si un archivo supera este límite, debe dividirse en widgets o componentes más pequeños y reutilizables.
+- **Internacionalización obligatoria**: Todos los textos visibles en la UI deben ser traducibles mediante `context.tr('...')` o `AppStrings.of(context)` (nunca dejar textos quemados directamente en pantallas o widgets) y contar con su respectiva traducción en `lib/core/l10n/translations_en.dart`.
 - **Models** (`data/models/`) contienen únicamente `fromJson` y `toJson`.
 - **Entities** (`domain/entities/`) son clases puras de negocio, sin imports de Flutter ni de paquetes externos.
 - **Remote sources** (`data/sources/remote/`) reciben el cliente HTTP (Dio/http) inyectado por constructor, nunca lo instancian internamente.
@@ -94,3 +95,4 @@ Registra todas las dependencias mediante anotaciones del paquete `injectable` (`
 - Parsear JSON directamente en un usecase o repository.
 - Instanciar `Dio` o cualquier cliente HTTP fuera de la capa de inyección de dependencias.
 - Registro manual implícito en `GetIt` que ignore las anotaciones de `injectable`.
+- Textos visibles en la interfaz quemados sin traducir mediante `context.tr('...')` o `AppStrings`.

@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "971990557772",
+    "firebase_url": "https://task-c9de7.firebaseio.com",
+    "project_id": "task-c9de7",
+    "storage_bucket": "task-c9de7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:971990557772:android:1d23d0e6d0bc4966fb00e9",
+        "android_client_info": {
+          "package_name": "com.juan.iumec"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "971990557772-cnrbj82br5g2b2bsjp8rfb55cp078b8o.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBRTEy3Poct8Eef5TV3r_cA-QcS4pE39RM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "971990557772-cnrbj82br5g2b2bsjp8rfb55cp078b8o.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

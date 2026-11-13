@@ -14,6 +14,7 @@ import 'package:get_it/get_it.dart' as _i174;
 import 'package:http/http.dart' as _i519;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:iumec/core/di/register_module.dart' as _i152;
+import 'package:iumec/core/services/push_notification_service.dart' as _i1052;
 import 'package:iumec/core/utils/token_storage.dart' as _i1051;
 import 'package:iumec/data/repositories/app_config_repository_impl.dart'
     as _i487;
@@ -29,6 +30,8 @@ import 'package:iumec/data/repositories/daily_verse_repository_impl.dart'
     as _i149;
 import 'package:iumec/data/repositories/member_repository_impl.dart' as _i165;
 import 'package:iumec/data/repositories/news_repository_impl.dart' as _i348;
+import 'package:iumec/data/repositories/push_notification_repository_impl.dart'
+    as _i909;
 import 'package:iumec/data/repositories/statistics_repository_impl.dart'
     as _i211;
 import 'package:iumec/data/repositories/volunteer_repository_impl.dart'
@@ -57,6 +60,8 @@ import 'package:iumec/data/sources/remote/member_remote_data_source.dart'
     as _i390;
 import 'package:iumec/data/sources/remote/news_remote_data_source.dart'
     as _i424;
+import 'package:iumec/data/sources/remote/push_notification_remote_data_source.dart'
+    as _i259;
 import 'package:iumec/data/sources/remote/statistics_remote_data_source.dart'
     as _i905;
 import 'package:iumec/data/sources/remote/volunteer_remote_data_source.dart'
@@ -75,6 +80,8 @@ import 'package:iumec/domain/repositories/daily_verse_video_cache.dart'
     as _i918;
 import 'package:iumec/domain/repositories/member_repository.dart' as _i210;
 import 'package:iumec/domain/repositories/news_repository.dart' as _i1039;
+import 'package:iumec/domain/repositories/push_notification_repository.dart'
+    as _i258;
 import 'package:iumec/domain/repositories/statistics_repository.dart' as _i1000;
 import 'package:iumec/domain/repositories/volunteer_repository.dart' as _i1056;
 import 'package:iumec/domain/repositories/volunteering_config_repository.dart'
@@ -132,9 +139,13 @@ import 'package:iumec/domain/usecases/logout_usecase.dart' as _i1055;
 import 'package:iumec/domain/usecases/lookup_member_usecase.dart' as _i406;
 import 'package:iumec/domain/usecases/record_daily_verse_view_usecase.dart'
     as _i721;
+import 'package:iumec/domain/usecases/register_device_token_usecase.dart'
+    as _i590;
 import 'package:iumec/domain/usecases/register_member_usecase.dart' as _i726;
 import 'package:iumec/domain/usecases/save_language_code_usecase.dart' as _i3;
 import 'package:iumec/domain/usecases/save_theme_mode_usecase.dart' as _i963;
+import 'package:iumec/domain/usecases/unregister_device_token_usecase.dart'
+    as _i411;
 import 'package:iumec/domain/usecases/verify_2fa_usecase.dart' as _i316;
 import 'package:iumec/presentation/providers/app_config_provider.dart' as _i159;
 import 'package:iumec/presentation/providers/app_settings_provider.dart'
@@ -222,6 +233,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i424.NewsRemoteDataSource>(
       () => _i424.NewsRemoteDataSource(gh<_i519.Client>()),
+    );
+    gh.lazySingleton<_i259.PushNotificationRemoteDataSource>(
+      () => _i259.PushNotificationRemoteDataSource(gh<_i519.Client>()),
     );
     gh.lazySingleton<_i905.StatisticsRemoteDataSource>(
       () => _i905.StatisticsRemoteDataSource(gh<_i519.Client>()),
@@ -373,6 +387,11 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i3.SaveLanguageCodeUseCase>(),
       ),
     );
+    gh.lazySingleton<_i258.PushNotificationRepository>(
+      () => _i909.PushNotificationRepositoryImpl(
+        gh<_i259.PushNotificationRemoteDataSource>(),
+      ),
+    );
     gh.factory<_i1030.StatisticsProvider>(
       () => _i1030.StatisticsProvider(
         gh<_i1019.GetSystemStatisticsUseCase>(),
@@ -464,12 +483,19 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i44.NewsDetailProvider>(
       () => _i44.NewsDetailProvider(gh<_i238.GetNewsDetailUseCase>()),
     );
-    gh.lazySingleton<_i23.MemberSessionProvider>(
-      () => _i23.MemberSessionProvider(gh<_i406.LookupMemberUseCase>()),
-    );
     gh.lazySingleton<_i916.VolunteeringConfigProvider>(
       () => _i916.VolunteeringConfigProvider(
         gh<_i84.GetVolunteeringConfigUseCase>(),
+      ),
+    );
+    gh.lazySingleton<_i590.RegisterDeviceTokenUseCase>(
+      () => _i590.RegisterDeviceTokenUseCase(
+        gh<_i258.PushNotificationRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i411.UnregisterDeviceTokenUseCase>(
+      () => _i411.UnregisterDeviceTokenUseCase(
+        gh<_i258.PushNotificationRepository>(),
       ),
     );
     gh.lazySingleton<_i962.GetTodayDailyVerseUseCase>(
@@ -507,6 +533,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i429.CreateAttendanceUseCase>(),
       ),
     );
+    gh.lazySingleton<_i1052.PushNotificationService>(
+      () => _i1052.PushNotificationService(
+        gh<_i590.RegisterDeviceTokenUseCase>(),
+        gh<_i411.UnregisterDeviceTokenUseCase>(),
+      ),
+    );
     gh.lazySingleton<_i213.NewsProvider>(
       () => _i213.NewsProvider(gh<_i502.GetNewsPagedUseCase>()),
     );
@@ -531,6 +563,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i910.ChurchesProvider>(
       () => _i910.ChurchesProvider(gh<_i70.GetChurchesUseCase>()),
+    );
+    gh.lazySingleton<_i23.MemberSessionProvider>(
+      () => _i23.MemberSessionProvider(
+        gh<_i406.LookupMemberUseCase>(),
+        gh<_i1052.PushNotificationService>(),
+      ),
     );
     gh.factory<_i482.ChurchPlanningProvider>(
       () => _i482.ChurchPlanningProvider(gh<_i321.GetChurchPlanningUseCase>()),

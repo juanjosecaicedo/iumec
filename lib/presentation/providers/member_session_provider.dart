@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/errors/failures.dart';
+import '../../core/services/push_notification_service.dart';
 import '../../data/models/member_profile_model.dart';
 import '../../domain/entities/member_profile.dart';
 import '../../domain/usecases/lookup_member_usecase.dart';
@@ -13,8 +14,9 @@ import 'member_lookup_session.dart';
 @lazySingleton
 class MemberSessionProvider extends MemberLookupSession {
   final LookupMemberUseCase _lookupMember;
+  final PushNotificationService _pushNotifications;
 
-  MemberSessionProvider(this._lookupMember);
+  MemberSessionProvider(this._lookupMember, this._pushNotifications);
 
   static const _profileKey = 'member_session_profile';
   static const _timestampKey = 'member_session_ts';
@@ -56,6 +58,7 @@ class MemberSessionProvider extends MemberLookupSession {
     }
     _initialized = true;
     _status = _profile != null ? SessionStatus.identified : SessionStatus.idle;
+    _pushNotifications.syncMemberId(_profile?.id);
     notifyListeners();
   }
 
@@ -68,6 +71,7 @@ class MemberSessionProvider extends MemberLookupSession {
     try {
       _profile = await _lookupMember(documentNumber);
       await _persistProfile(_profile!);
+      _pushNotifications.syncMemberId(_profile!.id);
       _status = SessionStatus.identified;
     } on NotFoundFailure catch (f) {
       _status = SessionStatus.error;
@@ -96,6 +100,7 @@ class MemberSessionProvider extends MemberLookupSession {
     _profile = null;
     _status = SessionStatus.idle;
     _error = null;
+    _pushNotifications.syncMemberId(null);
     notifyListeners();
   }
 
