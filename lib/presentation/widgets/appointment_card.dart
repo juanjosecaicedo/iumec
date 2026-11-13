@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../design_system.dart';
 import '../../domain/entities/appointment.dart';
 
@@ -22,9 +22,9 @@ class AppointmentCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: LuminaFaithDesignSystem.spaceSm),
       decoration: BoxDecoration(
-        color: LuminaFaithDesignSystem.surfaceContainerLowest,
+        color: Theme.of(context).colorScheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusLg),
-        border: Border.all(color: LuminaFaithDesignSystem.cardBorderColor),
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -53,7 +53,7 @@ class AppointmentCard extends StatelessWidget {
                         Expanded(
                           child: Text(
                             appointment.category?.name ?? 'Cita',
-                            style: LuminaFaithDesignSystem.bodyLg.copyWith(
+                            style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                               fontWeight: FontWeight.bold,
                             ),
                             maxLines: 1,
@@ -73,13 +73,13 @@ class AppointmentCard extends StatelessWidget {
                         Icon(
                           Icons.access_time,
                           size: 13,
-                          color: LuminaFaithDesignSystem.secondary,
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
                         ),
                         const SizedBox(width: 4),
                         Text(
                           _formatTime(appointment.scheduledAt),
-                          style: LuminaFaithDesignSystem.bodySm.copyWith(
-                            color: LuminaFaithDesignSystem.secondary,
+                          style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                            color: Theme.of(context).colorScheme.onSurfaceVariant,
                           ),
                         ),
                         const SizedBox(width: 10),
@@ -93,17 +93,17 @@ class AppointmentCard extends StatelessWidget {
                       const SizedBox(height: 8),
                       Row(
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.person_outline,
                             size: 14,
-                            color: LuminaFaithDesignSystem.secondary,
+                            color: Theme.of(context).colorScheme.onSurfaceVariant,
                           ),
                           const SizedBox(width: 4),
                           Expanded(
                             child: Text(
                               appointment.assignee!.fullName,
-                              style: LuminaFaithDesignSystem.bodySm.copyWith(
-                                color: LuminaFaithDesignSystem.secondary,
+                              style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                                color: Theme.of(context).colorScheme.onSurfaceVariant,
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -117,7 +117,7 @@ class AppointmentCard extends StatelessWidget {
               ),
               Icon(
                 Icons.chevron_right,
-                color: LuminaFaithDesignSystem.secondary,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
                 size: 20,
               ),
             ],
@@ -296,19 +296,19 @@ class _TypeChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
-        color: LuminaFaithDesignSystem.surfaceContainerLow,
+        color: Theme.of(context).colorScheme.surfaceContainerLow,
         borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusFull),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 12, color: LuminaFaithDesignSystem.secondary),
+          Icon(icon, size: 12, color: Theme.of(context).colorScheme.onSurfaceVariant),
           const SizedBox(width: 4),
           Text(
             label,
-            style: LuminaFaithDesignSystem.bodySm.copyWith(
+            style: Theme.of(context).textTheme.bodySmall!.copyWith(
               fontSize: 11,
-              color: LuminaFaithDesignSystem.secondary,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
           ),
         ],

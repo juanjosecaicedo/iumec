@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../design_system.dart';
 import '../../domain/entities/member_statistics.dart';
 
@@ -34,12 +34,12 @@ class MemberGrowthChart extends StatelessWidget {
                 children: [
                   Text(
                     point.newMembers.toString(),
-                    style: LuminaFaithDesignSystem.bodySm.copyWith(
+                    style: Theme.of(context).textTheme.bodySmall!.copyWith(
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
                       color: isPeak
                           ? LuminaFaithDesignSystem.primary
-                          : LuminaFaithDesignSystem.onBackground,
+                          : Theme.of(context).colorScheme.onSurface,
                     ),
                   ),
                   const SizedBox(height: 4),
@@ -59,9 +59,9 @@ class MemberGrowthChart extends StatelessWidget {
                   const SizedBox(height: 6),
                   Text(
                     _shortMonth(point.month),
-                    style: LuminaFaithDesignSystem.bodySm.copyWith(
+                    style: Theme.of(context).textTheme.bodySmall!.copyWith(
                       fontSize: 11,
-                      color: LuminaFaithDesignSystem.secondary,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                     overflow: TextOverflow.ellipsis,
                   ),

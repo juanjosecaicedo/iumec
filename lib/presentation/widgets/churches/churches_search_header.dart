@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 import 'churches_search_bar.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class ChurchesSearchHeader extends StatelessWidget {
   final int totalChurches;
   final TextEditingController searchController;
@@ -17,6 +18,7 @@ class ChurchesSearchHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final double margin = LuminaFaithDesignSystem.getPageMargin(context);
+    final cs = Theme.of(context).colorScheme;
 
     return Padding(
       padding: EdgeInsets.fromLTRB(
@@ -36,17 +38,17 @@ class ChurchesSearchHeader extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Nuestras Sedes',
-                    style: LuminaFaithDesignSystem.headlineMd.copyWith(
+                    context.tr('Nuestras Sedes'),
+                    style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                       fontWeight: FontWeight.bold,
                       fontSize: 20,
                     ),
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    'Encuentra una casa de oración cerca de ti',
-                    style: LuminaFaithDesignSystem.bodySm.copyWith(
-                      color: const Color(0xFF64748B),
+                    context.tr('Encuentra una casa de oración cerca de ti'),
+                    style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                      color: cs.onSurfaceVariant,
                       fontSize: 12,
                     ),
                   ),
@@ -58,16 +60,16 @@ class ChurchesSearchHeader extends StatelessWidget {
                   vertical: 4,
                 ),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF1F5F9),
+                  color: cs.surfaceContainerLow,
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  border: Border.all(color: cs.outlineVariant),
                 ),
                 child: Text(
                   '$totalChurches Sedes',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF334155),
+                    color: cs.onSurface,
                   ),
                 ),
               ),

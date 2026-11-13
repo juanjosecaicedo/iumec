@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 
 class PendingAttendanceTile extends StatelessWidget {
@@ -25,7 +25,7 @@ class PendingAttendanceTile extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
           decoration: BoxDecoration(
-            color: LuminaFaithDesignSystem.surfaceContainerLow,
+            color: Theme.of(context).colorScheme.surfaceContainerLow,
             borderRadius: BorderRadius.circular(
               LuminaFaithDesignSystem.radiusMd,
             ),
@@ -55,7 +55,7 @@ class PendingAttendanceTile extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      style: LuminaFaithDesignSystem.bodyMd.copyWith(
+                      style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                         fontWeight: FontWeight.w600,
                       ),
                       maxLines: 1,
@@ -64,8 +64,8 @@ class PendingAttendanceTile extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       subtitle,
-                      style: LuminaFaithDesignSystem.bodySm.copyWith(
-                        color: LuminaFaithDesignSystem.secondary,
+                      style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -73,9 +73,9 @@ class PendingAttendanceTile extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(
+              Icon(
                 Icons.chevron_right,
-                color: LuminaFaithDesignSystem.secondary,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
                 size: 20,
               ),
             ],

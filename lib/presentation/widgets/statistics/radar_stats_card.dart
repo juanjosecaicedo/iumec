@@ -1,9 +1,10 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/system_statistics.dart';
 import 'statistics_formatters.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class RadarStatsCard extends StatelessWidget {
   final String title;
   final String subtitle;
@@ -24,9 +25,9 @@ class RadarStatsCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: LuminaFaithDesignSystem.surfaceContainerLowest,
+        color: Theme.of(context).colorScheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: LuminaFaithDesignSystem.cardBorderColor),
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -40,7 +41,7 @@ class RadarStatsCard extends StatelessWidget {
         children: [
           Text(
             title,
-            style: LuminaFaithDesignSystem.headlineSm.copyWith(
+            style: Theme.of(context).textTheme.headlineSmall!.copyWith(
               fontSize: 15,
               fontWeight: FontWeight.w700,
             ),
@@ -48,18 +49,18 @@ class RadarStatsCard extends StatelessWidget {
           const SizedBox(height: 2),
           Text(
             subtitle,
-            style: LuminaFaithDesignSystem.bodySm.copyWith(
+            style: Theme.of(context).textTheme.bodySmall!.copyWith(
               fontSize: 11,
               color: const Color(0xFF64748B),
             ),
           ),
           const SizedBox(height: 14),
           if (topStats.isEmpty)
-            const Padding(
+            Padding(
               padding: EdgeInsets.symmetric(vertical: 20),
               child: Center(
                 child: Text(
-                  'Sin asistencias a cultos registradas en este período.',
+                  context.tr('Sin asistencias a cultos registradas en este período.'),
                   style: TextStyle(fontSize: 12, color: Color(0xFF94A3B8)),
                 ),
               ),
@@ -90,15 +91,15 @@ class RadarStatsCard extends StatelessWidget {
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFF1F5F9),
+                        color: Theme.of(context).colorScheme.surfaceContainerLow,
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
                         '${s.service}: ${StatisticsFormatters.formatInt(s.attendees)}',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF334155),
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
                     );
@@ -124,10 +125,10 @@ class RadarStatsCard extends StatelessWidget {
                           Expanded(
                             child: Text(
                               s.service,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600,
-                                color: Color(0xFF334155),
+                                color: Theme.of(context).colorScheme.onSurface,
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -150,7 +151,7 @@ class RadarStatsCard extends StatelessWidget {
                         child: LinearProgressIndicator(
                           value: ratio,
                           minHeight: 8,
-                          backgroundColor: const Color(0xFFF1F5F9),
+                          backgroundColor: Theme.of(context).colorScheme.surfaceContainerLow,
                           valueColor: const AlwaysStoppedAnimation<Color>(
                             LuminaFaithDesignSystem.primary,
                           ),

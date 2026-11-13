@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 import '../../providers/auth_provider.dart';
 
@@ -66,7 +66,7 @@ class LoginHeader extends StatelessWidget {
         const SizedBox(height: 12),
         Text(
           is2FaRequired ? 'Verificación 2FA' : 'Acceso & Perfil',
-          style: LuminaFaithDesignSystem.headlineMd.copyWith(
+          style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontWeight: FontWeight.bold,
             fontSize: 22,
           ),
@@ -76,8 +76,8 @@ class LoginHeader extends StatelessWidget {
           is2FaRequired
               ? 'Protección de dos factores requerida'
               : 'Selecciona tu modalidad según tu rol en la iglesia',
-          style: LuminaFaithDesignSystem.bodySm.copyWith(
-            color: LuminaFaithDesignSystem.secondary,
+          style: Theme.of(context).textTheme.bodySmall!.copyWith(
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
           ),
           textAlign: TextAlign.center,
         ),

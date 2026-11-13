@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:injectable/injectable.dart';
 import '../../domain/entities/public_event.dart';
 import '../../domain/usecases/get_church_planning_usecase.dart';

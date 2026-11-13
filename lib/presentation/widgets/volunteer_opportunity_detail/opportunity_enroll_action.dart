@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/create_volunteer_enrollment_params.dart';
 import '../../../domain/entities/volunteer_enrollment.dart';
 import '../../providers/volunteer_opportunity_detail_provider.dart';
 
+import '../../../core/l10n/app_strings.dart';
 Future<void> enrollInOpportunity(
   BuildContext context, {
   required int memberId,
@@ -36,12 +37,12 @@ Future<void> enrollInOpportunity(
     await showDialog<void>(
       context: context,
       builder: (_) => AlertDialog(
-        title: const Text('Vinculación registrada'),
+        title: Text(context.tr('Vinculación registrada')),
         content: Text(message),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Entendido'),
+            child: Text(context.tr('Entendido')),
           ),
         ],
       ),

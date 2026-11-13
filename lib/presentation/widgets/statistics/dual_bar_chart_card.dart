@@ -1,9 +1,10 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/system_statistics.dart';
 import 'statistics_formatters.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class FinancialComparisonBarCard extends StatefulWidget {
   final int year;
   final List<MonthlyFinancialPoint> data;
@@ -43,9 +44,9 @@ class _FinancialComparisonBarCardState
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: LuminaFaithDesignSystem.surfaceContainerLowest,
+        color: Theme.of(context).colorScheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: LuminaFaithDesignSystem.cardBorderColor),
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -65,15 +66,15 @@ class _FinancialComparisonBarCardState
                   children: [
                     Text(
                       'Ingresos vs Egresos ${widget.year}',
-                      style: LuminaFaithDesignSystem.headlineSm.copyWith(
+                      style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Toca cualquier mes para ver el balance neto',
-                      style: LuminaFaithDesignSystem.bodySm.copyWith(
+                      context.tr('Toca cualquier mes para ver el balance neto'),
+                      style: Theme.of(context).textTheme.bodySmall!.copyWith(
                         fontSize: 11,
                         color: const Color(0xFF64748B),
                       ),
@@ -154,11 +155,11 @@ class _FinancialComparisonBarCardState
           ],
           const SizedBox(height: 14),
           if (data.isEmpty)
-            const SizedBox(
+            SizedBox(
               height: 120,
               child: Center(
                 child: Text(
-                  'Sin registros financieros para este año.',
+                  context.tr('Sin registros financieros para este año.'),
                   style: TextStyle(fontSize: 12, color: Color(0xFF94A3B8)),
                 ),
               ),
@@ -284,9 +285,9 @@ class EventsByMonthBarCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: LuminaFaithDesignSystem.surfaceContainerLowest,
+        color: Theme.of(context).colorScheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: LuminaFaithDesignSystem.cardBorderColor),
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -306,7 +307,7 @@ class EventsByMonthBarCard extends StatelessWidget {
                   children: [
                     Text(
                       'Eventos por Mes (${summary?.year ?? DateTime.now().year})',
-                      style: LuminaFaithDesignSystem.headlineSm.copyWith(
+                      style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
                       ),
@@ -316,7 +317,7 @@ class EventsByMonthBarCard extends StatelessWidget {
                       summary?.mostActiveMonth != null
                           ? 'Mes más activo: ${summary!.mostActiveMonth} • Prom. ${StatisticsFormatters.formatDecimal(summary.averagePerMonth)}/mes'
                           : 'Distribución anual de eventos programados',
-                      style: LuminaFaithDesignSystem.bodySm.copyWith(
+                      style: Theme.of(context).textTheme.bodySmall!.copyWith(
                         fontSize: 11,
                         color: const Color(0xFF64748B),
                       ),
@@ -347,11 +348,11 @@ class EventsByMonthBarCard extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           if (data.isEmpty)
-            const SizedBox(
+            SizedBox(
               height: 110,
               child: Center(
                 child: Text(
-                  'Sin eventos registrados en el año.',
+                  context.tr('Sin eventos registrados en el año.'),
                   style: TextStyle(fontSize: 12, color: Color(0xFF94A3B8)),
                 ),
               ),

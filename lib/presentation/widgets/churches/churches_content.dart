@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 import '../../providers/church_selector_provider.dart';
 import 'churches_empty_state.dart';

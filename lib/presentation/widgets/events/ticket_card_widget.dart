@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/public_event.dart';
 import '../../../domain/entities/public_registration_response.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class TicketCardWidget extends StatelessWidget {
   final PublicEvent event;
   final PublicRegistrationResponse registration;
@@ -55,7 +56,7 @@ class TicketCardWidget extends StatelessWidget {
                 // Event Title
                 Text(
                   event.title,
-                  style: LuminaFaithDesignSystem.headlineMd.copyWith(
+                  style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                     fontWeight: FontWeight.bold,
                     fontSize: 20,
                   ),
@@ -72,8 +73,8 @@ class TicketCardWidget extends StatelessWidget {
                     Expanded(
                       child: Text(
                         event.churchName,
-                        style: LuminaFaithDesignSystem.bodySm.copyWith(
-                          color: LuminaFaithDesignSystem.secondary,
+                        style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -88,12 +89,17 @@ class TicketCardWidget extends StatelessWidget {
                   children: [
                     Expanded(
                       child: _ticketField(
+                        context,
                         'Asistente',
                         registration.registrantName ?? 'Inscripto',
                       ),
                     ),
                     Expanded(
-                      child: _ticketField('Horario', event.formattedTime),
+                      child: _ticketField(
+                        context,
+                        'Horario',
+                        event.formattedTime,
+                      ),
                     ),
                   ],
                 ),
@@ -102,12 +108,17 @@ class TicketCardWidget extends StatelessWidget {
                   children: [
                     Expanded(
                       child: _ticketField(
+                        context,
                         'Fecha Evento',
                         event.formattedStartDate,
                       ),
                     ),
                     Expanded(
-                      child: _ticketField('Ubicación', event.modalityLabel),
+                      child: _ticketField(
+                        context,
+                        'Ubicación',
+                        event.modalityLabel,
+                      ),
                     ),
                   ],
                 ),
@@ -134,7 +145,7 @@ class TicketCardWidget extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: LuminaFaithDesignSystem.surfaceContainerLow,
+                        color: Theme.of(context).colorScheme.surfaceContainerLow,
                         borderRadius: BorderRadius.circular(16),
                       ),
                       child: QrImageView(
@@ -155,12 +166,12 @@ class TicketCardWidget extends StatelessWidget {
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      'CÓDIGO DE INSCRIPCIÓN',
-                      style: LuminaFaithDesignSystem.bodySm.copyWith(
+                      context.tr('CÓDIGO DE INSCRIPCIÓN'),
+                      style: Theme.of(context).textTheme.bodySmall!.copyWith(
                         fontSize: 10,
                         fontWeight: FontWeight.bold,
                         letterSpacing: 1.2,
-                        color: LuminaFaithDesignSystem.secondary,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
                     ),
                     const SizedBox(height: 6),
@@ -181,7 +192,7 @@ class TicketCardWidget extends StatelessWidget {
                       ),
                       child: Text(
                         codeText,
-                        style: LuminaFaithDesignSystem.headlineSm.copyWith(
+                        style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                           fontSize: 16,
                           fontWeight: FontWeight.w900,
                           color: const Color(0xFF1B5E20),
@@ -191,10 +202,10 @@ class TicketCardWidget extends StatelessWidget {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Presenta este código en la entrada del evento.',
-                      style: LuminaFaithDesignSystem.bodySm.copyWith(
+                      context.tr('Presenta este código en la entrada del evento.'),
+                      style: Theme.of(context).textTheme.bodySmall!.copyWith(
                         fontSize: 11,
-                        color: LuminaFaithDesignSystem.secondary,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
                       textAlign: TextAlign.center,
                     ),
@@ -228,26 +239,26 @@ class TicketCardWidget extends StatelessWidget {
     );
   }
 
-  Widget _ticketField(String label, String value) {
+  Widget _ticketField(BuildContext context, String label, String value) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           label.toUpperCase(),
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 10,
             fontWeight: FontWeight.bold,
-            color: LuminaFaithDesignSystem.secondary,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
             letterSpacing: 0.5,
           ),
         ),
         const SizedBox(height: 2),
         Text(
           value,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 13,
             fontWeight: FontWeight.w700,
-            color: LuminaFaithDesignSystem.onBackground,
+            color: Theme.of(context).colorScheme.onSurface,
           ),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
@@ -278,7 +289,7 @@ class _TicketCutoutDivider extends StatelessWidget {
                   child: Container(
                     height: 1.5,
                     color: index % 2 == 0
-                        ? LuminaFaithDesignSystem.cardBorderColor
+                        ? Theme.of(context).colorScheme.outlineVariant
                         : Colors.transparent,
                   ),
                 ),

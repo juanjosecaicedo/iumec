@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 
 class RegistrationSectionHeader extends StatelessWidget {
@@ -11,7 +11,7 @@ class RegistrationSectionHeader extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: LuminaFaithDesignSystem.spaceXs),
       child: Text(
         label,
-        style: LuminaFaithDesignSystem.labelMd.copyWith(
+        style: Theme.of(context).textTheme.labelMedium!.copyWith(
           color: LuminaFaithDesignSystem.primary,
           fontWeight: FontWeight.bold,
         ),

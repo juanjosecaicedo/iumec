@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class RegistrationSuccessCard extends StatelessWidget {
   final String fullName;
   final String email;
@@ -33,8 +34,8 @@ class RegistrationSuccessCard extends StatelessWidget {
             ),
             const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
             Text(
-              '¡Registro Exitoso!',
-              style: LuminaFaithDesignSystem.headlineMd.copyWith(
+              context.tr('¡Registro Exitoso!'),
+              style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                 fontWeight: FontWeight.bold,
               ),
               textAlign: TextAlign.center,
@@ -43,7 +44,7 @@ class RegistrationSuccessCard extends StatelessWidget {
             Text(
               'Gracias, $fullName. Tus datos han sido registrados en el sistema de la congregación IUMEC. '
               'Te hemos enviado una confirmación a $email.',
-              style: LuminaFaithDesignSystem.bodyMd,
+              style: Theme.of(context).textTheme.bodyMedium!,
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: LuminaFaithDesignSystem.spaceLg),
@@ -58,7 +59,7 @@ class RegistrationSuccessCard extends StatelessWidget {
                 ),
               ),
               onPressed: onReset,
-              child: const Text('Registrar a otra persona'),
+              child: Text(context.tr('Registrar a otra persona')),
             ),
           ],
         ),

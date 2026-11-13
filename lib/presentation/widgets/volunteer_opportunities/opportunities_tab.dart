@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import '../../../design_system.dart';
@@ -8,6 +8,7 @@ import 'open_opportunity_detail.dart';
 import 'volunteer_empty_state.dart';
 import 'volunteer_error_state.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class OpportunitiesTab extends StatefulWidget {
   final int Function() memberIdOf;
   const OpportunitiesTab({super.key, required this.memberIdOf});
@@ -52,10 +53,10 @@ class _OpportunitiesTabState extends State<OpportunitiesTab> {
       return VolunteerErrorState(message: list.error!, onRetry: _refresh);
     }
     if (list.isEmpty) {
-      return const VolunteerEmptyState(
+      return VolunteerEmptyState(
         icon: LucideIcons.heartHandshake,
-        title: 'No hay oportunidades disponibles',
-        subtitle: 'Vuelve a revisar más tarde.',
+        title: context.tr('No hay oportunidades disponibles'),
+        subtitle: context.tr('Vuelve a revisar más tarde.'),
       );
     }
 

@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class VolunteerErrorState extends StatelessWidget {
   final String message;
   final Future<void> Function() onRetry;
@@ -23,23 +24,23 @@ class VolunteerErrorState extends StatelessWidget {
               width: 72,
               height: 72,
               decoration: BoxDecoration(
-                color: LuminaFaithDesignSystem.secondary.withValues(alpha: 0.1),
+                color: Theme.of(context).colorScheme.onSurfaceVariant.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.cloud_off_outlined,
                 size: 32,
-                color: LuminaFaithDesignSystem.secondary,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
             ),
             const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
             Text(
               message,
               textAlign: TextAlign.center,
-              style: LuminaFaithDesignSystem.bodyMd,
+              style: Theme.of(context).textTheme.bodyMedium!,
             ),
             const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
-            OutlinedButton(onPressed: onRetry, child: const Text('Reintentar')),
+            OutlinedButton(onPressed: onRetry, child: Text(context.tr('Reintentar'))),
           ],
         ),
       ),

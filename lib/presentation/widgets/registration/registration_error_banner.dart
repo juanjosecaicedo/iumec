@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 
 class RegistrationErrorBanner extends StatelessWidget {
@@ -23,7 +23,7 @@ class RegistrationErrorBanner extends StatelessWidget {
           Expanded(
             child: Text(
               message,
-              style: LuminaFaithDesignSystem.bodySm.copyWith(
+              style: Theme.of(context).textTheme.bodySmall!.copyWith(
                 color: LuminaFaithDesignSystem.onErrorContainer,
               ),
             ),

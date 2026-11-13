@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/appointment.dart';
 import '../../providers/new_appointment_provider.dart';
 import 'appointment_form_helpers.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class AppointmentCategoryAndTypeFields extends StatelessWidget {
   final NewAppointmentProvider provider;
   final AppointmentCategory? selectedCategory;
@@ -41,17 +42,17 @@ class AppointmentCategoryAndTypeFields extends StatelessWidget {
         if (fieldErrors['appointment_category_id'] != null)
           AppointmentFieldError(fieldErrors['appointment_category_id']!.first),
         const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
-        const AppointmentSectionLabel('Tipo de cita'),
+        AppointmentSectionLabel('Tipo de cita'),
         SegmentedButton<AppointmentType>(
-          segments: const [
+          segments: [
             ButtonSegment(
               value: AppointmentType.inPerson,
-              label: Text('Presencial'),
+              label: Text(context.tr('Presencial')),
               icon: Icon(Icons.location_on_outlined),
             ),
             ButtonSegment(
               value: AppointmentType.virtual,
-              label: Text('Virtual'),
+              label: Text(context.tr('Virtual')),
               icon: Icon(Icons.videocam_outlined),
             ),
           ],

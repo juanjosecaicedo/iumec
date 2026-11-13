@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class MemberListAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
   final String? subtitle;
@@ -19,7 +20,7 @@ class MemberListAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      backgroundColor: LuminaFaithDesignSystem.surfaceContainerLowest,
+      backgroundColor: Theme.of(context).colorScheme.surfaceContainerLowest,
       elevation: 0,
       scrolledUnderElevation: 0,
       title: Column(
@@ -27,15 +28,15 @@ class MemberListAppBar extends StatelessWidget implements PreferredSizeWidget {
         children: [
           Text(
             title,
-            style: LuminaFaithDesignSystem.headlineSm.copyWith(
+            style: Theme.of(context).textTheme.headlineSmall!.copyWith(
               fontWeight: FontWeight.bold,
             ),
           ),
           if (subtitle != null)
             Text(
               subtitle!,
-              style: LuminaFaithDesignSystem.bodySm.copyWith(
-                color: LuminaFaithDesignSystem.secondary,
+              style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
             ),
         ],
@@ -43,14 +44,14 @@ class MemberListAppBar extends StatelessWidget implements PreferredSizeWidget {
       actions: [
         IconButton(
           icon: const Icon(Icons.logout_outlined),
-          tooltip: 'Cambiar identificación',
+          tooltip: context.tr('Cambiar identificación'),
           onPressed: onLogout,
         ),
       ],
       bottom: PreferredSize(
         preferredSize: const Size.fromHeight(1),
         child: Container(
-          color: LuminaFaithDesignSystem.cardBorderColor,
+          color: Theme.of(context).colorScheme.outlineVariant,
           height: 1,
         ),
       ),

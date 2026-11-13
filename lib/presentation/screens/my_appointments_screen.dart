@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../domain/entities/appointment.dart';
 import '../providers/member_session_provider.dart';
@@ -10,6 +10,7 @@ import '../widgets/member_list/member_list_scaffold.dart';
 import '../widgets/member_list/member_logout_dialog.dart';
 import '../widgets/member_list/member_paginated_list_view.dart';
 
+import '../../core/l10n/app_strings.dart';
 class MyAppointmentsScreen extends StatefulWidget {
   const MyAppointmentsScreen({super.key});
 
@@ -55,7 +56,7 @@ class _MyAppointmentsScreenState extends State<MyAppointmentsScreen> {
     final list = context.watch<MyAppointmentsProvider>();
 
     return MemberListScaffold(
-      title: 'Mis Citas',
+      title: context.tr('Mis Citas'),
       subtitle: profile?.fullName,
       fabHeroTag: 'my_appointments_fab',
       onLogout: _logout,
@@ -71,8 +72,8 @@ class _MyAppointmentsScreenState extends State<MyAppointmentsScreen> {
             context.read<MyAppointmentsProvider>().refresh(_memberId),
         emptyView: MemberListEmptyView(
           icon: Icons.calendar_today_outlined,
-          title: 'Aún no tienes citas',
-          subtitle: 'Solicita tu primera cita usando el botón +',
+          title: context.tr('Aún no tienes citas'),
+          subtitle: context.tr('Solicita tu primera cita usando el botón +'),
           buttonLabel: 'Solicitar mi primera cita',
           onAction: () =>
               openNewAppointmentScreen(context, memberId: _memberId),

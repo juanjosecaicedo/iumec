@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/utils/home_formatters.dart';
@@ -8,6 +8,7 @@ import '../../providers/churches_provider.dart';
 import 'home_social_links_row.dart';
 import 'home_surface_card.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class HomeSocialChannelsCard extends StatelessWidget {
   const HomeSocialChannelsCard({super.key});
 
@@ -17,6 +18,7 @@ class HomeSocialChannelsCard extends StatelessWidget {
     final churches = context.watch<ChurchesProvider>().churches;
     final urls = resolveSocialUrls(appConfig, churches);
 
+    final cs = Theme.of(context).colorScheme;
     return HomeSurfaceCard(
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -27,16 +29,16 @@ class HomeSocialChannelsCard extends StatelessWidget {
             children: [
               Text(
                 'Canales Oficiales ${AppConstants.appName}',
-                style: LuminaFaithDesignSystem.headlineSm.copyWith(
+                style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                   fontWeight: FontWeight.bold,
                   fontSize: 14,
-                  color: LuminaFaithDesignSystem.onBackground,
+                  color: cs.onSurface,
                 ),
               ),
               Text(
-                'Síguenos',
-                style: LuminaFaithDesignSystem.bodySm.copyWith(
-                  color: LuminaFaithDesignSystem.secondary,
+                context.tr('Síguenos'),
+                style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                  color: cs.onSurfaceVariant,
                   fontSize: 11,
                 ),
               ),

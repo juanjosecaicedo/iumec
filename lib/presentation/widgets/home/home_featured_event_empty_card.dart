@@ -1,18 +1,20 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class HomeFeaturedEventEmptyCard extends StatelessWidget {
   final VoidCallback onViewChurches;
   const HomeFeaturedEventEmptyCard({super.key, required this.onViewChurches});
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: LuminaFaithDesignSystem.surfaceContainerLowest,
+        color: cs.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: LuminaFaithDesignSystem.cardBorderColor),
+        border: Border.all(color: cs.outlineVariant),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -42,17 +44,18 @@ class HomeFeaturedEventEmptyCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Próximas Actividades Especiales',
-                  style: LuminaFaithDesignSystem.labelMd.copyWith(
+                  context.tr('Próximas Actividades Especiales'),
+                  style: Theme.of(context).textTheme.labelMedium!.copyWith(
+                    color: cs.onSurface,
                     fontWeight: FontWeight.bold,
                     fontSize: 13,
                   ),
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'Sin eventos públicos por ahora. Conoce los cultos semanales.',
-                  style: LuminaFaithDesignSystem.bodySm.copyWith(
-                    color: LuminaFaithDesignSystem.secondary,
+                  context.tr('Sin eventos públicos por ahora. Conoce los cultos semanales.'),
+                  style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                    color: cs.onSurfaceVariant,
                     fontSize: 11,
                   ),
                 ),
@@ -61,12 +64,12 @@ class HomeFeaturedEventEmptyCard extends StatelessWidget {
           ),
           TextButton(
             onPressed: onViewChurches,
-            child: const Text(
-              'Ver Sedes',
+            child: Text(
+              context.tr('Ver Sedes'),
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: 12,
-                color: LuminaFaithDesignSystem.primary,
+                color: cs.primary,
               ),
             ),
           ),

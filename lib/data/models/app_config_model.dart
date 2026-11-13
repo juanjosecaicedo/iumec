@@ -9,6 +9,7 @@ class AppConfigModel extends AppConfig {
     super.instagramUrl,
     super.tiktokUrl,
     super.youtubeUrl,
+    super.systemLanguage,
   });
 
   factory AppConfigModel.fromJson(Map<String, dynamic> json) {
@@ -20,6 +21,7 @@ class AppConfigModel extends AppConfig {
       instagramUrl: json['instagram_url'] as String?,
       tiktokUrl: json['tiktok_url'] as String?,
       youtubeUrl: json['youtube_url'] as String?,
+      systemLanguage: json['system_language'] as String?,
     );
   }
 
@@ -32,6 +34,7 @@ class AppConfigModel extends AppConfig {
       'instagram_url': instagramUrl,
       'tiktok_url': tiktokUrl,
       'youtube_url': youtubeUrl,
+      'system_language': systemLanguage,
     };
   }
 }

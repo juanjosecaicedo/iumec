@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/volunteer_opportunity.dart';
@@ -7,6 +7,7 @@ import '../../providers/volunteering_config_provider.dart';
 import 'opportunity_enroll_banners.dart';
 import 'opportunity_status_banner.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class OpportunityEnrollSection extends StatelessWidget {
   final VolunteerOpportunity opportunity;
   final TextEditingController notesController;
@@ -60,7 +61,7 @@ class OpportunityEnrollSection extends StatelessWidget {
           maxLines: 3,
           enabled: disabledReason == null,
           decoration: LuminaFaithDesignSystem.fieldDecoration(
-            label: 'Notas (opcional)',
+            label: context.tr('Notas (opcional)'),
             hint: 'Cuéntanos algo más si lo deseas',
             icon: Icons.notes_outlined,
           ),
@@ -69,7 +70,7 @@ class OpportunityEnrollSection extends StatelessWidget {
         if (disabledReason != null) ...[
           Text(
             disabledReason,
-            style: LuminaFaithDesignSystem.bodySm.copyWith(
+            style: Theme.of(context).textTheme.bodySmall!.copyWith(
               color: LuminaFaithDesignSystem.error,
             ),
           ),

@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 import 'document_lookup_actions.dart';
 import 'document_lookup_error_banner.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class DocumentLookupCard extends StatelessWidget {
   final TextEditingController controller;
   final bool isLoading;
@@ -26,9 +27,9 @@ class DocumentLookupCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: LuminaFaithDesignSystem.surfaceContainerLowest,
+        color: Theme.of(context).colorScheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: LuminaFaithDesignSystem.cardBorderColor),
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -41,8 +42,8 @@ class DocumentLookupCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Identifícate con tu Cédula',
-            style: LuminaFaithDesignSystem.labelMd.copyWith(
+            context.tr('Identifícate con tu Cédula'),
+            style: Theme.of(context).textTheme.labelMedium!.copyWith(
               color: LuminaFaithDesignSystem.primary,
               fontWeight: FontWeight.bold,
               fontSize: 13.5,
@@ -50,9 +51,9 @@ class DocumentLookupCard extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            'Ingresa tu número de documento para cargar tus datos personales.',
-            style: LuminaFaithDesignSystem.bodySm.copyWith(
-              color: LuminaFaithDesignSystem.secondary,
+            context.tr('Ingresa tu número de documento para cargar tus datos personales.'),
+            style: Theme.of(context).textTheme.bodySmall!.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
               fontSize: 12,
             ),
           ),
@@ -62,7 +63,7 @@ class DocumentLookupCard extends StatelessWidget {
             keyboardType: TextInputType.number,
             enabled: !isLoading && !rateLimited,
             decoration: LuminaFaithDesignSystem.fieldDecoration(
-              label: 'Número de documento',
+              label: context.tr('Número de documento'),
               hint: 'Ej: 1020456789',
               icon: Icons.badge_outlined,
             ),

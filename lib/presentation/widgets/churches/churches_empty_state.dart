@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class ChurchesEmptyState extends StatelessWidget {
   final bool hasQuery;
   const ChurchesEmptyState({super.key, required this.hasQuery});
@@ -17,13 +18,13 @@ class ChurchesEmptyState extends StatelessWidget {
               width: 72,
               height: 72,
               decoration: BoxDecoration(
-                color: LuminaFaithDesignSystem.secondary.withValues(alpha: 0.1),
+                color: Theme.of(context).colorScheme.onSurfaceVariant.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.location_off_outlined,
                 size: 32,
-                color: LuminaFaithDesignSystem.secondary,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
             ),
             const SizedBox(height: 16),
@@ -31,15 +32,15 @@ class ChurchesEmptyState extends StatelessWidget {
               hasQuery
                   ? 'No se encontraron iglesias'
                   : 'No hay iglesias disponibles',
-              style: LuminaFaithDesignSystem.bodyLg.copyWith(
+              style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                 fontWeight: FontWeight.bold,
               ),
             ),
             if (hasQuery) ...[
               const SizedBox(height: 8),
               Text(
-                'Intenta buscar con otros términos.',
-                style: LuminaFaithDesignSystem.bodySm,
+                context.tr('Intenta buscar con otros términos.'),
+                style: Theme.of(context).textTheme.bodySmall!,
               ),
             ],
           ],

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/volunteer_enrollment.dart';
 import '../volunteer_opportunity_card.dart';
@@ -27,9 +27,9 @@ class EnrollmentCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: LuminaFaithDesignSystem.spaceSm),
       padding: const EdgeInsets.all(LuminaFaithDesignSystem.spaceSm),
       decoration: BoxDecoration(
-        color: LuminaFaithDesignSystem.surfaceContainerLowest,
+        color: Theme.of(context).colorScheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusLg),
-        border: Border.all(color: LuminaFaithDesignSystem.cardBorderColor),
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -65,7 +65,7 @@ class EnrollmentCard extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               enrollment.rejectionReason!,
-              style: LuminaFaithDesignSystem.bodySm.copyWith(
+              style: Theme.of(context).textTheme.bodySmall!.copyWith(
                 color: LuminaFaithDesignSystem.error,
               ),
             ),
@@ -74,8 +74,8 @@ class EnrollmentCard extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               enrollment.notes!,
-              style: LuminaFaithDesignSystem.bodySm.copyWith(
-                color: LuminaFaithDesignSystem.secondary,
+              style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
             ),
           ],

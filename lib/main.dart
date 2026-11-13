@@ -1,10 +1,12 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations, GlobalCupertinoLocalizations;
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:provider/provider.dart';
 import 'core/di/injection.dart';
 import 'design_system.dart';
 import 'presentation/providers/app_config_provider.dart';
+import 'presentation/providers/app_settings_provider.dart';
 import 'presentation/providers/auth_provider.dart';
 import 'presentation/providers/daily_verse_provider.dart';
 import 'presentation/providers/member_session_provider.dart';
@@ -15,6 +17,7 @@ import 'presentation/widgets/navigation_shell.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting('es_CO', null);
+  await initializeDateFormatting('en', null);
   setupDependencies();
   runApp(const IumecApp());
 }
@@ -33,23 +36,34 @@ class IumecApp extends StatelessWidget {
           value: sl<MemberSessionProvider>()..init(),
         ),
         ChangeNotifierProvider.value(value: sl<AppConfigProvider>()..load()),
+        ChangeNotifierProvider.value(value: sl<AppSettingsProvider>()..init()),
         ChangeNotifierProvider.value(
           value: sl<VolunteeringConfigProvider>()..ensureLoaded(),
         ),
         ChangeNotifierProvider.value(value: sl<DailyVerseProvider>()),
       ],
-      child: MaterialApp(
-        debugShowCheckedModeBanner: false,
-        title: 'IUMEC',
-        theme: LuminaFaithDesignSystem.themeData,
-        home: AppUpgradeAlert(child: const NavigationShell()),
-        supportedLocales: const [Locale('es', 'CO')],
-        localizationsDelegates: const [
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-        ],
-        locale: const Locale('es', 'CO'),
+      child: Consumer2<AppSettingsProvider, AppConfigProvider>(
+        builder: (context, settings, appConfig, _) {
+          return MaterialApp(
+            debugShowCheckedModeBanner: false,
+            title: 'IUMEC',
+            theme: LuminaFaithDesignSystem.themeData,
+            darkTheme: LuminaFaithDesignSystem.darkThemeData,
+            themeMode: settings.flutterThemeMode,
+            home: AppUpgradeAlert(child: const NavigationShell()),
+            supportedLocales: const [
+              Locale('es', 'CO'),
+              Locale('es'),
+              Locale('en'),
+            ],
+            localizationsDelegates: const [
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            locale: settings.resolveLocale(appConfig.config?.systemLanguage),
+          );
+        },
       ),
     );
   }

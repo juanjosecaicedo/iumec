@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../domain/entities/attendance.dart';
 import '../providers/member_session_provider.dart';
@@ -10,6 +10,7 @@ import '../widgets/member_list/member_list_scaffold.dart';
 import '../widgets/member_list/member_logout_dialog.dart';
 import '../widgets/member_list/member_paginated_list_view.dart';
 
+import '../../core/l10n/app_strings.dart';
 class MyAttendancesScreen extends StatefulWidget {
   const MyAttendancesScreen({super.key});
 
@@ -55,7 +56,7 @@ class _MyAttendancesScreenState extends State<MyAttendancesScreen> {
     final list = context.watch<MyAttendancesProvider>();
 
     return MemberListScaffold(
-      title: 'Mi Asistencia',
+      title: context.tr('Mi Asistencia'),
       subtitle: profile?.fullName,
       fabHeroTag: 'my_attendances_fab',
       onLogout: _logout,
@@ -71,9 +72,9 @@ class _MyAttendancesScreenState extends State<MyAttendancesScreen> {
             context.read<MyAttendancesProvider>().refresh(_memberId),
         emptyView: MemberListEmptyView(
           icon: Icons.event_available_outlined,
-          title: 'Aún no tienes asistencias',
+          title: context.tr('Aún no tienes asistencias'),
           subtitle:
-              'Registra tu asistencia a un evento o servicio con el botón +',
+              context.tr('Registra tu asistencia a un evento o servicio con el botón +'),
           buttonLabel: 'Registrar mi asistencia',
           onAction: () => openNewAttendanceScreen(context, memberId: _memberId),
         ),

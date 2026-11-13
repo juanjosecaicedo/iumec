@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../design_system.dart';
 import '../../domain/entities/volunteer_opportunity.dart';
 
@@ -36,9 +36,9 @@ class VolunteerOpportunityCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: LuminaFaithDesignSystem.spaceSm),
       decoration: BoxDecoration(
-        color: LuminaFaithDesignSystem.surfaceContainerLowest,
+        color: Theme.of(context).colorScheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusLg),
-        border: Border.all(color: LuminaFaithDesignSystem.cardBorderColor),
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -61,9 +61,9 @@ class VolunteerOpportunityCard extends StatelessWidget {
                   Expanded(
                     child: Text(
                       o.title,
-                      style: LuminaFaithDesignSystem.bodyLg.copyWith(
+                      style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                         fontWeight: FontWeight.bold,
-                        color: LuminaFaithDesignSystem.onBackground,
+                        color: Theme.of(context).colorScheme.onSurface,
                       ),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
@@ -76,10 +76,10 @@ class VolunteerOpportunityCard extends StatelessWidget {
               const SizedBox(height: 8),
               Row(
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.event_outlined,
                     size: 13,
-                    color: LuminaFaithDesignSystem.secondary,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
                   const SizedBox(width: 4),
                   Text(
@@ -88,23 +88,23 @@ class VolunteerOpportunityCard extends StatelessWidget {
                               ? '${formatDate(o.startDate!)} - ${formatDate(o.endDate!)}'
                               : formatDate(o.startDate!))
                         : 'Sin fecha',
-                    style: LuminaFaithDesignSystem.bodySm.copyWith(
-                      color: LuminaFaithDesignSystem.secondary,
+                    style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                   ),
                   if (o.timeCommitment != null) ...[
                     const SizedBox(width: 10),
-                    const Icon(
+                    Icon(
                       Icons.access_time,
                       size: 13,
-                      color: LuminaFaithDesignSystem.secondary,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                     const SizedBox(width: 4),
                     Expanded(
                       child: Text(
                         o.timeCommitment!,
-                        style: LuminaFaithDesignSystem.bodySm.copyWith(
-                          color: LuminaFaithDesignSystem.secondary,
+                        style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -164,14 +164,14 @@ class _SkillChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
-        color: LuminaFaithDesignSystem.surfaceContainerLow,
+        color: Theme.of(context).colorScheme.surfaceContainerLow,
         borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusFull),
       ),
       child: Text(
         label,
-        style: LuminaFaithDesignSystem.bodySm.copyWith(
+        style: Theme.of(context).textTheme.bodySmall!.copyWith(
           fontSize: 11,
-          color: LuminaFaithDesignSystem.secondary,
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
         ),
       ),
     );

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 
 class LoginCardShell extends StatelessWidget {
@@ -6,7 +6,7 @@ class LoginCardShell extends StatelessWidget {
   final IconData icon;
   final Color iconColor;
   final String title;
-  final Color titleColor;
+  final Color? titleColor;
   final String subtitle;
   final List<Widget> children;
 
@@ -16,7 +16,7 @@ class LoginCardShell extends StatelessWidget {
     required this.icon,
     this.iconColor = LuminaFaithDesignSystem.primary,
     required this.title,
-    this.titleColor = LuminaFaithDesignSystem.onBackground,
+    this.titleColor,
     required this.subtitle,
     required this.children,
   });
@@ -26,9 +26,9 @@ class LoginCardShell extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: LuminaFaithDesignSystem.surfaceContainerLowest,
+        color: Theme.of(context).colorScheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: LuminaFaithDesignSystem.cardBorderColor),
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -48,8 +48,8 @@ class LoginCardShell extends StatelessWidget {
                 const SizedBox(width: 8),
                 Text(
                   title,
-                  style: LuminaFaithDesignSystem.labelMd.copyWith(
-                    color: titleColor,
+                  style: Theme.of(context).textTheme.labelMedium!.copyWith(
+                    color: titleColor ?? Theme.of(context).colorScheme.onSurface,
                     fontWeight: FontWeight.bold,
                     fontSize: 14,
                   ),
@@ -59,8 +59,8 @@ class LoginCardShell extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               subtitle,
-              style: LuminaFaithDesignSystem.bodySm.copyWith(
-                color: LuminaFaithDesignSystem.secondary,
+              style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
                 fontSize: 12,
                 height: 1.4,
               ),

@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class AttendanceDetailErrorView extends StatelessWidget {
   final String? error;
   final VoidCallback onRetry;
@@ -36,10 +37,10 @@ class AttendanceDetailErrorView extends StatelessWidget {
             Text(
               error ?? 'Error desconocido.',
               textAlign: TextAlign.center,
-              style: LuminaFaithDesignSystem.bodyMd,
+              style: Theme.of(context).textTheme.bodyMedium!,
             ),
             const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
-            OutlinedButton(onPressed: onRetry, child: const Text('Reintentar')),
+            OutlinedButton(onPressed: onRetry, child: Text(context.tr('Reintentar'))),
           ],
         ),
       ),

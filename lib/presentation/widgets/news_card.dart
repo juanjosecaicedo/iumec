@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../design_system.dart';
 import '../../domain/entities/news.dart';
 
+import '../../core/l10n/app_strings.dart';
 class NewsCard extends StatelessWidget {
   final News news;
   final VoidCallback onTap;
@@ -55,9 +56,9 @@ class NewsCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: LuminaFaithDesignSystem.spaceSm),
       decoration: BoxDecoration(
-        color: LuminaFaithDesignSystem.surfaceContainerLowest,
+        color: Theme.of(context).colorScheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusLg),
-        border: Border.all(color: LuminaFaithDesignSystem.cardBorderColor),
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.04),
@@ -82,7 +83,7 @@ class NewsCard extends StatelessWidget {
                   loadingBuilder: (context, child, loadingProgress) {
                     if (loadingProgress == null) return child;
                     return Container(
-                      color: LuminaFaithDesignSystem.surfaceContainerLow,
+                      color: Theme.of(context).colorScheme.surfaceContainerLow,
                       child: const Center(
                         child: SizedBox(
                           width: 24,
@@ -120,7 +121,7 @@ class NewsCard extends StatelessWidget {
                           ),
                           child: Text(
                             news.category!,
-                            style: LuminaFaithDesignSystem.labelMd.copyWith(
+                            style: Theme.of(context).textTheme.labelMedium!.copyWith(
                               color: catColor,
                               fontWeight: FontWeight.w700,
                               fontSize: 11,
@@ -134,19 +135,19 @@ class NewsCard extends StatelessWidget {
                         Expanded(
                           child: Row(
                             children: [
-                              const Icon(
+                              Icon(
                                 LucideIcons.church,
                                 size: 13,
-                                color: LuminaFaithDesignSystem.secondary,
+                                color: Theme.of(context).colorScheme.onSurfaceVariant,
                               ),
                               const SizedBox(width: 4),
                               Expanded(
                                 child: Text(
                                   news.churchName!,
-                                  style: LuminaFaithDesignSystem.bodySm
+                                  style: Theme.of(context).textTheme.bodySmall!
                                       .copyWith(
                                         color:
-                                            LuminaFaithDesignSystem.secondary,
+                                            Theme.of(context).colorScheme.onSurfaceVariant,
                                         fontSize: 12,
                                       ),
                                   maxLines: 1,
@@ -162,10 +163,10 @@ class NewsCard extends StatelessWidget {
                   const SizedBox(height: 10),
                   Text(
                     news.title,
-                    style: LuminaFaithDesignSystem.headlineSm.copyWith(
+                    style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
-                      color: LuminaFaithDesignSystem.onBackground,
+                      color: Theme.of(context).colorScheme.onSurface,
                       height: 1.25,
                     ),
                     maxLines: 2,
@@ -175,8 +176,8 @@ class NewsCard extends StatelessWidget {
                     const SizedBox(height: 6),
                     Text(
                       plainContent,
-                      style: LuminaFaithDesignSystem.bodyMd.copyWith(
-                        color: LuminaFaithDesignSystem.onSurfaceVariant,
+                      style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                         fontSize: 13.5,
                         height: 1.4,
                       ),
@@ -190,16 +191,16 @@ class NewsCard extends StatelessWidget {
                     children: [
                       Row(
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.access_time_outlined,
                             size: 14,
-                            color: LuminaFaithDesignSystem.secondary,
+                            color: Theme.of(context).colorScheme.onSurfaceVariant,
                           ),
                           const SizedBox(width: 4),
                           Text(
                             _formatDate(news.publishedAt ?? news.createdAt),
-                            style: LuminaFaithDesignSystem.bodySm.copyWith(
-                              color: LuminaFaithDesignSystem.secondary,
+                            style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                              color: Theme.of(context).colorScheme.onSurfaceVariant,
                               fontSize: 12,
                             ),
                           ),
@@ -208,8 +209,8 @@ class NewsCard extends StatelessWidget {
                       Row(
                         children: [
                           Text(
-                            'Leer más',
-                            style: LuminaFaithDesignSystem.labelMd.copyWith(
+                            context.tr('Leer más'),
+                            style: Theme.of(context).textTheme.labelMedium!.copyWith(
                               color: LuminaFaithDesignSystem.primary,
                               fontWeight: FontWeight.bold,
                             ),

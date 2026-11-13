@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/di/injection.dart';
 import '../../../design_system.dart';
@@ -6,6 +6,7 @@ import '../../../domain/entities/public_event.dart';
 import '../../providers/events_provider.dart';
 import 'registration_success_dialog.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class InscriptionBottomSheet extends StatefulWidget {
   final PublicEvent event;
 
@@ -75,8 +76,8 @@ class _InscriptionBottomSheetState extends State<InscriptionBottomSheet> {
     final doc = _memberDocCtrl.text.trim();
     if (doc.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Por favor ingresa tu número de documento.'),
+        SnackBar(
+          content: Text(context.tr('Por favor ingresa tu número de documento.')),
         ),
       );
       return;
@@ -145,8 +146,8 @@ class _InscriptionBottomSheetState extends State<InscriptionBottomSheet> {
     final provider = context.watch<EventsProvider>();
 
     return Container(
-      decoration: const BoxDecoration(
-        color: LuminaFaithDesignSystem.surfaceContainerLowest,
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.surfaceContainerLowest,
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       padding: EdgeInsets.fromLTRB(20, 16, 20, 24 + bottomInset),
@@ -173,8 +174,8 @@ class _InscriptionBottomSheetState extends State<InscriptionBottomSheet> {
               children: [
                 Expanded(
                   child: Text(
-                    'Inscripción al Evento',
-                    style: LuminaFaithDesignSystem.headlineSm.copyWith(
+                    context.tr('Inscripción al Evento'),
+                    style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -188,24 +189,24 @@ class _InscriptionBottomSheetState extends State<InscriptionBottomSheet> {
             ),
             Text(
               widget.event.title,
-              style: LuminaFaithDesignSystem.bodySm.copyWith(
+              style: Theme.of(context).textTheme.bodySmall!.copyWith(
                 color: LuminaFaithDesignSystem.primary,
                 fontWeight: FontWeight.w600,
               ),
             ),
-            const SizedBox(height: 20),
+            SizedBox(height: 20),
 
             // Member Selector Switch / SegmentedButton
             SegmentedButton<bool>(
-              segments: const [
+              segments: [
                 ButtonSegment(
                   value: true,
-                  label: Text('Soy Miembro'),
+                  label: Text(context.tr('Soy Miembro')),
                   icon: Icon(Icons.verified_user_outlined, size: 18),
                 ),
                 ButtonSegment(
                   value: false,
-                  label: Text('Soy Invitado'),
+                  label: Text(context.tr('Soy Invitado')),
                   icon: Icon(Icons.person_add_outlined, size: 18),
                 ),
               ],
@@ -222,8 +223,8 @@ class _InscriptionBottomSheetState extends State<InscriptionBottomSheet> {
             // Mode 1: Member Lookup
             if (_isMember) ...[
               Text(
-                'Ingresa tu documento de identidad para validar tu membresía:',
-                style: LuminaFaithDesignSystem.bodySm,
+                context.tr('Ingresa tu documento de identidad para validar tu membresía:'),
+                style: Theme.of(context).textTheme.bodySmall!,
               ),
               const SizedBox(height: 12),
               Row(
@@ -234,7 +235,7 @@ class _InscriptionBottomSheetState extends State<InscriptionBottomSheet> {
                       controller: _memberDocCtrl,
                       keyboardType: TextInputType.number,
                       decoration: LuminaFaithDesignSystem.fieldDecoration(
-                        label: 'Número de documento',
+                        label: context.tr('Número de documento'),
                         hint: 'Ej. 1012345678',
                         icon: Icons.badge_outlined,
                       ),
@@ -265,7 +266,7 @@ class _InscriptionBottomSheetState extends State<InscriptionBottomSheet> {
                                 color: Colors.white,
                               ),
                             )
-                          : const Text('Buscar'),
+                          : Text(context.tr('Buscar')),
                     ),
                   ),
                 ],
@@ -293,7 +294,7 @@ class _InscriptionBottomSheetState extends State<InscriptionBottomSheet> {
                       Expanded(
                         child: Text(
                           provider.memberLookupError!,
-                          style: LuminaFaithDesignSystem.bodySm.copyWith(
+                          style: Theme.of(context).textTheme.bodySmall!.copyWith(
                             color: LuminaFaithDesignSystem.error,
                           ),
                         ),
@@ -333,14 +334,14 @@ class _InscriptionBottomSheetState extends State<InscriptionBottomSheet> {
                             Text(
                               provider.memberLookupResult!['full_name'] ??
                                   'Miembro Confirmado',
-                              style: LuminaFaithDesignSystem.bodyLg.copyWith(
+                              style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
                             if (provider.memberLookupResult!['email'] != null)
                               Text(
                                 provider.memberLookupResult!['email'],
-                                style: LuminaFaithDesignSystem.bodySm,
+                                style: Theme.of(context).textTheme.bodySmall!,
                               ),
                           ],
                         ),
@@ -385,7 +386,7 @@ class _InscriptionBottomSheetState extends State<InscriptionBottomSheet> {
                     TextFormField(
                       controller: _guestNameCtrl,
                       decoration: LuminaFaithDesignSystem.fieldDecoration(
-                        label: 'Nombre Completo *',
+                        label: context.tr('Nombre Completo *'),
                         hint: 'Ej. Juan Pérez',
                         icon: Icons.person_outline,
                       ),
@@ -398,7 +399,7 @@ class _InscriptionBottomSheetState extends State<InscriptionBottomSheet> {
                       controller: _guestEmailCtrl,
                       keyboardType: TextInputType.emailAddress,
                       decoration: LuminaFaithDesignSystem.fieldDecoration(
-                        label: 'Correo Electrónico *',
+                        label: context.tr('Correo Electrónico *'),
                         hint: 'ejemplo@correo.com',
                         icon: Icons.email_outlined,
                       ),
@@ -414,7 +415,7 @@ class _InscriptionBottomSheetState extends State<InscriptionBottomSheet> {
                       controller: _guestPhoneCtrl,
                       keyboardType: TextInputType.phone,
                       decoration: LuminaFaithDesignSystem.fieldDecoration(
-                        label: 'Teléfono / Móvil',
+                        label: context.tr('Teléfono / Móvil'),
                         hint: '3001234567',
                         icon: Icons.phone_outlined,
                       ),
@@ -424,7 +425,7 @@ class _InscriptionBottomSheetState extends State<InscriptionBottomSheet> {
                       controller: _guestDocCtrl,
                       keyboardType: TextInputType.number,
                       decoration: LuminaFaithDesignSystem.fieldDecoration(
-                        label: 'Documento de Identidad',
+                        label: context.tr('Documento de Identidad'),
                         hint: 'Cédula o Identificación',
                         icon: Icons.badge_outlined,
                       ),

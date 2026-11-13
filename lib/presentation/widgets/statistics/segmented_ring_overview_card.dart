@@ -1,5 +1,5 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 import 'statistics_formatters.dart';
 
@@ -36,9 +36,9 @@ class SegmentedRingOverviewCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: LuminaFaithDesignSystem.surfaceContainerLowest,
+        color: Theme.of(context).colorScheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: LuminaFaithDesignSystem.cardBorderColor),
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -55,7 +55,7 @@ class SegmentedRingOverviewCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   title,
-                  style: LuminaFaithDesignSystem.headlineSm.copyWith(
+                  style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
                   ),
@@ -69,7 +69,7 @@ class SegmentedRingOverviewCard extends StatelessWidget {
                     width: 30,
                     height: 30,
                     decoration: BoxDecoration(
-                      color: LuminaFaithDesignSystem.surfaceContainerLow,
+                      color: Theme.of(context).colorScheme.surfaceContainerLow,
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(Icons.north_east, size: 15),
@@ -103,7 +103,7 @@ class SegmentedRingOverviewCard extends StatelessWidget {
                         const SizedBox(height: 2),
                         Text(
                           StatisticsFormatters.formatInt(total),
-                          style: LuminaFaithDesignSystem.headlineMd.copyWith(
+                          style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                             fontSize: 20,
                             fontWeight: FontWeight.w800,
                           ),
@@ -148,10 +148,10 @@ class SegmentedRingOverviewCard extends StatelessWidget {
                               ),
                               Text(
                                 '${pct.round()}% (${item.count})',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w700,
-                                  color: LuminaFaithDesignSystem.onBackground,
+                                  color: Theme.of(context).colorScheme.onSurface,
                                 ),
                               ),
                             ],

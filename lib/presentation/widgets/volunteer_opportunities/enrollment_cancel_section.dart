@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/volunteer_enrollment.dart';
@@ -52,7 +52,7 @@ class EnrollmentCancelSection extends StatelessWidget {
         ),
         child: Text(
           window.reason ?? '',
-          style: LuminaFaithDesignSystem.bodySm.copyWith(
+          style: Theme.of(context).textTheme.bodySmall!.copyWith(
             color: LuminaFaithDesignSystem.warning,
             fontSize: 12,
           ),

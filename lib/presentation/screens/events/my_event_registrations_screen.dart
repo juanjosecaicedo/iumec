@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/my_event_registration.dart';
@@ -6,6 +6,7 @@ import '../../providers/member_session_provider.dart';
 import '../../providers/my_event_registrations_provider.dart';
 import '../../widgets/events/registration_success_dialog.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class MyEventRegistrationsScreen extends StatefulWidget {
   final String documentNumber;
 
@@ -35,15 +36,15 @@ class _MyEventRegistrationsScreenState
     final memberName = session.profile?.fullName ?? widget.documentNumber;
 
     return Scaffold(
-      backgroundColor: LuminaFaithDesignSystem.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        backgroundColor: LuminaFaithDesignSystem.surfaceContainerLowest,
+        backgroundColor: Theme.of(context).colorScheme.surfaceContainerLowest,
         elevation: 0,
         scrolledUnderElevation: 0,
         leading: IconButton(
-          icon: const Icon(
+          icon: Icon(
             Icons.arrow_back,
-            color: LuminaFaithDesignSystem.onBackground,
+            color: Theme.of(context).colorScheme.onSurface,
           ),
           onPressed: () => Navigator.pop(context),
         ),
@@ -51,16 +52,16 @@ class _MyEventRegistrationsScreenState
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Mis Inscripciones',
-              style: LuminaFaithDesignSystem.headlineSm.copyWith(
+              context.tr('Mis Inscripciones'),
+              style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                 fontWeight: FontWeight.bold,
                 fontSize: 18,
               ),
             ),
             Text(
               memberName,
-              style: LuminaFaithDesignSystem.bodySm.copyWith(
-                color: LuminaFaithDesignSystem.secondary,
+              style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
                 fontSize: 12,
               ),
             ),
@@ -72,7 +73,7 @@ class _MyEventRegistrationsScreenState
               Icons.person_search_outlined,
               color: LuminaFaithDesignSystem.primary,
             ),
-            tooltip: 'Cambiar documento',
+            tooltip: context.tr('Cambiar documento'),
             onPressed: () => session.clearSession(),
           ),
         ],
@@ -99,7 +100,7 @@ class _MyEventRegistrationsScreenState
                     Text(
                       provider.errorMessage ??
                           'Error al cargar tus inscripciones.',
-                      style: LuminaFaithDesignSystem.bodyMd,
+                      style: Theme.of(context).textTheme.bodyMedium!,
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 16),
@@ -109,7 +110,7 @@ class _MyEventRegistrationsScreenState
                         forceRefresh: true,
                       ),
                       icon: const Icon(Icons.refresh),
-                      label: const Text('Reintentar'),
+                      label: Text(context.tr('Reintentar')),
                     ),
                   ],
                 ),
@@ -134,23 +135,23 @@ class _MyEventRegistrationsScreenState
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.confirmation_number_outlined,
                               size: 64,
-                              color: LuminaFaithDesignSystem.secondary,
+                              color: Theme.of(context).colorScheme.onSurfaceVariant,
                             ),
                             const SizedBox(height: 16),
                             Text(
-                              'No tienes inscripciones activas',
-                              style: LuminaFaithDesignSystem.headlineSm
+                              context.tr('No tienes inscripciones activas'),
+                              style: Theme.of(context).textTheme.headlineSmall!
                                   .copyWith(fontWeight: FontWeight.bold),
                               textAlign: TextAlign.center,
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              'Las inscripciones que realices a eventos aparecerán aquí con su código QR de ingreso.',
-                              style: LuminaFaithDesignSystem.bodySm.copyWith(
-                                color: LuminaFaithDesignSystem.secondary,
+                              context.tr('Las inscripciones que realices a eventos aparecerán aquí con su código QR de ingreso.'),
+                              style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                                color: Theme.of(context).colorScheme.onSurfaceVariant,
                               ),
                               textAlign: TextAlign.center,
                             ),
@@ -189,7 +190,7 @@ class _MyEventRegistrationsScreenState
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).colorScheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
@@ -199,7 +200,7 @@ class _MyEventRegistrationsScreenState
           ),
         ],
         border: Border.all(
-          color: LuminaFaithDesignSystem.cardBorderColor,
+          color: Theme.of(context).colorScheme.outlineVariant,
           width: 1,
         ),
       ),
@@ -220,8 +221,8 @@ class _MyEventRegistrationsScreenState
                 Expanded(
                   child: Text(
                     reg.churchName,
-                    style: LuminaFaithDesignSystem.bodySm.copyWith(
-                      color: LuminaFaithDesignSystem.secondary,
+                    style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -239,7 +240,7 @@ class _MyEventRegistrationsScreenState
                   ),
                   child: Text(
                     reg.statusLabel,
-                    style: LuminaFaithDesignSystem.bodySm.copyWith(
+                    style: Theme.of(context).textTheme.bodySmall!.copyWith(
                       color: statusColor,
                       fontWeight: FontWeight.bold,
                       fontSize: 12,
@@ -253,7 +254,7 @@ class _MyEventRegistrationsScreenState
             // Event Title
             Text(
               reg.eventTitle,
-              style: LuminaFaithDesignSystem.headlineSm.copyWith(
+              style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                 fontWeight: FontWeight.bold,
                 fontSize: 18,
               ),
@@ -264,7 +265,7 @@ class _MyEventRegistrationsScreenState
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: LuminaFaithDesignSystem.surfaceContainerLow,
+                color: Theme.of(context).colorScheme.surfaceContainerLow,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Row(
@@ -274,17 +275,17 @@ class _MyEventRegistrationsScreenState
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'CÓDIGO DE REGISTRO',
-                          style: LuminaFaithDesignSystem.bodySm.copyWith(
+                          context.tr('CÓDIGO DE REGISTRO'),
+                          style: Theme.of(context).textTheme.bodySmall!.copyWith(
                             fontSize: 10,
                             fontWeight: FontWeight.bold,
-                            color: LuminaFaithDesignSystem.secondary,
+                            color: Theme.of(context).colorScheme.onSurfaceVariant,
                           ),
                         ),
                         const SizedBox(height: 2),
                         Text(
                           reg.registrationCode,
-                          style: LuminaFaithDesignSystem.headlineSm.copyWith(
+                          style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                             fontSize: 14,
                             fontWeight: FontWeight.w900,
                             color: LuminaFaithDesignSystem.primary,
@@ -296,7 +297,7 @@ class _MyEventRegistrationsScreenState
                   Container(
                     height: 28,
                     width: 1,
-                    color: LuminaFaithDesignSystem.cardBorderColor,
+                    color: Theme.of(context).colorScheme.outlineVariant,
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -304,20 +305,20 @@ class _MyEventRegistrationsScreenState
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'PRECIO / VALOR',
-                          style: LuminaFaithDesignSystem.bodySm.copyWith(
+                          context.tr('PRECIO / VALOR'),
+                          style: Theme.of(context).textTheme.bodySmall!.copyWith(
                             fontSize: 10,
                             fontWeight: FontWeight.bold,
-                            color: LuminaFaithDesignSystem.secondary,
+                            color: Theme.of(context).colorScheme.onSurfaceVariant,
                           ),
                         ),
                         const SizedBox(height: 2),
                         Text(
                           reg.formattedTotalPrice,
-                          style: LuminaFaithDesignSystem.bodySm.copyWith(
+                          style: Theme.of(context).textTheme.bodySmall!.copyWith(
                             fontSize: 14,
                             fontWeight: FontWeight.bold,
-                            color: LuminaFaithDesignSystem.onBackground,
+                            color: Theme.of(context).colorScheme.onSurface,
                           ),
                         ),
                       ],
@@ -331,16 +332,16 @@ class _MyEventRegistrationsScreenState
             // Date Registered
             Row(
               children: [
-                const Icon(
+                Icon(
                   Icons.calendar_today_outlined,
                   size: 14,
-                  color: LuminaFaithDesignSystem.secondary,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
                 const SizedBox(width: 6),
                 Text(
                   'Inscrito el: ${reg.formattedRegisteredAt}',
-                  style: LuminaFaithDesignSystem.bodySm.copyWith(
-                    color: LuminaFaithDesignSystem.secondary,
+                  style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                     fontSize: 12,
                   ),
                 ),
@@ -361,8 +362,8 @@ class _MyEventRegistrationsScreenState
                   );
                 },
                 icon: const Icon(Icons.qr_code_2_rounded, size: 20),
-                label: const Text(
-                  'Ver Boleto y QR de Ingreso',
+                label: Text(
+                  context.tr('Ver Boleto y QR de Ingreso'),
                   style: TextStyle(fontWeight: FontWeight.bold),
                 ),
                 style: ElevatedButton.styleFrom(

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/attendance.dart';
 import '../../providers/pending_attendance_provider.dart';
@@ -46,8 +46,8 @@ class PendingAttendanceList extends StatelessWidget {
                 ? 'No tienes eventos pendientes por registrar.'
                 : 'No tienes servicios pendientes por registrar.',
             textAlign: TextAlign.center,
-            style: LuminaFaithDesignSystem.bodyMd.copyWith(
-              color: LuminaFaithDesignSystem.secondary,
+            style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
           ),
         ),
@@ -61,8 +61,8 @@ class PendingAttendanceList extends StatelessWidget {
           padding: const EdgeInsets.only(bottom: 6),
           child: Text(
             isEvent ? 'Eventos pendientes' : 'Servicios pendientes',
-            style: LuminaFaithDesignSystem.labelMd.copyWith(
-              color: LuminaFaithDesignSystem.secondary,
+            style: Theme.of(context).textTheme.labelMedium!.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
           ),
         ),

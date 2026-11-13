@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../design_system.dart';
 import '../../providers/events_provider.dart';
@@ -7,6 +7,7 @@ import 'home_featured_event_card.dart';
 import 'home_featured_event_empty_card.dart';
 import 'home_section_header.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class HomeFeaturedEventSection extends StatelessWidget {
   final VoidCallback onViewChurches;
   const HomeFeaturedEventSection({super.key, required this.onViewChurches});
@@ -21,9 +22,9 @@ class HomeFeaturedEventSection extends StatelessWidget {
       content = Container(
         height: 72,
         decoration: BoxDecoration(
-          color: LuminaFaithDesignSystem.surfaceContainerLowest,
+          color: Theme.of(context).colorScheme.surfaceContainerLowest,
           borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: LuminaFaithDesignSystem.cardBorderColor),
+          border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
         ),
         child: const Center(
           child: SizedBox(
@@ -46,7 +47,7 @@ class HomeFeaturedEventSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         HomeSectionHeader(
-          title: 'Próximos Eventos',
+          title: context.tr('Próximos Eventos'),
           onAction: () => Navigator.push(
             context,
             MaterialPageRoute(builder: (_) => const EventListScreen()),

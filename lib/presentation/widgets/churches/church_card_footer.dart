@@ -1,13 +1,15 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../core/utils/church_formatters.dart';
 import '../../../domain/entities/church.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class ChurchCardFooter extends StatelessWidget {
   final Church church;
   const ChurchCardFooter({super.key, required this.church});
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -16,17 +18,17 @@ class ChurchCardFooter extends StatelessWidget {
             Container(
               width: 20,
               height: 20,
-              decoration: const BoxDecoration(
-                color: Color(0xFFE2E8F0),
+              decoration: BoxDecoration(
+                color: cs.surfaceContainerHigh,
                 shape: BoxShape.circle,
               ),
-              child: const Center(
+              child: Center(
                 child: Text(
                   'P',
                   style: TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF475569),
+                    color: cs.onSurfaceVariant,
                   ),
                 ),
               ),
@@ -36,9 +38,9 @@ class ChurchCardFooter extends StatelessWidget {
               constraints: const BoxConstraints(maxWidth: 160),
               child: Text(
                 church.email ?? church.city ?? 'Pastorado IUMEC',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 11,
-                  color: Color(0xFF475569),
+                  color: cs.onSurfaceVariant,
                   fontWeight: FontWeight.w500,
                 ),
                 maxLines: 1,
@@ -63,7 +65,7 @@ class ChurchCardFooter extends StatelessWidget {
                 ),
               ],
             ),
-            child: const Row(
+            child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(
@@ -73,7 +75,7 @@ class ChurchCardFooter extends StatelessWidget {
                 ),
                 SizedBox(width: 4),
                 Text(
-                  'Cómo llegar',
+                  context.tr('Cómo llegar'),
                   style: TextStyle(
                     fontSize: 11.5,
                     fontWeight: FontWeight.bold,

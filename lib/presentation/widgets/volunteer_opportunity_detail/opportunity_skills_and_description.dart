@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_html/flutter_html.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/volunteer_opportunity.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class OpportunitySkillsAndDescription extends StatelessWidget {
   final VolunteerOpportunity opportunity;
 
@@ -10,8 +11,8 @@ class OpportunitySkillsAndDescription extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final labelStyle = LuminaFaithDesignSystem.labelMd.copyWith(
-      color: LuminaFaithDesignSystem.secondary,
+    final labelStyle = Theme.of(context).textTheme.labelMedium!.copyWith(
+      color: Theme.of(context).colorScheme.onSurfaceVariant,
       letterSpacing: 0.5,
     );
 
@@ -20,7 +21,7 @@ class OpportunitySkillsAndDescription extends StatelessWidget {
       children: [
         if (opportunity.requiredSkills.isNotEmpty) ...[
           const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
-          Text('Habilidades requeridas', style: labelStyle),
+          Text(context.tr('Habilidades requeridas'), style: labelStyle),
           const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
           Wrap(
             spacing: 6,
@@ -30,7 +31,7 @@ class OpportunitySkillsAndDescription extends StatelessWidget {
                   (s) => Chip(
                     label: Text(s),
                     backgroundColor:
-                        LuminaFaithDesignSystem.surfaceContainerLow,
+                        Theme.of(context).colorScheme.surfaceContainerLow,
                   ),
                 )
                 .toList(),
@@ -38,7 +39,7 @@ class OpportunitySkillsAndDescription extends StatelessWidget {
         ],
         if (opportunity.description?.isNotEmpty ?? false) ...[
           const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
-          Text('Descripción', style: labelStyle),
+          Text(context.tr('Descripción'), style: labelStyle),
           const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
           if (RegExp(r'<[^>]+>').hasMatch(opportunity.description!))
             Html(
@@ -48,7 +49,7 @@ class OpportunitySkillsAndDescription extends StatelessWidget {
                   margin: Margins.zero,
                   padding: HtmlPaddings.zero,
                   fontSize: FontSize(14.0),
-                  color: LuminaFaithDesignSystem.onBackground,
+                  color: Theme.of(context).colorScheme.onSurface,
                   fontFamily: 'Inter',
                 ),
                 'p': Style(margin: Margins.only(bottom: 4)),
@@ -57,7 +58,7 @@ class OpportunitySkillsAndDescription extends StatelessWidget {
           else
             Text(
               opportunity.description!,
-              style: LuminaFaithDesignSystem.bodyMd,
+              style: Theme.of(context).textTheme.bodyMedium!,
             ),
         ],
       ],

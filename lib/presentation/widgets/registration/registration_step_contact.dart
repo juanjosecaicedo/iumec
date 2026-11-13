@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../core/utils/registration_formatters.dart';
 import '../../../design_system.dart';
 import '../church_selector_field.dart';
@@ -7,6 +7,7 @@ import 'registration_country_prefix.dart';
 import 'registration_form_controller.dart';
 import 'registration_form_helpers.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class RegistrationStepContact extends StatelessWidget {
   final RegistrationFormController ctrl;
   final VoidCallback onChanged;
@@ -32,7 +33,7 @@ class RegistrationStepContact extends StatelessWidget {
             autovalidateMode: AutovalidateMode.onUserInteraction,
             validator: validateRegistrationEmail,
             decoration: LuminaFaithDesignSystem.fieldDecoration(
-              label: 'Correo electrónico *',
+              label: context.tr('Correo electrónico *'),
               icon: Icons.mail_outline,
             ),
           ),
@@ -44,7 +45,7 @@ class RegistrationStepContact extends StatelessWidget {
             autovalidateMode: AutovalidateMode.onUserInteraction,
             validator: validateRegistrationPhone,
             decoration: LuminaFaithDesignSystem.fieldDecoration(
-              label: 'Teléfono / WhatsApp *',
+              label: context.tr('Teléfono / WhatsApp *'),
               hint: '300 000 0000',
               floatingLabelBehavior: FloatingLabelBehavior.always,
               prefix: RegistrationCountryPrefix(
@@ -66,7 +67,7 @@ class RegistrationStepContact extends StatelessWidget {
             controller: ctrl.address,
             textCapitalization: TextCapitalization.sentences,
             decoration: LuminaFaithDesignSystem.fieldDecoration(
-              label: 'Dirección de residencia',
+              label: context.tr('Dirección de residencia'),
               icon: Icons.location_on_outlined,
             ),
           ),

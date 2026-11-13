@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 import '../../providers/registration_provider.dart';
 import 'registration_error_banner.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class RegistrationFormFooter extends StatelessWidget {
   final RegistrationProvider provider;
   final int currentStep;
@@ -46,7 +47,7 @@ class RegistrationFormFooter extends StatelessWidget {
                   ),
                 ),
                 onPressed: isLoading ? null : onPrev,
-                child: const Text('Atrás'),
+                child: Text(context.tr('Atrás')),
               ),
               const SizedBox(width: 12),
             ],

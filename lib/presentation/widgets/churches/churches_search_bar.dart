@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class ChurchesSearchBar extends StatelessWidget {
   final TextEditingController searchController;
   final ValueChanged<String> onSearchChanged;
@@ -12,11 +13,12 @@ class ChurchesSearchBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: cs.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: cs.outlineVariant),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -29,14 +31,15 @@ class ChurchesSearchBar extends StatelessWidget {
         controller: searchController,
         onChanged: onSearchChanged,
         textInputAction: TextInputAction.search,
-        style: const TextStyle(fontSize: 12.5),
+        style: TextStyle(fontSize: 12.5, color: cs.onSurface),
         decoration: InputDecoration(
-          hintText: 'Buscar por ciudad, barrio o nombre...',
-          hintStyle: const TextStyle(fontSize: 12, color: Color(0xFF94A3B8)),
-          prefixIcon: const Icon(
+          filled: false,
+          hintText: context.tr('Buscar por ciudad, barrio o nombre...'),
+          hintStyle: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
+          prefixIcon: Icon(
             Icons.search,
             size: 18,
-            color: Color(0xFF94A3B8),
+            color: cs.onSurfaceVariant,
           ),
           suffixIcon: searchController.text.isNotEmpty
               ? IconButton(

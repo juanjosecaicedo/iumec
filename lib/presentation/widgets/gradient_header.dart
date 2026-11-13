@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../design_system.dart';
 
 /// Shared gradient hero header used at the top of full-page forms
@@ -66,7 +66,7 @@ class GradientHeader extends StatelessWidget {
                 const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
                 Text(
                   title,
-                  style: LuminaFaithDesignSystem.headlineLg.copyWith(
+                  style: Theme.of(context).textTheme.headlineLarge!.copyWith(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
                     fontSize: 24,
@@ -75,7 +75,7 @@ class GradientHeader extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   subtitle,
-                  style: LuminaFaithDesignSystem.bodyMd.copyWith(
+                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                     color: Colors.white.withValues(alpha: 0.88),
                     fontSize: 13,
                     height: 1.4,

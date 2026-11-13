@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../core/utils/color_utils.dart';
 import '../../../domain/entities/church.dart';
 import 'church_card_logo.dart';
@@ -9,6 +9,7 @@ class ChurchCardHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     final color = parseHexColor(
       church.color,
       fallback: const Color(0xFF2A6C00),
@@ -32,10 +33,10 @@ class ChurchCardHeader extends StatelessWidget {
                   Expanded(
                     child: Text(
                       church.name,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13.5,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF0F172A),
+                        color: cs.onSurface,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -55,10 +56,10 @@ class ChurchCardHeader extends StatelessWidget {
               const SizedBox(height: 3),
               Row(
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.location_on_outlined,
                     size: 13,
-                    color: Color(0xFF64748B),
+                    color: cs.onSurfaceVariant,
                   ),
                   const SizedBox(width: 3),
                   Expanded(
@@ -66,9 +67,9 @@ class ChurchCardHeader extends StatelessWidget {
                       addressText.isNotEmpty
                           ? addressText
                           : (church.state ?? 'Sede Oficial IUMEC'),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11.5,
-                        color: Color(0xFF64748B),
+                        color: cs.onSurfaceVariant,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,

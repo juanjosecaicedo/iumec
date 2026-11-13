@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class HomeHeroFooter extends StatelessWidget {
   final String nextServiceLabel;
   final VoidCallback onViewSchedules;
@@ -40,7 +41,7 @@ class HomeHeroFooter extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     text: TextSpan(
-                      style: LuminaFaithDesignSystem.bodySm.copyWith(
+                      style: Theme.of(context).textTheme.bodySmall!.copyWith(
                         color: Colors.white.withValues(alpha: 0.9),
                         fontSize: 12,
                       ),
@@ -69,8 +70,8 @@ class HomeHeroFooter extends StatelessWidget {
               elevation: 1,
             ),
             onPressed: onViewSchedules,
-            child: const Text(
-              'Ver Horarios',
+            child: Text(
+              context.tr('Ver Horarios'),
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
             ),
           ),

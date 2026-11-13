@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/volunteer_enrollment.dart';
 
@@ -46,7 +46,7 @@ class EnrollmentCardHeader extends StatelessWidget {
         Expanded(
           child: Text(
             title,
-            style: LuminaFaithDesignSystem.bodyLg.copyWith(
+            style: Theme.of(context).textTheme.bodyLarge!.copyWith(
               fontWeight: FontWeight.bold,
             ),
             maxLines: 2,

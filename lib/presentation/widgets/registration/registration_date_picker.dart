@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../core/utils/registration_formatters.dart';
 import '../../../design_system.dart';
 
+import '../../../core/l10n/app_strings.dart';
 Widget buildRegistrationRequiredField(
   Key k,
   TextEditingController c,
@@ -45,8 +46,8 @@ Future<void> pickRegistrationDate(
 
 void showRegistrationChurchPrompt(BuildContext context) {
   ScaffoldMessenger.of(context).showSnackBar(
-    const SnackBar(
-      content: Text('Por favor selecciona tu iglesia o sede IUMEC.'),
+    SnackBar(
+      content: Text(context.tr('Por favor selecciona tu iglesia o sede IUMEC.')),
       behavior: SnackBarBehavior.floating,
     ),
   );

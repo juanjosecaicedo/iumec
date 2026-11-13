@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/attendance.dart';
 import '../attendance_card.dart';
@@ -55,7 +55,7 @@ class AttendanceDetailHero extends StatelessWidget {
               children: [
                 Text(
                   attendance.title,
-                  style: LuminaFaithDesignSystem.headlineSm.copyWith(
+                  style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
                   ),
@@ -65,7 +65,7 @@ class AttendanceDetailHero extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   AttendanceCard.formatDate(attendance.date),
-                  style: LuminaFaithDesignSystem.bodySm.copyWith(
+                  style: Theme.of(context).textTheme.bodySmall!.copyWith(
                     color: Colors.white.withValues(alpha: 0.9),
                   ),
                 ),

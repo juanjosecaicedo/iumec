@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 
 class OpportunityStatusBanner extends StatelessWidget {
@@ -29,7 +29,7 @@ class OpportunityStatusBanner extends StatelessWidget {
           Expanded(
             child: Text(
               message,
-              style: LuminaFaithDesignSystem.bodySm.copyWith(color: color),
+              style: Theme.of(context).textTheme.bodySmall!.copyWith(color: color),
             ),
           ),
         ],

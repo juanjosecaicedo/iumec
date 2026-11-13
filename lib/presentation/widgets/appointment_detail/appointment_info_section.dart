@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 
 class AppointmentInfoSection extends StatelessWidget {
@@ -21,8 +21,8 @@ class AppointmentInfoSection extends StatelessWidget {
           children: [
             Text(
               title,
-              style: LuminaFaithDesignSystem.labelMd.copyWith(
-                color: LuminaFaithDesignSystem.secondary,
+              style: Theme.of(context).textTheme.labelMedium!.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
                 letterSpacing: 0.5,
               ),
             ),

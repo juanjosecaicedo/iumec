@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../domain/entities/church.dart';
 import '../../screens/church/church_detail_screen.dart';
 import 'church_card_footer.dart';
@@ -11,6 +11,7 @@ class ChurchCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return InkWell(
       onTap: () => Navigator.push(
         context,
@@ -20,9 +21,9 @@ class ChurchCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: cs.surfaceContainerLowest,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: const Color(0xFFE2E8F0)),
+          border: Border.all(color: cs.outlineVariant),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.04),
@@ -38,7 +39,7 @@ class ChurchCard extends StatelessWidget {
             const SizedBox(height: 12),
             ChurchCardServices(services: church.services),
             const SizedBox(height: 12),
-            const Divider(height: 1, color: Color(0xFFF1F5F9)),
+            Divider(height: 1, color: cs.outlineVariant),
             const SizedBox(height: 10),
             ChurchCardFooter(church: church),
           ],

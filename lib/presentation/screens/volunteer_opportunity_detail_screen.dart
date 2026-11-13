@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../providers/volunteer_opportunity_detail_provider.dart';
 import '../widgets/volunteer_opportunity_detail/opportunity_detail_body.dart';
@@ -47,7 +47,7 @@ class _VolunteerOpportunityDetailScreenState
   Widget build(BuildContext context) {
     final provider = context.watch<VolunteerOpportunityDetailProvider>();
     return Scaffold(
-      appBar: buildOpportunityDetailAppBar(),
+      appBar: buildOpportunityDetailAppBar(context),
       body: _buildBody(provider),
     );
   }

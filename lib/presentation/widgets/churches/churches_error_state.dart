@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class ChurchesErrorState extends StatelessWidget {
   final String message;
   final VoidCallback onRetry;
@@ -23,26 +24,26 @@ class ChurchesErrorState extends StatelessWidget {
               width: 72,
               height: 72,
               decoration: BoxDecoration(
-                color: LuminaFaithDesignSystem.secondary.withValues(alpha: 0.1),
+                color: Theme.of(context).colorScheme.onSurfaceVariant.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.wifi_off_outlined,
                 size: 32,
-                color: LuminaFaithDesignSystem.secondary,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
             ),
             const SizedBox(height: 16),
             Text(
               message,
-              style: LuminaFaithDesignSystem.bodyMd,
+              style: Theme.of(context).textTheme.bodyMedium!,
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 16),
             OutlinedButton.icon(
               onPressed: onRetry,
               icon: const Icon(Icons.refresh, size: 18),
-              label: const Text('Reintentar'),
+              label: Text(context.tr('Reintentar')),
             ),
           ],
         ),

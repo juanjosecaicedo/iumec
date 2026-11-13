@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../core/utils/home_formatters.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/public_event.dart';
@@ -27,7 +27,7 @@ class HomeFeaturedEventDetails extends StatelessWidget {
               ),
               child: Text(
                 !event.isPaid ? 'Entrada Libre' : 'Inscripción',
-                style: LuminaFaithDesignSystem.labelMd.copyWith(
+                style: Theme.of(context).textTheme.labelMedium!.copyWith(
                   color: LuminaFaithDesignSystem.primary,
                   fontSize: 9,
                   fontWeight: FontWeight.bold,
@@ -37,8 +37,8 @@ class HomeFeaturedEventDetails extends StatelessWidget {
             const SizedBox(width: 6),
             Text(
               formatShortTime(event.startDate),
-              style: LuminaFaithDesignSystem.bodySm.copyWith(
-                color: LuminaFaithDesignSystem.secondary,
+              style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
                 fontSize: 10,
                 fontWeight: FontWeight.w600,
               ),
@@ -48,10 +48,10 @@ class HomeFeaturedEventDetails extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           event.title,
-          style: LuminaFaithDesignSystem.bodyLg.copyWith(
+          style: Theme.of(context).textTheme.bodyLarge!.copyWith(
             fontWeight: FontWeight.bold,
             fontSize: 13.5,
-            color: LuminaFaithDesignSystem.onBackground,
+            color: Theme.of(context).colorScheme.onSurface,
           ),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
@@ -59,8 +59,8 @@ class HomeFeaturedEventDetails extends StatelessWidget {
         const SizedBox(height: 2),
         Text(
           churchOrLocation,
-          style: LuminaFaithDesignSystem.bodySm.copyWith(
-            color: LuminaFaithDesignSystem.secondary,
+          style: Theme.of(context).textTheme.bodySmall!.copyWith(
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
             fontSize: 11,
           ),
           maxLines: 1,

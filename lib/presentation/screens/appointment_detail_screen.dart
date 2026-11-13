@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../design_system.dart';
 import '../../domain/entities/appointment.dart';
@@ -7,6 +7,7 @@ import '../widgets/appointment_detail/appointment_detail_content.dart';
 import '../widgets/appointment_detail/appointment_detail_dialogs.dart';
 import '../widgets/appointment_detail/appointment_detail_error_view.dart';
 
+import '../../core/l10n/app_strings.dart';
 class AppointmentDetailScreen extends StatefulWidget {
   final int appointmentId;
   final int memberId;
@@ -51,19 +52,19 @@ class _AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: LuminaFaithDesignSystem.surfaceContainerLowest,
+        backgroundColor: Theme.of(context).colorScheme.surfaceContainerLowest,
         elevation: 0,
         scrolledUnderElevation: 0,
         title: Text(
-          'Detalle de cita',
-          style: LuminaFaithDesignSystem.headlineSm.copyWith(
+          context.tr('Detalle de cita'),
+          style: Theme.of(context).textTheme.headlineSmall!.copyWith(
             fontWeight: FontWeight.bold,
           ),
         ),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
           child: Container(
-            color: LuminaFaithDesignSystem.cardBorderColor,
+            color: Theme.of(context).colorScheme.outlineVariant,
             height: 1,
           ),
         ),

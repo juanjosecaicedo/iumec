@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 import 'login_card_shell.dart';
 import 'login_feedback_widgets.dart';
 import 'login_submit_button.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class LoginMemberCard extends StatelessWidget {
   final GlobalKey<FormState> formKey;
   final TextEditingController docController;
@@ -25,10 +26,10 @@ class LoginMemberCard extends StatelessWidget {
     return LoginCardShell(
       formKey: formKey,
       icon: Icons.badge_outlined,
-      title: 'Identificación por Cédula',
+      title: context.tr('Identificación por Cédula'),
       titleColor: LuminaFaithDesignSystem.primary,
       subtitle:
-          'No necesitas contraseña. Ingresa tu número de documento para consultar tus citas, asistencias y voluntariado.',
+          context.tr('No necesitas contraseña. Ingresa tu número de documento para consultar tus citas, asistencias y voluntariado.'),
       children: [
         TextFormField(
           controller: docController,
@@ -36,7 +37,7 @@ class LoginMemberCard extends StatelessWidget {
           textInputAction: TextInputAction.done,
           onFieldSubmitted: (_) => onSubmit(),
           decoration: LuminaFaithDesignSystem.fieldDecoration(
-            label: 'Número de Documento',
+            label: context.tr('Número de Documento'),
             hint: '1020456789',
             icon: Icons.numbers_outlined,
           ),
@@ -54,7 +55,7 @@ class LoginMemberCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   error!,
-                  style: LuminaFaithDesignSystem.bodySm.copyWith(
+                  style: Theme.of(context).textTheme.bodySmall!.copyWith(
                     color: LuminaFaithDesignSystem.error,
                     fontSize: 12,
                   ),
@@ -65,7 +66,7 @@ class LoginMemberCard extends StatelessWidget {
         ],
         const SizedBox(height: 20),
         LoginSubmitButton(
-          label: 'Consultar mi Perfil',
+          label: context.tr('Consultar mi Perfil'),
           isLoading: loading,
           onPressed: onSubmit,
           backgroundColor: LuminaFaithDesignSystem.primaryContainer,

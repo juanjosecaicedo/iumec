@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/appointment.dart';
 import '../../../domain/entities/create_appointment_params.dart';
 import '../../providers/new_appointment_provider.dart';
 
+import '../../../core/l10n/app_strings.dart';
 Future<void> submitNewAppointment(
   BuildContext context, {
   required int memberId,
@@ -53,7 +54,7 @@ Future<void> submitNewAppointment(
     Navigator.pop(context);
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(const SnackBar(content: Text('Cita creada exitosamente.')));
+    ).showSnackBar(SnackBar(content: Text(context.tr('Cita creada exitosamente.'))));
   }
 }
 

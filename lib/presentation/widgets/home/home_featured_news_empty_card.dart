@@ -1,19 +1,21 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../design_system.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class HomeFeaturedNewsEmptyCard extends StatelessWidget {
   final VoidCallback onExplore;
   const HomeFeaturedNewsEmptyCard({super.key, required this.onExplore});
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: LuminaFaithDesignSystem.surfaceContainerLowest,
+        color: cs.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: LuminaFaithDesignSystem.cardBorderColor),
+        border: Border.all(color: cs.outlineVariant),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -44,16 +46,17 @@ class HomeFeaturedNewsEmptyCard extends StatelessWidget {
               children: [
                 Text(
                   'Boletín & Comunicados ${AppConstants.appName}',
-                  style: LuminaFaithDesignSystem.labelMd.copyWith(
+                  style: Theme.of(context).textTheme.labelMedium!.copyWith(
+                    color: cs.onSurface,
                     fontWeight: FontWeight.bold,
                     fontSize: 13,
                   ),
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'Entérate de anuncios oficiales, testimonios y proyectos.',
-                  style: LuminaFaithDesignSystem.bodySm.copyWith(
-                    color: LuminaFaithDesignSystem.secondary,
+                  context.tr('Entérate de anuncios oficiales, testimonios y proyectos.'),
+                  style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                    color: cs.onSurfaceVariant,
                     fontSize: 11,
                   ),
                 ),
@@ -62,12 +65,12 @@ class HomeFeaturedNewsEmptyCard extends StatelessWidget {
           ),
           TextButton(
             onPressed: onExplore,
-            child: const Text(
-              'Explorar',
+            child: Text(
+              context.tr('Explorar'),
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: 12,
-                color: LuminaFaithDesignSystem.primary,
+                color: cs.primary,
               ),
             ),
           ),

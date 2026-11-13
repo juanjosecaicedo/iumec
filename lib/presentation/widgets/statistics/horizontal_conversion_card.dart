@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 import 'statistics_formatters.dart';
 
@@ -38,9 +38,9 @@ class HorizontalConversionCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: LuminaFaithDesignSystem.surfaceContainerLowest,
+        color: Theme.of(context).colorScheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: LuminaFaithDesignSystem.cardBorderColor),
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -54,7 +54,7 @@ class HorizontalConversionCard extends StatelessWidget {
         children: [
           Text(
             title,
-            style: LuminaFaithDesignSystem.headlineSm.copyWith(
+            style: Theme.of(context).textTheme.headlineSmall!.copyWith(
               fontSize: 15,
               fontWeight: FontWeight.w700,
             ),
@@ -76,7 +76,7 @@ class HorizontalConversionCard extends StatelessWidget {
                       ),
                       TextSpan(
                         text: StatisticsFormatters.formatInt(headlineValue),
-                        style: LuminaFaithDesignSystem.headlineSm.copyWith(
+                        style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                           fontSize: 18,
                           fontWeight: FontWeight.w800,
                         ),
@@ -92,7 +92,7 @@ class HorizontalConversionCard extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
                   color: growthPercentage == 0
-                      ? const Color(0xFFF1F5F9)
+                      ? Theme.of(context).colorScheme.surfaceContainerLow
                       : (isUp
                             ? const Color(0xFFECFDF5)
                             : const Color(0xFFFEF2F2)),
@@ -107,7 +107,7 @@ class HorizontalConversionCard extends StatelessWidget {
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
                         color: growthPercentage == 0
-                            ? LuminaFaithDesignSystem.secondary
+                            ? Theme.of(context).colorScheme.onSurfaceVariant
                             : (isUp
                                   ? const Color(0xFF059669)
                                   : LuminaFaithDesignSystem.error),
@@ -120,7 +120,7 @@ class HorizontalConversionCard extends StatelessWidget {
                           : (isUp ? Icons.north_east : Icons.south_east),
                       size: 11,
                       color: growthPercentage == 0
-                          ? LuminaFaithDesignSystem.secondary
+                          ? Theme.of(context).colorScheme.onSurfaceVariant
                           : (isUp
                                 ? const Color(0xFF059669)
                                 : LuminaFaithDesignSystem.error),

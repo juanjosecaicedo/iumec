@@ -1,9 +1,10 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/system_statistics.dart';
 import 'statistics_formatters.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class SemiCircleGaugeCard extends StatelessWidget {
   final DonationTypesBreakdown donations;
   final String title;
@@ -44,9 +45,9 @@ class SemiCircleGaugeCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: LuminaFaithDesignSystem.surfaceContainerLowest,
+        color: Theme.of(context).colorScheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: LuminaFaithDesignSystem.cardBorderColor),
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -66,7 +67,7 @@ class SemiCircleGaugeCard extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      style: LuminaFaithDesignSystem.headlineSm.copyWith(
+                      style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
                       ),
@@ -74,7 +75,7 @@ class SemiCircleGaugeCard extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       '${summary.totalDonations} aportes en ${summary.totalCampaigns} campañas este mes',
-                      style: LuminaFaithDesignSystem.bodySm.copyWith(
+                      style: Theme.of(context).textTheme.bodySmall!.copyWith(
                         fontSize: 11,
                         color: const Color(0xFF64748B),
                       ),
@@ -90,7 +91,7 @@ class SemiCircleGaugeCard extends StatelessWidget {
                     width: 30,
                     height: 30,
                     decoration: BoxDecoration(
-                      color: LuminaFaithDesignSystem.surfaceContainerLow,
+                      color: Theme.of(context).colorScheme.surfaceContainerLow,
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(Icons.north_east, size: 15),
@@ -117,7 +118,7 @@ class SemiCircleGaugeCard extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          'Total Recaudado',
+                          context.tr('Total Recaudado'),
                           style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w600,
@@ -127,7 +128,7 @@ class SemiCircleGaugeCard extends StatelessWidget {
                         const SizedBox(height: 2),
                         Text(
                           summary.total,
-                          style: LuminaFaithDesignSystem.headlineMd.copyWith(
+                          style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                             fontSize: 22,
                             fontWeight: FontWeight.w800,
                           ),
@@ -143,9 +144,9 @@ class SemiCircleGaugeCard extends StatelessWidget {
           if (!hasData)
             Center(
               child: Text(
-                'Sin donaciones registradas en campañas durante el mes actual.',
+                context.tr('Sin donaciones registradas en campañas durante el mes actual.'),
                 textAlign: TextAlign.center,
-                style: LuminaFaithDesignSystem.bodySm.copyWith(
+                style: Theme.of(context).textTheme.bodySmall!.copyWith(
                   fontSize: 11.5,
                   color: const Color(0xFF94A3B8),
                 ),
@@ -187,10 +188,10 @@ class SemiCircleGaugeCard extends StatelessWidget {
                           const SizedBox(width: 4),
                           Text(
                             '${seg.percentage.toStringAsFixed(0)}%',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 11.5,
                               fontWeight: FontWeight.w700,
-                              color: LuminaFaithDesignSystem.onBackground,
+                              color: Theme.of(context).colorScheme.onSurface,
                             ),
                           ),
                         ],

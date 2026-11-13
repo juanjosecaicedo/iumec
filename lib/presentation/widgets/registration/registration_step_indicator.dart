@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 
 class RegistrationStepIndicator extends StatelessWidget {
@@ -13,7 +13,7 @@ class RegistrationStepIndicator extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 20),
       padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
       decoration: BoxDecoration(
-        color: LuminaFaithDesignSystem.surfaceContainerLow,
+        color: Theme.of(context).colorScheme.surfaceContainerLow,
         borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusMd),
       ),
       child: Column(
@@ -24,7 +24,7 @@ class RegistrationStepIndicator extends StatelessWidget {
             children: [
               Text(
                 'Paso ${currentStep + 1} de 3: ${steps[currentStep]}',
-                style: LuminaFaithDesignSystem.labelMd.copyWith(
+                style: Theme.of(context).textTheme.labelMedium!.copyWith(
                   color: LuminaFaithDesignSystem.primary,
                   fontWeight: FontWeight.bold,
                   fontSize: 13,
@@ -32,9 +32,9 @@ class RegistrationStepIndicator extends StatelessWidget {
               ),
               Text(
                 '${((currentStep + 1) / 3 * 100).round()}%',
-                style: LuminaFaithDesignSystem.bodySm.copyWith(
+                style: Theme.of(context).textTheme.bodySmall!.copyWith(
                   fontWeight: FontWeight.w700,
-                  color: LuminaFaithDesignSystem.secondary,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
               ),
             ],

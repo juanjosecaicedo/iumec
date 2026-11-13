@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 
 class MemberListEmptyView extends StatelessWidget {
@@ -43,15 +43,15 @@ class MemberListEmptyView extends StatelessWidget {
             const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
             Text(
               title,
-              style: LuminaFaithDesignSystem.headlineSm.copyWith(
+              style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                 fontWeight: FontWeight.bold,
               ),
             ),
             const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
             Text(
               subtitle,
-              style: LuminaFaithDesignSystem.bodyMd.copyWith(
-                color: LuminaFaithDesignSystem.secondary,
+              style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
               textAlign: TextAlign.center,
             ),

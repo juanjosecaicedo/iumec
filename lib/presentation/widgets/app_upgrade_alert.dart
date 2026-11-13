@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:upgrader/upgrader.dart';
 
 import '../../design_system.dart';
@@ -41,7 +41,7 @@ class _AppUpgradeAlertState extends UpgradeAlertState {
       child: Container(
         constraints: const BoxConstraints(maxWidth: 400),
         decoration: BoxDecoration(
-          color: LuminaFaithDesignSystem.surfaceContainerLowest,
+          color: Theme.of(context).colorScheme.surfaceContainerLowest,
           borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusLg),
         ),
         clipBehavior: Clip.antiAlias,
@@ -83,7 +83,7 @@ class _AppUpgradeAlertState extends UpgradeAlertState {
                       title,
                       key: const Key('upgrader.dialog.title'),
                       textAlign: TextAlign.center,
-                      style: LuminaFaithDesignSystem.headlineSm.copyWith(
+                      style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                         color: Colors.white,
                       ),
                     ),
@@ -100,12 +100,12 @@ class _AppUpgradeAlertState extends UpgradeAlertState {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(message, style: LuminaFaithDesignSystem.bodyMd),
+                      Text(message, style: Theme.of(context).textTheme.bodyMedium!),
                       if (widget.showPrompt) ...[
                         const SizedBox(height: 12),
                         Text(
                           messages.message(UpgraderMessage.prompt) ?? '',
-                          style: LuminaFaithDesignSystem.bodyMd,
+                          style: Theme.of(context).textTheme.bodyMedium!,
                         ),
                       ],
                       if (releaseNotes != null) ...[
@@ -114,7 +114,7 @@ class _AppUpgradeAlertState extends UpgradeAlertState {
                           width: double.infinity,
                           padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
-                            color: LuminaFaithDesignSystem.surfaceContainerLow,
+                            color: Theme.of(context).colorScheme.surfaceContainerLow,
                             borderRadius: BorderRadius.circular(
                               LuminaFaithDesignSystem.radiusMd,
                             ),
@@ -127,12 +127,12 @@ class _AppUpgradeAlertState extends UpgradeAlertState {
                                       UpgraderMessage.releaseNotes,
                                     ) ??
                                     '',
-                                style: LuminaFaithDesignSystem.labelMd,
+                                style: Theme.of(context).textTheme.labelMedium!,
                               ),
                               const SizedBox(height: 4),
                               Text(
                                 releaseNotes,
-                                style: LuminaFaithDesignSystem.bodySm,
+                                style: Theme.of(context).textTheme.bodySmall!,
                               ),
                             ],
                           ),
@@ -184,7 +184,7 @@ class _AppUpgradeAlertState extends UpgradeAlertState {
                                     ) ??
                                     '',
                                 style: TextStyle(
-                                  color: LuminaFaithDesignSystem.secondary,
+                                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                                 ),
                               ),
                             ),

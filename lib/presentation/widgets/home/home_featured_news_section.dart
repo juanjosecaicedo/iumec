@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/di/injection.dart';
 import '../../../design_system.dart';
@@ -9,6 +9,7 @@ import 'home_featured_news_card.dart';
 import 'home_featured_news_empty_card.dart';
 import 'home_section_header.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class HomeFeaturedNewsSection extends StatelessWidget {
   const HomeFeaturedNewsSection({super.key});
 
@@ -35,7 +36,7 @@ class HomeFeaturedNewsSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         HomeSectionHeader(
-          title: 'Noticias & Anuncios',
+          title: context.tr('Noticias & Anuncios'),
           onAction: () => _openNewsList(context),
         ),
         if (newsProvider.items.isNotEmpty)

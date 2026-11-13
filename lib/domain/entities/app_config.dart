@@ -6,6 +6,7 @@ class AppConfig {
   final String? instagramUrl;
   final String? tiktokUrl;
   final String? youtubeUrl;
+  final String? systemLanguage;
 
   const AppConfig({
     this.appName,
@@ -15,5 +16,6 @@ class AppConfig {
     this.instagramUrl,
     this.tiktokUrl,
     this.youtubeUrl,
+    this.systemLanguage,
   });
 }

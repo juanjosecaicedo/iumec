@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 import 'statistics_formatters.dart';
 
@@ -33,14 +33,14 @@ class StatKpiCard extends StatelessWidget {
     final isUp = pct >= 0;
     final isGood = positiveIsGood == true ? isUp : !isUp;
     final trendColor = pct == 0
-        ? LuminaFaithDesignSystem.secondary
+        ? Theme.of(context).colorScheme.onSurfaceVariant
         : (isGood ? const Color(0xFF059669) : LuminaFaithDesignSystem.error);
     final trendBg = pct == 0
-        ? const Color(0xFFF1F5F9)
+        ? Theme.of(context).colorScheme.surfaceContainerLow
         : (isGood ? const Color(0xFFECFDF5) : const Color(0xFFFEF2F2));
 
     return Material(
-      color: LuminaFaithDesignSystem.surfaceContainerLowest,
+      color: Theme.of(context).colorScheme.surfaceContainerLowest,
       borderRadius: BorderRadius.circular(16),
       child: InkWell(
         onTap: onTap,
@@ -49,7 +49,7 @@ class StatKpiCard extends StatelessWidget {
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: LuminaFaithDesignSystem.cardBorderColor),
+            border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withValues(alpha: 0.03),
@@ -68,10 +68,10 @@ class StatKpiCard extends StatelessWidget {
                   Expanded(
                     child: Text(
                       label,
-                      style: LuminaFaithDesignSystem.bodySm.copyWith(
+                      style: Theme.of(context).textTheme.bodySmall!.copyWith(
                         fontSize: 11.5,
                         fontWeight: FontWeight.w600,
-                        color: LuminaFaithDesignSystem.secondary,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -92,11 +92,11 @@ class StatKpiCard extends StatelessWidget {
               const SizedBox(height: 10),
               Text(
                 value,
-                style: LuminaFaithDesignSystem.headlineMd.copyWith(
+                style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                   fontSize: 21,
                   fontWeight: FontWeight.w800,
                   height: 1.15,
-                  color: LuminaFaithDesignSystem.onBackground,
+                  color: Theme.of(context).colorScheme.onSurface,
                 ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -107,7 +107,7 @@ class StatKpiCard extends StatelessWidget {
                   Expanded(
                     child: Text(
                       subtitle,
-                      style: LuminaFaithDesignSystem.bodySm.copyWith(
+                      style: Theme.of(context).textTheme.bodySmall!.copyWith(
                         fontSize: 10.5,
                         color: const Color(0xFF64748B),
                       ),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 
 class AppointmentSectionLabel extends StatelessWidget {
@@ -11,8 +11,8 @@ class AppointmentSectionLabel extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 6),
       child: Text(
         text,
-        style: LuminaFaithDesignSystem.labelMd.copyWith(
-          color: LuminaFaithDesignSystem.secondary,
+        style: Theme.of(context).textTheme.labelMedium!.copyWith(
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
         ),
       ),
     );
@@ -29,7 +29,7 @@ class AppointmentFieldError extends StatelessWidget {
       padding: const EdgeInsets.only(top: 4, left: 4),
       child: Text(
         msg,
-        style: LuminaFaithDesignSystem.bodySm.copyWith(
+        style: Theme.of(context).textTheme.bodySmall!.copyWith(
           color: LuminaFaithDesignSystem.error,
         ),
       ),
@@ -56,7 +56,7 @@ class AppointmentSubmitErrorBanner extends StatelessWidget {
           Expanded(
             child: Text(
               error,
-              style: LuminaFaithDesignSystem.bodySm.copyWith(
+              style: Theme.of(context).textTheme.bodySmall!.copyWith(
                 color: LuminaFaithDesignSystem.error,
               ),
             ),

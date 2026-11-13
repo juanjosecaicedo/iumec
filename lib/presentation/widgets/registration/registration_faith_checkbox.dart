@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 
 class RegistrationFaithCheckbox extends StatelessWidget {
@@ -16,7 +16,7 @@ class RegistrationFaithCheckbox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: LuminaFaithDesignSystem.surfaceContainerLow,
+      color: Theme.of(context).colorScheme.surfaceContainerLow,
       borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusMd),
       clipBehavior: Clip.antiAlias,
       child: CheckboxListTile(
@@ -28,7 +28,7 @@ class RegistrationFaithCheckbox extends StatelessWidget {
         ),
         title: Text(
           title,
-          style: LuminaFaithDesignSystem.bodySm.copyWith(
+          style: Theme.of(context).textTheme.bodySmall!.copyWith(
             fontWeight: FontWeight.w600,
           ),
         ),

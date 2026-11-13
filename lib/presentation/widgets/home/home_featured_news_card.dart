@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/di/injection.dart';
 import '../../../core/utils/home_formatters.dart';
@@ -29,9 +29,9 @@ class HomeFeaturedNewsCard extends StatelessWidget {
       borderRadius: BorderRadius.circular(18),
       child: Container(
         decoration: BoxDecoration(
-          color: LuminaFaithDesignSystem.surfaceContainerLowest,
+          color: Theme.of(context).colorScheme.surfaceContainerLowest,
           borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: LuminaFaithDesignSystem.cardBorderColor),
+          border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.04),
@@ -55,10 +55,10 @@ class HomeFeaturedNewsCard extends StatelessWidget {
                 children: [
                   Text(
                     news.title,
-                    style: LuminaFaithDesignSystem.bodyLg.copyWith(
+                    style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                       fontWeight: FontWeight.bold,
                       fontSize: 13.5,
-                      color: LuminaFaithDesignSystem.onBackground,
+                      color: Theme.of(context).colorScheme.onSurface,
                     ),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
@@ -67,8 +67,8 @@ class HomeFeaturedNewsCard extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       plainSnippet,
-                      style: LuminaFaithDesignSystem.bodySm.copyWith(
-                        color: LuminaFaithDesignSystem.secondary,
+                      style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                         fontSize: 11,
                       ),
                       maxLines: 2,

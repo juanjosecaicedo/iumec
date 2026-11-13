@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/utils/home_formatters.dart';
 import '../../../design_system.dart';
@@ -35,9 +35,9 @@ class HomeFeaturedEventCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: LuminaFaithDesignSystem.surfaceContainerLowest,
+          color: Theme.of(context).colorScheme.surfaceContainerLowest,
           borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: LuminaFaithDesignSystem.cardBorderColor),
+          border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.04),
@@ -56,13 +56,13 @@ class HomeFeaturedEventCard extends StatelessWidget {
             const SizedBox(width: 14),
             Expanded(child: HomeFeaturedEventDetails(event: event)),
             const SizedBox(width: 6),
-            const CircleAvatar(
+            CircleAvatar(
               radius: 16,
-              backgroundColor: LuminaFaithDesignSystem.surfaceContainerLow,
+              backgroundColor: Theme.of(context).colorScheme.surfaceContainerLow,
               child: Icon(
                 Icons.chevron_right,
                 size: 18,
-                color: LuminaFaithDesignSystem.secondary,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
             ),
           ],

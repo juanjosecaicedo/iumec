@@ -1,28 +1,29 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/appointment.dart';
 import '../../providers/appointment_detail_provider.dart';
 
+import '../../../core/l10n/app_strings.dart';
 Future<bool?> showCancelAppointmentDialog(BuildContext context) {
   return showDialog<bool>(
     context: context,
     builder: (_) => AlertDialog(
-      title: const Text('Cancelar cita'),
-      content: const Text(
-        '¿Estás seguro de que deseas cancelar esta cita? Esta acción no se puede deshacer.',
+      title: Text(context.tr('Cancelar cita')),
+      content: Text(
+        context.tr('¿Estás seguro de que deseas cancelar esta cita? Esta acción no se puede deshacer.'),
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context, false),
-          child: const Text('No, mantener'),
+          child: Text(context.tr('No, mantener')),
         ),
         TextButton(
           onPressed: () => Navigator.pop(context, true),
           style: TextButton.styleFrom(
             foregroundColor: LuminaFaithDesignSystem.error,
           ),
-          child: const Text('Sí, cancelar'),
+          child: Text(context.tr('Sí, cancelar')),
         ),
       ],
     ),
@@ -45,7 +46,7 @@ Future<void> cancelAppointmentWithConfirmation(
   if (success && provider.appointment != null) {
     onCancelled?.call(provider.appointment!);
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Cita cancelada exitosamente.')),
+      SnackBar(content: Text(context.tr('Cita cancelada exitosamente.'))),
     );
   } else if (provider.error != null) {
     ScaffoldMessenger.of(context).showSnackBar(

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 import '../../providers/registration_provider.dart';
 import 'registration_form_controller.dart';
@@ -35,7 +35,7 @@ class RegistrationFormCard extends StatelessWidget {
       shadowColor: Colors.black.withValues(alpha: 0.08),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusLg),
-        side: const BorderSide(color: LuminaFaithDesignSystem.cardBorderColor),
+        side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
       ),
       child: Padding(
         padding: EdgeInsets.all(

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 
 class FloatingDateBadge extends StatelessWidget {
@@ -46,10 +46,10 @@ class FloatingDateBadge extends StatelessWidget {
           const SizedBox(height: 2),
           Text(
             day,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w900,
-              color: LuminaFaithDesignSystem.onBackground,
+              color: Theme.of(context).colorScheme.onSurface,
               height: 1.0,
             ),
           ),

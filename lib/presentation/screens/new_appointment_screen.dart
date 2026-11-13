@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../design_system.dart';
 import '../../domain/entities/appointment.dart';
@@ -49,7 +49,7 @@ class _NewAppointmentScreenState extends State<NewAppointmentScreen> {
   Widget build(BuildContext context) {
     final provider = context.watch<NewAppointmentProvider>();
     return Scaffold(
-      backgroundColor: LuminaFaithDesignSystem.surfaceContainerLowest,
+      backgroundColor: Theme.of(context).colorScheme.surfaceContainerLowest,
       body: AppointmentCard(
         provider: provider,
         form: AppointmentForm(

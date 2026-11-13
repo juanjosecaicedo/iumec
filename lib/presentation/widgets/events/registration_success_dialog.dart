@@ -1,6 +1,6 @@
 import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import '../../../core/utils/file_saver.dart';
 import '../../../design_system.dart';
@@ -8,6 +8,7 @@ import '../../../domain/entities/public_event.dart';
 import '../../../domain/entities/public_registration_response.dart';
 import 'ticket_card_widget.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class RegistrationSuccessDialog extends StatefulWidget {
   final PublicEvent event;
   final PublicRegistrationResponse registration;
@@ -69,13 +70,13 @@ class _RegistrationSuccessDialogState extends State<RegistrationSuccessDialog> {
 
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Row(
             children: [
               Icon(Icons.check_circle_outline, color: Colors.white),
               SizedBox(width: 8),
               Expanded(
-                child: Text('¡QR guardado en tu galería de fotos con éxito!'),
+                child: Text(context.tr('¡QR guardado en tu galería de fotos con éxito!')),
               ),
             ],
           ),
@@ -125,7 +126,7 @@ class _RegistrationSuccessDialogState extends State<RegistrationSuccessDialog> {
                   ),
                 ],
               ),
-              child: const Row(
+              child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Icon(
@@ -135,7 +136,7 @@ class _RegistrationSuccessDialogState extends State<RegistrationSuccessDialog> {
                   ),
                   SizedBox(width: 8),
                   Text(
-                    '¡Inscripción Exitosa!',
+                    context.tr('¡Inscripción Exitosa!'),
                     style: TextStyle(
                       color: Colors.white,
                       fontWeight: FontWeight.bold,
@@ -200,7 +201,7 @@ class _RegistrationSuccessDialogState extends State<RegistrationSuccessDialog> {
               child: TextButton.icon(
                 onPressed: () => Navigator.pop(context),
                 icon: const Icon(Icons.close_rounded),
-                label: const Text('Cerrar'),
+                label: Text(context.tr('Cerrar')),
                 style: TextButton.styleFrom(foregroundColor: Colors.white),
               ),
             ),

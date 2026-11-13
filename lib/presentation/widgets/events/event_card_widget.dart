@@ -1,5 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/public_event.dart';
 import 'floating_date_badge.dart';
@@ -35,7 +35,7 @@ class EventCardWidget extends StatelessWidget {
         onTap: onTap,
         child: Container(
           decoration: BoxDecoration(
-            color: LuminaFaithDesignSystem.surfaceContainerLowest,
+            color: Theme.of(context).colorScheme.surfaceContainerLowest,
             borderRadius: BorderRadius.circular(
               LuminaFaithDesignSystem.radiusXl,
             ),
@@ -47,7 +47,7 @@ class EventCardWidget extends StatelessWidget {
               ),
             ],
             border: Border.all(
-              color: LuminaFaithDesignSystem.cardBorderColor.withValues(
+              color: Theme.of(context).colorScheme.outlineVariant.withValues(
                 alpha: 0.6,
               ),
             ),
@@ -66,7 +66,7 @@ class EventCardWidget extends StatelessWidget {
                             imageUrl: event.imageUrl!,
                             fit: BoxFit.cover,
                             placeholder: (context, url) => Container(
-                              color: LuminaFaithDesignSystem.surfaceContainer,
+                              color: Theme.of(context).colorScheme.surfaceContainer,
                               child: const Center(
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2,
@@ -149,7 +149,7 @@ class EventCardWidget extends StatelessWidget {
                   children: [
                     Text(
                       event.title,
-                      style: LuminaFaithDesignSystem.headlineSm.copyWith(
+                      style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),
@@ -159,18 +159,18 @@ class EventCardWidget extends StatelessWidget {
                     const SizedBox(height: 4),
                     Row(
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.location_on_outlined,
                           size: 14,
-                          color: LuminaFaithDesignSystem.secondary,
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
                         ),
                         const SizedBox(width: 4),
                         Expanded(
                           child: Text(
                             event.location ?? event.churchName,
-                            style: LuminaFaithDesignSystem.bodySm.copyWith(
+                            style: Theme.of(context).textTheme.bodySmall!.copyWith(
                               fontSize: 12,
-                              color: LuminaFaithDesignSystem.secondary,
+                              color: Theme.of(context).colorScheme.onSurfaceVariant,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -190,7 +190,7 @@ class EventCardWidget extends StatelessWidget {
                             event.isFull
                                 ? '¡Aforo Lleno!'
                                 : '${event.registeredCount} inscritos',
-                            style: LuminaFaithDesignSystem.bodySm.copyWith(
+                            style: Theme.of(context).textTheme.bodySmall!.copyWith(
                               fontSize: 11,
                               fontWeight: FontWeight.w600,
                               color: event.isFull
@@ -216,11 +216,11 @@ class EventCardWidget extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
       elevation: 0,
-      color: LuminaFaithDesignSystem.surfaceContainerLowest,
+      color: Theme.of(context).colorScheme.surfaceContainerLowest,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusLg),
         side: BorderSide(
-          color: LuminaFaithDesignSystem.cardBorderColor.withValues(alpha: 0.7),
+          color: Theme.of(context).colorScheme.outlineVariant.withValues(alpha: 0.7),
         ),
       ),
       child: InkWell(
@@ -243,7 +243,7 @@ class EventCardWidget extends StatelessWidget {
                           imageUrl: event.imageUrl!,
                           fit: BoxFit.cover,
                           placeholder: (context, url) => Container(
-                            color: LuminaFaithDesignSystem.surfaceContainer,
+                            color: Theme.of(context).colorScheme.surfaceContainer,
                             child: const Center(
                               child: CircularProgressIndicator(strokeWidth: 2),
                             ),
@@ -287,9 +287,9 @@ class EventCardWidget extends StatelessWidget {
                         if (event.category != null)
                           Text(
                             '•  ${event.category}',
-                            style: LuminaFaithDesignSystem.bodySm.copyWith(
+                            style: Theme.of(context).textTheme.bodySmall!.copyWith(
                               fontSize: 11,
-                              color: LuminaFaithDesignSystem.secondary,
+                              color: Theme.of(context).colorScheme.onSurfaceVariant,
                             ),
                           ),
                       ],
@@ -297,7 +297,7 @@ class EventCardWidget extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       event.title,
-                      style: LuminaFaithDesignSystem.headlineSm.copyWith(
+                      style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
                       ),
@@ -307,18 +307,18 @@ class EventCardWidget extends StatelessWidget {
                     const SizedBox(height: 4),
                     Row(
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.location_on_outlined,
                           size: 13,
-                          color: LuminaFaithDesignSystem.secondary,
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
                         ),
                         const SizedBox(width: 3),
                         Expanded(
                           child: Text(
                             event.location ?? event.churchName,
-                            style: LuminaFaithDesignSystem.bodySm.copyWith(
+                            style: Theme.of(context).textTheme.bodySmall!.copyWith(
                               fontSize: 12,
-                              color: LuminaFaithDesignSystem.secondary,
+                              color: Theme.of(context).colorScheme.onSurfaceVariant,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,

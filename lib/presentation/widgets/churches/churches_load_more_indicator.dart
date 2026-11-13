@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class ChurchesLoadMoreIndicator extends StatelessWidget {
   final bool isLoadingMore;
   final String? error;
@@ -38,12 +39,12 @@ class ChurchesLoadMoreIndicator extends StatelessWidget {
             Expanded(
               child: Text(
                 error!,
-                style: LuminaFaithDesignSystem.bodySm.copyWith(
+                style: Theme.of(context).textTheme.bodySmall!.copyWith(
                   color: LuminaFaithDesignSystem.error,
                 ),
               ),
             ),
-            TextButton(onPressed: onRetry, child: const Text('Reintentar')),
+            TextButton(onPressed: onRetry, child: Text(context.tr('Reintentar'))),
           ],
         ),
       );
@@ -54,9 +55,9 @@ class ChurchesLoadMoreIndicator extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 24),
         child: Center(
           child: Text(
-            'Has visto todas las iglesias',
-            style: LuminaFaithDesignSystem.bodySm.copyWith(
-              color: LuminaFaithDesignSystem.onSurfaceVariant,
+            context.tr('Has visto todas las iglesias'),
+            style: Theme.of(context).textTheme.bodySmall!.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
           ),
         ),

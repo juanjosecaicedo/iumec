@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 
 class DocumentLookupErrorBanner extends StatelessWidget {
@@ -24,7 +24,7 @@ class DocumentLookupErrorBanner extends StatelessWidget {
           Expanded(
             child: Text(
               error,
-              style: LuminaFaithDesignSystem.bodySm.copyWith(
+              style: Theme.of(context).textTheme.bodySmall!.copyWith(
                 color: LuminaFaithDesignSystem.onErrorContainer,
                 fontSize: 12,
               ),

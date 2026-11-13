@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../design_system.dart';
 
+import '../../core/l10n/app_strings.dart';
 class SkillsInputField extends StatefulWidget {
   final List<String> skills;
   final ValueChanged<List<String>> onChanged;
@@ -91,12 +92,12 @@ class _SkillsInputFieldState extends State<SkillsInputField> {
             }
           },
           decoration: LuminaFaithDesignSystem.fieldDecoration(
-            label: 'Habilidades / Dones (Skills)',
+            label: context.tr('Habilidades / Dones (Skills)'),
             hint: 'Ej: Guitarra, Canto, Diseño (presiona Enter)',
             icon: Icons.auto_awesome_outlined,
             suffixIcon: IconButton(
               key: const ValueKey('btn_add_skill'),
-              tooltip: 'Agregar habilidad',
+              tooltip: context.tr('Agregar habilidad'),
               icon: const Icon(
                 Icons.add_circle_outline,
                 color: LuminaFaithDesignSystem.primary,
@@ -110,9 +111,9 @@ class _SkillsInputFieldState extends State<SkillsInputField> {
           widget.skills.isEmpty
               ? 'Escribe una habilidad y presiona Enter para agregarla.'
               : '${widget.skills.length} ${widget.skills.length == 1 ? "habilidad agregada" : "habilidades agregadas"}',
-          style: LuminaFaithDesignSystem.bodySm.copyWith(
+          style: Theme.of(context).textTheme.bodySmall!.copyWith(
             fontSize: 11,
-            color: LuminaFaithDesignSystem.secondary,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
           ),
         ),
         if (widget.skills.isNotEmpty) ...[

@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/appointment.dart';
 import 'appointment_info_section.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class AppointmentDetailNotesSection extends StatelessWidget {
   final Appointment appointment;
   const AppointmentDetailNotesSection({super.key, required this.appointment});
@@ -16,11 +17,11 @@ class AppointmentDetailNotesSection extends StatelessWidget {
         if (a.notes != null && a.notes!.isNotEmpty) ...[
           const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
           AppointmentInfoSection(
-            title: 'Notas',
+            title: context.tr('Notas'),
             children: [
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 4),
-                child: Text(a.notes!, style: LuminaFaithDesignSystem.bodyMd),
+                child: Text(a.notes!, style: Theme.of(context).textTheme.bodyMedium!),
               ),
             ],
           ),
@@ -29,13 +30,13 @@ class AppointmentDetailNotesSection extends StatelessWidget {
             a.rejectionReason != null) ...[
           const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
           AppointmentInfoSection(
-            title: 'Motivo de rechazo',
+            title: context.tr('Motivo de rechazo'),
             children: [
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 4),
                 child: Text(
                   a.rejectionReason!,
-                  style: LuminaFaithDesignSystem.bodyMd.copyWith(
+                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                     color: LuminaFaithDesignSystem.error,
                   ),
                 ),
@@ -47,13 +48,13 @@ class AppointmentDetailNotesSection extends StatelessWidget {
             a.absenceReason != null) ...[
           const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
           AppointmentInfoSection(
-            title: 'Motivo de ausencia',
+            title: context.tr('Motivo de ausencia'),
             children: [
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 4),
                 child: Text(
                   a.absenceReason!,
-                  style: LuminaFaithDesignSystem.bodyMd,
+                  style: Theme.of(context).textTheme.bodyMedium!,
                 ),
               ),
             ],

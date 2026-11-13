@@ -1,6 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:provider/provider.dart';
 import '../../../core/di/injection.dart';
@@ -11,6 +11,7 @@ import '../../providers/events_provider.dart';
 import '../../widgets/events/floating_date_badge.dart';
 import '../../widgets/events/inscription_bottom_sheet.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class EventDetailScreen extends StatefulWidget {
   final PublicEvent event;
   final EventsProvider? provider;
@@ -30,13 +31,13 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     final margin = LuminaFaithDesignSystem.getPageMargin(context);
 
     final content = Scaffold(
-      backgroundColor: LuminaFaithDesignSystem.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: CustomScrollView(
         slivers: [
           SliverAppBar(
             expandedHeight: 280.0,
             pinned: true,
-            backgroundColor: LuminaFaithDesignSystem.surfaceContainerLowest,
+            backgroundColor: Theme.of(context).colorScheme.surfaceContainerLowest,
             leadingWidth: (event.imageUrl != null && event.imageUrl!.isNotEmpty)
                 ? 104.0
                 : 56.0,
@@ -48,13 +49,13 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                   CircleAvatar(
                     backgroundColor: Colors.white.withValues(alpha: 0.9),
                     child: IconButton(
-                      icon: const Icon(
+                      icon: Icon(
                         Icons.arrow_back,
-                        color: LuminaFaithDesignSystem.onBackground,
+                        color: Theme.of(context).colorScheme.onSurface,
                         size: 20,
                       ),
                       onPressed: () => Navigator.pop(context),
-                      tooltip: 'Regresar',
+                      tooltip: context.tr('Regresar'),
                     ),
                   ),
                   if (event.imageUrl != null && event.imageUrl!.isNotEmpty) ...[
@@ -62,9 +63,9 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                     CircleAvatar(
                       backgroundColor: Colors.white.withValues(alpha: 0.9),
                       child: IconButton(
-                        icon: const Icon(
+                        icon: Icon(
                           LucideIcons.expand,
-                          color: LuminaFaithDesignSystem.onBackground,
+                          color: Theme.of(context).colorScheme.onSurface,
                           size: 20,
                         ),
                         onPressed: () => _showFullImageDialog(
@@ -72,7 +73,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                           event.imageUrl!,
                           event.title,
                         ),
-                        tooltip: 'Ver detalle de la imagen',
+                        tooltip: context.tr('Ver detalle de la imagen'),
                       ),
                     ),
                   ],
@@ -94,7 +95,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                             imageUrl: event.imageUrl!,
                             fit: BoxFit.cover,
                             placeholder: (context, url) => Container(
-                              color: LuminaFaithDesignSystem.surfaceContainer,
+                              color: Theme.of(context).colorScheme.surfaceContainer,
                               child: const Center(
                                 child: CircularProgressIndicator(),
                               ),
@@ -174,8 +175,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                             ),
                             child: Text(
                               event.category!,
-                              style: const TextStyle(
-                                color: LuminaFaithDesignSystem.onBackground,
+                              style: TextStyle(
+                                color: Theme.of(context).colorScheme.onSurface,
                                 fontSize: 10,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -207,7 +208,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                           children: [
                             Text(
                               event.title,
-                              style: LuminaFaithDesignSystem.headlineLgMobile
+                              style: Theme.of(context).textTheme.headlineLarge!
                                   .copyWith(fontWeight: FontWeight.bold),
                             ),
                             const SizedBox(height: 6),
@@ -222,10 +223,10 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                                 Expanded(
                                   child: Text(
                                     event.location ?? event.churchName,
-                                    style: LuminaFaithDesignSystem.bodySm
+                                    style: Theme.of(context).textTheme.bodySmall!
                                         .copyWith(
                                           color:
-                                              LuminaFaithDesignSystem.secondary,
+                                              Theme.of(context).colorScheme.onSurfaceVariant,
                                           fontWeight: FontWeight.w500,
                                         ),
                                   ),
@@ -275,12 +276,12 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                   Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: LuminaFaithDesignSystem.surfaceContainerLowest,
+                      color: Theme.of(context).colorScheme.surfaceContainerLowest,
                       borderRadius: BorderRadius.circular(
                         LuminaFaithDesignSystem.radiusLg,
                       ),
                       border: Border.all(
-                        color: LuminaFaithDesignSystem.cardBorderColor,
+                        color: Theme.of(context).colorScheme.outlineVariant,
                       ),
                     ),
                     child: Column(
@@ -292,16 +293,16 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                             Expanded(
                               child: Text(
                                 '${event.registeredCount} personas inscritas',
-                                style: LuminaFaithDesignSystem.bodySm.copyWith(
+                                style: Theme.of(context).textTheme.bodySmall!.copyWith(
                                   fontWeight: FontWeight.bold,
-                                  color: LuminaFaithDesignSystem.onBackground,
+                                  color: Theme.of(context).colorScheme.onSurface,
                                 ),
                               ),
                             ),
                             if (event.availableSpots != null)
                               Text(
                                 '${event.availableSpots} cupos libres',
-                                style: LuminaFaithDesignSystem.bodySm.copyWith(
+                                style: Theme.of(context).textTheme.bodySmall!.copyWith(
                                   color: LuminaFaithDesignSystem.primary,
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -317,7 +318,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                               value: event.capacityPercentage,
                               minHeight: 8,
                               backgroundColor:
-                                  LuminaFaithDesignSystem.surfaceContainerHigh,
+                                  Theme.of(context).colorScheme.surfaceContainerHigh,
                               valueColor: AlwaysStoppedAnimation<Color>(
                                 event.isFull
                                     ? LuminaFaithDesignSystem.error
@@ -341,8 +342,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                   if (event.description != null &&
                       event.description!.isNotEmpty) ...[
                     Text(
-                      'Descripción',
-                      style: LuminaFaithDesignSystem.headlineSm.copyWith(
+                      context.tr('Descripción'),
+                      style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -424,7 +425,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
             Expanded(
               child: _infoTile(
                 icon: Icons.calendar_today_outlined,
-                title: 'Fecha',
+                title: context.tr('Fecha'),
                 subtitle: event.formattedStartDate,
               ),
             ),
@@ -432,7 +433,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
             Expanded(
               child: _infoTile(
                 icon: Icons.access_time_outlined,
-                title: 'Hora',
+                title: context.tr('Hora'),
                 subtitle: event.formattedTime,
               ),
             ),
@@ -444,7 +445,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
             Expanded(
               child: _infoTile(
                 icon: Icons.groups_outlined,
-                title: 'Audiencia',
+                title: context.tr('Audiencia'),
                 subtitle: event.targetAudience.toUpperCase(),
               ),
             ),
@@ -452,7 +453,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
             Expanded(
               child: _infoTile(
                 icon: Icons.church_outlined,
-                title: 'Organizador',
+                title: context.tr('Organizador'),
                 subtitle: event.churchName,
               ),
             ),
@@ -467,7 +468,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
             child: OutlinedButton.icon(
               onPressed: () => openExternalUrl(event.meetingLink!),
               icon: const Icon(Icons.videocam_outlined),
-              label: const Text('Abrir Enlace de Reunión (Zoom / Teams)'),
+              label: Text(context.tr('Abrir Enlace de Reunión (Zoom / Teams)')),
               style: OutlinedButton.styleFrom(
                 padding: const EdgeInsets.symmetric(vertical: 14),
                 shape: RoundedRectangleBorder(
@@ -491,11 +492,11 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: LuminaFaithDesignSystem.surfaceContainerLowest,
+        color: Theme.of(context).colorScheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(
           LuminaFaithDesignSystem.radiusDefault,
         ),
-        border: Border.all(color: LuminaFaithDesignSystem.cardBorderColor),
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
       ),
       child: Row(
         children: [
@@ -514,17 +515,17 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
               children: [
                 Text(
                   title,
-                  style: LuminaFaithDesignSystem.bodySm.copyWith(
+                  style: Theme.of(context).textTheme.bodySmall!.copyWith(
                     fontSize: 11,
-                    color: LuminaFaithDesignSystem.secondary,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
                 ),
                 const SizedBox(height: 2),
                 Text(
                   subtitle,
-                  style: LuminaFaithDesignSystem.bodySm.copyWith(
+                  style: Theme.of(context).textTheme.bodySmall!.copyWith(
                     fontWeight: FontWeight.bold,
-                    color: LuminaFaithDesignSystem.onBackground,
+                    color: Theme.of(context).colorScheme.onSurface,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -552,7 +553,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
       builder: (context, constraints) {
         final span = TextSpan(
           text: plainText,
-          style: LuminaFaithDesignSystem.bodyMd,
+          style: Theme.of(context).textTheme.bodyMedium!,
         );
         final tp = TextPainter(
           text: span,
@@ -569,7 +570,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
             style: {
               "body": Style(
                 fontSize: FontSize(14.0),
-                color: LuminaFaithDesignSystem.onSurfaceVariant,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
                 fontFamily: 'Inter',
                 maxLines: _isDescriptionExpanded ? null : 4,
                 textOverflow: _isDescriptionExpanded
@@ -581,7 +582,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
         } else {
           body = Text(
             descriptionText,
-            style: LuminaFaithDesignSystem.bodyMd,
+            style: Theme.of(context).textTheme.bodyMedium!,
             maxLines: _isDescriptionExpanded ? null : 4,
             overflow: _isDescriptionExpanded
                 ? TextOverflow.visible
@@ -619,7 +620,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   Widget _buildBottomActionBar(BuildContext context, PublicEvent event) {
     if (!event.requiresRegistration) {
       return Container(
-        color: LuminaFaithDesignSystem.surfaceContainerLowest,
+        color: Theme.of(context).colorScheme.surfaceContainerLowest,
         padding: const EdgeInsets.all(16),
         child: Container(
           padding: const EdgeInsets.all(12),
@@ -629,13 +630,13 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
               LuminaFaithDesignSystem.radiusDefault,
             ),
           ),
-          child: const Row(
+          child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(Icons.info_outline, color: LuminaFaithDesignSystem.primary),
               SizedBox(width: 8),
               Text(
-                'Este evento no requiere inscripción previa.',
+                context.tr('Este evento no requiere inscripción previa.'),
                 style: TextStyle(
                   color: LuminaFaithDesignSystem.primary,
                   fontWeight: FontWeight.bold,
@@ -649,7 +650,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
 
     return Container(
       decoration: BoxDecoration(
-        color: LuminaFaithDesignSystem.surfaceContainerLowest,
+        color: Theme.of(context).colorScheme.surfaceContainerLowest,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.08),
@@ -673,15 +674,15 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Precio Total',
-                  style: LuminaFaithDesignSystem.bodySm.copyWith(
+                  context.tr('Precio Total'),
+                  style: Theme.of(context).textTheme.bodySmall!.copyWith(
                     fontSize: 11,
-                    color: LuminaFaithDesignSystem.secondary,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
                 ),
                 Text(
                   event.isPaid ? '${event.formattedPrice} / Persona' : 'Gratis',
-                  style: LuminaFaithDesignSystem.headlineSm.copyWith(
+                  style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                     fontSize: 16,
                     fontWeight: FontWeight.w900,
                     color: event.isPaid
@@ -767,13 +768,13 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                   placeholder: (context, url) => const Center(
                     child: CircularProgressIndicator(color: Colors.white),
                   ),
-                  errorWidget: (context, url, error) => const Column(
+                  errorWidget: (context, url, error) => Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(Icons.broken_image, color: Colors.white54, size: 64),
                       SizedBox(height: 12),
                       Text(
-                        'No se pudo cargar la imagen',
+                        context.tr('No se pudo cargar la imagen'),
                         style: TextStyle(color: Colors.white70),
                       ),
                     ],
@@ -794,7 +795,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                       child: IconButton(
                         icon: const Icon(Icons.close, color: Colors.white),
                         onPressed: () => Navigator.of(dialogContext).pop(),
-                        tooltip: 'Cerrar',
+                        tooltip: context.tr('Cerrar'),
                       ),
                     ),
                     const SizedBox(width: 12),

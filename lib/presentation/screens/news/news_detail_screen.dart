@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -8,6 +8,7 @@ import '../../../design_system.dart';
 import '../../../domain/entities/news.dart';
 import '../../providers/news_detail_provider.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class NewsDetailScreen extends StatefulWidget {
   final int newsId;
   final News? initialNews;
@@ -71,7 +72,7 @@ class _NewsDetailScreenState extends State<NewsDetailScreen> {
     if (loading) {
       return Scaffold(
         appBar: AppBar(
-          backgroundColor: LuminaFaithDesignSystem.surfaceContainerLowest,
+          backgroundColor: Theme.of(context).colorScheme.surfaceContainerLowest,
           elevation: 0,
         ),
         body: const Center(child: CircularProgressIndicator()),
@@ -81,7 +82,7 @@ class _NewsDetailScreenState extends State<NewsDetailScreen> {
     if (error != null && news == null) {
       return Scaffold(
         appBar: AppBar(
-          backgroundColor: LuminaFaithDesignSystem.surfaceContainerLowest,
+          backgroundColor: Theme.of(context).colorScheme.surfaceContainerLowest,
           elevation: 0,
         ),
         body: Center(
@@ -98,7 +99,7 @@ class _NewsDetailScreenState extends State<NewsDetailScreen> {
                 const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
                 Text(
                   error,
-                  style: LuminaFaithDesignSystem.bodyLg,
+                  style: Theme.of(context).textTheme.bodyLarge!,
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
@@ -111,7 +112,7 @@ class _NewsDetailScreenState extends State<NewsDetailScreen> {
                     );
                   },
                   icon: const Icon(Icons.refresh),
-                  label: const Text('Reintentar'),
+                  label: Text(context.tr('Reintentar')),
                 ),
               ],
             ),
@@ -123,10 +124,10 @@ class _NewsDetailScreenState extends State<NewsDetailScreen> {
     if (news == null) {
       return Scaffold(
         appBar: AppBar(
-          backgroundColor: LuminaFaithDesignSystem.surfaceContainerLowest,
+          backgroundColor: Theme.of(context).colorScheme.surfaceContainerLowest,
           elevation: 0,
         ),
-        body: const Center(child: Text('Noticia no encontrada.')),
+        body: Center(child: Text(context.tr('Noticia no encontrada.'))),
       );
     }
 
@@ -134,14 +135,14 @@ class _NewsDetailScreenState extends State<NewsDetailScreen> {
     final hasImage = news.imageUrl != null && news.imageUrl!.isNotEmpty;
 
     return Scaffold(
-      backgroundColor: LuminaFaithDesignSystem.surfaceContainerLowest,
+      backgroundColor: Theme.of(context).colorScheme.surfaceContainerLowest,
       appBar: AppBar(
-        backgroundColor: LuminaFaithDesignSystem.surfaceContainerLowest,
+        backgroundColor: Theme.of(context).colorScheme.surfaceContainerLowest,
         elevation: 0,
         scrolledUnderElevation: 0,
         title: Text(
-          'Detalle de Noticia',
-          style: LuminaFaithDesignSystem.headlineSm.copyWith(
+          context.tr('Detalle de Noticia'),
+          style: Theme.of(context).textTheme.headlineSmall!.copyWith(
             fontWeight: FontWeight.bold,
             fontSize: 18,
           ),
@@ -186,7 +187,7 @@ class _NewsDetailScreenState extends State<NewsDetailScreen> {
                           ),
                           child: Text(
                             news.category!,
-                            style: LuminaFaithDesignSystem.labelMd.copyWith(
+                            style: Theme.of(context).textTheme.labelMedium!.copyWith(
                               color: catColor,
                               fontWeight: FontWeight.w700,
                               fontSize: 12,
@@ -200,19 +201,19 @@ class _NewsDetailScreenState extends State<NewsDetailScreen> {
                         Expanded(
                           child: Row(
                             children: [
-                              const Icon(
+                              Icon(
                                 LucideIcons.church,
                                 size: 14,
-                                color: LuminaFaithDesignSystem.secondary,
+                                color: Theme.of(context).colorScheme.onSurfaceVariant,
                               ),
                               const SizedBox(width: 4),
                               Expanded(
                                 child: Text(
                                   news.churchName!,
-                                  style: LuminaFaithDesignSystem.bodySm
+                                  style: Theme.of(context).textTheme.bodySmall!
                                       .copyWith(
                                         color:
-                                            LuminaFaithDesignSystem.secondary,
+                                            Theme.of(context).colorScheme.onSurfaceVariant,
                                         fontSize: 13,
                                         fontWeight: FontWeight.w600,
                                       ),
@@ -229,26 +230,26 @@ class _NewsDetailScreenState extends State<NewsDetailScreen> {
                   const SizedBox(height: 16),
                   Text(
                     news.title,
-                    style: LuminaFaithDesignSystem.headlineMd.copyWith(
+                    style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                       fontWeight: FontWeight.bold,
-                      color: LuminaFaithDesignSystem.onBackground,
+                      color: Theme.of(context).colorScheme.onSurface,
                       height: 1.25,
                     ),
                   ),
                   const SizedBox(height: 12),
                   Row(
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.calendar_month_outlined,
                         size: 15,
-                        color: LuminaFaithDesignSystem.secondary,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
                       const SizedBox(width: 6),
                       Expanded(
                         child: Text(
                           _formatFullDate(news.publishedAt ?? news.createdAt),
-                          style: LuminaFaithDesignSystem.bodySm.copyWith(
-                            color: LuminaFaithDesignSystem.secondary,
+                          style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                            color: Theme.of(context).colorScheme.onSurfaceVariant,
                             fontSize: 13,
                           ),
                         ),
@@ -256,7 +257,7 @@ class _NewsDetailScreenState extends State<NewsDetailScreen> {
                     ],
                   ),
                   const SizedBox(height: 16),
-                  const Divider(color: LuminaFaithDesignSystem.cardBorderColor),
+                  Divider(color: Theme.of(context).colorScheme.outlineVariant),
                   const SizedBox(height: 16),
                   Html(
                     data: _normalizeHtml(news.content),
@@ -265,7 +266,7 @@ class _NewsDetailScreenState extends State<NewsDetailScreen> {
                         margin: Margins.zero,
                         padding: HtmlPaddings.zero,
                         fontSize: FontSize(15.5),
-                        color: LuminaFaithDesignSystem.onBackground,
+                        color: Theme.of(context).colorScheme.onSurface,
                         fontFamily: 'Inter',
                         lineHeight: const LineHeight(1.6),
                       ),
@@ -305,7 +306,7 @@ class _NewsDetailScreenState extends State<NewsDetailScreen> {
                           horizontal: 14,
                           vertical: 8,
                         ),
-                        backgroundColor: const Color(0xFFF1F5F9),
+                        backgroundColor: Theme.of(context).colorScheme.surfaceContainerLow,
                         border: const Border(
                           left: BorderSide(
                             color: LuminaFaithDesignSystem.primary,

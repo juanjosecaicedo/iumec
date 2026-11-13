@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 
 class EnrollmentSkillChips extends StatelessWidget {
@@ -15,16 +15,16 @@ class EnrollmentSkillChips extends StatelessWidget {
             (s) => Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
               decoration: BoxDecoration(
-                color: LuminaFaithDesignSystem.surfaceContainerLow,
+                color: Theme.of(context).colorScheme.surfaceContainerLow,
                 borderRadius: BorderRadius.circular(
                   LuminaFaithDesignSystem.radiusFull,
                 ),
               ),
               child: Text(
                 s,
-                style: LuminaFaithDesignSystem.bodySm.copyWith(
+                style: Theme.of(context).textTheme.bodySmall!.copyWith(
                   fontSize: 11,
-                  color: LuminaFaithDesignSystem.secondary,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
               ),
             ),

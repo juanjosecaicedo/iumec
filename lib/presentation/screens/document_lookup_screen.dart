@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../design_system.dart';
 import '../providers/member_lookup_session.dart';
 import '../widgets/document_lookup/document_lookup_body.dart';
@@ -70,7 +70,7 @@ class _DocumentLookupScreenState extends State<DocumentLookupScreen> {
             ? widget.session.error
             : null;
         return Scaffold(
-          backgroundColor: LuminaFaithDesignSystem.background,
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           body: DocumentLookupBody(
             title: widget.title,
             subtitle: widget.subtitle,

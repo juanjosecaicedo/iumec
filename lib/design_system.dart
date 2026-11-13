@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class LuminaFaithDesignSystem {
@@ -165,9 +165,14 @@ class LuminaFaithDesignSystem {
     String? errorText,
     bool alignLabelWithHint = false,
     FloatingLabelBehavior? floatingLabelBehavior,
+    BuildContext? context,
   }) {
+    final cs = context != null ? Theme.of(context).colorScheme : null;
     final resolvedPrefixIcon =
-        prefixIcon ?? (icon != null ? Icon(icon, color: secondary) : null);
+        prefixIcon ??
+        (icon != null
+            ? (cs != null ? Icon(icon, color: cs.onSurfaceVariant) : Icon(icon))
+            : null);
     OutlineInputBorder border({
       Color color = Colors.transparent,
       double width = 1.0,
@@ -188,7 +193,7 @@ class LuminaFaithDesignSystem {
       alignLabelWithHint: alignLabelWithHint,
       floatingLabelBehavior: floatingLabelBehavior,
       filled: true,
-      fillColor: surfaceContainerLow,
+      fillColor: cs?.surfaceContainerLow,
       border: border(),
       enabledBorder: border(),
       focusedBorder: border(color: primaryContainer, width: 2.0),
@@ -233,10 +238,14 @@ class LuminaFaithDesignSystem {
         onErrorContainer: onErrorContainer,
         surface: surface,
         onSurface: onSurface,
+        surfaceContainerLowest: surfaceContainerLowest,
+        surfaceContainerLow: surfaceContainerLow,
+        surfaceContainer: surfaceContainer,
+        surfaceContainerHigh: surfaceContainerHigh,
         surfaceContainerHighest: surfaceVariant,
         onSurfaceVariant: onSurfaceVariant,
         outline: outline,
-        outlineVariant: outlineVariant,
+        outlineVariant: cardBorderColor,
         inverseSurface: inverseSurface,
         onInverseSurface: inverseOnSurface,
         surfaceTint: primary,
@@ -268,8 +277,8 @@ class LuminaFaithDesignSystem {
       // Input Decoration Theme
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor:
-            surfaceContainerLowest, // Or background/surface as per doc (#F8F9FA)
+        fillColor: surfaceContainerLow,
+        prefixIconColor: secondary,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16.0,
           vertical: 12.0,
@@ -360,6 +369,153 @@ class LuminaFaithDesignSystem {
       progressIndicatorTheme: const ProgressIndicatorThemeData(
         color: primaryContainer,
         linearTrackColor: surfaceContainer,
+      ),
+    );
+  }
+
+  static ThemeData get darkThemeData {
+    const darkBg = Color(0xFF111315);
+    const darkSurface = Color(0xFF1A1D1F);
+    const darkSurfaceHigh = Color(0xFF23272A);
+    const darkOnSurface = Color(0xFFECEEEF);
+    const darkOnSurfaceVariant = Color(0xFFA7B0A4);
+    const darkBorder = Color(0xFF2D3236);
+
+    return ThemeData(
+      useMaterial3: true,
+      brightness: Brightness.dark,
+      colorScheme: const ColorScheme(
+        brightness: Brightness.dark,
+        primary: inversePrimary,
+        onPrimary: Color(0xFF0E2900),
+        primaryContainer: primaryContainer,
+        onPrimaryContainer: onPrimary,
+        secondary: Color(0xFF9EA0A1),
+        onSecondary: Color(0xFF1C1E20),
+        secondaryContainer: darkSurfaceHigh,
+        onSecondaryContainer: darkOnSurface,
+        tertiary: Color(0xFF9EA0A1),
+        onTertiary: Color(0xFF1C1E20),
+        tertiaryContainer: darkSurfaceHigh,
+        onTertiaryContainer: darkOnSurface,
+        error: Color(0xFFFFB4AB),
+        onError: Color(0xFF690005),
+        errorContainer: Color(0xFF93000A),
+        onErrorContainer: Color(0xFFFFDAD6),
+        surface: darkSurface,
+        onSurface: darkOnSurface,
+        surfaceContainerLowest: darkSurface,
+        surfaceContainerLow: const Color(0xFF202427),
+        surfaceContainer: const Color(0xFF25292D),
+        surfaceContainerHigh: darkSurfaceHigh,
+        surfaceContainerHighest: const Color(0xFF2C3136),
+        onSurfaceVariant: darkOnSurfaceVariant,
+        outline: const Color(0xFF5A6356),
+        outlineVariant: darkBorder,
+        inverseSurface: Color(0xFFE1E3E4),
+        onInverseSurface: Color(0xFF191C1D),
+        surfaceTint: inversePrimary,
+      ),
+      scaffoldBackgroundColor: darkBg,
+      appBarTheme: const AppBarTheme(
+        backgroundColor: darkSurface,
+        foregroundColor: darkOnSurface,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+      ),
+      textTheme: TextTheme(
+        headlineLarge: headlineLg.copyWith(color: darkOnSurface),
+        headlineMedium: headlineMd.copyWith(color: darkOnSurface),
+        headlineSmall: headlineSm.copyWith(color: darkOnSurface),
+        bodyLarge: bodyLg.copyWith(color: darkOnSurface),
+        bodyMedium: bodyMd.copyWith(color: darkOnSurfaceVariant),
+        bodySmall: bodySm.copyWith(color: darkOnSurfaceVariant),
+        labelMedium: labelMd.copyWith(color: darkOnSurfaceVariant),
+      ),
+      cardTheme: CardThemeData(
+        color: darkSurface,
+        elevation: 0,
+        margin: EdgeInsets.zero,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(radiusLg),
+          side: const BorderSide(color: darkBorder, width: 1.0),
+        ),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: const Color(0xFF202427),
+        prefixIconColor: darkOnSurfaceVariant,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16.0,
+          vertical: 12.0,
+        ),
+        border: const UnderlineInputBorder(
+          borderSide: BorderSide(color: darkBorder, width: 1.0),
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(radiusDefault),
+            topRight: Radius.circular(radiusDefault),
+          ),
+        ),
+        enabledBorder: const UnderlineInputBorder(
+          borderSide: BorderSide(color: darkBorder, width: 1.0),
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(radiusDefault),
+            topRight: Radius.circular(radiusDefault),
+          ),
+        ),
+        focusedBorder: const UnderlineInputBorder(
+          borderSide: BorderSide(color: primaryContainer, width: 2.0),
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(radiusDefault),
+            topRight: Radius.circular(radiusDefault),
+          ),
+        ),
+        labelStyle: GoogleFonts.inter(fontSize: 14.0, color: darkOnSurfaceVariant),
+        hintStyle: GoogleFonts.inter(fontSize: 14.0, color: darkOnSurfaceVariant),
+      ),
+      dialogTheme: const DialogThemeData(
+        backgroundColor: darkSurface,
+        surfaceTintColor: Colors.transparent,
+      ),
+      bottomSheetTheme: const BottomSheetThemeData(
+        backgroundColor: darkSurface,
+        surfaceTintColor: Colors.transparent,
+      ),
+      dividerTheme: const DividerThemeData(color: darkBorder),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          elevation: 0,
+          backgroundColor: primaryContainer,
+          foregroundColor: onPrimary,
+          minimumSize: const Size(0, 48.0),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(radiusDefault),
+          ),
+          textStyle: GoogleFonts.inter(
+            fontSize: 16.0,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          elevation: 0,
+          backgroundColor: Colors.transparent,
+          foregroundColor: inversePrimary,
+          minimumSize: const Size(0, 48.0),
+          side: const BorderSide(color: inversePrimary, width: 2.0),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(radiusDefault),
+          ),
+          textStyle: GoogleFonts.inter(
+            fontSize: 16.0,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ),
+      progressIndicatorTheme: const ProgressIndicatorThemeData(
+        color: primaryContainer,
+        linearTrackColor: darkSurfaceHigh,
       ),
     );
   }

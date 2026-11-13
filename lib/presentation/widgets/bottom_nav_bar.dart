@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../design_system.dart';
 
+import '../../core/l10n/app_strings.dart';
 /// Floating pill-shaped bottom navigation bar with a raised center action button
 /// for "Registro" (Member Registration) and clean access to Inicio, Iglesias,
 /// Citas, and Asistencia.
@@ -22,6 +23,7 @@ class BottomNavBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final isCenterSelected = currentIndex == 2;
     final systemNavInset = MediaQuery.of(context).padding.bottom;
+    final cs = Theme.of(context).colorScheme;
 
     return Padding(
       padding: EdgeInsets.fromLTRB(16, 0, 16, 12 + systemNavInset),
@@ -34,21 +36,19 @@ class BottomNavBar extends StatelessWidget {
             Container(
               height: _barHeight,
               decoration: BoxDecoration(
-                color: LuminaFaithDesignSystem.surfaceContainerLowest,
+                color: cs.surfaceContainerLowest,
                 borderRadius: BorderRadius.circular(
                   LuminaFaithDesignSystem.radiusLg,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.08),
+                    color: Colors.black.withValues(alpha: 0.12),
                     blurRadius: 20,
                     offset: const Offset(0, 8),
                   ),
                 ],
                 border: Border.all(
-                  color: LuminaFaithDesignSystem.cardBorderColor.withValues(
-                    alpha: 0.7,
-                  ),
+                  color: cs.outlineVariant.withValues(alpha: 0.7),
                 ),
               ),
               child: Row(
@@ -63,7 +63,7 @@ class BottomNavBar extends StatelessWidget {
                           currentIndex: currentIndex,
                           icon: Icons.home_outlined,
                           activeIcon: Icons.home_rounded,
-                          label: 'Inicio',
+                          label: context.tr('Inicio'),
                           onTap: onTap,
                         ),
                         _NavIcon(
@@ -71,7 +71,7 @@ class BottomNavBar extends StatelessWidget {
                           currentIndex: currentIndex,
                           icon: Icons.home_work_outlined,
                           activeIcon: Icons.home_work,
-                          label: 'Sedes',
+                          label: context.tr('Sedes'),
                           onTap: onTap,
                         ),
                       ],
@@ -88,7 +88,7 @@ class BottomNavBar extends StatelessWidget {
                           currentIndex: currentIndex,
                           icon: Icons.calendar_month_outlined,
                           activeIcon: Icons.calendar_month,
-                          label: 'Citas',
+                          label: context.tr('Citas'),
                           onTap: onTap,
                         ),
                         _NavIcon(
@@ -96,7 +96,7 @@ class BottomNavBar extends StatelessWidget {
                           currentIndex: currentIndex,
                           icon: Icons.event_available_outlined,
                           activeIcon: Icons.event_available,
-                          label: 'Asistencia',
+                          label: context.tr('Asistencia'),
                           onTap: onTap,
                         ),
                       ],
@@ -112,7 +112,7 @@ class BottomNavBar extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Semantics(
-                    label: 'Registro',
+                    label: context.tr('Registro'),
                     button: true,
                     selected: isCenterSelected,
                     child: GestureDetector(
@@ -134,7 +134,7 @@ class BottomNavBar extends StatelessWidget {
                           shape: BoxShape.circle,
                           border: Border.all(
                             color:
-                                LuminaFaithDesignSystem.surfaceContainerLowest,
+                                Theme.of(context).colorScheme.surfaceContainerLowest,
                             width: 3.5,
                           ),
                           boxShadow: [
@@ -191,6 +191,9 @@ class _NavIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isSelected = currentIndex == index;
+    final cs = Theme.of(context).colorScheme;
+    final activeColor = cs.primary;
+    final inactiveColor = cs.onSurfaceVariant.withValues(alpha: 0.75);
     return Semantics(
       label: label,
       button: true,
@@ -207,9 +210,7 @@ class _NavIcon extends StatelessWidget {
               Icon(
                 isSelected ? activeIcon : icon,
                 size: 23,
-                color: isSelected
-                    ? LuminaFaithDesignSystem.primary
-                    : LuminaFaithDesignSystem.secondary.withValues(alpha: 0.7),
+                color: isSelected ? activeColor : inactiveColor,
               ),
               const SizedBox(height: 2),
               ExcludeSemantics(
@@ -218,11 +219,7 @@ class _NavIcon extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 10,
                     fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                    color: isSelected
-                        ? LuminaFaithDesignSystem.primary
-                        : LuminaFaithDesignSystem.secondary.withValues(
-                            alpha: 0.8,
-                          ),
+                    color: isSelected ? activeColor : inactiveColor,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../design_system.dart';
 import '../providers/member_session_provider.dart';
@@ -6,6 +6,7 @@ import '../providers/volunteering_config_provider.dart';
 import '../screens/document_lookup_screen.dart';
 import '../screens/volunteer_opportunities_screen.dart';
 
+import '../../core/l10n/app_strings.dart';
 class VolunteeringTabShell extends StatefulWidget {
   const VolunteeringTabShell({super.key});
 
@@ -40,16 +41,16 @@ class _VolunteeringTabShellState extends State<VolunteeringTabShell> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(
+                Icon(
                   Icons.volunteer_activism_outlined,
                   size: 48,
-                  color: LuminaFaithDesignSystem.secondary,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
                 const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
                 Text(
-                  'El voluntariado no está disponible en este momento.',
+                  context.tr('El voluntariado no está disponible en este momento.'),
                   textAlign: TextAlign.center,
-                  style: LuminaFaithDesignSystem.bodyMd,
+                  style: Theme.of(context).textTheme.bodyMedium!,
                 ),
               ],
             ),
@@ -61,10 +62,10 @@ class _VolunteeringTabShellState extends State<VolunteeringTabShell> {
     if (!session.isIdentified) {
       return DocumentLookupScreen(
         session: session,
-        title: 'Voluntariado',
-        subtitle:
-            'Ingresa tu número de documento para ver o gestionar tus '
-            'vinculaciones de voluntariado.',
+        title: context.tr('Voluntariado'),
+        subtitle: context.tr(
+          'Ingresa tu número de documento para ver o gestionar tus vinculaciones de voluntariado.',
+        ),
       );
     }
 

@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 import '../../screens/login_screen.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class DocumentLookupActions extends StatelessWidget {
   final bool isLoading;
   final bool rateLimited;
@@ -58,15 +59,15 @@ class DocumentLookupActions extends StatelessWidget {
               builder: (_) => const LoginScreen(initialMode: AuthMode.admin),
             ),
           ),
-          icon: const Icon(
+          icon: Icon(
             Icons.admin_panel_settings_outlined,
             size: 16,
-            color: LuminaFaithDesignSystem.secondary,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
           ),
           label: Text(
-            '¿Eres pastor / administrador? Iniciar sesión',
-            style: LuminaFaithDesignSystem.bodySm.copyWith(
-              color: LuminaFaithDesignSystem.secondary,
+            context.tr('¿Eres pastor / administrador? Iniciar sesión'),
+            style: Theme.of(context).textTheme.bodySmall!.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
               fontSize: 12,
             ),
           ),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/di/injection.dart';
 import '../../../design_system.dart';
@@ -11,6 +11,7 @@ import '../../widgets/events/event_card_widget.dart';
 import '../events/event_detail_screen.dart';
 import '../events/event_list_screen.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class ChurchDetailScreen extends StatefulWidget {
   final Church church;
 
@@ -58,20 +59,20 @@ class _ChurchDetailScreenState extends State<ChurchDetailScreen> {
         ChangeNotifierProvider.value(value: sl<MemberSessionProvider>()),
       ],
       child: Scaffold(
-        backgroundColor: LuminaFaithDesignSystem.background,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
-          backgroundColor: LuminaFaithDesignSystem.surfaceContainerLowest,
+          backgroundColor: Theme.of(context).colorScheme.surfaceContainerLowest,
           elevation: 0,
           leading: IconButton(
-            icon: const Icon(
+            icon: Icon(
               Icons.arrow_back,
-              color: LuminaFaithDesignSystem.onBackground,
+              color: Theme.of(context).colorScheme.onSurface,
             ),
             onPressed: () => Navigator.pop(context),
           ),
           title: Text(
             church.name,
-            style: LuminaFaithDesignSystem.headlineSm.copyWith(
+            style: Theme.of(context).textTheme.headlineSmall!.copyWith(
               fontWeight: FontWeight.bold,
               fontSize: 18,
             ),
@@ -114,7 +115,7 @@ class _ChurchDetailScreenState extends State<ChurchDetailScreen> {
                             children: [
                               Text(
                                 church.name,
-                                style: LuminaFaithDesignSystem.headlineMd
+                                style: Theme.of(context).textTheme.headlineMedium!
                                     .copyWith(fontWeight: FontWeight.bold),
                               ),
                               const SizedBox(height: 4),
@@ -179,8 +180,8 @@ class _ChurchDetailScreenState extends State<ChurchDetailScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'Próximos Eventos',
-                      style: LuminaFaithDesignSystem.headlineSm.copyWith(
+                      context.tr('Próximos Eventos'),
+                      style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -194,7 +195,7 @@ class _ChurchDetailScreenState extends State<ChurchDetailScreen> {
                           ),
                         ),
                       ),
-                      child: const Text('Ver Todos'),
+                      child: Text(context.tr('Ver Todos')),
                     ),
                   ],
                 ),
@@ -219,26 +220,26 @@ class _ChurchDetailScreenState extends State<ChurchDetailScreen> {
                       child: Container(
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
-                          color: LuminaFaithDesignSystem.surfaceContainerLowest,
+                          color: Theme.of(context).colorScheme.surfaceContainerLowest,
                           borderRadius: BorderRadius.circular(
                             LuminaFaithDesignSystem.radiusDefault,
                           ),
                           border: Border.all(
-                            color: LuminaFaithDesignSystem.cardBorderColor,
+                            color: Theme.of(context).colorScheme.outlineVariant,
                           ),
                         ),
-                        child: const Row(
+                        child: Row(
                           children: [
                             Icon(
                               Icons.event_note,
-                              color: LuminaFaithDesignSystem.secondary,
+                              color: Theme.of(context).colorScheme.onSurfaceVariant,
                             ),
                             SizedBox(width: 12),
                             Expanded(
                               child: Text(
-                                'No hay eventos programados en esta sede.',
+                                context.tr('No hay eventos programados en esta sede.'),
                                 style: TextStyle(
-                                  color: LuminaFaithDesignSystem.secondary,
+                                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                                 ),
                               ),
                             ),
@@ -310,8 +311,8 @@ class _ChurchDetailScreenState extends State<ChurchDetailScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Horarios de Servicios',
-                        style: LuminaFaithDesignSystem.headlineSm.copyWith(
+                        context.tr('Horarios de Servicios'),
+                        style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -325,12 +326,12 @@ class _ChurchDetailScreenState extends State<ChurchDetailScreen> {
                           ),
                           decoration: BoxDecoration(
                             color:
-                                LuminaFaithDesignSystem.surfaceContainerLowest,
+                                Theme.of(context).colorScheme.surfaceContainerLowest,
                             borderRadius: BorderRadius.circular(
                               LuminaFaithDesignSystem.radiusDefault,
                             ),
                             border: Border.all(
-                              color: LuminaFaithDesignSystem.cardBorderColor,
+                              color: Theme.of(context).colorScheme.outlineVariant,
                             ),
                           ),
                           child: Row(
@@ -359,7 +360,7 @@ class _ChurchDetailScreenState extends State<ChurchDetailScreen> {
                               Expanded(
                                 child: Text(
                                   '${s.timeRange} — ${s.name}',
-                                  style: LuminaFaithDesignSystem.bodySm
+                                  style: Theme.of(context).textTheme.bodySmall!
                                       .copyWith(fontWeight: FontWeight.w600),
                                 ),
                               ),
@@ -388,8 +389,8 @@ class _ChurchDetailScreenState extends State<ChurchDetailScreen> {
         Expanded(
           child: Text(
             text,
-            style: LuminaFaithDesignSystem.bodySm.copyWith(
-              color: LuminaFaithDesignSystem.onBackground,
+            style: Theme.of(context).textTheme.bodySmall!.copyWith(
+              color: Theme.of(context).colorScheme.onSurface,
             ),
           ),
         ),

@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../providers/member_session_provider.dart';
 import '../screens/document_lookup_screen.dart';
 import '../screens/my_attendances_screen.dart';
 
+import '../../core/l10n/app_strings.dart';
 class AttendanceTabShell extends StatefulWidget {
   const AttendanceTabShell({super.key});
 
@@ -31,10 +32,10 @@ class _AttendanceTabShellState extends State<AttendanceTabShell> {
     if (!session.isIdentified) {
       return DocumentLookupScreen(
         session: session,
-        title: 'Asistencia',
-        subtitle:
-            'Ingresa tu número de documento para registrar tu asistencia '
-            'a eventos o servicios.',
+        title: context.tr('Asistencia'),
+        subtitle: context.tr(
+          'Ingresa tu número de documento para registrar tu asistencia a eventos o servicios.',
+        ),
       );
     }
 

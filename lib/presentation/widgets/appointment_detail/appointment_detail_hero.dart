@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../core/utils/color_utils.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/appointment.dart';
@@ -61,7 +61,7 @@ class AppointmentDetailHero extends StatelessWidget {
                   children: [
                     Text(
                       appointment.category?.name ?? 'Cita',
-                      style: LuminaFaithDesignSystem.headlineSm.copyWith(
+                      style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                         color: Colors.white,
                         fontWeight: FontWeight.bold,
                       ),
@@ -71,7 +71,7 @@ class AppointmentDetailHero extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       AppointmentCard.formatDate(appointment.scheduledAt),
-                      style: LuminaFaithDesignSystem.bodySm.copyWith(
+                      style: Theme.of(context).textTheme.bodySmall!.copyWith(
                         color: Colors.white.withValues(alpha: 0.9),
                       ),
                     ),

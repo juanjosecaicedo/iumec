@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/church.dart';
 import '../../../domain/entities/system_statistics.dart';
@@ -17,6 +17,7 @@ import 'semi_circle_gauge_card.dart';
 import 'stat_kpi_card.dart';
 import 'statistics_formatters.dart';
 
+import '../../../core/l10n/app_strings.dart';
 enum _DashboardTab {
   resumen('Resumen', Icons.dashboard_outlined),
   membresia('Membresía', Icons.people_outline),
@@ -57,18 +58,18 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
       return Container(
         padding: const EdgeInsets.symmetric(vertical: 36),
         decoration: BoxDecoration(
-          color: LuminaFaithDesignSystem.surfaceContainerLowest,
+          color: Theme.of(context).colorScheme.surfaceContainerLowest,
           borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: LuminaFaithDesignSystem.cardBorderColor),
+          border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
         ),
-        child: const Center(
+        child: Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               CircularProgressIndicator(strokeWidth: 2.5),
               SizedBox(height: 12),
               Text(
-                'Cargando analíticas del sistema...',
+                context.tr('Cargando analíticas del sistema...'),
                 style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
               ),
             ],
@@ -82,9 +83,9 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
       return Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: LuminaFaithDesignSystem.surfaceContainerLowest,
+          color: Theme.of(context).colorScheme.surfaceContainerLowest,
           borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: LuminaFaithDesignSystem.cardBorderColor),
+          border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
         ),
         child: Row(
           children: [
@@ -96,13 +97,13 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
             Expanded(
               child: Text(
                 stats.errorMessage ?? 'No se pudieron cargar las estadísticas.',
-                style: LuminaFaithDesignSystem.bodySm,
+                style: Theme.of(context).textTheme.bodySmall!,
               ),
             ),
             TextButton(
               onPressed: stats.load,
-              child: const Text(
-                'Reintentar',
+              child: Text(
+                context.tr('Reintentar'),
                 style: TextStyle(fontWeight: FontWeight.bold),
               ),
             ),
@@ -188,10 +189,10 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
             Container(
               padding: const EdgeInsets.all(3),
               decoration: BoxDecoration(
-                color: LuminaFaithDesignSystem.surfaceContainerLow,
+                color: Theme.of(context).colorScheme.surfaceContainerLow,
                 borderRadius: BorderRadius.circular(10),
                 border: Border.all(
-                  color: LuminaFaithDesignSystem.cardBorderColor,
+                  color: Theme.of(context).colorScheme.outlineVariant,
                 ),
               ),
               child: Row(
@@ -247,7 +248,7 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
           const SizedBox(height: 8),
           ChurchSelectorField(
             key: const ValueKey('stats_church_selector'),
-            labelText: 'Filtrar por sede',
+            labelText: context.tr('Filtrar por sede'),
             placeholderText:
                 'Todas las sedes (${stats.authorizedChurchIds.length})',
             allChurchesLabel:
@@ -326,12 +327,12 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
                 decoration: BoxDecoration(
                   color: isActive
                       ? const Color(0xFF164100)
-                      : LuminaFaithDesignSystem.surfaceContainerLowest,
+                      : Theme.of(context).colorScheme.surfaceContainerLowest,
                   borderRadius: BorderRadius.circular(999),
                   border: Border.all(
                     color: isActive
                         ? const Color(0xFF164100)
-                        : LuminaFaithDesignSystem.cardBorderColor,
+                        : Theme.of(context).colorScheme.outlineVariant,
                   ),
                 ),
                 child: Row(
@@ -379,7 +380,7 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
             children: [
               Expanded(
                 child: StatKpiCard(
-                  label: 'Miembros Totales',
+                  label: context.tr('Miembros Totales'),
                   value: StatisticsFormatters.formatInt(
                     data.members.totalMembers,
                   ),
@@ -396,7 +397,7 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
               const SizedBox(width: 10),
               Expanded(
                 child: StatKpiCard(
-                  label: 'Miembros Activos',
+                  label: context.tr('Miembros Activos'),
                   value: StatisticsFormatters.formatInt(
                     data.eventAttendance.activeMembers,
                   ),
@@ -420,7 +421,7 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
             children: [
               Expanded(
                 child: StatKpiCard(
-                  label: 'Ingresos del Mes',
+                  label: context.tr('Ingresos del Mes'),
                   value: data.incomes.totalMonth,
                   subtitle: 'Año: ${data.incomes.totalYear}',
                   icon: Icons.payments_outlined,
@@ -434,7 +435,7 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
               const SizedBox(width: 10),
               Expanded(
                 child: StatKpiCard(
-                  label: 'Eventos del Mes',
+                  label: context.tr('Eventos del Mes'),
                   value: StatisticsFormatters.formatInt(
                     data.events.eventsOfMonth,
                   ),
@@ -481,26 +482,26 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
         // Pastoral Care Segmented Ring Overview
         if (pastoralChart != null) ...[
           SegmentedRingOverviewCard(
-            title: 'Cuidado Pastoral (Citas)',
+            title: context.tr('Cuidado Pastoral (Citas)'),
             centerLabel: 'Citas',
             items: [
               RingOverviewItem(
-                label: 'Realizadas',
+                label: context.tr('Realizadas'),
                 count: pastoralChart.summary.totalOf('completed').round(),
                 color: const Color(0xFF10B981),
               ),
               RingOverviewItem(
-                label: 'Agendadas',
+                label: context.tr('Agendadas'),
                 count: pastoralChart.summary.totalOf('scheduled').round(),
                 color: const Color(0xFF0EA5E9),
               ),
               RingOverviewItem(
-                label: 'Ausencias',
+                label: context.tr('Ausencias'),
                 count: pastoralChart.summary.totalOf('absent').round(),
                 color: const Color(0xFFF59E0B),
               ),
               RingOverviewItem(
-                label: 'Canceladas',
+                label: context.tr('Canceladas'),
                 count: pastoralChart.summary.totalOf('cancelled').round(),
                 color: const Color(0xFFEF4444),
               ),
@@ -521,21 +522,21 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
         // Spiritual Commitments Capsule Bar
         if (memberGrowthChart != null) ...[
           CapsuleDistributionCard(
-            title: 'Compromisos Espirituales',
-            subtitle: 'Nuevos miembros, bautismos y decisiones en el período',
+            title: context.tr('Compromisos Espirituales'),
+            subtitle: context.tr('Nuevos miembros, bautismos y decisiones en el período'),
             segments: [
               CapsuleSegment(
-                label: 'Miembros',
+                label: context.tr('Miembros'),
                 count: memberGrowthChart.summary.totalOf('new_members').round(),
                 color: LuminaFaithDesignSystem.primary,
               ),
               CapsuleSegment(
-                label: 'Bautismos',
+                label: context.tr('Bautismos'),
                 count: memberGrowthChart.summary.totalOf('baptisms').round(),
                 color: const Color(0xFF0EA5E9),
               ),
               CapsuleSegment(
-                label: 'Decisiones',
+                label: context.tr('Decisiones'),
                 count: memberGrowthChart.summary.totalOf('decisions').round(),
                 color: const Color(0xFFF59E0B),
               ),
@@ -562,9 +563,9 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
               children: [
                 const Icon(Icons.auto_graph, color: Colors.white, size: 18),
                 const SizedBox(width: 10),
-                const Expanded(
+                Expanded(
                   child: Text(
-                    'Explora Asistencia, Finanzas, Discipulado y Voluntariado en las pestañas superiores',
+                    context.tr('Explora Asistencia, Finanzas, Discipulado y Voluntariado en las pestañas superiores'),
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 11.5,
@@ -613,7 +614,7 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
             children: [
               Expanded(
                 child: StatKpiCard(
-                  label: 'Nuevos este Mes',
+                  label: context.tr('Nuevos este Mes'),
                   value: StatisticsFormatters.formatInt(
                     data.members.totalMembersCurrentMonth,
                   ),
@@ -626,7 +627,7 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
               const SizedBox(width: 10),
               Expanded(
                 child: StatKpiCard(
-                  label: 'Tasa de Actividad',
+                  label: context.tr('Tasa de Actividad'),
                   value: '$activePct%',
                   subtitle:
                       '${data.eventAttendance.activeMembers} de ${data.members.totalMembers} activos',
@@ -644,9 +645,9 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
         Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: LuminaFaithDesignSystem.surfaceContainerLowest,
+            color: Theme.of(context).colorScheme.surfaceContainerLowest,
             borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: LuminaFaithDesignSystem.cardBorderColor),
+            border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -655,8 +656,8 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
                 children: [
                   Expanded(
                     child: Text(
-                      'Nuevos Miembros (6 Meses)',
-                      style: LuminaFaithDesignSystem.headlineSm.copyWith(
+                      context.tr('Nuevos Miembros (6 Meses)'),
+                      style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
                       ),
@@ -717,23 +718,23 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
 
         if (visitorChart != null) ...[
           HorizontalConversionCard(
-            title: 'Resumen de Consolidación de Visitantes',
+            title: context.tr('Resumen de Consolidación de Visitantes'),
             headlineLabel: 'Visitantes:',
             headlineValue: visitorChart.summary.totalOf('visitors').round(),
             growthPercentage: visitorChart.summary.growthPercentage,
             stages: [
               ConversionStageItem(
-                label: 'Visitantes',
+                label: context.tr('Visitantes'),
                 count: visitorChart.summary.totalOf('visitors').round(),
                 color: LuminaFaithDesignSystem.primary,
               ),
               ConversionStageItem(
-                label: 'Seguimientos',
+                label: context.tr('Seguimientos'),
                 count: visitorChart.summary.totalOf('followups').round(),
                 color: const Color(0xFF0EA5E9),
               ),
               ConversionStageItem(
-                label: 'Convertidos',
+                label: context.tr('Convertidos'),
                 count: visitorChart.summary.totalOf('conversions').round(),
                 color: const Color(0xFF10B981),
               ),
@@ -746,26 +747,26 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
 
         if (pastoralChart != null) ...[
           SegmentedRingOverviewCard(
-            title: 'Cuidado Pastoral (Citas)',
+            title: context.tr('Cuidado Pastoral (Citas)'),
             centerLabel: 'Citas',
             items: [
               RingOverviewItem(
-                label: 'Realizadas',
+                label: context.tr('Realizadas'),
                 count: pastoralChart.summary.totalOf('completed').round(),
                 color: const Color(0xFF10B981),
               ),
               RingOverviewItem(
-                label: 'Agendadas',
+                label: context.tr('Agendadas'),
                 count: pastoralChart.summary.totalOf('scheduled').round(),
                 color: const Color(0xFF0EA5E9),
               ),
               RingOverviewItem(
-                label: 'Ausencias',
+                label: context.tr('Ausencias'),
                 count: pastoralChart.summary.totalOf('absent').round(),
                 color: const Color(0xFFF59E0B),
               ),
               RingOverviewItem(
-                label: 'Canceladas',
+                label: context.tr('Canceladas'),
                 count: pastoralChart.summary.totalOf('cancelled').round(),
                 color: const Color(0xFFEF4444),
               ),
@@ -792,7 +793,7 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
             children: [
               Expanded(
                 child: StatKpiCard(
-                  label: 'Prom. por Evento',
+                  label: context.tr('Prom. por Evento'),
                   value: StatisticsFormatters.formatDecimal(
                     data.eventAttendance.currentMonthAverageAttendance,
                   ),
@@ -805,7 +806,7 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
               const SizedBox(width: 10),
               Expanded(
                 child: StatKpiCard(
-                  label: 'Tasa de Aforo',
+                  label: context.tr('Tasa de Aforo'),
                   value: '${data.events.attendanceRate}%',
                   subtitle:
                       '${StatisticsFormatters.formatInt(data.events.totalAttendance)} asistencias',
@@ -860,7 +861,7 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
             children: [
               Expanded(
                 child: StatKpiCard(
-                  label: 'Ingresos del Mes',
+                  label: context.tr('Ingresos del Mes'),
                   value: data.incomes.totalMonth,
                   subtitle:
                       'Vs mes ant.: ${StatisticsFormatters.formatCompactCurrency(data.incomes.vsPreviousMonth)}',
@@ -873,7 +874,7 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
               const SizedBox(width: 10),
               Expanded(
                 child: StatKpiCard(
-                  label: 'Ingresos Semana',
+                  label: context.tr('Ingresos Semana'),
                   value: StatisticsFormatters.formatCurrency(
                     data.incomes.totalWeek,
                   ),
@@ -945,18 +946,18 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
 
         if (discipleship != null) ...[
           HorizontalConversionCard(
-            title: 'Resumen de Discipulado y Formación',
+            title: context.tr('Resumen de Discipulado y Formación'),
             headlineLabel: 'Inscripciones:',
             headlineValue: discipleship.summary.totalOf('enrolled').round(),
             growthPercentage: discipleship.summary.growthPercentage,
             stages: [
               ConversionStageItem(
-                label: 'Inscripciones',
+                label: context.tr('Inscripciones'),
                 count: discipleship.summary.totalOf('enrolled').round(),
                 color: LuminaFaithDesignSystem.primary,
               ),
               ConversionStageItem(
-                label: 'Graduados',
+                label: context.tr('Graduados'),
                 count: discipleship.summary.totalOf('completed').round(),
                 color: const Color(0xFF10B981),
               ),
@@ -969,18 +970,18 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
 
         if (volunteers != null) ...[
           HorizontalConversionCard(
-            title: 'Resumen de Voluntariado Ministerial',
+            title: context.tr('Resumen de Voluntariado Ministerial'),
             headlineLabel: 'Postulaciones:',
             headlineValue: volunteers.summary.totalOf('enrolled').round(),
             growthPercentage: volunteers.summary.growthPercentage,
             stages: [
               ConversionStageItem(
-                label: 'Postulaciones',
+                label: context.tr('Postulaciones'),
                 count: volunteers.summary.totalOf('enrolled').round(),
                 color: const Color(0xFF0EA5E9),
               ),
               ConversionStageItem(
-                label: 'Aprobados',
+                label: context.tr('Aprobados'),
                 count: volunteers.summary.totalOf('approved').round(),
                 color: LuminaFaithDesignSystem.primary,
               ),
@@ -997,7 +998,7 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
-        color: LuminaFaithDesignSystem.surfaceContainerLow,
+        color: Theme.of(context).colorScheme.surfaceContainerLow,
         borderRadius: BorderRadius.circular(8),
       ),
       child: RichText(
@@ -1013,8 +1014,8 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
             ),
             TextSpan(
               text: value,
-              style: const TextStyle(
-                color: LuminaFaithDesignSystem.onBackground,
+              style: TextStyle(
+                color: Theme.of(context).colorScheme.onSurface,
                 fontWeight: FontWeight.w700,
               ),
             ),

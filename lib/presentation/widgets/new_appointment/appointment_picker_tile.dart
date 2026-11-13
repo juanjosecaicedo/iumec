@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 
 class AppointmentPickerTile extends StatelessWidget {
@@ -25,7 +25,7 @@ class AppointmentPickerTile extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         decoration: BoxDecoration(
-          color: LuminaFaithDesignSystem.surfaceContainerLow,
+          color: Theme.of(context).colorScheme.surfaceContainerLow,
           borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusMd),
         ),
         child: Row(
@@ -35,16 +35,16 @@ class AppointmentPickerTile extends StatelessWidget {
               size: 20,
               color: hasValue
                   ? LuminaFaithDesignSystem.primary
-                  : LuminaFaithDesignSystem.secondary,
+                  : Theme.of(context).colorScheme.onSurfaceVariant,
             ),
             const SizedBox(width: 12),
             Expanded(
               child: Text(
                 label,
-                style: LuminaFaithDesignSystem.bodyMd.copyWith(
+                style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                   color: hasValue
-                      ? LuminaFaithDesignSystem.onBackground
-                      : LuminaFaithDesignSystem.secondary,
+                      ? Theme.of(context).colorScheme.onSurface
+                      : Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
               ),
             ),
@@ -55,9 +55,9 @@ class AppointmentPickerTile extends StatelessWidget {
                 child: CircularProgressIndicator(strokeWidth: 2),
               )
             else
-              const Icon(
+              Icon(
                 Icons.chevron_right,
-                color: LuminaFaithDesignSystem.secondary,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
                 size: 20,
               ),
           ],

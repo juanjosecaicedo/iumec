@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 import 'appointment_slot_chip.dart';
 
+import '../../../core/l10n/app_strings.dart';
 Future<TimeOfDay?> showAppointmentTimeSlotSheet(
   BuildContext context, {
   required DateTime selectedDate,
@@ -29,15 +30,15 @@ Future<TimeOfDay?> showAppointmentTimeSlotSheet(
           width: 40,
           height: 4,
           decoration: BoxDecoration(
-            color: LuminaFaithDesignSystem.cardBorderColor,
+            color: Theme.of(context).colorScheme.outlineVariant,
             borderRadius: BorderRadius.circular(2),
           ),
         ),
         Padding(
           padding: const EdgeInsets.all(LuminaFaithDesignSystem.spaceSm),
           child: Text(
-            'Selecciona una hora',
-            style: LuminaFaithDesignSystem.headlineSm.copyWith(
+            context.tr('Selecciona una hora'),
+            style: Theme.of(context).textTheme.headlineSmall!.copyWith(
               fontWeight: FontWeight.bold,
             ),
           ),

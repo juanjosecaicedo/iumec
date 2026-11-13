@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/appointment.dart';
 import '../../providers/new_appointment_provider.dart';
 import 'appointment_form_helpers.dart';
 import 'appointment_virtual_banner.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class AppointmentDetailsFields extends StatelessWidget {
   final NewAppointmentProvider provider;
   final AppointmentType selectedType;
@@ -71,7 +72,7 @@ class AppointmentDetailsFields extends StatelessWidget {
                       color: Colors.white,
                     ),
                   )
-                : const Text('Solicitar cita'),
+                : Text(context.tr('Solicitar cita')),
           ),
         ),
         const SizedBox(height: LuminaFaithDesignSystem.spaceLg),

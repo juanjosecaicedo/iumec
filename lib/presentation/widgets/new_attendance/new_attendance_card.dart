@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/attendance.dart';
 import '../../providers/pending_attendance_provider.dart';
 import 'pending_attendance_list.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class NewAttendanceCard extends StatelessWidget {
   final PendingAttendanceProvider provider;
   final ValueChanged<AttendanceTargetType> onSelectType;
@@ -36,22 +37,22 @@ class NewAttendanceCard extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(bottom: 6),
               child: Text(
-                'Tipo de asistencia',
-                style: LuminaFaithDesignSystem.labelMd.copyWith(
-                  color: LuminaFaithDesignSystem.secondary,
+                context.tr('Tipo de asistencia'),
+                style: Theme.of(context).textTheme.labelMedium!.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
               ),
             ),
             SegmentedButton<AttendanceTargetType>(
-              segments: const [
+              segments: [
                 ButtonSegment(
                   value: AttendanceTargetType.event,
-                  label: Text('Evento'),
+                  label: Text(context.tr('Evento')),
                   icon: Icon(Icons.event_outlined),
                 ),
                 ButtonSegment(
                   value: AttendanceTargetType.service,
-                  label: Text('Servicio'),
+                  label: Text(context.tr('Servicio')),
                   icon: Icon(Icons.groups_outlined),
                 ),
               ],

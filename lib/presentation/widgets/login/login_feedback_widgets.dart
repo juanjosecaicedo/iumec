@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 import '../../screens/registration_screen.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class LoginErrorContainer extends StatelessWidget {
   final String message;
   const LoginErrorContainer({super.key, required this.message});
@@ -25,7 +26,7 @@ class LoginErrorContainer extends StatelessWidget {
           Expanded(
             child: Text(
               message,
-              style: LuminaFaithDesignSystem.bodySm.copyWith(
+              style: Theme.of(context).textTheme.bodySmall!.copyWith(
                 color: LuminaFaithDesignSystem.onErrorContainer,
                 fontSize: 12,
               ),
@@ -48,9 +49,9 @@ class LoginRegisterPrompt extends StatelessWidget {
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           Text(
-            '¿Aún no estás registrado? ',
-            style: LuminaFaithDesignSystem.bodySm.copyWith(
-              color: LuminaFaithDesignSystem.secondary,
+            context.tr('¿Aún no estás registrado? '),
+            style: Theme.of(context).textTheme.bodySmall!.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
               fontSize: 12,
             ),
           ),
@@ -59,8 +60,8 @@ class LoginRegisterPrompt extends StatelessWidget {
               MaterialPageRoute(builder: (_) => const RegistrationScreen()),
             ),
             child: Text(
-              'Regístrate aquí',
-              style: LuminaFaithDesignSystem.bodySm.copyWith(
+              context.tr('Regístrate aquí'),
+              style: Theme.of(context).textTheme.bodySmall!.copyWith(
                 color: LuminaFaithDesignSystem.primary,
                 fontWeight: FontWeight.bold,
                 fontSize: 12,
@@ -88,7 +89,6 @@ InputDecoration twoFactorCodeDecoration() {
       fontFamily: 'monospace',
     ),
     filled: true,
-    fillColor: const Color(0xFFF8FAFC),
     border: border,
     enabledBorder: border,
     focusedBorder: OutlineInputBorder(

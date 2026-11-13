@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 import '../../providers/new_appointment_provider.dart';
 import '../gradient_header.dart';
 import 'appointment_categories_error.dart';
 import 'appointment_form.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class AppointmentCard extends StatelessWidget {
   final NewAppointmentProvider provider;
   final AppointmentForm form;
@@ -29,9 +30,9 @@ class AppointmentCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const GradientHeader(
-              title: 'Nueva cita',
-              subtitle: 'Completa los datos para agendar tu cita',
+            GradientHeader(
+              title: context.tr('Nueva cita'),
+              subtitle: context.tr('Completa los datos para agendar tu cita'),
               showBackButton: true,
             ),
             Transform.translate(

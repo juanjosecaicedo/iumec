@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/di/injection.dart';
 import '../../../design_system.dart';
@@ -7,6 +7,7 @@ import '../../widgets/events/event_card_widget.dart';
 import '../../widgets/events/my_event_registrations_tab_shell.dart';
 import 'event_detail_screen.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class EventListScreen extends StatefulWidget {
   final int? churchId;
   final String? churchName;
@@ -42,15 +43,15 @@ class _EventListScreenState extends State<EventListScreen> {
     return ChangeNotifierProvider.value(
       value: _eventsProvider,
       child: Scaffold(
-        backgroundColor: LuminaFaithDesignSystem.background,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
-          backgroundColor: LuminaFaithDesignSystem.surfaceContainerLowest,
+          backgroundColor: Theme.of(context).colorScheme.surfaceContainerLowest,
           elevation: 0,
           scrolledUnderElevation: 0,
           leading: IconButton(
-            icon: const Icon(
+            icon: Icon(
               Icons.arrow_back,
-              color: LuminaFaithDesignSystem.onBackground,
+              color: Theme.of(context).colorScheme.onSurface,
             ),
             onPressed: () => Navigator.pop(context),
           ),
@@ -58,7 +59,7 @@ class _EventListScreenState extends State<EventListScreen> {
             widget.churchName != null
                 ? 'Eventos ${widget.churchName}'
                 : 'Eventos e Inscripciones',
-            style: LuminaFaithDesignSystem.headlineSm.copyWith(
+            style: Theme.of(context).textTheme.headlineSmall!.copyWith(
               fontWeight: FontWeight.bold,
               fontSize: 18,
             ),
@@ -90,17 +91,17 @@ class _EventListScreenState extends State<EventListScreen> {
                               const SizedBox(width: 4),
                               Text(
                                 widget.churchName ?? 'Todas las Sedes IUMEC',
-                                style: LuminaFaithDesignSystem.bodySm.copyWith(
+                                style: Theme.of(context).textTheme.bodySmall!.copyWith(
                                   fontWeight: FontWeight.w600,
-                                  color: LuminaFaithDesignSystem.secondary,
+                                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                                 ),
                               ),
                             ],
                           ),
                           const SizedBox(height: 6),
                           Text(
-                            'Explora las Próximas Reuniones',
-                            style: LuminaFaithDesignSystem.headlineLgMobile
+                            context.tr('Explora las Próximas Reuniones'),
+                            style: Theme.of(context).textTheme.headlineLarge!
                                 .copyWith(fontWeight: FontWeight.bold),
                           ),
                           const SizedBox(height: 16),
@@ -110,7 +111,7 @@ class _EventListScreenState extends State<EventListScreen> {
                             onChanged: (val) => provider.setSearchQuery(val),
                             textInputAction: TextInputAction.search,
                             decoration: LuminaFaithDesignSystem.fieldDecoration(
-                              label: 'Buscar evento',
+                              label: context.tr('Buscar evento'),
                               hint: 'Ej. Conferencia, Campamento, Culto...',
                               icon: Icons.search,
                             ),
@@ -191,14 +192,14 @@ class _EventListScreenState extends State<EventListScreen> {
                             Text(
                               provider.errorMessage ??
                                   'Error al cargar los eventos.',
-                              style: LuminaFaithDesignSystem.bodyMd,
+                              style: Theme.of(context).textTheme.bodyMedium!,
                               textAlign: TextAlign.center,
                             ),
                             const SizedBox(height: 16),
                             ElevatedButton(
                               onPressed: () =>
                                   provider.loadEvents(forceRefresh: true),
-                              child: const Text('Reintentar'),
+                              child: Text(context.tr('Reintentar')),
                             ),
                           ],
                         ),
@@ -211,15 +212,15 @@ class _EventListScreenState extends State<EventListScreen> {
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.event_busy,
                               size: 48,
-                              color: LuminaFaithDesignSystem.secondary,
+                              color: Theme.of(context).colorScheme.onSurfaceVariant,
                             ),
                             const SizedBox(height: 12),
                             Text(
-                              'No hay eventos disponibles en este momento.',
-                              style: LuminaFaithDesignSystem.bodyLg,
+                              context.tr('No hay eventos disponibles en este momento.'),
+                              style: Theme.of(context).textTheme.bodyLarge!,
                             ),
                           ],
                         ),
@@ -232,8 +233,8 @@ class _EventListScreenState extends State<EventListScreen> {
                         child: Padding(
                           padding: EdgeInsets.fromLTRB(margin, 12, margin, 8),
                           child: Text(
-                            'Eventos Destacados',
-                            style: LuminaFaithDesignSystem.headlineSm.copyWith(
+                            context.tr('Eventos Destacados'),
+                            style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                               fontWeight: FontWeight.bold,
                             ),
                           ),
@@ -272,8 +273,8 @@ class _EventListScreenState extends State<EventListScreen> {
                       child: Padding(
                         padding: EdgeInsets.fromLTRB(margin, 20, margin, 8),
                         child: Text(
-                          'Próximos Eventos',
-                          style: LuminaFaithDesignSystem.headlineSm.copyWith(
+                          context.tr('Próximos Eventos'),
+                          style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -320,8 +321,8 @@ class _EventListScreenState extends State<EventListScreen> {
           backgroundColor: LuminaFaithDesignSystem.primary,
           foregroundColor: Colors.white,
           icon: const Icon(Icons.confirmation_number_outlined),
-          label: const Text(
-            'Mis Inscripciones',
+          label: Text(
+            context.tr('Mis Inscripciones'),
             style: TextStyle(fontWeight: FontWeight.bold),
           ),
         ),

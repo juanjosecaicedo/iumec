@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../core/di/injection.dart';
 import '../../design_system.dart';
@@ -8,6 +8,7 @@ import '../../domain/usecases/get_churches_paged_usecase.dart';
 import '../providers/church_selector_provider.dart';
 import 'church_avatar.dart';
 
+import '../../core/l10n/app_strings.dart';
 class ChurchSelectorField extends StatefulWidget {
   final String? initialValue;
   final String? initialName;
@@ -135,7 +136,7 @@ class _ChurchSelectorFieldState extends State<ChurchSelectorField> {
               icon: Icons.home_work_outlined,
               suffixIcon: canClear
                   ? IconButton(
-                      tooltip: 'Limpiar selección',
+                      tooltip: context.tr('Limpiar selección'),
                       icon: const Icon(Icons.close, size: 18),
                       onPressed: () => _clearSelection(fieldState),
                     )
@@ -145,14 +146,14 @@ class _ChurchSelectorFieldState extends State<ChurchSelectorField> {
             child: displayName == null
                 ? Text(
                     widget.placeholderText,
-                    style: LuminaFaithDesignSystem.bodyMd.copyWith(
-                      color: LuminaFaithDesignSystem.onSurfaceVariant,
+                    style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                     overflow: TextOverflow.ellipsis,
                   )
                 : Text(
                     displayName,
-                    style: LuminaFaithDesignSystem.bodyMd,
+                    style: Theme.of(context).textTheme.bodyMedium!,
                     overflow: TextOverflow.ellipsis,
                   ),
           ),
@@ -230,7 +231,7 @@ class _ChurchSelectorSheetState extends State<_ChurchSelectorSheet> {
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: LuminaFaithDesignSystem.outlineVariant,
+                  color: Theme.of(context).colorScheme.outlineVariant,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -239,8 +240,8 @@ class _ChurchSelectorSheetState extends State<_ChurchSelectorSheet> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               child: Text(
-                'Seleccionar Iglesia',
-                style: LuminaFaithDesignSystem.headlineSm,
+                context.tr('Seleccionar Iglesia'),
+                style: Theme.of(context).textTheme.headlineSmall!,
               ),
             ),
             // Search field
@@ -332,15 +333,15 @@ class _ChurchSelectorSheetState extends State<_ChurchSelectorSheet> {
                             ),
                             title: Text(
                               widget.allChurchesLabel,
-                              style: LuminaFaithDesignSystem.bodyMd.copyWith(
+                              style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                                 fontWeight: FontWeight.w700,
                                 color: LuminaFaithDesignSystem.primary,
                               ),
                             ),
                             subtitle: Text(
-                              'Ver estadísticas consolidadas',
-                              style: LuminaFaithDesignSystem.bodySm.copyWith(
-                                color: LuminaFaithDesignSystem.onSurfaceVariant,
+                              context.tr('Ver estadísticas consolidadas'),
+                              style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                                color: Theme.of(context).colorScheme.onSurfaceVariant,
                               ),
                             ),
                             onTap: widget.onClearSelected,
@@ -409,28 +410,28 @@ class _ChurchTile extends StatelessWidget {
       ),
       title: Text(
         church.name,
-        style: LuminaFaithDesignSystem.bodyMd.copyWith(
+        style: Theme.of(context).textTheme.bodyMedium!.copyWith(
           fontWeight: FontWeight.w600,
         ),
       ),
       subtitle: subtitle.isNotEmpty
           ? Text(
               subtitle,
-              style: LuminaFaithDesignSystem.bodySm.copyWith(
-                color: LuminaFaithDesignSystem.onSurfaceVariant,
+              style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
             )
           : null,
       trailing: Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
         decoration: BoxDecoration(
-          color: LuminaFaithDesignSystem.surfaceContainerHigh,
+          color: Theme.of(context).colorScheme.surfaceContainerHigh,
           borderRadius: BorderRadius.circular(12),
         ),
         child: Text(
           church.typeLabel,
-          style: LuminaFaithDesignSystem.bodySm.copyWith(
-            color: LuminaFaithDesignSystem.onSurfaceVariant,
+          style: Theme.of(context).textTheme.bodySmall!.copyWith(
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
           ),
         ),
       ),
@@ -463,14 +464,14 @@ class _ErrorView extends StatelessWidget {
             const SizedBox(height: 12),
             Text(
               message,
-              style: LuminaFaithDesignSystem.bodyMd,
+              style: Theme.of(context).textTheme.bodyMedium!,
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 16),
             FilledButton.icon(
               onPressed: onRetry,
               icon: const Icon(Icons.refresh),
-              label: const Text('Reintentar'),
+              label: Text(context.tr('Reintentar')),
             ),
           ],
         ),
@@ -511,14 +512,14 @@ class _EmptyView extends StatelessWidget {
               query.isEmpty
                   ? 'No hay iglesias disponibles'
                   : 'Sin resultados para "$query"',
-              style: LuminaFaithDesignSystem.bodyMd,
+              style: Theme.of(context).textTheme.bodyMedium!,
               textAlign: TextAlign.center,
             ),
             if (query.isNotEmpty) ...[
               const SizedBox(height: 16),
               OutlinedButton(
                 onPressed: onClear,
-                child: const Text('Limpiar búsqueda'),
+                child: Text(context.tr('Limpiar búsqueda')),
               ),
             ],
           ],

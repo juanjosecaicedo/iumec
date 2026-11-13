@@ -9,6 +9,7 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:http/http.dart' as _i519;
 import 'package:injectable/injectable.dart' as _i526;
@@ -16,6 +17,8 @@ import 'package:iumec/core/di/register_module.dart' as _i152;
 import 'package:iumec/core/utils/token_storage.dart' as _i1051;
 import 'package:iumec/data/repositories/app_config_repository_impl.dart'
     as _i487;
+import 'package:iumec/data/repositories/app_settings_repository_impl.dart'
+    as _i334;
 import 'package:iumec/data/repositories/appointment_repository_impl.dart'
     as _i799;
 import 'package:iumec/data/repositories/attendance_repository_impl.dart'
@@ -34,6 +37,8 @@ import 'package:iumec/data/repositories/volunteering_config_repository_impl.dart
     as _i219;
 import 'package:iumec/data/sources/local/app_config_local_data_source.dart'
     as _i43;
+import 'package:iumec/data/sources/local/app_settings_local_data_source.dart'
+    as _i727;
 import 'package:iumec/data/sources/local/daily_verse_video_cache_impl.dart'
     as _i26;
 import 'package:iumec/data/sources/remote/app_config_remote_data_source.dart'
@@ -59,6 +64,8 @@ import 'package:iumec/data/sources/remote/volunteer_remote_data_source.dart'
 import 'package:iumec/data/sources/remote/volunteering_config_remote_data_source.dart'
     as _i772;
 import 'package:iumec/domain/repositories/app_config_repository.dart' as _i539;
+import 'package:iumec/domain/repositories/app_settings_repository.dart'
+    as _i341;
 import 'package:iumec/domain/repositories/appointment_repository.dart' as _i837;
 import 'package:iumec/domain/repositories/attendance_repository.dart' as _i614;
 import 'package:iumec/domain/repositories/auth_repository.dart' as _i8;
@@ -80,6 +87,7 @@ import 'package:iumec/domain/usecases/create_attendance_usecase.dart' as _i429;
 import 'package:iumec/domain/usecases/create_volunteer_enrollment_usecase.dart'
     as _i375;
 import 'package:iumec/domain/usecases/get_app_config_usecase.dart' as _i457;
+import 'package:iumec/domain/usecases/get_app_settings_usecase.dart' as _i199;
 import 'package:iumec/domain/usecases/get_appointment_categories_usecase.dart'
     as _i510;
 import 'package:iumec/domain/usecases/get_appointment_detail_usecase.dart'
@@ -125,8 +133,12 @@ import 'package:iumec/domain/usecases/lookup_member_usecase.dart' as _i406;
 import 'package:iumec/domain/usecases/record_daily_verse_view_usecase.dart'
     as _i721;
 import 'package:iumec/domain/usecases/register_member_usecase.dart' as _i726;
+import 'package:iumec/domain/usecases/save_language_code_usecase.dart' as _i3;
+import 'package:iumec/domain/usecases/save_theme_mode_usecase.dart' as _i963;
 import 'package:iumec/domain/usecases/verify_2fa_usecase.dart' as _i316;
 import 'package:iumec/presentation/providers/app_config_provider.dart' as _i159;
+import 'package:iumec/presentation/providers/app_settings_provider.dart'
+    as _i339;
 import 'package:iumec/presentation/providers/appointment_detail_provider.dart'
     as _i604;
 import 'package:iumec/presentation/providers/attendance_detail_provider.dart'
@@ -181,6 +193,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i43.AppConfigLocalDataSource>(
       () => const _i43.AppConfigLocalDataSource(),
     );
+    gh.lazySingleton<_i727.AppSettingsLocalDataSource>(
+      () => const _i727.AppSettingsLocalDataSource(),
+    );
     gh.lazySingleton<_i918.DailyVerseVideoCache>(
       () => const _i26.DailyVerseVideoCacheImpl(),
     );
@@ -232,6 +247,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i614.AttendanceRepository>(
       () => _i845.AttendanceRepositoryImpl(
         gh<_i890.AttendanceRemoteDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i341.AppSettingsRepository>(
+      () => _i334.AppSettingsRepositoryImpl(
+        gh<_i727.AppSettingsLocalDataSource>(),
       ),
     );
     gh.lazySingleton<_i8.AuthRepository>(
@@ -295,6 +315,15 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i918.DailyVerseVideoCache>(),
       ),
     );
+    gh.lazySingleton<_i199.GetAppSettingsUseCase>(
+      () => _i199.GetAppSettingsUseCase(gh<_i341.AppSettingsRepository>()),
+    );
+    gh.lazySingleton<_i3.SaveLanguageCodeUseCase>(
+      () => _i3.SaveLanguageCodeUseCase(gh<_i341.AppSettingsRepository>()),
+    );
+    gh.lazySingleton<_i963.SaveThemeModeUseCase>(
+      () => _i963.SaveThemeModeUseCase(gh<_i341.AppSettingsRepository>()),
+    );
     gh.lazySingleton<_i539.AppConfigRepository>(
       () => _i487.AppConfigRepositoryImpl(
         gh<_i273.AppConfigRemoteDataSource>(),
@@ -336,6 +365,13 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i726.RegisterMemberUseCase>(
       () => _i726.RegisterMemberUseCase(gh<_i210.MemberRepository>()),
+    );
+    gh.lazySingleton<_i339.AppSettingsProvider>(
+      () => _i339.AppSettingsProvider(
+        gh<_i199.GetAppSettingsUseCase>(),
+        gh<_i963.SaveThemeModeUseCase>(),
+        gh<_i3.SaveLanguageCodeUseCase>(),
+      ),
     );
     gh.factory<_i1030.StatisticsProvider>(
       () => _i1030.StatisticsProvider(

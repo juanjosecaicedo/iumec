@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 import 'statistics_formatters.dart';
 
@@ -60,9 +60,9 @@ class CapsuleDistributionCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: LuminaFaithDesignSystem.surfaceContainerLowest,
+        color: Theme.of(context).colorScheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: LuminaFaithDesignSystem.cardBorderColor),
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -82,7 +82,7 @@ class CapsuleDistributionCard extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      style: LuminaFaithDesignSystem.headlineSm.copyWith(
+                      style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
                       ),
@@ -91,7 +91,7 @@ class CapsuleDistributionCard extends StatelessWidget {
                       const SizedBox(height: 2),
                       Text(
                         subtitle!,
-                        style: LuminaFaithDesignSystem.bodySm.copyWith(
+                        style: Theme.of(context).textTheme.bodySmall!.copyWith(
                           fontSize: 11,
                           color: const Color(0xFF64748B),
                         ),
@@ -108,7 +108,7 @@ class CapsuleDistributionCard extends StatelessWidget {
                     width: 30,
                     height: 30,
                     decoration: BoxDecoration(
-                      color: LuminaFaithDesignSystem.surfaceContainerLow,
+                      color: Theme.of(context).colorScheme.surfaceContainerLow,
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(Icons.north_east, size: 15),
@@ -126,7 +126,7 @@ class CapsuleDistributionCard extends StatelessWidget {
                   children: [
                     Text(
                       '$pct%',
-                      style: LuminaFaithDesignSystem.headlineSm.copyWith(
+                      style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                         fontSize: 20,
                         fontWeight: FontWeight.w800,
                       ),

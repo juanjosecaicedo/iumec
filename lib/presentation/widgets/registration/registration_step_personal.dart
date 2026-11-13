@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 import 'registration_date_picker.dart';
 import 'registration_dropdown_items.dart';
@@ -6,6 +6,7 @@ import 'registration_form_controller.dart';
 import 'registration_form_helpers.dart';
 import 'registration_personal_extra_fields.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class RegistrationStepPersonal extends StatelessWidget {
   final RegistrationFormController ctrl;
   final bool isWide;
@@ -56,11 +57,11 @@ class RegistrationStepPersonal extends StatelessWidget {
                 autovalidateMode: AutovalidateMode.onUserInteraction,
                 validator: (v) => v == null ? 'Requerido' : null,
                 decoration: LuminaFaithDesignSystem.fieldDecoration(
-                  label: 'Tipo de documento *',
+                  label: context.tr('Tipo de documento *'),
                   icon: Icons.badge_outlined,
                 ),
-                dropdownColor: LuminaFaithDesignSystem.surfaceContainerLowest,
-                items: kRegistrationDocTypeItems,
+                dropdownColor: Theme.of(context).colorScheme.surfaceContainerLowest,
+                items: registrationDocTypeItems(context),
                 onChanged: (v) {
                   ctrl.documentType = v;
                   onChanged();

@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import 'package:video_player/video_player.dart';
@@ -10,6 +10,7 @@ import '../providers/daily_verse_provider.dart';
 import '../widgets/daily_verse/daily_verse_theme_helper.dart';
 import '../widgets/daily_verse/daily_verse_video_player_factory.dart';
 
+import '../../core/l10n/app_strings.dart';
 typedef DailyVerseVideoControllerBuilder =
     Future<VideoPlayerController> Function(DailyVerse verse);
 
@@ -498,7 +499,7 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
                       ),
                     ),
                   IconButton(
-                    tooltip: 'Cerrar',
+                    tooltip: context.tr('Cerrar'),
                     onPressed: _closeStory,
                     icon: Icon(LucideIcons.x, color: textColor, size: 22),
                   ),
@@ -681,14 +682,14 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
               ),
             ),
           if (_videoInitializing)
-            const Center(
+            Center(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   CircularProgressIndicator(color: Colors.white),
                   SizedBox(height: 12),
                   Text(
-                    'Cargando video...',
+                    context.tr('Cargando video...'),
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 13,
@@ -735,7 +736,7 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
                         _initVideoIfNeeded();
                       },
                       icon: const Icon(LucideIcons.refreshCw, size: 16),
-                      label: const Text('Reintentar'),
+                      label: Text(context.tr('Reintentar')),
                     ),
                   ],
                 ),

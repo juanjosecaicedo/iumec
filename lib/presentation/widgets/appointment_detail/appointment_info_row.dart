@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../core/utils/color_utils.dart';
 import '../../../design_system.dart';
 
@@ -30,7 +30,7 @@ class AppointmentInfoRow extends StatelessWidget {
             height: 30,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: LuminaFaithDesignSystem.secondary.withValues(alpha: 0.1),
+              color: Theme.of(context).colorScheme.onSurfaceVariant.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(
                 LuminaFaithDesignSystem.radiusSm,
               ),
@@ -38,7 +38,7 @@ class AppointmentInfoRow extends StatelessWidget {
             child: Icon(
               icon,
               size: 15,
-              color: LuminaFaithDesignSystem.secondary,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
           ),
           const SizedBox(width: 10),
@@ -48,8 +48,8 @@ class AppointmentInfoRow extends StatelessWidget {
               children: [
                 Text(
                   label,
-                  style: LuminaFaithDesignSystem.bodySm.copyWith(
-                    color: LuminaFaithDesignSystem.secondary,
+                  style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -71,8 +71,8 @@ class AppointmentInfoRow extends StatelessWidget {
                       Expanded(
                         child: Text(
                           value ?? '—',
-                          style: LuminaFaithDesignSystem.bodyMd.copyWith(
-                            color: LuminaFaithDesignSystem.onBackground,
+                          style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                            color: Theme.of(context).colorScheme.onSurface,
                             fontWeight: FontWeight.w500,
                           ),
                         ),

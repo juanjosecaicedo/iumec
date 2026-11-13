@@ -1,19 +1,20 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
+import '../../../core/l10n/app_strings.dart';
 Future<bool?> showMemberLogoutDialog(BuildContext context) {
   return showDialog<bool>(
     context: context,
     builder: (_) => AlertDialog(
-      title: const Text('Cambiar identificación'),
-      content: const Text('¿Deseas salir y buscar otro número de documento?'),
+      title: Text(context.tr('Cambiar identificación')),
+      content: Text(context.tr('¿Deseas salir y buscar otro número de documento?')),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context, false),
-          child: const Text('Cancelar'),
+          child: Text(context.tr('Cancelar')),
         ),
         TextButton(
           onPressed: () => Navigator.pop(context, true),
-          child: const Text('Salir'),
+          child: Text(context.tr('Salir')),
         ),
       ],
     ),

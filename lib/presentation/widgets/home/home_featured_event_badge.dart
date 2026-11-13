@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 
 class HomeFeaturedEventBadge extends StatelessWidget {
@@ -32,7 +32,7 @@ class HomeFeaturedEventBadge extends StatelessWidget {
         children: [
           Text(
             month,
-            style: LuminaFaithDesignSystem.labelMd.copyWith(
+            style: Theme.of(context).textTheme.labelMedium!.copyWith(
               color: LuminaFaithDesignSystem.primary,
               fontSize: 9,
               fontWeight: FontWeight.bold,
@@ -49,8 +49,8 @@ class HomeFeaturedEventBadge extends StatelessWidget {
           ),
           Text(
             weekday,
-            style: LuminaFaithDesignSystem.bodySm.copyWith(
-              color: LuminaFaithDesignSystem.secondary,
+            style: Theme.of(context).textTheme.bodySmall!.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
               fontSize: 9,
               fontWeight: FontWeight.w600,
             ),

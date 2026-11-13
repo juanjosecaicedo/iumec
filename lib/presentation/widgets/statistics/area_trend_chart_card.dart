@@ -1,9 +1,10 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/system_statistics.dart';
 import 'statistics_formatters.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class AreaTrendChartCard extends StatefulWidget {
   final AreaChartStatistics chart;
   final List<String>? plottedSeriesKeys;
@@ -79,9 +80,9 @@ class _AreaTrendChartCardState extends State<AreaTrendChartCard> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: LuminaFaithDesignSystem.surfaceContainerLowest,
+        color: Theme.of(context).colorScheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: LuminaFaithDesignSystem.cardBorderColor),
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -102,8 +103,8 @@ class _AreaTrendChartCardState extends State<AreaTrendChartCard> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      chart.title.isNotEmpty ? chart.title : 'Tendencia',
-                      style: LuminaFaithDesignSystem.headlineSm.copyWith(
+                      chart.title.isNotEmpty ? chart.title : context.tr('Tendencia'),
+                      style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
                       ),
@@ -112,7 +113,7 @@ class _AreaTrendChartCardState extends State<AreaTrendChartCard> {
                       const SizedBox(height: 2),
                       Text(
                         chart.description,
-                        style: LuminaFaithDesignSystem.bodySm.copyWith(
+                        style: Theme.of(context).textTheme.bodySmall!.copyWith(
                           fontSize: 11,
                           color: const Color(0xFF64748B),
                         ),
@@ -132,13 +133,13 @@ class _AreaTrendChartCardState extends State<AreaTrendChartCard> {
                     width: 30,
                     height: 30,
                     decoration: BoxDecoration(
-                      color: LuminaFaithDesignSystem.surfaceContainerLow,
+                      color: Theme.of(context).colorScheme.surfaceContainerLow,
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.north_east,
                       size: 15,
-                      color: LuminaFaithDesignSystem.onBackground,
+                      color: Theme.of(context).colorScheme.onSurface,
                     ),
                   ),
                 ),
@@ -155,7 +156,7 @@ class _AreaTrendChartCardState extends State<AreaTrendChartCard> {
                         chart.summary.total,
                       )
                     : StatisticsFormatters.formatInt(chart.summary.total),
-                style: LuminaFaithDesignSystem.headlineMd.copyWith(
+                style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                   fontSize: 22,
                   fontWeight: FontWeight.w800,
                 ),
@@ -180,7 +181,7 @@ class _AreaTrendChartCardState extends State<AreaTrendChartCard> {
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
                         color: growth == 0
-                            ? LuminaFaithDesignSystem.secondary
+                            ? Theme.of(context).colorScheme.onSurfaceVariant
                             : (isUp
                                   ? const Color(0xFF059669)
                                   : LuminaFaithDesignSystem.error),
@@ -193,7 +194,7 @@ class _AreaTrendChartCardState extends State<AreaTrendChartCard> {
                           : (isUp ? Icons.north_east : Icons.south_east),
                       size: 11,
                       color: growth == 0
-                          ? LuminaFaithDesignSystem.secondary
+                          ? Theme.of(context).colorScheme.onSurfaceVariant
                           : (isUp
                                 ? const Color(0xFF059669)
                                 : LuminaFaithDesignSystem.error),
@@ -288,11 +289,11 @@ class _AreaTrendChartCardState extends State<AreaTrendChartCard> {
           const SizedBox(height: 14),
           // Chart Canvas
           if (data.isEmpty)
-            const SizedBox(
+            SizedBox(
               height: 140,
               child: Center(
                 child: Text(
-                  'Sin datos disponibles para este período.',
+                  context.tr('Sin datos disponibles para este período.'),
                   style: TextStyle(fontSize: 12, color: Color(0xFF94A3B8)),
                 ),
               ),
@@ -654,7 +655,7 @@ class _SplineAreaChartPainter extends CustomPainter {
             fontSize: 10,
             fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
             color: isSelected
-                ? LuminaFaithDesignSystem.onBackground
+                ? const Color(0xFF64748B)
                 : const Color(0xFF94A3B8),
           ),
         ),

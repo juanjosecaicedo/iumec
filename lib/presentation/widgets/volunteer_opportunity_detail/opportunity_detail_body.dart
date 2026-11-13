@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/volunteer_opportunity.dart';
 import '../volunteer_opportunity_card.dart';
@@ -6,19 +6,20 @@ import 'opportunity_enroll_section.dart';
 import 'opportunity_info_chip.dart';
 import 'opportunity_skills_and_description.dart';
 
-PreferredSizeWidget buildOpportunityDetailAppBar() => AppBar(
-  backgroundColor: LuminaFaithDesignSystem.surfaceContainerLowest,
+import '../../../core/l10n/app_strings.dart';
+PreferredSizeWidget buildOpportunityDetailAppBar(BuildContext context) => AppBar(
+  backgroundColor: Theme.of(context).colorScheme.surfaceContainerLowest,
   elevation: 0,
   scrolledUnderElevation: 0,
   title: Text(
-    'Detalle de oportunidad',
-    style: LuminaFaithDesignSystem.headlineSm.copyWith(
+    context.tr('Detalle de oportunidad'),
+    style: Theme.of(context).textTheme.headlineSmall!.copyWith(
       fontWeight: FontWeight.bold,
     ),
   ),
-  bottom: const PreferredSize(
-    preferredSize: Size.fromHeight(1),
-    child: Divider(height: 1, color: LuminaFaithDesignSystem.cardBorderColor),
+  bottom: PreferredSize(
+    preferredSize: const Size.fromHeight(1),
+    child: Divider(height: 1, color: Theme.of(context).colorScheme.outlineVariant),
   ),
 );
 
@@ -52,7 +53,7 @@ class OpportunityDetailBody extends StatelessWidget {
         children: [
           Text(
             opportunity.title,
-            style: LuminaFaithDesignSystem.headlineSm.copyWith(
+            style: Theme.of(context).textTheme.headlineSmall!.copyWith(
               fontWeight: FontWeight.bold,
             ),
           ),

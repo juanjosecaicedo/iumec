@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 import '../../screens/login_screen.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class LoginModeToggle extends StatelessWidget {
   final AuthMode mode;
   final ValueChanged<AuthMode> onChanged;
@@ -17,18 +18,18 @@ class LoginModeToggle extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
-        color: const Color(0xFFE2E8F0),
+        color: Theme.of(context).colorScheme.surfaceContainerHigh,
         borderRadius: BorderRadius.circular(14),
       ),
       child: Row(
         children: [
           _ModeSegment(
-            label: 'Soy Miembro',
+            label: context.tr('Soy Miembro'),
             selected: mode == AuthMode.member,
             onTap: () => onChanged(AuthMode.member),
           ),
           _ModeSegment(
-            label: 'Soy Administrador',
+            label: context.tr('Soy Administrador'),
             selected: mode == AuthMode.admin,
             onTap: () => onChanged(AuthMode.admin),
           ),
@@ -58,7 +59,9 @@ class _ModeSegment extends StatelessWidget {
           duration: const Duration(milliseconds: 200),
           padding: const EdgeInsets.symmetric(vertical: 10),
           decoration: BoxDecoration(
-            color: selected ? Colors.white : Colors.transparent,
+            color: selected
+                ? Theme.of(context).colorScheme.surfaceContainerLowest
+                : Colors.transparent,
             borderRadius: BorderRadius.circular(10),
             boxShadow: selected
                 ? [
@@ -77,8 +80,8 @@ class _ModeSegment extends StatelessWidget {
               fontWeight: FontWeight.bold,
               fontSize: 13,
               color: selected
-                  ? LuminaFaithDesignSystem.onBackground
-                  : LuminaFaithDesignSystem.secondary,
+                  ? Theme.of(context).colorScheme.onSurface
+                  : Theme.of(context).colorScheme.onSurfaceVariant,
             ),
           ),
         ),

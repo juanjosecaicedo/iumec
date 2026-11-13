@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 
 class HomeSectionHeader extends StatelessWidget {
@@ -15,6 +15,7 @@ class HomeSectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return Padding(
       padding: const EdgeInsets.only(bottom: 10, top: 4),
       child: Row(
@@ -22,7 +23,8 @@ class HomeSectionHeader extends StatelessWidget {
         children: [
           Text(
             title,
-            style: LuminaFaithDesignSystem.headlineSm.copyWith(
+            style: Theme.of(context).textTheme.headlineSmall!.copyWith(
+              color: cs.onSurface,
               fontWeight: FontWeight.bold,
               fontSize: 12,
             ),
@@ -32,8 +34,8 @@ class HomeSectionHeader extends StatelessWidget {
               onTap: onAction,
               child: Text(
                 actionLabel,
-                style: LuminaFaithDesignSystem.labelMd.copyWith(
-                  color: LuminaFaithDesignSystem.primary,
+                style: Theme.of(context).textTheme.labelMedium!.copyWith(
+                  color: cs.primary,
                   fontWeight: FontWeight.bold,
                   fontSize: 12,
                 ),

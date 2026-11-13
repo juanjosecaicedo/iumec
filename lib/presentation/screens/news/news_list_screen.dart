@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import '../../../core/di/injection.dart';
@@ -10,6 +10,7 @@ import '../../widgets/news_card.dart';
 import '../document_lookup_screen.dart';
 import 'news_detail_screen.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class NewsListScreen extends StatefulWidget {
   const NewsListScreen({super.key});
 
@@ -37,10 +38,10 @@ class _NewsListScreenState extends State<NewsListScreen> {
     if (!session.isIdentified) {
       return DocumentLookupScreen(
         session: session,
-        title: 'Noticias y Novedades',
-        subtitle:
-            'Ingresa tu número de documento para ver las noticias y '
-            'comunicados dirigidos a ti.',
+        title: context.tr('Noticias y Novedades'),
+        subtitle: context.tr(
+          'Ingresa tu número de documento para ver las noticias y comunicados dirigidos a ti.',
+        ),
       );
     }
 
@@ -136,16 +137,16 @@ class _NewsListViewState extends State<_NewsListView> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (_) => AlertDialog(
-        title: const Text('Cambiar identificación'),
-        content: const Text('¿Deseas salir y buscar otro número de documento?'),
+        title: Text(context.tr('Cambiar identificación')),
+        content: Text(context.tr('¿Deseas salir y buscar otro número de documento?')),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancelar'),
+            child: Text(context.tr('Cancelar')),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Salir'),
+            child: Text(context.tr('Salir')),
           ),
         ],
       ),
@@ -182,17 +183,17 @@ class _NewsListViewState extends State<_NewsListView> {
     final newsProvider = context.watch<NewsProvider>();
 
     return Scaffold(
-      backgroundColor: LuminaFaithDesignSystem.surface,
+      backgroundColor: Theme.of(context).colorScheme.surface,
       appBar: AppBar(
-        backgroundColor: LuminaFaithDesignSystem.surfaceContainerLowest,
+        backgroundColor: Theme.of(context).colorScheme.surfaceContainerLowest,
         elevation: 0,
         scrolledUnderElevation: 0,
         title: _isSearching
             ? TextField(
                 controller: _searchController,
                 autofocus: true,
-                decoration: const InputDecoration(
-                  hintText: 'Buscar noticias...',
+                decoration: InputDecoration(
+                  hintText: context.tr('Buscar noticias...'),
                   border: InputBorder.none,
                   hintStyle: TextStyle(fontSize: 16),
                 ),
@@ -202,16 +203,16 @@ class _NewsListViewState extends State<_NewsListView> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Noticias',
-                    style: LuminaFaithDesignSystem.headlineSm.copyWith(
+                    context.tr('Noticias'),
+                    style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                   if (profile != null)
                     Text(
                       profile.fullName,
-                      style: LuminaFaithDesignSystem.bodySm.copyWith(
-                        color: LuminaFaithDesignSystem.secondary,
+                      style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                         fontSize: 12,
                       ),
                     ),
@@ -233,7 +234,7 @@ class _NewsListViewState extends State<_NewsListView> {
           ),
           IconButton(
             icon: const Icon(Icons.logout_outlined),
-            tooltip: 'Cambiar identificación',
+            tooltip: context.tr('Cambiar identificación'),
             onPressed: _logout,
           ),
         ],
@@ -242,7 +243,7 @@ class _NewsListViewState extends State<_NewsListView> {
         children: [
           // Category chips selector
           Container(
-            color: LuminaFaithDesignSystem.surfaceContainerLowest,
+            color: Theme.of(context).colorScheme.surfaceContainerLowest,
             padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
             child: SingleChildScrollView(
               scrollDirection: Axis.horizontal,
@@ -257,7 +258,7 @@ class _NewsListViewState extends State<_NewsListView> {
                         style: TextStyle(
                           color: isSelected
                               ? Colors.white
-                              : LuminaFaithDesignSystem.onBackground,
+                              : Theme.of(context).colorScheme.onSurface,
                           fontWeight: isSelected
                               ? FontWeight.bold
                               : FontWeight.normal,
@@ -267,11 +268,11 @@ class _NewsListViewState extends State<_NewsListView> {
                       selected: isSelected,
                       selectedColor: LuminaFaithDesignSystem.primary,
                       backgroundColor:
-                          LuminaFaithDesignSystem.surfaceContainerLow,
+                          Theme.of(context).colorScheme.surfaceContainerLow,
                       side: BorderSide(
                         color: isSelected
                             ? LuminaFaithDesignSystem.primary
-                            : LuminaFaithDesignSystem.cardBorderColor,
+                            : Theme.of(context).colorScheme.outlineVariant,
                       ),
                       onSelected: (_) => _onCategorySelected(cat),
                     ),
@@ -306,14 +307,14 @@ class _NewsListViewState extends State<_NewsListView> {
               const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
               Text(
                 provider.error!,
-                style: LuminaFaithDesignSystem.bodyLg,
+                style: Theme.of(context).textTheme.bodyLarge!,
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
               ElevatedButton.icon(
                 onPressed: _refresh,
                 icon: const Icon(Icons.refresh),
-                label: const Text('Reintentar'),
+                label: Text(context.tr('Reintentar')),
               ),
             ],
           ),
@@ -345,17 +346,17 @@ class _NewsListViewState extends State<_NewsListView> {
               ),
               const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
               Text(
-                'No hay noticias disponibles',
-                style: LuminaFaithDesignSystem.headlineSm.copyWith(
+                context.tr('No hay noticias disponibles'),
+                style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                   fontWeight: FontWeight.bold,
                   fontSize: 18,
                 ),
               ),
               const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
               Text(
-                'No se encontraron publicaciones en esta sección.',
-                style: LuminaFaithDesignSystem.bodyMd.copyWith(
-                  color: LuminaFaithDesignSystem.secondary,
+                context.tr('No se encontraron publicaciones en esta sección.'),
+                style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
                 textAlign: TextAlign.center,
               ),
@@ -363,7 +364,7 @@ class _NewsListViewState extends State<_NewsListView> {
               TextButton.icon(
                 onPressed: _refresh,
                 icon: const Icon(Icons.refresh),
-                label: const Text('Actualizar'),
+                label: Text(context.tr('Actualizar')),
               ),
             ],
           ),

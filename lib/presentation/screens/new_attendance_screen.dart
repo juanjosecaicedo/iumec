@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../design_system.dart';
 import '../../domain/entities/attendance.dart';
@@ -7,6 +7,7 @@ import '../widgets/gradient_header.dart';
 import '../widgets/new_attendance/new_attendance_actions.dart';
 import '../widgets/new_attendance/new_attendance_card.dart';
 
+import '../../core/l10n/app_strings.dart';
 class NewAttendanceScreen extends StatelessWidget {
   final int memberId;
   final VoidCallback? onCreated;
@@ -30,16 +31,16 @@ class NewAttendanceScreen extends StatelessWidget {
     final provider = context.watch<PendingAttendanceProvider>();
 
     return Scaffold(
-      backgroundColor: LuminaFaithDesignSystem.surfaceContainerLowest,
+      backgroundColor: Theme.of(context).colorScheme.surfaceContainerLowest,
       body: SafeArea(
         bottom: false,
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const GradientHeader(
-                title: 'Registrar asistencia',
-                subtitle: 'Elige si vas a registrar un evento o un servicio.',
+              GradientHeader(
+                title: context.tr('Registrar asistencia'),
+                subtitle: context.tr('Elige si vas a registrar un evento o un servicio.'),
                 showBackButton: true,
               ),
               Transform.translate(

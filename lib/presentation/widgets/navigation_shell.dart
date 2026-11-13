@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../core/di/injection.dart';
+import '../../core/l10n/app_strings.dart';
 import '../../design_system.dart';
 import '../../presentation/providers/auth_provider.dart';
 import '../../presentation/providers/churches_provider.dart';
@@ -14,6 +15,7 @@ import '../../presentation/providers/registration_provider.dart';
 import '../../presentation/providers/statistics_provider.dart';
 import '../../presentation/providers/volunteer_opportunities_provider.dart';
 import '../../presentation/providers/volunteering_config_provider.dart';
+import '../screens/app_settings_screen.dart';
 import '../screens/churches_screen.dart';
 import '../screens/home_screen.dart';
 import '../screens/login_screen.dart';
@@ -59,13 +61,28 @@ class _NavigationShellState extends State<NavigationShell> {
     final user = auth.user;
     final memberSession = context.watch<MemberSessionProvider>();
     final member = memberSession.profile;
+    final theme = Theme.of(context);
+    final strings = AppStrings.of(context);
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: LuminaFaithDesignSystem.surfaceContainerLowest,
+        backgroundColor: theme.colorScheme.surface,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
+        titleSpacing: 0,
+        leading: IconButton(
+          icon: Icon(
+            Icons.settings_outlined,
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+          tooltip: strings.settingsTitle,
+          onPressed: () {
+            Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const AppSettingsScreen()),
+            );
+          },
+        ),
         title: Row(
           children: [
             const ClipOval(
@@ -81,8 +98,8 @@ class _NavigationShellState extends State<NavigationShell> {
             const SizedBox(width: 8),
             Text(
               'IUMEC',
-              style: LuminaFaithDesignSystem.headlineSm.copyWith(
-                color: LuminaFaithDesignSystem.onBackground,
+              style: Theme.of(context).textTheme.headlineSmall!.copyWith(
+                color: theme.colorScheme.onSurface,
                 fontWeight: FontWeight.bold,
                 letterSpacing: 0.5,
               ),
@@ -92,7 +109,7 @@ class _NavigationShellState extends State<NavigationShell> {
         actions: [
           if (user != null)
             PopupMenuButton<String>(
-              tooltip: 'Cuenta Administrador',
+              tooltip: context.tr('Cuenta Administrador'),
               onSelected: (value) {
                 if (value == 'logout') {
                   context.read<AuthProvider>().logout();
@@ -106,13 +123,13 @@ class _NavigationShellState extends State<NavigationShell> {
                     children: [
                       Text(
                         user.name,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontWeight: FontWeight.bold,
-                          color: LuminaFaithDesignSystem.onBackground,
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
-                      const Text(
-                        'Administrador / Pastor',
+                      Text(
+                        context.tr('Administrador / Pastor'),
                         style: TextStyle(
                           fontSize: 11,
                           color: LuminaFaithDesignSystem.primary,
@@ -122,7 +139,7 @@ class _NavigationShellState extends State<NavigationShell> {
                   ),
                 ),
                 const PopupMenuDivider(),
-                const PopupMenuItem(
+                PopupMenuItem(
                   value: 'logout',
                   child: Row(
                     children: [
@@ -132,7 +149,7 @@ class _NavigationShellState extends State<NavigationShell> {
                         color: LuminaFaithDesignSystem.error,
                       ),
                       SizedBox(width: 8),
-                      Text('Cerrar sesión'),
+                      Text(context.tr('Cerrar sesión')),
                     ],
                   ),
                 ),
@@ -157,25 +174,25 @@ class _NavigationShellState extends State<NavigationShell> {
                     constraints: const BoxConstraints(maxWidth: 100),
                     child: Text(
                       user.name,
-                      style: LuminaFaithDesignSystem.bodySm.copyWith(
-                        color: LuminaFaithDesignSystem.onBackground,
+                      style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                        color: Theme.of(context).colorScheme.onSurface,
                         fontWeight: FontWeight.w600,
                       ),
                       overflow: TextOverflow.ellipsis,
                       maxLines: 1,
                     ),
                   ),
-                  const Icon(
+                  Icon(
                     Icons.arrow_drop_down,
                     size: 18,
-                    color: LuminaFaithDesignSystem.secondary,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
                 ],
               ),
             )
           else if (member != null)
             PopupMenuButton<String>(
-              tooltip: 'Sesión de Miembro',
+              tooltip: context.tr('Sesión de Miembro'),
               onSelected: (value) {
                 if (value == 'clear_member') {
                   context.read<MemberSessionProvider>().clearSession();
@@ -189,23 +206,23 @@ class _NavigationShellState extends State<NavigationShell> {
                     children: [
                       Text(
                         member.fullName,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontWeight: FontWeight.bold,
-                          color: LuminaFaithDesignSystem.onBackground,
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
                       Text(
                         'Doc: ${member.documentNumber}',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 11,
-                          color: LuminaFaithDesignSystem.secondary,
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
                         ),
                       ),
                     ],
                   ),
                 ),
                 const PopupMenuDivider(),
-                const PopupMenuItem(
+                PopupMenuItem(
                   value: 'clear_member',
                   child: Row(
                     children: [
@@ -215,7 +232,7 @@ class _NavigationShellState extends State<NavigationShell> {
                         color: LuminaFaithDesignSystem.error,
                       ),
                       SizedBox(width: 8),
-                      Text('Cambiar documento'),
+                      Text(context.tr('Cambiar documento')),
                     ],
                   ),
                 ),
@@ -253,7 +270,7 @@ class _NavigationShellState extends State<NavigationShell> {
                       constraints: const BoxConstraints(maxWidth: 80),
                       child: Text(
                         member.firstName,
-                        style: LuminaFaithDesignSystem.bodySm.copyWith(
+                        style: Theme.of(context).textTheme.bodySmall!.copyWith(
                           color: LuminaFaithDesignSystem.primary,
                           fontWeight: FontWeight.bold,
                           fontSize: 12,
@@ -285,25 +302,25 @@ class _NavigationShellState extends State<NavigationShell> {
                     vertical: 5,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF1F5F9),
+                    color: theme.colorScheme.surfaceContainerLow,
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: theme.colorScheme.outlineVariant),
                   ),
-                  child: const Row(
+                  child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(
                         Icons.person_outline,
                         size: 15,
-                        color: Color(0xFF475569),
+                        color: theme.colorScheme.onSurfaceVariant,
                       ),
-                      SizedBox(width: 5),
+                      const SizedBox(width: 5),
                       Text(
-                        'Identificarme',
+                        strings.signIn,
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF334155),
+                          color: theme.colorScheme.onSurface,
                         ),
                       ),
                     ],
@@ -316,7 +333,7 @@ class _NavigationShellState extends State<NavigationShell> {
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1.0),
           child: Container(
-            color: LuminaFaithDesignSystem.cardBorderColor,
+            color: Theme.of(context).colorScheme.outlineVariant,
             height: 1.0,
           ),
         ),

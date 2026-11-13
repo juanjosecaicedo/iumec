@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import '../../../design_system.dart';
 import '../../providers/auth_provider.dart';
@@ -6,6 +6,7 @@ import 'login_card_shell.dart';
 import 'login_feedback_widgets.dart';
 import 'login_submit_button.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class LoginTwoFactorCard extends StatelessWidget {
   final GlobalKey<FormState> formKey;
   final TextEditingController totpController;
@@ -30,9 +31,9 @@ class LoginTwoFactorCard extends StatelessWidget {
       formKey: formKey,
       icon: Icons.shield_outlined,
       iconColor: const Color(0xFF0F766E),
-      title: 'Código de Seguridad (2FA)',
+      title: context.tr('Código de Seguridad (2FA)'),
       subtitle:
-          'Ingresa el código temporal de 6 dígitos generado por tu aplicación autenticadora (Google Authenticator, Microsoft Authenticator o Authy).',
+          context.tr('Ingresa el código temporal de 6 dígitos generado por tu aplicación autenticadora (Google Authenticator, Microsoft Authenticator o Authy).'),
       children: [
         const SizedBox(height: 4),
         TextFormField(
@@ -59,7 +60,7 @@ class LoginTwoFactorCard extends StatelessWidget {
         ],
         const SizedBox(height: 20),
         LoginSubmitButton(
-          label: 'Verificar Código 2FA',
+          label: context.tr('Verificar Código 2FA'),
           isLoading: isLoading,
           onPressed: onSubmit,
         ),
@@ -67,15 +68,15 @@ class LoginTwoFactorCard extends StatelessWidget {
         Center(
           child: TextButton.icon(
             onPressed: onCancel,
-            icon: const Icon(
+            icon: Icon(
               Icons.arrow_back,
               size: 14,
-              color: LuminaFaithDesignSystem.secondary,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
             label: Text(
-              'Cancelar y volver al login',
-              style: LuminaFaithDesignSystem.bodySm.copyWith(
-                color: LuminaFaithDesignSystem.secondary,
+              context.tr('Cancelar y volver al login'),
+              style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
                 fontWeight: FontWeight.w600,
                 fontSize: 12,
               ),

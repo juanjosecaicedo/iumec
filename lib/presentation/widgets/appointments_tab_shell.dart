@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../providers/member_session_provider.dart';
 import '../screens/document_lookup_screen.dart';
 import '../screens/my_appointments_screen.dart';
 
+import '../../core/l10n/app_strings.dart';
 class AppointmentsTabShell extends StatefulWidget {
   const AppointmentsTabShell({super.key});
 
@@ -31,10 +32,10 @@ class _AppointmentsTabShellState extends State<AppointmentsTabShell> {
     if (!session.isIdentified) {
       return DocumentLookupScreen(
         session: session,
-        title: 'Mis Citas',
-        subtitle:
-            'Ingresa tu número de documento para ver o gestionar '
-            'tus citas.',
+        title: context.tr('Mis Citas'),
+        subtitle: context.tr(
+          'Ingresa tu número de documento para ver o gestionar tus citas.',
+        ),
       );
     }
 

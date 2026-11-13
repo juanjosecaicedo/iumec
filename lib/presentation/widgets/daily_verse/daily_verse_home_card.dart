@@ -1,10 +1,11 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/daily_verse.dart';
 import 'daily_verse_theme_helper.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class DailyVerseHomeCard extends StatelessWidget {
   final DailyVerseToday? today;
   final bool isLoading;
@@ -28,15 +29,15 @@ class DailyVerseHomeCard extends StatelessWidget {
     }
 
     if (isLoading && today == null) {
-      return _buildLoadingCard();
+      return _buildLoadingCard(context);
     }
 
     if (error != null && today == null) {
-      return _buildErrorCard(error!);
+      return _buildErrorCard(context, error!);
     }
 
     if (today != null && !today!.hasVerse) {
-      return _buildEmptyCard();
+      return _buildEmptyCard(context);
     }
 
     if (today == null || today!.verse == null) {
@@ -46,14 +47,14 @@ class DailyVerseHomeCard extends StatelessWidget {
     return _buildVerseCard(today!, today!.verse!);
   }
 
-  Widget _buildLoadingCard() {
+  Widget _buildLoadingCard(BuildContext context) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: LuminaFaithDesignSystem.surfaceContainerLow,
+        color: Theme.of(context).colorScheme.surfaceContainerLow,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: LuminaFaithDesignSystem.cardBorderColor),
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -62,7 +63,7 @@ class DailyVerseHomeCard extends StatelessWidget {
             width: 120,
             height: 20,
             decoration: BoxDecoration(
-              color: LuminaFaithDesignSystem.surfaceContainerHigh,
+              color: Theme.of(context).colorScheme.surfaceContainerHigh,
               borderRadius: BorderRadius.circular(999),
             ),
           ),
@@ -71,7 +72,7 @@ class DailyVerseHomeCard extends StatelessWidget {
             width: double.infinity,
             height: 16,
             decoration: BoxDecoration(
-              color: LuminaFaithDesignSystem.surfaceContainerHigh,
+              color: Theme.of(context).colorScheme.surfaceContainerHigh,
               borderRadius: BorderRadius.circular(8),
             ),
           ),
@@ -80,7 +81,7 @@ class DailyVerseHomeCard extends StatelessWidget {
             width: 220,
             height: 16,
             decoration: BoxDecoration(
-              color: LuminaFaithDesignSystem.surfaceContainerHigh,
+              color: Theme.of(context).colorScheme.surfaceContainerHigh,
               borderRadius: BorderRadius.circular(8),
             ),
           ),
@@ -89,14 +90,14 @@ class DailyVerseHomeCard extends StatelessWidget {
     );
   }
 
-  Widget _buildErrorCard(String message) {
+  Widget _buildErrorCard(BuildContext context, String message) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: LuminaFaithDesignSystem.surfaceContainerLowest,
+        color: Theme.of(context).colorScheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: LuminaFaithDesignSystem.cardBorderColor),
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
       ),
       child: Row(
         children: [
@@ -119,8 +120,8 @@ class DailyVerseHomeCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Versículo del día',
-                  style: LuminaFaithDesignSystem.labelMd.copyWith(
+                  context.tr('Versículo del día'),
+                  style: Theme.of(context).textTheme.labelMedium!.copyWith(
                     fontWeight: FontWeight.bold,
                     fontSize: 13,
                   ),
@@ -128,8 +129,8 @@ class DailyVerseHomeCard extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   message,
-                  style: LuminaFaithDesignSystem.bodySm.copyWith(
-                    color: LuminaFaithDesignSystem.secondary,
+                  style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                     fontSize: 11,
                   ),
                 ),
@@ -138,8 +139,8 @@ class DailyVerseHomeCard extends StatelessWidget {
           ),
           TextButton(
             onPressed: onRetry,
-            child: const Text(
-              'Reintentar',
+            child: Text(
+              context.tr('Reintentar'),
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: 12,
@@ -152,14 +153,14 @@ class DailyVerseHomeCard extends StatelessWidget {
     );
   }
 
-  Widget _buildEmptyCard() {
+  Widget _buildEmptyCard(BuildContext context) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: LuminaFaithDesignSystem.surfaceContainerLowest,
+        color: Theme.of(context).colorScheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: LuminaFaithDesignSystem.cardBorderColor),
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
       ),
       child: Row(
         children: [
@@ -184,17 +185,17 @@ class DailyVerseHomeCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Versículo del día',
-                  style: LuminaFaithDesignSystem.labelMd.copyWith(
+                  context.tr('Versículo del día'),
+                  style: Theme.of(context).textTheme.labelMedium!.copyWith(
                     fontWeight: FontWeight.bold,
                     fontSize: 13,
                   ),
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'Sin versículo programado para hoy.',
-                  style: LuminaFaithDesignSystem.bodySm.copyWith(
-                    color: LuminaFaithDesignSystem.secondary,
+                  context.tr('Sin versículo programado para hoy.'),
+                  style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                     fontSize: 11,
                   ),
                 ),

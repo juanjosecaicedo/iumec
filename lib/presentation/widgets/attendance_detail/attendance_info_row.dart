@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_html/flutter_html.dart';
 import '../../../design_system.dart';
 
@@ -33,7 +33,7 @@ class AttendanceInfoRow extends StatelessWidget {
             height: 30,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: LuminaFaithDesignSystem.secondary.withValues(alpha: 0.1),
+              color: Theme.of(context).colorScheme.onSurfaceVariant.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(
                 LuminaFaithDesignSystem.radiusSm,
               ),
@@ -41,7 +41,7 @@ class AttendanceInfoRow extends StatelessWidget {
             child: Icon(
               icon,
               size: 15,
-              color: LuminaFaithDesignSystem.secondary,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
           ),
           const SizedBox(width: 10),
@@ -51,8 +51,8 @@ class AttendanceInfoRow extends StatelessWidget {
               children: [
                 Text(
                   label,
-                  style: LuminaFaithDesignSystem.bodySm.copyWith(
-                    color: LuminaFaithDesignSystem.secondary,
+                  style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -64,7 +64,7 @@ class AttendanceInfoRow extends StatelessWidget {
                         margin: Margins.zero,
                         padding: HtmlPaddings.zero,
                         fontSize: FontSize(14.0),
-                        color: LuminaFaithDesignSystem.onBackground,
+                        color: Theme.of(context).colorScheme.onSurface,
                         fontFamily: 'Inter',
                       ),
                       "p": Style(margin: Margins.only(bottom: 4)),
@@ -73,8 +73,8 @@ class AttendanceInfoRow extends StatelessWidget {
                 else
                   Text(
                     val,
-                    style: LuminaFaithDesignSystem.bodyMd.copyWith(
-                      color: LuminaFaithDesignSystem.onBackground,
+                    style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                      color: Theme.of(context).colorScheme.onSurface,
                       fontWeight: FontWeight.w500,
                     ),
                   ),

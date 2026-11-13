@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../design_system.dart';
 import '../providers/member_session_provider.dart';
@@ -8,6 +8,7 @@ import '../widgets/volunteer_opportunities/my_enrollments_tab.dart';
 import '../widgets/volunteer_opportunities/opportunities_tab.dart';
 import '../widgets/volunteer_opportunities/volunteer_logout_dialog.dart';
 
+import '../../core/l10n/app_strings.dart';
 class VolunteerOpportunitiesScreen extends StatefulWidget {
   const VolunteerOpportunitiesScreen({super.key});
 
@@ -39,23 +40,23 @@ class _VolunteerOpportunitiesScreenState
       length: 2,
       child: Scaffold(
         appBar: AppBar(
-          backgroundColor: LuminaFaithDesignSystem.surfaceContainerLowest,
+          backgroundColor: Theme.of(context).colorScheme.surfaceContainerLowest,
           elevation: 0,
           scrolledUnderElevation: 0,
           title: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Voluntariado',
-                style: LuminaFaithDesignSystem.headlineSm.copyWith(
+                context.tr('Voluntariado'),
+                style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
               ),
               if (profile != null)
                 Text(
                   profile.fullName,
-                  style: LuminaFaithDesignSystem.bodySm.copyWith(
-                    color: LuminaFaithDesignSystem.secondary,
+                  style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
                 ),
             ],
@@ -63,13 +64,13 @@ class _VolunteerOpportunitiesScreenState
           actions: [
             IconButton(
               icon: const Icon(Icons.logout_outlined),
-              tooltip: 'Cambiar identificación',
+              tooltip: context.tr('Cambiar identificación'),
               onPressed: () => confirmVolunteerLogout(context),
             ),
           ],
-          bottom: const TabBar(
+          bottom: TabBar(
             labelColor: LuminaFaithDesignSystem.primary,
-            unselectedLabelColor: LuminaFaithDesignSystem.secondary,
+            unselectedLabelColor: Theme.of(context).colorScheme.onSurfaceVariant,
             indicatorColor: LuminaFaithDesignSystem.primary,
             tabs: [
               Tab(text: 'Oportunidades'),

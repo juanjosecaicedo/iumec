@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../design_system.dart';
 import '../providers/registration_provider.dart';
@@ -9,6 +9,7 @@ import '../widgets/registration/registration_form_controller.dart';
 import '../widgets/registration/registration_params_builder.dart';
 import '../widgets/registration/registration_success_card.dart';
 
+import '../../core/l10n/app_strings.dart';
 class RegistrationScreen extends StatefulWidget {
   const RegistrationScreen({super.key});
 
@@ -51,16 +52,16 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     final isWide = MediaQuery.of(context).size.width > 600;
 
     return Scaffold(
-      backgroundColor: LuminaFaithDesignSystem.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const GradientHeader(
-              title: 'Únete a la Comunidad',
-              subtitle:
-                  'Regístrate oficialmente como miembro de IUMEC para recibir '
-                  'acompañamiento pastoral, invitaciones a eventos y vincularte a una sede.',
+            GradientHeader(
+              title: context.tr('Únete a la Comunidad'),
+              subtitle: context.tr(
+                'Regístrate oficialmente como miembro de IUMEC para recibir acompañamiento pastoral, invitaciones a eventos y vincularte a una sede.',
+              ),
             ),
             Transform.translate(
               offset: const Offset(0, -20),

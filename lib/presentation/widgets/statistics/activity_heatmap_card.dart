@@ -1,12 +1,13 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/system_statistics.dart';
 import 'statistics_formatters.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class ActivityHeatmapCard extends StatefulWidget {
   final Map<String, AreaChartStatistics> areaCharts;
-  const ActivityHeatmapCard({super.key, required this.areaCharts});
+  ActivityHeatmapCard({super.key, required this.areaCharts});
 
   @override
   State<ActivityHeatmapCard> createState() => _ActivityHeatmapCardState();
@@ -15,13 +16,13 @@ class ActivityHeatmapCard extends StatefulWidget {
 class _ActivityHeatmapCardState extends State<ActivityHeatmapCard> {
   ({int row, int col})? _selectedCell;
 
-  static const _pillars = <({String key, String label, String valueKey})>[
-    (key: 'attendance_trend', label: 'Asistencia', valueKey: 'total'),
-    (key: 'member_growth', label: 'Membresía', valueKey: 'new_members'),
-    (key: 'visitor_conversion', label: 'Visitantes', valueKey: 'visitors'),
-    (key: 'pastoral_care', label: 'Consejería', valueKey: 'completed'),
-    (key: 'discipleship_pipeline', label: 'Discipulado', valueKey: 'enrolled'),
-    (key: 'volunteer_coverage', label: 'Voluntarios', valueKey: 'approved'),
+  List<({String key, String label, String valueKey})> _buildPillars(BuildContext context) => [
+    (key: 'attendance_trend', label: context.tr('Asistencia'), valueKey: 'total'),
+    (key: 'member_growth', label: context.tr('Membresía'), valueKey: 'new_members'),
+    (key: 'visitor_conversion', label: context.tr('Visitantes'), valueKey: 'visitors'),
+    (key: 'pastoral_care', label: context.tr('Consejería'), valueKey: 'completed'),
+    (key: 'discipleship_pipeline', label: context.tr('Discipulado'), valueKey: 'enrolled'),
+    (key: 'volunteer_coverage', label: context.tr('Voluntarios'), valueKey: 'approved'),
   ];
 
   static const _shades = [
@@ -46,7 +47,7 @@ class _ActivityHeatmapCardState extends State<ActivityHeatmapCard> {
 
     List<String> headerPeriods = const [];
 
-    for (final p in _pillars) {
+    for (final p in _buildPillars(context)) {
       final chart = widget.areaCharts[p.key];
       if (chart == null || chart.chartData.isEmpty) continue;
 
@@ -95,9 +96,9 @@ class _ActivityHeatmapCardState extends State<ActivityHeatmapCard> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: LuminaFaithDesignSystem.surfaceContainerLowest,
+        color: Theme.of(context).colorScheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: LuminaFaithDesignSystem.cardBorderColor),
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -110,16 +111,16 @@ class _ActivityHeatmapCardState extends State<ActivityHeatmapCard> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Actividad por Ministerio',
-            style: LuminaFaithDesignSystem.headlineSm.copyWith(
+            context.tr('Actividad por Ministerio'),
+            style: Theme.of(context).textTheme.headlineSmall!.copyWith(
               fontSize: 15,
               fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 2),
           Text(
-            'Intensidad relativa por área (toca un recuadro para inspeccionar)',
-            style: LuminaFaithDesignSystem.bodySm.copyWith(
+            context.tr('Intensidad relativa por área (toca un recuadro para inspeccionar)'),
+            style: Theme.of(context).textTheme.bodySmall!.copyWith(
               fontSize: 11,
               color: const Color(0xFF64748B),
             ),
@@ -243,8 +244,8 @@ class _ActivityHeatmapCardState extends State<ActivityHeatmapCard> {
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              const Text(
-                'Menor',
+              Text(
+                context.tr('Menor'),
                 style: TextStyle(fontSize: 10, color: Color(0xFF64748B)),
               ),
               const SizedBox(width: 6),
@@ -260,8 +261,8 @@ class _ActivityHeatmapCardState extends State<ActivityHeatmapCard> {
                 ),
               ),
               const SizedBox(width: 6),
-              const Text(
-                'Mayor',
+              Text(
+                context.tr('Mayor'),
                 style: TextStyle(fontSize: 10, color: Color(0xFF64748B)),
               ),
             ],

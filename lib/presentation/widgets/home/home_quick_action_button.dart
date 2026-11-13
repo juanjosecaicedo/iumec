@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 
 class HomeQuickActionButton extends StatelessWidget {
@@ -19,15 +19,16 @@ class HomeQuickActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(14),
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
         decoration: BoxDecoration(
-          color: LuminaFaithDesignSystem.surfaceContainerLowest,
+          color: cs.surfaceContainerLowest,
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: LuminaFaithDesignSystem.cardBorderColor),
+          border: Border.all(color: cs.outlineVariant),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.03),
@@ -51,10 +52,10 @@ class HomeQuickActionButton extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               label,
-              style: LuminaFaithDesignSystem.bodySm.copyWith(
+              style: Theme.of(context).textTheme.bodySmall!.copyWith(
                 fontWeight: FontWeight.w600,
                 fontSize: 11,
-                color: LuminaFaithDesignSystem.onBackground,
+                color: cs.onSurface,
               ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,

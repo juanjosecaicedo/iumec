@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../design_system.dart';
 import '../providers/auth_provider.dart';
@@ -60,11 +60,11 @@ class _LoginScreenState extends State<LoginScreen> {
     final isWide = MediaQuery.of(context).size.width > 600;
 
     return Scaffold(
-      backgroundColor: LuminaFaithDesignSystem.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: buildLoginAppBar(
         context,
         auth,
-        LuminaFaithDesignSystem.onBackground,
+        Theme.of(context).colorScheme.onSurface,
       ),
       body: SafeArea(
         child: SingleChildScrollView(

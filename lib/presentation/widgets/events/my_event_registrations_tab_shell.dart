@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/di/injection.dart';
 import '../../providers/member_session_provider.dart';
@@ -6,6 +6,7 @@ import '../../providers/my_event_registrations_provider.dart';
 import '../../screens/document_lookup_screen.dart';
 import '../../screens/events/my_event_registrations_screen.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class MyEventRegistrationsTabShell extends StatefulWidget {
   final MemberSessionProvider? sessionProvider;
 
@@ -55,10 +56,10 @@ class _MyEventRegistrationsTabShellState
           if (!session.isIdentified) {
             return DocumentLookupScreen(
               session: session,
-              title: 'Mis Inscripciones',
-              subtitle:
-                  'Ingresa tu número de documento para consultar tus inscripciones '
-                  'a los eventos de la iglesia.',
+              title: context.tr('Mis Inscripciones'),
+              subtitle: context.tr(
+                'Ingresa tu número de documento para consultar tus inscripciones a los eventos de la iglesia.',
+              ),
             );
           }
 

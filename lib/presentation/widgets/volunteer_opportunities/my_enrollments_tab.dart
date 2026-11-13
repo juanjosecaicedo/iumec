@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../design_system.dart';
 import '../../providers/my_volunteer_enrollments_provider.dart';
@@ -7,6 +7,7 @@ import 'enrollment_card.dart';
 import 'volunteer_empty_state.dart';
 import 'volunteer_error_state.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class MyEnrollmentsTab extends StatefulWidget {
   final int Function() memberIdOf;
   const MyEnrollmentsTab({super.key, required this.memberIdOf});
@@ -51,10 +52,10 @@ class _MyEnrollmentsTabState extends State<MyEnrollmentsTab> {
       return VolunteerErrorState(message: list.error!, onRetry: _refresh);
     }
     if (list.isEmpty) {
-      return const VolunteerEmptyState(
+      return VolunteerEmptyState(
         icon: Icons.assignment_outlined,
-        title: 'Aún no tienes vinculaciones',
-        subtitle: 'Explora las oportunidades disponibles para vincularte.',
+        title: context.tr('Aún no tienes vinculaciones'),
+        subtitle: context.tr('Explora las oportunidades disponibles para vincularte.'),
       );
     }
 

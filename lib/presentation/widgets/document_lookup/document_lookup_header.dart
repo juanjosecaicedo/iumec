@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 
 class DocumentLookupHeader extends StatelessWidget {
@@ -40,7 +40,7 @@ class DocumentLookupHeader extends StatelessWidget {
         const SizedBox(height: 14),
         Text(
           title,
-          style: LuminaFaithDesignSystem.headlineMd.copyWith(
+          style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontWeight: FontWeight.bold,
             fontSize: 22,
           ),
@@ -49,8 +49,8 @@ class DocumentLookupHeader extends StatelessWidget {
         const SizedBox(height: 6),
         Text(
           subtitle,
-          style: LuminaFaithDesignSystem.bodySm.copyWith(
-            color: LuminaFaithDesignSystem.secondary,
+          style: Theme.of(context).textTheme.bodySmall!.copyWith(
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
             height: 1.4,
           ),
           textAlign: TextAlign.center,

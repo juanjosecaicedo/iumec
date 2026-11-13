@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 import 'registration_date_picker.dart';
 import 'registration_dropdown_items.dart';
@@ -7,6 +7,7 @@ import 'registration_faith_extra_fields.dart';
 import 'registration_form_controller.dart';
 import 'registration_form_helpers.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class RegistrationStepFaith extends StatelessWidget {
   final RegistrationFormController ctrl;
   final VoidCallback onChanged;
@@ -27,7 +28,7 @@ class RegistrationStepFaith extends StatelessWidget {
           const RegistrationSectionHeader('Trayectoria de Fe'),
           RegistrationDateField(
             key: const ValueKey('field_membership_date'),
-            label: 'Fecha de ingreso a la congregación',
+            label: context.tr('Fecha de ingreso a la congregación'),
             controller: ctrl.membershipDateCtrl,
             icon: Icons.calendar_today_outlined,
             onTap: () => pickRegistrationDate(
@@ -48,11 +49,11 @@ class RegistrationStepFaith extends StatelessWidget {
             autovalidateMode: AutovalidateMode.onUserInteraction,
             validator: (v) => (v == null || v.isEmpty) ? 'Requerido' : null,
             decoration: LuminaFaithDesignSystem.fieldDecoration(
-              label: 'Estado del miembro *',
+              label: context.tr('Estado del miembro *'),
               icon: Icons.verified_user_outlined,
             ),
-            dropdownColor: LuminaFaithDesignSystem.surfaceContainerLowest,
-            items: kRegistrationStatusItems,
+            dropdownColor: Theme.of(context).colorScheme.surfaceContainerLowest,
+            items: registrationStatusItems(context),
             onChanged: (v) {
               if (v != null) {
                 ctrl.status = v;
@@ -63,7 +64,7 @@ class RegistrationStepFaith extends StatelessWidget {
           const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
           RegistrationFaithCheckbox(
             value: ctrl.madeDecision,
-            title: 'He tomado profesión de fe / decisión por Cristo',
+            title: context.tr('He tomado profesión de fe / decisión por Cristo'),
             onChanged: (v) {
               ctrl.madeDecision = v ?? false;
               if (!ctrl.madeDecision) {
@@ -77,7 +78,7 @@ class RegistrationStepFaith extends StatelessWidget {
             const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
             RegistrationDateField(
               key: const ValueKey('field_decision_date'),
-              label: 'Fecha de la decisión',
+              label: context.tr('Fecha de la decisión'),
               controller: ctrl.decisionDateCtrl,
               icon: Icons.event_available_outlined,
               onTap: () => pickRegistrationDate(

@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 import 'registration_date_picker.dart';
 import 'registration_dropdown_items.dart';
 import 'registration_form_controller.dart';
 import 'registration_form_helpers.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class RegistrationPersonalExtraFields extends StatelessWidget {
   final RegistrationFormController ctrl;
   final bool isWide;
@@ -26,7 +27,7 @@ class RegistrationPersonalExtraFields extends StatelessWidget {
           children: [
             RegistrationDateField(
               key: const ValueKey('field_birth_date'),
-              label: 'Fecha de nacimiento *',
+              label: context.tr('Fecha de nacimiento *'),
               controller: ctrl.birthDateCtrl,
               icon: Icons.cake_outlined,
               validator: (v) =>
@@ -48,11 +49,11 @@ class RegistrationPersonalExtraFields extends StatelessWidget {
               autovalidateMode: AutovalidateMode.onUserInteraction,
               validator: (v) => v == null ? 'Requerido' : null,
               decoration: LuminaFaithDesignSystem.fieldDecoration(
-                label: 'Género *',
+                label: context.tr('Género *'),
                 icon: Icons.wc_outlined,
               ),
-              dropdownColor: LuminaFaithDesignSystem.surfaceContainerLowest,
-              items: kRegistrationGenderItems,
+              dropdownColor: Theme.of(context).colorScheme.surfaceContainerLowest,
+              items: registrationGenderItems(context),
               onChanged: (v) {
                 ctrl.gender = v;
                 onChanged();
@@ -67,11 +68,11 @@ class RegistrationPersonalExtraFields extends StatelessWidget {
           autovalidateMode: AutovalidateMode.onUserInteraction,
           validator: (v) => v == null ? 'Selecciona tu estado civil' : null,
           decoration: LuminaFaithDesignSystem.fieldDecoration(
-            label: 'Estado civil *',
+            label: context.tr('Estado civil *'),
             icon: Icons.favorite_outline,
           ),
-          dropdownColor: LuminaFaithDesignSystem.surfaceContainerLowest,
-          items: kRegistrationMaritalItems,
+          dropdownColor: Theme.of(context).colorScheme.surfaceContainerLowest,
+          items: registrationMaritalItems(context),
           onChanged: (v) {
             ctrl.maritalStatus = v;
             onChanged();

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../design_system.dart';
 import '../../domain/entities/attendance.dart';
 
@@ -16,9 +16,9 @@ class AttendanceCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: LuminaFaithDesignSystem.spaceSm),
       decoration: BoxDecoration(
-        color: LuminaFaithDesignSystem.surfaceContainerLowest,
+        color: Theme.of(context).colorScheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusLg),
-        border: Border.all(color: LuminaFaithDesignSystem.cardBorderColor),
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -47,7 +47,7 @@ class AttendanceCard extends StatelessWidget {
                         Expanded(
                           child: Text(
                             attendance.title,
-                            style: LuminaFaithDesignSystem.bodyLg.copyWith(
+                            style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                               fontWeight: FontWeight.bold,
                             ),
                             maxLines: 1,
@@ -61,16 +61,16 @@ class AttendanceCard extends StatelessWidget {
                     const SizedBox(height: 8),
                     Row(
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.calendar_today_outlined,
                           size: 13,
-                          color: LuminaFaithDesignSystem.secondary,
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
                         ),
                         const SizedBox(width: 4),
                         Text(
                           formatDate(attendance.date),
-                          style: LuminaFaithDesignSystem.bodySm.copyWith(
-                            color: LuminaFaithDesignSystem.secondary,
+                          style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                            color: Theme.of(context).colorScheme.onSurfaceVariant,
                           ),
                         ),
                       ],
@@ -79,9 +79,9 @@ class AttendanceCard extends StatelessWidget {
                 ),
               ),
               if (onTap != null)
-                const Icon(
+                Icon(
                   Icons.chevron_right,
-                  color: LuminaFaithDesignSystem.secondary,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                   size: 20,
                 ),
             ],
@@ -178,7 +178,7 @@ class _TypeChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: LuminaFaithDesignSystem.surfaceContainerLow,
+        color: Theme.of(context).colorScheme.surfaceContainerLow,
         borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusFull),
       ),
       child: Row(
@@ -187,14 +187,14 @@ class _TypeChip extends StatelessWidget {
           Icon(
             isEvent ? Icons.event_outlined : Icons.groups_outlined,
             size: 12,
-            color: LuminaFaithDesignSystem.secondary,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
           ),
           const SizedBox(width: 4),
           Text(
             isEvent ? 'Evento' : 'Servicio',
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 11,
-              color: LuminaFaithDesignSystem.secondary,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
           ),
         ],

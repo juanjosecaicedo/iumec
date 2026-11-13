@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 import 'opportunity_status_banner.dart';
 
@@ -17,20 +17,20 @@ class OpportunityEnrollBanners extends StatelessWidget {
     return Column(
       children: [
         if (requireApproval)
-          const Padding(
+          Padding(
             padding: EdgeInsets.only(bottom: LuminaFaithDesignSystem.spaceSm),
             child: OpportunityStatusBanner(
               icon: Icons.info_outline,
-              color: LuminaFaithDesignSystem.secondary,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
               message: 'Esta oportunidad requiere aprobación.',
             ),
           ),
         if (willWaitlist)
-          const Padding(
+          Padding(
             padding: EdgeInsets.only(bottom: LuminaFaithDesignSystem.spaceSm),
             child: OpportunityStatusBanner(
               icon: Icons.hourglass_empty,
-              color: LuminaFaithDesignSystem.secondary,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
               message: 'Sin cupo: quedarás en lista de espera.',
             ),
           ),

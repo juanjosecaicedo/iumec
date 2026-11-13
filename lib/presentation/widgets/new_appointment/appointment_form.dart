@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../core/utils/appointment_formatters.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/appointment.dart';

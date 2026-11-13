@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 import '../../providers/auth_provider.dart';
 import 'login_card_shell.dart';
 import 'login_feedback_widgets.dart';
 import 'login_submit_button.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class LoginAdminCard extends StatelessWidget {
   final GlobalKey<FormState> formKey;
   final TextEditingController emailController;
@@ -32,9 +33,9 @@ class LoginAdminCard extends StatelessWidget {
     return LoginCardShell(
       formKey: formKey,
       icon: Icons.admin_panel_settings_outlined,
-      title: 'Ingreso Administrativo (Pastores y Staff)',
+      title: context.tr('Ingreso Administrativo (Pastores y Staff)'),
       subtitle:
-          'Acceso para visualizar estadísticas de miembros, reportes de crecimiento y configuración.',
+          context.tr('Acceso para visualizar estadísticas de miembros, reportes de crecimiento y configuración.'),
       children: [
         TextFormField(
           controller: emailController,
@@ -49,7 +50,7 @@ class LoginAdminCard extends StatelessWidget {
             return null;
           },
           decoration: LuminaFaithDesignSystem.fieldDecoration(
-            label: 'Correo Electrónico',
+            label: context.tr('Correo Electrónico'),
             hint: 'pastor@iumec.org',
             icon: Icons.mail_outline,
           ),
@@ -62,14 +63,14 @@ class LoginAdminCard extends StatelessWidget {
               (v == null || v.isEmpty) ? 'La contraseña es requerida' : null,
           onFieldSubmitted: (_) => onSubmit(),
           decoration: LuminaFaithDesignSystem.fieldDecoration(
-            label: 'Contraseña',
+            label: context.tr('Contraseña'),
             icon: Icons.lock_outline,
             suffixIcon: IconButton(
               icon: Icon(
                 obscurePassword
                     ? Icons.visibility_outlined
                     : Icons.visibility_off_outlined,
-                color: LuminaFaithDesignSystem.secondary,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
               onPressed: onToggleObscure,
             ),
@@ -83,7 +84,7 @@ class LoginAdminCard extends StatelessWidget {
         ],
         const SizedBox(height: 20),
         LoginSubmitButton(
-          label: 'Iniciar Sesión como Administrador',
+          label: context.tr('Iniciar Sesión como Administrador'),
           isLoading: isLoading,
           onPressed: onSubmit,
         ),

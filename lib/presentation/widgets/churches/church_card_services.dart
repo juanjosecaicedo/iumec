@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../core/utils/church_formatters.dart';
 import '../../../domain/entities/church_service.dart';
 
+import '../../../core/l10n/app_strings.dart';
 class ChurchCardServices extends StatelessWidget {
   final List<ChurchService> services;
   const ChurchCardServices({super.key, required this.services});
@@ -9,16 +10,18 @@ class ChurchCardServices extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final chips = groupChurchServices(services);
+    final cs = Theme.of(context).colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'CULTOS Y REUNIONES:',
+        Text(
+          context.tr('CULTOS Y REUNIONES:'),
           style: TextStyle(
             fontSize: 10,
             fontWeight: FontWeight.bold,
-            color: Color(0xFF94A3B8),
+            color: cs.onSurfaceVariant,
             letterSpacing: 0.5,
           ),
         ),
@@ -36,13 +39,17 @@ class ChurchCardServices extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
                   color: isPrimary
-                      ? const Color(0xFFECFDF5)
-                      : const Color(0xFFF8FAFC),
+                      ? (isDark
+                            ? const Color(0xFF064E3B).withValues(alpha: 0.45)
+                            : const Color(0xFFECFDF5))
+                      : cs.surfaceContainerLow,
                   borderRadius: BorderRadius.circular(6),
                   border: Border.all(
                     color: isPrimary
-                        ? const Color(0xFFA7F3D0)
-                        : const Color(0xFFE2E8F0),
+                        ? (isDark
+                              ? const Color(0xFF10B981).withValues(alpha: 0.5)
+                              : const Color(0xFFA7F3D0))
+                        : cs.outlineVariant,
                   ),
                 ),
                 child: Text(
@@ -51,8 +58,10 @@ class ChurchCardServices extends StatelessWidget {
                     fontSize: 10.5,
                     fontWeight: isPrimary ? FontWeight.w600 : FontWeight.w500,
                     color: isPrimary
-                        ? const Color(0xFF065F46)
-                        : const Color(0xFF334155),
+                        ? (isDark
+                              ? const Color(0xFF6EE7B7)
+                              : const Color(0xFF065F46))
+                        : cs.onSurface,
                   ),
                 ),
               );
@@ -62,13 +71,13 @@ class ChurchCardServices extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             decoration: BoxDecoration(
-              color: const Color(0xFFF8FAFC),
+              color: cs.surfaceContainerLow,
               borderRadius: BorderRadius.circular(6),
-              border: Border.all(color: const Color(0xFFE2E8F0)),
+              border: Border.all(color: cs.outlineVariant),
             ),
-            child: const Text(
-              'Horarios a consultar en sede',
-              style: TextStyle(fontSize: 10.5, color: Color(0xFF64748B)),
+            child: Text(
+              context.tr('Horarios a consultar en sede'),
+              style: TextStyle(fontSize: 10.5, color: cs.onSurfaceVariant),
             ),
           ),
       ],

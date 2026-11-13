@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 
 class AppointmentSlotChip extends StatelessWidget {
@@ -16,13 +16,13 @@ class AppointmentSlotChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bg = isBooked
-        ? LuminaFaithDesignSystem.surfaceContainerHigh
+        ? Theme.of(context).colorScheme.surfaceContainerHigh
         : LuminaFaithDesignSystem.primaryContainer.withValues(alpha: 0.1);
     final border = isBooked
-        ? LuminaFaithDesignSystem.cardBorderColor
+        ? Theme.of(context).colorScheme.outlineVariant
         : LuminaFaithDesignSystem.primaryContainer.withValues(alpha: 0.4);
     final fg = isBooked
-        ? LuminaFaithDesignSystem.secondary
+        ? Theme.of(context).colorScheme.onSurfaceVariant
         : LuminaFaithDesignSystem.primary;
 
     return GestureDetector(
