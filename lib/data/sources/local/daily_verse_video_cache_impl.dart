@@ -5,6 +5,8 @@ import '../../../domain/repositories/daily_verse_video_cache.dart';
 
 @LazySingleton(as: DailyVerseVideoCache)
 class DailyVerseVideoCacheImpl implements DailyVerseVideoCache {
+  static final Set<String> _inFlightPrefetches = <String>{};
+
   const DailyVerseVideoCacheImpl();
 
   String _stableKey(String videoUrl) {
@@ -19,11 +21,15 @@ class DailyVerseVideoCacheImpl implements DailyVerseVideoCache {
   Future<String?> getCachedVideoPath(String videoUrl) async {
     if (kIsWeb || videoUrl.trim().isEmpty) return null;
     try {
-      final file = await DefaultCacheManager().getSingleFile(
-        videoUrl,
-        key: _stableKey(videoUrl),
+      // Non-blocking cache lookup: if not yet cached, return null so the player
+      // streams immediately via networkUrl instead of waiting for 100% download.
+      final cached = await DefaultCacheManager().getFileFromCache(
+        _stableKey(videoUrl),
       );
-      return file.path;
+      if (cached != null && cached.file.existsSync()) {
+        return cached.file.path;
+      }
+      return null;
     } catch (_) {
       return null;
     }
@@ -32,13 +38,17 @@ class DailyVerseVideoCacheImpl implements DailyVerseVideoCache {
   @override
   Future<void> prefetchVideo(String videoUrl) async {
     if (kIsWeb || videoUrl.trim().isEmpty) return;
+    final key = _stableKey(videoUrl);
+    if (_inFlightPrefetches.contains(key)) return;
+    _inFlightPrefetches.add(key);
     try {
-      final key = _stableKey(videoUrl);
       final existing = await DefaultCacheManager().getFileFromCache(key);
-      if (existing != null) return;
+      if (existing != null && existing.file.existsSync()) return;
       await DefaultCacheManager().downloadFile(videoUrl, key: key);
     } catch (_) {
       // Best-effort background prefetch; never block story viewing
+    } finally {
+      _inFlightPrefetches.remove(key);
     }
   }
 }

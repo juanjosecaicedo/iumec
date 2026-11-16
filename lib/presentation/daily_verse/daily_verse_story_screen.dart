@@ -90,7 +90,7 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
       if (!mounted) return;
       _reportStoryOpen(1);
       if (_verse.hasVideo && _verse.videoUrl != null) {
-        _safeProvider()?.prefetchVideo(_verse.videoUrl!);
+        unawaited(_initVideoIfNeeded());
       }
       _story1Controller.forward();
     });

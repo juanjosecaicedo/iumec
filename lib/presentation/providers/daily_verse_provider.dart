@@ -86,6 +86,12 @@ class DailyVerseProvider extends ChangeNotifier {
           documentNumber: documentNumber,
         ),
       );
+      final videoUrl = _today?.verse?.videoUrl;
+      if ((_today?.verse?.hasVideo ?? false) &&
+          videoUrl != null &&
+          videoUrl.trim().isNotEmpty) {
+        prefetchVideo(videoUrl);
+      }
     } on Failure catch (f) {
       _error = f.message;
     } catch (_) {
