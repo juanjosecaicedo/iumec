@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import '../../../core/l10n/app_strings.dart';
 import '../../../core/utils/home_formatters.dart';
 import 'home_social_icon_button.dart';
 
@@ -37,7 +38,7 @@ class HomeSocialLinksRow extends StatelessWidget {
         const Color(0xFF2A6C00),
         0.1,
         urls.website,
-        'Sitio Web',
+        context.tr('Sitio Web'),
       ),
     ];
 

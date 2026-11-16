@@ -44,6 +44,17 @@ class AppointmentRepositoryImpl implements AppointmentRepository {
   }) => _remote.cancelAppointment(id: id, memberId: memberId);
 
   @override
+  Future<Appointment> rescheduleAppointment({
+    required int id,
+    required int memberId,
+    required DateTime scheduledAt,
+  }) => _remote.rescheduleAppointment(
+        id: id,
+        memberId: memberId,
+        scheduledAt: scheduledAt,
+      );
+
+  @override
   Future<List<AppointmentCategory>> getAvailableCategories() =>
       _remote.getAvailableCategories();
 

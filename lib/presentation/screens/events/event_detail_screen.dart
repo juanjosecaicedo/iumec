@@ -47,7 +47,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   CircleAvatar(
-                    backgroundColor: Colors.white.withValues(alpha: 0.9),
+                    backgroundColor: Theme.of(context).colorScheme.surface.withValues(alpha: 0.9),
                     child: IconButton(
                       icon: Icon(
                         Icons.arrow_back,
@@ -61,7 +61,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                   if (event.imageUrl != null && event.imageUrl!.isNotEmpty) ...[
                     const SizedBox(width: 8),
                     CircleAvatar(
-                      backgroundColor: Colors.white.withValues(alpha: 0.9),
+                      backgroundColor: Theme.of(context).colorScheme.surface.withValues(alpha: 0.9),
                       child: IconButton(
                         icon: Icon(
                           LucideIcons.expand,
@@ -243,17 +243,21 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                           vertical: 8,
                         ),
                         decoration: BoxDecoration(
-                          color: event.isPaid
-                              ? LuminaFaithDesignSystem.primaryContainer
-                                    .withValues(alpha: 0.15)
-                              : const Color(0xFFE8F5E9),
+                          color: LuminaFaithDesignSystem.adaptiveTintedBg(
+                            context,
+                            event.isPaid
+                                ? LuminaFaithDesignSystem.primaryContainer
+                                : const Color(0xFF2E7D32),
+                            lightBg: event.isPaid
+                                ? LuminaFaithDesignSystem.primaryContainer
+                                      .withValues(alpha: 0.15)
+                                : const Color(0xFFE8F5E9),
+                          ),
                           borderRadius: BorderRadius.circular(
                             LuminaFaithDesignSystem.radiusFull,
                           ),
                           border: Border.all(
-                            color: event.isPaid
-                                ? LuminaFaithDesignSystem.primary
-                                : const Color(0xFF2E7D32),
+                            color: Theme.of(context).colorScheme.primary,
                           ),
                         ),
                         child: Text(
@@ -261,9 +265,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w800,
-                            color: event.isPaid
-                                ? LuminaFaithDesignSystem.primary
-                                : const Color(0xFF2E7D32),
+                            color: Theme.of(context).colorScheme.primary,
                           ),
                         ),
                       ),
@@ -685,9 +687,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                   style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                     fontSize: 16,
                     fontWeight: FontWeight.w900,
-                    color: event.isPaid
-                        ? LuminaFaithDesignSystem.primary
-                        : const Color(0xFF2E7D32),
+                    color: Theme.of(context).colorScheme.primary,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,

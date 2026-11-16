@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../../core/l10n/app_strings.dart';
 import '../../../core/utils/home_formatters.dart';
 
 class HomeFeaturedNewsBanner extends StatelessWidget {
@@ -15,7 +16,7 @@ class HomeFeaturedNewsBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final dateText = publishedAt != null
         ? '${publishedAt!.day} ${shortMonthLabel(publishedAt!.month)} ${publishedAt!.year}'
-        : 'Publicado recientemente';
+        : context.tr('Publicado recientemente');
 
     return Container(
       height: 100,
@@ -39,7 +40,7 @@ class HomeFeaturedNewsBanner extends StatelessWidget {
               borderRadius: BorderRadius.circular(6),
             ),
             child: Text(
-              category ?? 'Comunicado',
+              category ?? context.tr('Comunicado'),
               style: const TextStyle(
                 color: Colors.white,
                 fontSize: 10,

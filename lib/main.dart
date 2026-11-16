@@ -2,11 +2,10 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_localizations/flutter_localizations.dart'
-    show GlobalWidgetsLocalizations, GlobalCupertinoLocalizations;
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:provider/provider.dart';
 import 'core/di/injection.dart';
+import 'core/services/in_app_update_service.dart';
 import 'core/services/push_notification_service.dart';
 import 'design_system.dart';
 import 'firebase_options.dart';
@@ -34,6 +33,7 @@ void main() async {
   await initializeDateFormatting('en', null);
   setupDependencies();
   sl<PushNotificationService>().init();
+  sl<InAppUpdateService>().checkAndUpdateIfAvailable();
   runApp(const IumecApp());
 }
 
@@ -67,11 +67,7 @@ class IumecApp extends StatelessWidget {
             themeMode: settings.flutterThemeMode,
             home: AppUpgradeAlert(child: const NavigationShell()),
             supportedLocales: const [Locale('es'), Locale('en')],
-            localizationsDelegates: const [
-              GlobalMaterialLocalizations.delegate,
-              GlobalWidgetsLocalizations.delegate,
-              GlobalCupertinoLocalizations.delegate,
-            ],
+            localizationsDelegates: GlobalMaterialLocalizations.delegates,
             locale: settings.resolveLocale(appConfig.config?.systemLanguage),
           );
         },

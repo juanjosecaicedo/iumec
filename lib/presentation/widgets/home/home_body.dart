@@ -11,7 +11,6 @@ import 'home_featured_news_section.dart';
 import 'home_footer.dart';
 import 'home_hero_card.dart';
 import 'home_member_welcome_card.dart';
-import 'home_quick_actions_section.dart';
 import 'home_social_channels_card.dart';
 
 class HomeBody extends StatelessWidget {
@@ -76,7 +75,6 @@ class HomeBody extends StatelessWidget {
             children: [
               HomeHeroCard(onViewSchedules: () => onNavigateToTab(1)),
               HomeAdminMetricsSection(showMetrics: showAdminMetrics),
-              HomeQuickActionsSection(onNavigateToTab: onNavigateToTab),
               HomeFeaturedEventSection(
                 onViewChurches: () => onNavigateToTab(1),
               ),

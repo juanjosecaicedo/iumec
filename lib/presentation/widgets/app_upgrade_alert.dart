@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:upgrader/upgrader.dart';
 
+import '../../core/di/injection.dart';
+import '../../core/services/in_app_update_service.dart';
 import '../../design_system.dart';
 
 /// Upgrade-available dialog styled to match the Lumina Faith design system.
@@ -20,6 +22,30 @@ class AppUpgradeAlert extends UpgradeAlert {
 }
 
 class _AppUpgradeAlertState extends UpgradeAlertState {
+  @override
+  void showTheDialog({
+    Key? key,
+    required BuildContext context,
+    required String? title,
+    required String message,
+    required String? releaseNotes,
+    required bool barrierDismissible,
+    required UpgraderMessages messages,
+  }) {
+    if (sl<InAppUpdateService>().handledByPlayStore) {
+      return;
+    }
+    super.showTheDialog(
+      key: key,
+      context: context,
+      title: title,
+      message: message,
+      releaseNotes: releaseNotes,
+      barrierDismissible: barrierDismissible,
+      messages: messages,
+    );
+  }
+
   @override
   Widget alertDialog(
     Key? key,

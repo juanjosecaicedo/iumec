@@ -29,12 +29,19 @@ class HomeFeaturedEventEmptyCard extends StatelessWidget {
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: const Color(0xFFFEF3C7),
+              color: LuminaFaithDesignSystem.adaptiveTintedBg(
+                context,
+                const Color(0xFFB45309),
+                lightBg: const Color(0xFFFEF3C7),
+              ),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: const Icon(
+            child: Icon(
               Icons.calendar_month_outlined,
-              color: Color(0xFFB45309),
+              color: LuminaFaithDesignSystem.adaptiveAccent(
+                context,
+                const Color(0xFFB45309),
+              ),
               size: 22,
             ),
           ),

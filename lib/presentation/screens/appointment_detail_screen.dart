@@ -6,6 +6,7 @@ import '../providers/appointment_detail_provider.dart';
 import '../widgets/appointment_detail/appointment_detail_content.dart';
 import '../widgets/appointment_detail/appointment_detail_dialogs.dart';
 import '../widgets/appointment_detail/appointment_detail_error_view.dart';
+import '../widgets/appointment_detail/appointment_reschedule_dialog.dart';
 
 import '../../core/l10n/app_strings.dart';
 class AppointmentDetailScreen extends StatefulWidget {
@@ -87,6 +88,12 @@ class _AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
                   appointment: provider.appointment!,
                   isCancelling: provider.status == DetailStatus.cancelling,
                   onCancel: _cancel,
+                  onReschedule: () => rescheduleAppointmentWithPicker(
+                    context,
+                    appointment: provider.appointment!,
+                    memberId: widget.memberId,
+                    onRescheduled: widget.onCancelled,
+                  ),
                 ),
       },
     );

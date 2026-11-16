@@ -14,7 +14,13 @@ class AppointmentStatusBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final (bg, fg) = _colors(status);
+    final (lightBg, lightFg) = _colors(status);
+    final bg = LuminaFaithDesignSystem.adaptiveTintedBg(
+      context,
+      lightFg,
+      lightBg: lightBg,
+    );
+    final fg = LuminaFaithDesignSystem.adaptiveAccent(context, lightFg);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(

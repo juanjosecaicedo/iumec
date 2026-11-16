@@ -6,6 +6,7 @@ import '../../../core/errors/failures.dart';
 import '../../../domain/entities/create_attendance_params.dart';
 import '../../models/attendance_model.dart';
 import '../../models/attendance_page_model.dart';
+import '../../models/attendance_summary_model.dart';
 
 @lazySingleton
 class AttendanceRemoteDataSource {
@@ -20,6 +21,28 @@ class AttendanceRemoteDataSource {
     'Content-Type': 'application/json',
     'X-Public-Api-Key': ApiConstants.publicApiKey,
   };
+
+  Future<AttendanceSummaryModel> getAttendanceSummary({
+    required int memberId,
+  }) async {
+    try {
+      final uri = Uri.parse(
+        '$_base/summary',
+      ).replace(queryParameters: {'member_id': memberId.toString()});
+      final response = await _client.get(uri, headers: _headers);
+      if (response.statusCode == 200) {
+        final body = jsonDecode(response.body) as Map<String, dynamic>;
+        return AttendanceSummaryModel.fromJson(body);
+      }
+      throw ServerFailure(
+        'Error ${response.statusCode} al cargar el resumen de asistencia.',
+      );
+    } on ServerFailure {
+      rethrow;
+    } catch (_) {
+      throw const NetworkFailure();
+    }
+  }
 
   Future<List<PendingEventModel>> getPendingEvents({
     required int memberId,

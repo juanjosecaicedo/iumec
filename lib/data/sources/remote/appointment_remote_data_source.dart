@@ -210,6 +210,60 @@ class AppointmentRemoteDataSource {
     }
   }
 
+  Future<AppointmentModel> rescheduleAppointment({
+    required int id,
+    required int memberId,
+    required DateTime scheduledAt,
+  }) async {
+    try {
+      String fmt(DateTime dt) {
+        final y = dt.year.toString().padLeft(4, '0');
+        final mo = dt.month.toString().padLeft(2, '0');
+        final d = dt.day.toString().padLeft(2, '0');
+        final h = dt.hour.toString().padLeft(2, '0');
+        final mi = dt.minute.toString().padLeft(2, '0');
+        return '$y-$mo-$d $h:$mi:00';
+      }
+
+      final response = await _client.patch(
+        Uri.parse('$_base/$id/reschedule'),
+        headers: _headers,
+        body: jsonEncode({
+          'member_id': memberId,
+          'scheduled_at': fmt(scheduledAt),
+        }),
+      );
+      if (response.statusCode == 200) {
+        final json = jsonDecode(response.body) as Map<String, dynamic>;
+        final data =
+            json['appointment'] as Map<String, dynamic>? ??
+            json['data'] as Map<String, dynamic>? ??
+            json;
+        return AppointmentModel.fromJson(data, memberId: memberId);
+      }
+      if (response.statusCode == 403) {
+        throw const ForbiddenFailure();
+      }
+      if (response.statusCode == 422) {
+        final json = jsonDecode(response.body) as Map<String, dynamic>;
+        final errors = json['errors'] as Map<String, dynamic>? ?? {};
+        final msg = errors.values.isNotEmpty
+            ? (errors.values.first as List).first.toString()
+            : (json['message'] as String? ?? 'No se puede reprogramar esta cita.');
+        throw ValidationFailure(msg);
+      }
+      throw ServerFailure('Error ${response.statusCode} al reprogramar la cita.');
+    } on ForbiddenFailure {
+      rethrow;
+    } on ValidationFailure {
+      rethrow;
+    } on ServerFailure {
+      rethrow;
+    } catch (_) {
+      throw const NetworkFailure();
+    }
+  }
+
   Future<List<AppointmentCategory>> getAvailableCategories() async {
     try {
       final uri = Uri.parse(

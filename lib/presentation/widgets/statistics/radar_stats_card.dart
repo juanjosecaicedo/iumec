@@ -40,7 +40,7 @@ class RadarStatsCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            title,
+            context.tr(title),
             style: Theme.of(context).textTheme.headlineSmall!.copyWith(
               fontSize: 15,
               fontWeight: FontWeight.w700,
@@ -48,7 +48,7 @@ class RadarStatsCard extends StatelessWidget {
           ),
           const SizedBox(height: 2),
           Text(
-            subtitle,
+            context.tr(subtitle),
             style: Theme.of(context).textTheme.bodySmall!.copyWith(
               fontSize: 11,
               color: const Color(0xFF64748B),

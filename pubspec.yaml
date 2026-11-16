@@ -18,7 +18,7 @@ publish_to: "none" # Remove this line if you wish to publish to pub.dev
 # of the product and file versions while build-number is used as the build suffix.
 
 # Mayor . Menor . Parche + Build
-version: 1.16.2+40
+version: 1.17.0+43
 
 environment:
   sdk: ^3.12.1
@@ -64,6 +64,7 @@ dependencies:
   firebase_messaging: ^17.0.1
   flutter_local_notifications: ^23.0.1
   device_info_plus: ^13.3.0
+  in_app_update: ^5.0.0
 dependency_overrides:
   html: 0.15.6
 

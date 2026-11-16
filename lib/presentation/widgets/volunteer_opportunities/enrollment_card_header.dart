@@ -36,7 +36,13 @@ class EnrollmentCardHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final (bg, fg) = _statusColors;
+    final (lightBg, lightFg) = _statusColors;
+    final bg = LuminaFaithDesignSystem.adaptiveTintedBg(
+      context,
+      lightFg,
+      lightBg: lightBg,
+    );
+    final fg = LuminaFaithDesignSystem.adaptiveAccent(context, lightFg);
     final title =
         enrollment.opportunity?.title ?? 'Vinculación #${enrollment.id}';
 

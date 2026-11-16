@@ -132,7 +132,7 @@ class _ChurchSelectorFieldState extends State<ChurchSelectorField> {
           onTap: () => _openSelector(fieldState),
           child: InputDecorator(
             decoration: LuminaFaithDesignSystem.fieldDecoration(
-              label: widget.labelText,
+              label: context.tr(widget.labelText),
               icon: Icons.home_work_outlined,
               suffixIcon: canClear
                   ? IconButton(
@@ -145,7 +145,7 @@ class _ChurchSelectorFieldState extends State<ChurchSelectorField> {
             ),
             child: displayName == null
                 ? Text(
-                    widget.placeholderText,
+                    context.tr(widget.placeholderText),
                     style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
@@ -252,7 +252,7 @@ class _ChurchSelectorSheetState extends State<_ChurchSelectorSheet> {
                 autofocus: true,
                 textInputAction: TextInputAction.search,
                 decoration: LuminaFaithDesignSystem.fieldDecoration(
-                  hint: 'Buscar iglesia por nombre...',
+                  hint: context.tr('Buscar iglesia por nombre...'),
                   icon: Icons.search_outlined,
                 ),
                 onChanged: _onSearchChanged,
@@ -332,7 +332,7 @@ class _ChurchSelectorSheetState extends State<_ChurchSelectorSheet> {
                               ),
                             ),
                             title: Text(
-                              widget.allChurchesLabel,
+                              context.tr(widget.allChurchesLabel),
                               style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                                 fontWeight: FontWeight.w700,
                                 color: LuminaFaithDesignSystem.primary,
@@ -510,8 +510,8 @@ class _EmptyView extends StatelessWidget {
             const SizedBox(height: 12),
             Text(
               query.isEmpty
-                  ? 'No hay iglesias disponibles'
-                  : 'Sin resultados para "$query"',
+                  ? context.tr('No hay iglesias disponibles')
+                  : '${context.tr('Sin resultados para')} "$query"',
               style: Theme.of(context).textTheme.bodyMedium!,
               textAlign: TextAlign.center,
             ),

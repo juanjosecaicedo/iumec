@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'core/theme/app_sidebar_theme.dart';
 
 class LuminaFaithDesignSystem {
   // Brand Colors (from DESIGN.md)
@@ -139,6 +140,26 @@ class LuminaFaithDesignSystem {
     letterSpacing: 0.05 * 14.0,
     color: onBackground,
   );
+
+  /// Returns [lightColor] in light mode and a lightened, WCAG-AA-readable
+  /// variant in dark mode.
+  static Color adaptiveAccent(BuildContext context, Color lightColor) {
+    if (Theme.of(context).brightness == Brightness.light) return lightColor;
+    return Color.lerp(lightColor, Colors.white, 0.38)!;
+  }
+
+  /// Returns [lightBg] (or a soft tint) in light mode and a low-opacity tint
+  /// in dark mode so badges and icon containers blend into dark surfaces.
+  static Color adaptiveTintedBg(
+    BuildContext context,
+    Color baseColor, {
+    Color? lightBg,
+  }) {
+    if (Theme.of(context).brightness == Brightness.light) {
+      return lightBg ?? baseColor.withValues(alpha: 0.12);
+    }
+    return baseColor.withValues(alpha: 0.18);
+  }
 
   // Helper to determine if we are on a desktop layout (width > 800)
   static double getPageMargin(BuildContext context) {
@@ -370,6 +391,7 @@ class LuminaFaithDesignSystem {
         color: primaryContainer,
         linearTrackColor: surfaceContainer,
       ),
+      extensions: const [AppSidebarTheme.light],
     );
   }
 
@@ -513,10 +535,25 @@ class LuminaFaithDesignSystem {
           ),
         ),
       ),
+      chipTheme: ChipThemeData(
+        backgroundColor: inversePrimary.withValues(alpha: 0.14),
+        disabledColor: darkSurfaceHigh,
+        selectedColor: inversePrimary.withValues(alpha: 0.24),
+        secondarySelectedColor: primaryContainer,
+        padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
+        shape: const StadiumBorder(),
+        labelStyle: GoogleFonts.inter(
+          fontSize: 12.0,
+          fontWeight: FontWeight.w600,
+          color: inversePrimary,
+        ),
+        brightness: Brightness.dark,
+      ),
       progressIndicatorTheme: const ProgressIndicatorThemeData(
         color: primaryContainer,
         linearTrackColor: darkSurfaceHigh,
       ),
+      extensions: const [AppSidebarTheme.dark],
     );
   }
 }

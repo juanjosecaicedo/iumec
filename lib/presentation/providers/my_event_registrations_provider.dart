@@ -49,4 +49,23 @@ class MyEventRegistrationsProvider extends ChangeNotifier {
       notifyListeners();
     }
   }
+
+  Future<String?> cancelRegistration({
+    required int registrationId,
+    required String documentNumber,
+  }) async {
+    try {
+      final updated = await _apiService.cancelEventRegistration(
+        registrationId: registrationId,
+        documentNumber: documentNumber,
+      );
+      _registrations = [
+        for (final r in _registrations) r.id == updated.id ? updated : r,
+      ];
+      notifyListeners();
+      return null;
+    } catch (e) {
+      return e.toString().replaceAll('Exception: ', '');
+    }
+  }
 }

@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/di/injection.dart';
+import '../../../core/l10n/app_strings.dart';
 import '../../../core/utils/home_formatters.dart';
+import '../../../design_system.dart';
 import '../../providers/churches_provider.dart';
 import '../../providers/member_session_provider.dart';
 import '../../providers/my_appointments_provider.dart';
@@ -19,9 +21,10 @@ class HomeMemberWelcomeCard extends StatelessWidget {
     final churchName = resolveMemberChurchName(member.churchId, churches);
     final apptCount = sl<MyAppointmentsProvider>().items.length;
     final apptLabel = apptCount > 0
-        ? 'Mis Citas ($apptCount) →'
-        : 'Mis Citas →';
+        ? '${context.tr('Mis Citas')} ($apptCount) →'
+        : '${context.tr('Mis Citas')} →';
 
+    final cs = Theme.of(context).colorScheme;
     return HomeSurfaceCard(
       radius: 16,
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
@@ -29,7 +32,7 @@ class HomeMemberWelcomeCard extends StatelessWidget {
         children: [
           CircleAvatar(
             radius: 20,
-            backgroundColor: const Color(0xFF1E5200),
+            backgroundColor: LuminaFaithDesignSystem.onPrimaryContainer,
             child: Text(
               memberInitials(member),
               style: const TextStyle(
@@ -47,10 +50,10 @@ class HomeMemberWelcomeCard extends StatelessWidget {
               children: [
                 Text(
                   member.fullName,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 13.5,
-                    color: Color(0xFF0F172A),
+                    color: cs.onSurface,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -58,8 +61,8 @@ class HomeMemberWelcomeCard extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   'C.C. ${member.documentNumber} • $churchName',
-                  style: const TextStyle(
-                    color: Color(0xFF64748B),
+                  style: TextStyle(
+                    color: cs.onSurfaceVariant,
                     fontSize: 11,
                   ),
                   maxLines: 1,
@@ -75,10 +78,10 @@ class HomeMemberWelcomeCard extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
               child: Text(
                 apptLabel,
-                style: const TextStyle(
+                style: TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 12,
-                  color: Color(0xFF2A6C00),
+                  color: cs.primary,
                 ),
               ),
             ),

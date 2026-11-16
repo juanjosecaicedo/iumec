@@ -5,6 +5,7 @@ import '../../core/errors/failures.dart';
 import '../../core/services/push_notification_service.dart';
 import '../../data/models/member_profile_model.dart';
 import '../../domain/entities/member_profile.dart';
+import '../../domain/entities/member_settings.dart';
 import '../../domain/usecases/lookup_member_usecase.dart';
 import 'member_lookup_session.dart';
 
@@ -20,7 +21,6 @@ class MemberSessionProvider extends MemberLookupSession {
 
   static const _profileKey = 'member_session_profile';
   static const _timestampKey = 'member_session_ts';
-  static const _sessionTtlMinutes = 30;
 
   MemberProfile? _profile;
   SessionStatus _status = SessionStatus.idle;
@@ -42,17 +42,11 @@ class MemberSessionProvider extends MemberLookupSession {
     if (_initialized) return;
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getString(_profileKey);
-    final ts = prefs.getInt(_timestampKey);
-    if (raw != null && ts != null) {
-      final age = DateTime.now().millisecondsSinceEpoch - ts;
-      if (age < _sessionTtlMinutes * 60 * 1000) {
-        try {
-          final map = jsonDecode(raw) as Map<String, dynamic>;
-          _profile = MemberProfileModel.fromJson({'data': map});
-        } catch (_) {
-          await _clearPrefs(prefs);
-        }
-      } else {
+    if (raw != null) {
+      try {
+        final map = jsonDecode(raw) as Map<String, dynamic>;
+        _profile = MemberProfileModel.fromJson({'data': map});
+      } catch (_) {
         await _clearPrefs(prefs);
       }
     }
@@ -101,6 +95,28 @@ class MemberSessionProvider extends MemberLookupSession {
     _status = SessionStatus.idle;
     _error = null;
     _pushNotifications.syncMemberId(null);
+    notifyListeners();
+  }
+
+  Future<void> syncFromFullProfile(MemberFullProfile full) async {
+    final current = _profile;
+    if (current == null || current.id != full.id) return;
+    _profile = MemberProfileModel(
+      id: current.id,
+      firstName: full.firstName,
+      lastName: full.lastName,
+      fullName: full.fullName.isNotEmpty
+          ? full.fullName
+          : '${full.firstName} ${full.lastName}'.trim(),
+      email: full.email,
+      phone: full.phone,
+      documentType: full.documentType ?? current.documentType,
+      documentNumber: full.documentNumber.isNotEmpty
+          ? full.documentNumber
+          : current.documentNumber,
+      churchId: current.churchId,
+    );
+    await _persistProfile(_profile!);
     notifyListeners();
   }
 

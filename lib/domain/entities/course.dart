@@ -1,0 +1,155 @@
+class CourseCertificateSummary {
+  final int id;
+  final String certificateCode;
+  final DateTime? issuedAt;
+
+  const CourseCertificateSummary({
+    required this.id,
+    required this.certificateCode,
+    this.issuedAt,
+  });
+}
+
+class CourseCertificateDetail {
+  final int id;
+  final String certificateCode;
+  final DateTime? issuedAt;
+  final int courseId;
+  final int courseEnrollmentId;
+  final String courseName;
+  final String memberName;
+  final String churchName;
+
+  const CourseCertificateDetail({
+    required this.id,
+    required this.certificateCode,
+    this.issuedAt,
+    required this.courseId,
+    required this.courseEnrollmentId,
+    required this.courseName,
+    required this.memberName,
+    required this.churchName,
+  });
+}
+
+class CourseLesson {
+  final int id;
+  final int courseId;
+  final String name;
+  final String? content;
+  final int order;
+  final int? durationMinutes;
+  final bool isPublished;
+  final String? videoUrl;
+
+  const CourseLesson({
+    required this.id,
+    required this.courseId,
+    required this.name,
+    this.content,
+    required this.order,
+    this.durationMinutes,
+    this.isPublished = true,
+    this.videoUrl,
+  });
+}
+
+class Course {
+  final int id;
+  final int churchId;
+  final String name;
+  final String? description;
+  final String level;
+  final String status;
+  final bool isPublicToMembers;
+  final int lessonsCount;
+  final bool isEnrolled;
+  final int? enrollmentId;
+  final String? enrollmentStatus;
+  final int progressPercentage;
+  final List<int> completedLessonIds;
+  final CourseCertificateSummary? certificate;
+  final List<CourseLesson> lessons;
+
+  const Course({
+    required this.id,
+    required this.churchId,
+    required this.name,
+    this.description,
+    required this.level,
+    required this.status,
+    this.isPublicToMembers = true,
+    this.lessonsCount = 0,
+    this.isEnrolled = false,
+    this.enrollmentId,
+    this.enrollmentStatus,
+    this.progressPercentage = 0,
+    this.completedLessonIds = const [],
+    this.certificate,
+    this.lessons = const [],
+  });
+}
+
+class CourseEnrollment {
+  final int id;
+  final int courseId;
+  final int memberId;
+  final DateTime? enrolledAt;
+  final String status;
+  final int progress;
+  final DateTime? completedAt;
+  final String courseName;
+  final String? courseDescription;
+  final String courseLevel;
+  final int lessonsCount;
+  final CourseCertificateSummary? certificate;
+
+  const CourseEnrollment({
+    required this.id,
+    required this.courseId,
+    required this.memberId,
+    this.enrolledAt,
+    required this.status,
+    required this.progress,
+    this.completedAt,
+    required this.courseName,
+    this.courseDescription,
+    required this.courseLevel,
+    this.lessonsCount = 0,
+    this.certificate,
+  });
+
+  bool get isComplete => status == 'complete' || progress >= 100;
+}
+
+class CoursePage {
+  final List<Course> items;
+  final int currentPage;
+  final int lastPage;
+  final int total;
+
+  const CoursePage({
+    required this.items,
+    required this.currentPage,
+    required this.lastPage,
+    required this.total,
+  });
+
+  bool get hasMore => currentPage < lastPage;
+}
+
+class CourseEnrollmentPage {
+  final List<CourseEnrollment> items;
+  final int currentPage;
+  final int lastPage;
+  final int total;
+
+  const CourseEnrollmentPage({
+    required this.items,
+    required this.currentPage,
+    required this.lastPage,
+    required this.total,
+  });
+
+  bool get hasMore => currentPage < lastPage;
+}

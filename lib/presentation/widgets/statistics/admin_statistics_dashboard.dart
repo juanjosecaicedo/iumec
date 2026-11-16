@@ -70,7 +70,10 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
               SizedBox(height: 12),
               Text(
                 context.tr('Cargando analíticas del sistema...'),
-                style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                style: TextStyle(
+                  fontSize: 12,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
               ),
             ],
           ),
@@ -220,7 +223,7 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
                           fontWeight: FontWeight.w700,
                           color: selected
                               ? Colors.white
-                              : const Color(0xFF475569),
+                              : Theme.of(context).colorScheme.onSurfaceVariant,
                         ),
                       ),
                     ),
@@ -232,9 +235,9 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
             Expanded(
               child: Text(
                 stats.selectedPeriod.fullLabel,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 11,
-                  color: Color(0xFF64748B),
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                   fontWeight: FontWeight.w500,
                 ),
                 maxLines: 1,
@@ -250,9 +253,9 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
             key: const ValueKey('stats_church_selector'),
             labelText: context.tr('Filtrar por sede'),
             placeholderText:
-                'Todas las sedes (${stats.authorizedChurchIds.length})',
+                '${context.tr('Todas las sedes')} (${stats.authorizedChurchIds.length})',
             allChurchesLabel:
-                'Todas las sedes (${stats.authorizedChurchIds.length})',
+                '${context.tr('Todas las sedes')} (${stats.authorizedChurchIds.length})',
             allowClear: true,
             allowedChurchIds: stats.authorizedChurchIds.toSet(),
             initialValue: stats.selectedChurchId?.toString(),
@@ -341,17 +344,19 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
                     Icon(
                       tab.icon,
                       size: 14,
-                      color: isActive ? Colors.white : const Color(0xFF475569),
+                      color: isActive
+                          ? Colors.white
+                          : Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                     const SizedBox(width: 6),
                     Text(
-                      tab.label,
+                      context.tr(tab.label),
                       style: TextStyle(
                         fontSize: 11.5,
                         fontWeight: FontWeight.w700,
                         color: isActive
                             ? Colors.white
-                            : const Color(0xFF334155),
+                            : Theme.of(context).colorScheme.onSurface,
                       ),
                     ),
                   ],
@@ -387,8 +392,15 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
                   subtitle:
                       '+${data.members.totalMembersCurrentMonth} este mes',
                   icon: Icons.groups_outlined,
-                  iconColor: LuminaFaithDesignSystem.primary,
-                  iconBgColor: const Color(0xFFE8F5E9),
+                  iconColor: LuminaFaithDesignSystem.adaptiveAccent(
+                    context,
+                    LuminaFaithDesignSystem.primary,
+                  ),
+                  iconBgColor: LuminaFaithDesignSystem.adaptiveTintedBg(
+                    context,
+                    LuminaFaithDesignSystem.primary,
+                    lightBg: const Color(0xFFE8F5E9),
+                  ),
                   growthPercentage: data.members.growthPercentage,
                   onTap: () =>
                       setState(() => _activeTab = _DashboardTab.membresia),
@@ -404,8 +416,15 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
                   subtitle:
                       'Prom. ${StatisticsFormatters.formatDecimal(data.eventAttendance.currentMonthAverageAttendance)}/evento',
                   icon: Icons.how_to_reg_outlined,
-                  iconColor: const Color(0xFF0284C7),
-                  iconBgColor: const Color(0xFFE0F2FE),
+                  iconColor: LuminaFaithDesignSystem.adaptiveAccent(
+                    context,
+                    const Color(0xFF0284C7),
+                  ),
+                  iconBgColor: LuminaFaithDesignSystem.adaptiveTintedBg(
+                    context,
+                    const Color(0xFF0284C7),
+                    lightBg: const Color(0xFFE0F2FE),
+                  ),
                   growthPercentage: data.eventAttendance.growthPercentage,
                   onTap: () =>
                       setState(() => _activeTab = _DashboardTab.asistencia),
@@ -425,8 +444,15 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
                   value: data.incomes.totalMonth,
                   subtitle: 'Año: ${data.incomes.totalYear}',
                   icon: Icons.payments_outlined,
-                  iconColor: const Color(0xFF059669),
-                  iconBgColor: const Color(0xFFECFDF5),
+                  iconColor: LuminaFaithDesignSystem.adaptiveAccent(
+                    context,
+                    const Color(0xFF059669),
+                  ),
+                  iconBgColor: LuminaFaithDesignSystem.adaptiveTintedBg(
+                    context,
+                    const Color(0xFF059669),
+                    lightBg: const Color(0xFFECFDF5),
+                  ),
                   growthPercentage: data.incomes.growthPercentage,
                   onTap: () =>
                       setState(() => _activeTab = _DashboardTab.finanzas),
@@ -442,8 +468,15 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
                   subtitle:
                       '${data.events.upcomingEventsThisWeek} próx. esta sem.',
                   icon: Icons.event_available_outlined,
-                  iconColor: const Color(0xFFD97706),
-                  iconBgColor: const Color(0xFFFEF3C7),
+                  iconColor: LuminaFaithDesignSystem.adaptiveAccent(
+                    context,
+                    const Color(0xFFD97706),
+                  ),
+                  iconBgColor: LuminaFaithDesignSystem.adaptiveTintedBg(
+                    context,
+                    const Color(0xFFD97706),
+                    lightBg: const Color(0xFFFEF3C7),
+                  ),
                   growthPercentage: data.events.growthPercentage,
                   onTap: () =>
                       setState(() => _activeTab = _DashboardTab.asistencia),
@@ -632,8 +665,15 @@ class _AdminStatisticsDashboardState extends State<AdminStatisticsDashboard> {
                   subtitle:
                       '${data.eventAttendance.activeMembers} de ${data.members.totalMembers} activos',
                   icon: Icons.verified_user_outlined,
-                  iconColor: const Color(0xFF059669),
-                  iconBgColor: const Color(0xFFECFDF5),
+                  iconColor: LuminaFaithDesignSystem.adaptiveAccent(
+                    context,
+                    const Color(0xFF059669),
+                  ),
+                  iconBgColor: LuminaFaithDesignSystem.adaptiveTintedBg(
+                    context,
+                    const Color(0xFF059669),
+                    lightBg: const Color(0xFFECFDF5),
+                  ),
                 ),
               ),
             ],

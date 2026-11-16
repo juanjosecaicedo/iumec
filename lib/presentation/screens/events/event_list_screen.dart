@@ -90,7 +90,8 @@ class _EventListScreenState extends State<EventListScreen> {
                               ),
                               const SizedBox(width: 4),
                               Text(
-                                widget.churchName ?? 'Todas las Sedes IUMEC',
+                                widget.churchName ??
+                                    context.tr('Todas las Sedes IUMEC'),
                                 style: Theme.of(context).textTheme.bodySmall!.copyWith(
                                   fontWeight: FontWeight.w600,
                                   color: Theme.of(context).colorScheme.onSurfaceVariant,

@@ -4,6 +4,7 @@ import '../../../design_system.dart';
 import '../../../domain/entities/my_event_registration.dart';
 import '../../providers/member_session_provider.dart';
 import '../../providers/my_event_registrations_provider.dart';
+import '../../widgets/events/cancel_event_registration_button.dart';
 import '../../widgets/events/registration_success_dialog.dart';
 
 import '../../../core/l10n/app_strings.dart';
@@ -377,6 +378,13 @@ class _MyEventRegistrationsScreenState
                 ),
               ),
             ),
+            if (reg.status != 'cancelled') ...[
+              const SizedBox(height: 8),
+              CancelEventRegistrationButton(
+                registrationId: reg.id,
+                documentNumber: widget.documentNumber,
+              ),
+            ],
           ],
         ),
       ),

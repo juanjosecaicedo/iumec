@@ -50,7 +50,9 @@ class PushNotificationService {
     }
 
     if (!_supported) {
-      debugPrint('[Push] FirebaseMessaging is not supported in this browser/device');
+      debugPrint(
+        '[Push] FirebaseMessaging is not supported in this browser/device',
+      );
       return;
     }
 
@@ -239,8 +241,9 @@ class PushNotificationService {
       }
 
       if (rawName != null && rawName.isNotEmpty) {
-        _cachedDeviceName =
-            rawName.length > 120 ? rawName.substring(0, 120) : rawName;
+        _cachedDeviceName = rawName.length > 120
+            ? rawName.substring(0, 120)
+            : rawName;
       }
     } catch (e) {
       debugPrint('[Push] deviceInfo error: $e');

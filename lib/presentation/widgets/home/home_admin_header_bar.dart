@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import '../../../core/l10n/app_strings.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/statistics_provider.dart';
 import '../statistics/statistics_formatters.dart';
@@ -20,8 +21,8 @@ class HomeAdminHeaderBar extends StatelessWidget {
     if (!auth.isAuthenticated) return const SizedBox.shrink();
     final sys = context.watch<StatisticsProvider>().systemStatistics;
     final subtitle = sys != null
-        ? '${StatisticsFormatters.formatInt(sys.members.totalMembers)} miembros • ${StatisticsFormatters.formatInt(sys.eventAttendance.activeMembers)} activos'
-        : 'Pastores & Líderes IUMEC';
+        ? '${StatisticsFormatters.formatInt(sys.members.totalMembers)} ${context.tr('miembros')} • ${StatisticsFormatters.formatInt(sys.eventAttendance.activeMembers)} ${context.tr('activos')}'
+        : context.tr('Pastores & Líderes IUMEC');
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
@@ -45,7 +46,7 @@ class HomeAdminHeaderBar extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Sesión Administrativa: ${auth.user?.name ?? 'Pastores & Líderes'}',
+                  '${context.tr('Sesión Administrativa')}: ${auth.user?.name ?? context.tr('Pastores & Líderes')}',
                   style: const TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
@@ -83,7 +84,7 @@ class HomeAdminHeaderBar extends StatelessWidget {
               size: 13,
             ),
             label: Text(
-              showMetrics ? 'Ocultar' : 'Métricas',
+              context.tr(showMetrics ? 'Ocultar' : 'Métricas'),
               style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
             ),
           ),

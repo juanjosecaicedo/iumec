@@ -1,21 +1,22 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../design_system.dart';
+import '../../../core/l10n/app_strings.dart';
 
 class HomeSectionHeader extends StatelessWidget {
   final String title;
   final VoidCallback? onAction;
-  final String actionLabel;
+  final String? actionLabel;
 
   const HomeSectionHeader({
     super.key,
     required this.title,
     this.onAction,
-    this.actionLabel = 'Ver todos',
+    this.actionLabel,
   });
 
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final resolvedActionLabel = actionLabel ?? context.tr('Ver todos');
     return Padding(
       padding: const EdgeInsets.only(bottom: 10, top: 4),
       child: Row(
@@ -33,7 +34,7 @@ class HomeSectionHeader extends StatelessWidget {
             GestureDetector(
               onTap: onAction,
               child: Text(
-                actionLabel,
+                resolvedActionLabel,
                 style: Theme.of(context).textTheme.labelMedium!.copyWith(
                   color: cs.primary,
                   fontWeight: FontWeight.bold,

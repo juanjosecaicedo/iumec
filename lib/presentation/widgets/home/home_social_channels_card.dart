@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/utils/home_formatters.dart';
-import '../../../design_system.dart';
 import '../../providers/app_config_provider.dart';
 import '../../providers/churches_provider.dart';
 import 'home_social_links_row.dart';
@@ -28,7 +27,7 @@ class HomeSocialChannelsCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Canales Oficiales ${AppConstants.appName}',
+                '${context.tr('Canales Oficiales')} ${AppConstants.appName}',
                 style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                   fontWeight: FontWeight.bold,
                   fontSize: 14,

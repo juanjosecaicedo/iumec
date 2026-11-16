@@ -15,10 +15,11 @@ void main() {
     // Build our app and trigger a frame.
     await tester.pumpWidget(const IumecApp());
 
-    // Verify initial home screen content is present
+    // Verify initial home screen content is present (without quick actions grid)
     expect(find.text('Bienvenidos a Casa'), findsOneWidget);
     expect(find.text('IUMEC'), findsOneWidget);
-    expect(find.text('Acciones Rápidas'), findsOneWidget);
+    expect(find.text('Acciones Rápidas'), findsNothing);
+    expect(find.byIcon(Icons.menu), findsOneWidget);
 
     // Find the bottom navigation tabs
     final navBarFinder = find.byType(BottomNavBar);

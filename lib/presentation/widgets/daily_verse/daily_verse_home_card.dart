@@ -44,7 +44,7 @@ class DailyVerseHomeCard extends StatelessWidget {
       return const SizedBox.shrink();
     }
 
-    return _buildVerseCard(today!, today!.verse!);
+    return _buildVerseCard(context, today!, today!.verse!);
   }
 
   Widget _buildLoadingCard(BuildContext context) {
@@ -207,7 +207,11 @@ class DailyVerseHomeCard extends StatelessWidget {
     );
   }
 
-  Widget _buildVerseCard(DailyVerseToday state, DailyVerse verse) {
+  Widget _buildVerseCard(
+    BuildContext context,
+    DailyVerseToday state,
+    DailyVerse verse,
+  ) {
     final textColor = DailyVerseThemeHelper.parseHexColor(
       verse.themeTextColor,
       fallback: Colors.white,
@@ -418,7 +422,9 @@ class DailyVerseHomeCard extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        verse.hasVideo ? 'Ver historia' : 'Leer historia',
+                        context.tr(
+                          verse.hasVideo ? 'Ver historia' : 'Leer historia',
+                        ),
                         style: TextStyle(
                           color: textColor,
                           fontSize: 12,

@@ -2,15 +2,19 @@ import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 import '../../core/errors/failures.dart';
 import '../../domain/entities/attendance.dart';
+import '../../domain/entities/attendance_summary.dart';
+import '../../domain/usecases/get_attendance_summary_usecase.dart';
 import '../../domain/usecases/get_attendances_paged_usecase.dart';
 
 @lazySingleton
 class MyAttendancesProvider extends ChangeNotifier {
   final GetAttendancesPagedUseCase _getAttendances;
+  final GetAttendanceSummaryUseCase _getSummary;
 
-  MyAttendancesProvider(this._getAttendances);
+  MyAttendancesProvider(this._getAttendances, this._getSummary);
 
   List<Attendance> _items = [];
+  AttendanceSummary? _summary;
   int _currentPage = 0;
   int _lastPage = 1;
   bool _loading = false;
@@ -18,6 +22,7 @@ class MyAttendancesProvider extends ChangeNotifier {
   String? _error;
 
   List<Attendance> get items => _items;
+  AttendanceSummary? get summary => _summary;
   bool get loading => _loading;
   bool get loadingMore => _loadingMore;
   String? get error => _error;
@@ -33,12 +38,15 @@ class MyAttendancesProvider extends ChangeNotifier {
     _lastPage = 1;
     notifyListeners();
     try {
-      final page = await _getAttendances(
-        GetAttendancesPagedParams(memberId: memberId, page: 1),
-      );
-      _items = page.items;
-      _currentPage = page.currentPage;
-      _lastPage = page.lastPage;
+      final results = await Future.wait([
+        _getAttendances(GetAttendancesPagedParams(memberId: memberId, page: 1)),
+        _getSummary(memberId: memberId).then<AttendanceSummary?>((v) => v).catchError((_) => null),
+      ]);
+      final page = results[0] as dynamic;
+      _items = page.items as List<Attendance>;
+      _currentPage = page.currentPage as int;
+      _lastPage = page.lastPage as int;
+      _summary = results[1] as AttendanceSummary?;
     } on ServerFailure catch (f) {
       _error = f.message;
     } on NetworkFailure catch (f) {
@@ -78,6 +86,7 @@ class MyAttendancesProvider extends ChangeNotifier {
 
   void reset() {
     _items = [];
+    _summary = null;
     _currentPage = 0;
     _lastPage = 1;
     _loading = false;

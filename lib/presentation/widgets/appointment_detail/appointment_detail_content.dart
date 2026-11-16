@@ -6,17 +6,20 @@ import 'appointment_detail_general_section.dart';
 import 'appointment_detail_hero.dart';
 import 'appointment_detail_logistics_section.dart';
 import 'appointment_detail_notes_section.dart';
+import 'appointment_detail_reschedule_button.dart';
 
 class AppointmentDetailContent extends StatelessWidget {
   final Appointment appointment;
   final bool isCancelling;
   final VoidCallback onCancel;
+  final VoidCallback? onReschedule;
 
   const AppointmentDetailContent({
     super.key,
     required this.appointment,
     required this.isCancelling,
     required this.onCancel,
+    this.onReschedule,
   });
 
   @override
@@ -33,6 +36,13 @@ class AppointmentDetailContent extends StatelessWidget {
           AppointmentDetailNotesSection(appointment: appointment),
           if (appointment.isCancellable) ...[
             const SizedBox(height: LuminaFaithDesignSystem.spaceLg),
+            if (onReschedule != null) ...[
+              AppointmentDetailRescheduleButton(
+                isLoading: isCancelling,
+                onReschedule: onReschedule!,
+              ),
+              const SizedBox(height: 12),
+            ],
             AppointmentDetailCancelButton(
               isCancelling: isCancelling,
               onCancel: onCancel,

@@ -46,7 +46,7 @@ class HomeHeroFooter extends StatelessWidget {
                         fontSize: 12,
                       ),
                       children: [
-                        const TextSpan(text: 'Próximo Culto: '),
+                        TextSpan(text: '${context.tr('Próximo Culto')}: '),
                         TextSpan(
                           text: nextServiceLabel,
                           style: const TextStyle(fontWeight: FontWeight.bold),

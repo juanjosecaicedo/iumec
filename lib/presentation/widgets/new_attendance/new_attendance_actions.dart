@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import '../../../core/l10n/app_strings.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/attendance.dart';
 import '../../providers/pending_attendance_provider.dart';
@@ -71,7 +72,9 @@ void _handleRegisterResult(
     onCreated?.call();
     Navigator.pop(context);
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Asistencia a "$label" registrada.')),
+      SnackBar(
+        content: Text('${context.tr('Asistencia registrada')}: "$label".'),
+      ),
     );
   } else if (error != null) {
     ScaffoldMessenger.of(context).showSnackBar(

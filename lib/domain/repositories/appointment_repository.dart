@@ -20,6 +20,11 @@ abstract class AppointmentRepository {
     required int id,
     required int memberId,
   });
+  Future<Appointment> rescheduleAppointment({
+    required int id,
+    required int memberId,
+    required DateTime scheduledAt,
+  });
   Future<List<AppointmentCategory>> getAvailableCategories();
   Future<AvailableSlotsResult> getAvailableSlots({
     required String date,

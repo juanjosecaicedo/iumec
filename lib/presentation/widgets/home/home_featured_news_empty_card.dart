@@ -30,12 +30,19 @@ class HomeFeaturedNewsEmptyCard extends StatelessWidget {
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: const Color(0xFFEFF6FF),
+              color: LuminaFaithDesignSystem.adaptiveTintedBg(
+                context,
+                const Color(0xFF1D4ED8),
+                lightBg: const Color(0xFFEFF6FF),
+              ),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: const Icon(
+            child: Icon(
               Icons.campaign_outlined,
-              color: Color(0xFF1D4ED8),
+              color: LuminaFaithDesignSystem.adaptiveAccent(
+                context,
+                const Color(0xFF1D4ED8),
+              ),
               size: 22,
             ),
           ),
@@ -45,7 +52,7 @@ class HomeFeaturedNewsEmptyCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Boletín & Comunicados ${AppConstants.appName}',
+                  '${context.tr('Boletín & Comunicados')} ${AppConstants.appName}',
                   style: Theme.of(context).textTheme.labelMedium!.copyWith(
                     color: cs.onSurface,
                     fontWeight: FontWeight.bold,

@@ -53,7 +53,7 @@ class HomeHeroCard extends StatelessWidget {
                       ),
                     ),
                     child: Text(
-                      'IUMEC • CASA DE ORACIÓN',
+                      context.tr('IUMEC • CASA DE ORACIÓN'),
                       style: Theme.of(context).textTheme.labelMedium!.copyWith(
                         color: Colors.white,
                         fontSize: 10,

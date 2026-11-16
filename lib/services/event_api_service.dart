@@ -95,6 +95,39 @@ class EventApiService {
     }
   }
 
+  Future<MyEventRegistration> cancelEventRegistration({
+    required int registrationId,
+    required String documentNumber,
+  }) async {
+    try {
+      final uri = Uri.parse(
+        '${ApiConstants.baseUrl}/api/v1/public/member/event-registrations/$registrationId/cancel',
+      ).replace(queryParameters: {'document_number': documentNumber.trim()});
+      final response = await _client.delete(uri, headers: _headers);
+      if (response.statusCode == 200) {
+        final body = jsonDecode(response.body) as Map<String, dynamic>;
+        final data = body['data'] as Map<String, dynamic>? ?? body;
+        return MyEventRegistration.fromJson(data);
+      }
+      if (response.statusCode == 403) {
+        throw const ForbiddenFailure();
+      }
+      if (response.statusCode == 422) {
+        final body = jsonDecode(response.body) as Map<String, dynamic>;
+        throw ValidationFailure(
+          body['message'] as String? ?? 'No se puede cancelar esta inscripción.',
+        );
+      }
+      throw ServerFailure(
+        'Error ${response.statusCode} al cancelar la inscripción.',
+      );
+    } on Failure {
+      rethrow;
+    } catch (_) {
+      throw const NetworkFailure();
+    }
+  }
+
   /// Buscar miembro por número de documento en `/api/v1/public/member/lookup`
   Future<Map<String, dynamic>> lookupMemberByDocument(
     String documentNumber,

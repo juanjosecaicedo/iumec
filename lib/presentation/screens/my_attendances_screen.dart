@@ -4,6 +4,7 @@ import '../../domain/entities/attendance.dart';
 import '../providers/member_session_provider.dart';
 import '../providers/my_attendances_provider.dart';
 import '../widgets/attendance_card.dart';
+import '../widgets/attendance_summary_card.dart';
 import '../widgets/member_list/member_list_empty_view.dart';
 import '../widgets/member_list/member_list_navigation.dart';
 import '../widgets/member_list/member_list_scaffold.dart';
@@ -61,31 +62,40 @@ class _MyAttendancesScreenState extends State<MyAttendancesScreen> {
       fabHeroTag: 'my_attendances_fab',
       onLogout: _logout,
       onAdd: () => openNewAttendanceScreen(context, memberId: _memberId),
-      body: MemberPaginatedListView<Attendance>(
-        loading: list.loading,
-        error: list.error,
-        items: list.items,
-        isEmpty: list.isEmpty,
-        hasMore: list.hasMore,
-        scrollController: _scrollController,
-        onRefresh: () =>
-            context.read<MyAttendancesProvider>().refresh(_memberId),
-        emptyView: MemberListEmptyView(
-          icon: Icons.event_available_outlined,
-          title: context.tr('Aún no tienes asistencias'),
-          subtitle:
-              context.tr('Registra tu asistencia a un evento o servicio con el botón +'),
-          buttonLabel: 'Registrar mi asistencia',
-          onAction: () => openNewAttendanceScreen(context, memberId: _memberId),
-        ),
-        itemBuilder: (_, a) => AttendanceCard(
-          attendance: a,
-          onTap: () => openAttendanceDetailScreen(
-            context,
-            attendanceId: a.id,
-            memberId: _memberId,
+      body: Column(
+        children: [
+          if (list.summary != null)
+            AttendanceSummaryCard(summary: list.summary!),
+          Expanded(
+            child: MemberPaginatedListView<Attendance>(
+              loading: list.loading,
+              error: list.error,
+              items: list.items,
+              isEmpty: list.isEmpty,
+              hasMore: list.hasMore,
+              scrollController: _scrollController,
+              onRefresh: () =>
+                  context.read<MyAttendancesProvider>().refresh(_memberId),
+              emptyView: MemberListEmptyView(
+                icon: Icons.event_available_outlined,
+                title: context.tr('Aún no tienes asistencias'),
+                subtitle: context.tr(
+                    'Registra tu asistencia a un evento o servicio con el botón +'),
+                buttonLabel: 'Registrar mi asistencia',
+                onAction: () =>
+                    openNewAttendanceScreen(context, memberId: _memberId),
+              ),
+              itemBuilder: (_, a) => AttendanceCard(
+                attendance: a,
+                onTap: () => openAttendanceDetailScreen(
+                  context,
+                  attendanceId: a.id,
+                  memberId: _memberId,
+                ),
+              ),
+            ),
           ),
-        ),
+        ],
       ),
     );
   }

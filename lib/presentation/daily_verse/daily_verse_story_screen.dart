@@ -200,7 +200,9 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
       if (!mounted) return;
       setState(() {
         _videoInitializing = false;
-        _videoError = 'No pudimos reproducir el video en este momento.';
+        _videoError = context.tr(
+          'No pudimos reproducir el video en este momento.',
+        );
       });
     }
   }
@@ -459,7 +461,7 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
                         Text(
                           _verse.memberName?.isNotEmpty == true
                               ? _verse.memberName!
-                              : 'Versículo del día',
+                              : context.tr('Versículo del día'),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
@@ -490,7 +492,9 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
                   ),
                   if (_currentIndex == 1 && _videoController != null)
                     IconButton(
-                      tooltip: _muted ? 'Activar sonido' : 'Silenciar',
+                      tooltip: context.tr(
+                        _muted ? 'Activar sonido' : 'Silenciar',
+                      ),
                       onPressed: _toggleMute,
                       icon: Icon(
                         _muted ? LucideIcons.volumeX : LucideIcons.volume2,
@@ -584,9 +588,11 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
                             borderRadius: BorderRadius.circular(999),
                           ),
                           child: Text(
-                            widget.today.isPlanB
-                                ? 'VERSÍCULO DESTACADO'
-                                : 'VERSÍCULO DEL DÍA',
+                            context.tr(
+                              widget.today.isPlanB
+                                  ? 'VERSÍCULO DESTACADO'
+                                  : 'VERSÍCULO DEL DÍA',
+                            ),
                             style: TextStyle(
                               color: textColor,
                               fontSize: 11,
@@ -637,9 +643,11 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
                     ),
                     const SizedBox(width: 6),
                     Text(
-                      _storyCount > 1
-                          ? 'Mantén presionado para pausar · Toca para ver video'
-                          : 'Mantén presionado para pausar · Desliza para cerrar',
+                      context.tr(
+                        _storyCount > 1
+                            ? 'Mantén presionado para pausar · Toca para ver video'
+                            : 'Mantén presionado para pausar · Desliza para cerrar',
+                      ),
                       style: TextStyle(
                         color: textColor,
                         fontSize: 11.5,

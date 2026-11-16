@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../../core/l10n/app_strings.dart';
 import '../../../core/utils/home_formatters.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/public_event.dart';
@@ -10,7 +11,9 @@ class HomeFeaturedEventDetails extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final churchOrLocation =
-        event.church?['name'] as String? ?? event.location ?? 'Sede IUMEC';
+        event.church?['name'] as String? ??
+        event.location ??
+        context.tr('Sede IUMEC');
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -26,7 +29,7 @@ class HomeFeaturedEventDetails extends StatelessWidget {
                 borderRadius: BorderRadius.circular(4),
               ),
               child: Text(
-                !event.isPaid ? 'Entrada Libre' : 'Inscripción',
+                context.tr(!event.isPaid ? 'Entrada Libre' : 'Inscripción'),
                 style: Theme.of(context).textTheme.labelMedium!.copyWith(
                   color: LuminaFaithDesignSystem.primary,
                   fontSize: 9,
