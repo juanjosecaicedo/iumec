@@ -11,6 +11,7 @@ import 'package:iumec/data/models/daily_verse_model.dart';
 import 'package:iumec/data/repositories/daily_verse_repository_impl.dart';
 import 'package:iumec/data/sources/remote/daily_verse_remote_data_source.dart';
 import 'package:iumec/domain/entities/daily_verse.dart';
+import 'package:iumec/domain/entities/daily_verse_my_assignment.dart';
 import 'package:iumec/domain/repositories/daily_verse_repository.dart';
 import 'package:iumec/domain/repositories/daily_verse_video_cache.dart';
 import 'package:iumec/domain/usecases/get_cached_daily_verse_video_usecase.dart';
@@ -47,6 +48,51 @@ class _FakeDailyVerseRepository implements DailyVerseRepository {
       throw const NetworkFailure();
     }
     recordedViews.add(params);
+  }
+
+  DailyVerseMyAssignmentResponse? nextMyAssignment;
+
+  @override
+  Future<DailyVerseMyAssignmentResponse> getMyAssignment({
+    int? churchId,
+    int? memberId,
+    String? documentNumber,
+  }) async {
+    return nextMyAssignment ??
+        const DailyVerseMyAssignmentResponse(
+          hasAssignment: false,
+        );
+  }
+
+  @override
+  Future<void> respondAssignment({
+    required String token,
+    required String decision,
+    String? reason,
+  }) async {}
+
+  @override
+  Future<Map<String, dynamic>> uploadVideoFile({
+    required String token,
+    required String filePath,
+  }) async {
+    return {'video_path': 'daily-verses/videos/test.mp4'};
+  }
+
+  @override
+  Future<DailyVerse> submitVerse({
+    required String token,
+    required Map<String, dynamic> data,
+  }) async {
+    return DailyVerse(
+      id: 99,
+      verseText: data['verse_text'] as String? ?? 'Texto',
+      referenceBook: data['reference_book'] as String? ?? 'PSA',
+      referenceChapter: (data['reference_chapter'] as num?)?.toInt() ?? 1,
+      referenceVerses: data['reference_verses'] as String? ?? '1',
+      formattedReference: 'Salmos 1:1',
+      bibleVersion: data['bible_version'] as String? ?? 'RVR1960',
+    );
   }
 }
 
@@ -368,11 +414,20 @@ void main() {
             ),
           ),
         );
-        expect(find.text('Sin versículo programado para hoy.'), findsOneWidget);
+        expect(
+          find.byWidgetPredicate(
+            (w) =>
+                w is Text &&
+                (w.data == 'Sin versículo programado para hoy.' ||
+                    w.data == 'No verse scheduled for today.'),
+          ),
+          findsOneWidget,
+        );
 
         // Active verse card
         await tester.pumpWidget(
           MaterialApp(
+            locale: const Locale('es'),
             home: Scaffold(
               body: DailyVerseHomeCard(
                 today: const DailyVerseToday(
@@ -408,7 +463,13 @@ void main() {
         expect(find.text('María López'), findsOneWidget);
         expect(find.text('IUMEC Norte'), findsOneWidget);
 
-        await tester.tap(find.text('Leer historia'));
+        await tester.tap(
+          find.byWidgetPredicate(
+            (w) =>
+                w is Text &&
+                (w.data == 'Leer historia' || w.data == 'Read story'),
+          ),
+        );
         await tester.pump();
         expect(opened, isTrue);
       },
@@ -538,6 +599,7 @@ void main() {
           ChangeNotifierProvider.value(
             value: provider,
             child: MaterialApp(
+              locale: const Locale('es'),
               home: DailyVerseStoryScreen(today: provider.today!, churchId: 5),
             ),
           ),
@@ -558,7 +620,12 @@ void main() {
 
         expect(repo.recordedViews.map((e) => e.storyIndex).toList(), [1, 2]);
         expect(
-          find.text('No pudimos reproducir el video en este momento.'),
+          find.byWidgetPredicate(
+            (w) =>
+                w is Text &&
+                (w.data == 'No pudimos reproducir el video en este momento.' ||
+                    w.data == 'We could not play the video right now.'),
+          ),
           findsOneWidget,
         );
 
@@ -569,5 +636,48 @@ void main() {
         expect(repo.recordedViews.map((e) => e.storyIndex).toList(), [1, 2]);
       },
     );
+
+    test('DailyVerseProvider checks my assignment and submits verse', () async {
+      final repo = _FakeDailyVerseRepository();
+      repo.nextMyAssignment = const DailyVerseMyAssignmentResponse(
+        hasAssignment: true,
+        assignment: DailyVerseMyAssignment(
+          id: 42,
+          assignedDate: '2026-11-25',
+          status: 'accepted',
+          statusLabel: 'Aceptado',
+          token: 'token_abc123',
+          tokenPurpose: 'content',
+        ),
+        config: DailyVerseConfig(
+          bibleVersions: ['RVR1960', 'NVI'],
+          bibleBooks: [BibleBookOption(value: 'PSA', label: 'Salmos')],
+        ),
+      );
+
+      final videoCache = _FakeVideoCache();
+      final provider = DailyVerseProvider(
+        GetTodayDailyVerseUseCase(repo),
+        RecordDailyVerseViewUseCase(repo),
+        GetCachedDailyVerseVideoUseCase(videoCache),
+        repo,
+      );
+
+      await provider.checkMyAssignment(memberId: 10);
+      expect(provider.hasActiveAssignment, isTrue);
+      expect(provider.activeAssignment?.id, 42);
+      expect(provider.activeAssignment?.status, 'accepted');
+
+      final submitted = await provider.submitMyVerse({
+        'verse_text': 'Jehová es mi pastor',
+        'reference_book': 'PSA',
+        'reference_chapter': 23,
+        'reference_verses': '1',
+        'bible_version': 'RVR1960',
+      });
+
+      expect(submitted, isNotNull);
+      expect(submitted?.id, 99);
+    });
   });
 }

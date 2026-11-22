@@ -946,6 +946,7 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i964.GetTodayDailyVerseUseCase>(),
         gh<_i721.RecordDailyVerseViewUseCase>(),
         gh<_i87.GetCachedDailyVerseVideoUseCase>(),
+        gh<_i563.DailyVerseRepository>(),
       ),
     );
     gh.lazySingleton<_i607.CreateTestimonyUseCase>(

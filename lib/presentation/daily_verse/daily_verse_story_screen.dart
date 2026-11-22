@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 import 'dart:math' as math;
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
@@ -157,11 +158,12 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
     });
 
     try {
-      final VideoPlayerController controller;
+      VideoPlayerController controller;
+      String? localPath;
       if (widget.videoControllerBuilder != null) {
         controller = await widget.videoControllerBuilder!(_verse);
       } else {
-        final localPath = await _safeProvider()?.resolveVideoPath(
+        localPath = await _safeProvider()?.resolveVideoPath(
           _verse.videoUrl!,
         );
         controller = createDailyVerseVideoController(
@@ -175,7 +177,28 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
         return;
       }
 
-      await controller.initialize();
+      try {
+        await controller.initialize();
+      } catch (initErr) {
+        // If playing from local cache failed (e.g. incomplete or corrupt download),
+        // purge corrupted cached file and fallback to direct streaming.
+        if (localPath != null && widget.videoControllerBuilder == null) {
+          try {
+            final f = File(localPath);
+            if (f.existsSync()) f.deleteSync();
+          } catch (_) {}
+          await controller.dispose();
+          if (!mounted) return;
+          controller = createDailyVerseVideoController(
+            networkUrl: _verse.videoUrl!,
+            cachedLocalPath: null,
+          );
+          await controller.initialize();
+        } else {
+          rethrow;
+        }
+      }
+
       await controller.setLooping(false);
       await controller.setVolume(_muted ? 0.0 : 1.0);
       controller.addListener(_onVideoTick);

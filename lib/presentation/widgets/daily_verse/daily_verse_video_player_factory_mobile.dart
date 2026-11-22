@@ -6,10 +6,12 @@ VideoPlayerController createPlatformDailyVerseVideoController({
   String? cachedLocalPath,
 }) {
   if (cachedLocalPath != null && cachedLocalPath.trim().isNotEmpty) {
-    final file = File(cachedLocalPath);
-    if (file.existsSync()) {
-      return VideoPlayerController.file(file);
-    }
+    try {
+      final file = File(cachedLocalPath);
+      if (file.existsSync() && file.lengthSync() > 1024) {
+        return VideoPlayerController.file(file);
+      }
+    } catch (_) {}
   }
   return VideoPlayerController.networkUrl(Uri.parse(networkUrl));
 }
