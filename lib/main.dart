@@ -1,6 +1,7 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart'
+    show debugPrint, defaultTargetPlatform, kIsWeb, TargetPlatform;
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:provider/provider.dart';
@@ -30,12 +31,38 @@ void main() async {
     VideoPlayerMediaKit.ensureInitialized(
       android: true,
       iOS: true,
+      linux: true,
+      windows: true,
+      macOS: true,
     );
   }
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  if (!kIsWeb) {
-    FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+
+  final bool isFirebaseConfigured = kIsWeb ||
+      defaultTargetPlatform == TargetPlatform.android ||
+      defaultTargetPlatform == TargetPlatform.iOS ||
+      defaultTargetPlatform == TargetPlatform.macOS ||
+      defaultTargetPlatform == TargetPlatform.windows;
+
+  if (isFirebaseConfigured) {
+    try {
+      await Firebase.initializeApp(
+        options: DefaultFirebaseOptions.currentPlatform,
+      );
+      if (defaultTargetPlatform == TargetPlatform.android ||
+          defaultTargetPlatform == TargetPlatform.iOS) {
+        FirebaseMessaging.onBackgroundMessage(
+          _firebaseMessagingBackgroundHandler,
+        );
+      }
+    } catch (e) {
+      debugPrint('[Firebase] initializeApp skipped or failed: $e');
+    }
+  } else {
+    debugPrint(
+      '[Firebase] Not configured for $defaultTargetPlatform; skipping initialization.',
+    );
   }
+
   await initializeDateFormatting('es_CO', null);
   await initializeDateFormatting('en', null);
   setupDependencies();
