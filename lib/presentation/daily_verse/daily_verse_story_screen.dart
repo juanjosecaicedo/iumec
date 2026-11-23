@@ -2,12 +2,16 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/services.dart' show Clipboard, ClipboardData;
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:video_player/video_player.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
+import '../../core/utils/url_launcher_util.dart';
 import '../../domain/entities/daily_verse.dart';
 import '../providers/daily_verse_provider.dart';
 import '../widgets/daily_verse/daily_verse_theme_helper.dart';
@@ -395,27 +399,303 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
 
       if (widget.onShare != null) {
         await widget.onShare!(shareText, subject: shareSubject);
-      } else {
-        final box = context.findRenderObject() as RenderBox?;
-        final rect = box != null
-            ? (box.localToGlobal(Offset.zero) & box.size)
-            : null;
-
-        await SharePlus.instance.share(
-          ShareParams(
-            text: shareText,
-            subject: shareSubject,
-            sharePositionOrigin: rect,
-          ),
-        );
+        return;
       }
+
+      if (kIsWeb) {
+        await _showWebShareModal(shareText, shareSubject);
+        return;
+      }
+
+      final box = context.findRenderObject() as RenderBox?;
+      final rect = box != null
+          ? (box.localToGlobal(Offset.zero) & box.size)
+          : null;
+
+      await SharePlus.instance.share(
+        ShareParams(
+          text: shareText,
+          subject: shareSubject,
+          sharePositionOrigin: rect,
+          mailToFallbackEnabled: false,
+        ),
+      );
     } catch (e) {
       debugPrint('[DailyVerseStoryScreen] Error sharing story: $e');
+      if (mounted && !_closing) {
+        await _showWebShareModal(
+          '«${_verse.verseText.trim()}»\n\n— ${_verse.formattedReference} (${_verse.bibleVersion})',
+          '${_verse.formattedReference} - ${context.tr('Versículo del día')}',
+        );
+      }
     } finally {
       if (mounted && !_closing) {
         _resumeCurrentStory();
       }
     }
+  }
+
+  Future<void> _showWebShareModal(String shareText, String shareSubject) async {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (modalContext) {
+        return Center(
+          child: Container(
+            constraints: const BoxConstraints(maxWidth: 480),
+            margin: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: isDark ? const Color(0xFF1E293B) : Colors.white,
+              borderRadius: BorderRadius.circular(24),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.35),
+                  blurRadius: 20,
+                  offset: const Offset(0, 10),
+                ),
+              ],
+            ),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(8),
+                        decoration: BoxDecoration(
+                          color: theme.primaryColor.withValues(alpha: 0.12),
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(
+                          LucideIcons.share2,
+                          size: 20,
+                          color: theme.primaryColor,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              context.tr('Compartir en redes sociales'),
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                                color: isDark ? Colors.white : Colors.black87,
+                              ),
+                            ),
+                            Text(
+                              _verse.formattedReference,
+                              style: TextStyle(
+                                fontSize: 13,
+                                color: isDark ? Colors.white70 : Colors.black54,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      IconButton(
+                        tooltip: context.tr('Cerrar'),
+                        icon: Icon(
+                          LucideIcons.x,
+                          size: 20,
+                          color: isDark ? Colors.white60 : Colors.black45,
+                        ),
+                        onPressed: () => Navigator.of(modalContext).pop(),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: isDark
+                          ? Colors.black.withValues(alpha: 0.25)
+                          : const Color(0xFFF1F5F9),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: isDark
+                            ? Colors.white.withValues(alpha: 0.08)
+                            : const Color(0xFFE2E8F0),
+                      ),
+                    ),
+                    child: Text(
+                      '«${_verse.verseText.trim()}»',
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontStyle: FontStyle.italic,
+                        fontSize: 13,
+                        color: isDark
+                            ? Colors.white70
+                            : const Color(0xFF334155),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  Wrap(
+                    spacing: 12,
+                    runSpacing: 12,
+                    alignment: WrapAlignment.spaceAround,
+                    children: [
+                      _buildShareActionItem(
+                        modalContext: modalContext,
+                        icon: FontAwesomeIcons.whatsapp,
+                        iconColor: Colors.white,
+                        bgColor: const Color(0xFF25D366),
+                        label: 'WhatsApp',
+                        onTap: () {
+                          Navigator.of(modalContext).pop();
+                          openExternalUrl(
+                            'https://api.whatsapp.com/send?text=${Uri.encodeComponent(shareText)}',
+                          );
+                        },
+                      ),
+                      _buildShareActionItem(
+                        modalContext: modalContext,
+                        icon: LucideIcons.copy,
+                        iconColor: Colors.white,
+                        bgColor: const Color(0xFF2563EB),
+                        label: context.tr('Copiar texto'),
+                        onTap: () async {
+                          await Clipboard.setData(
+                            ClipboardData(text: shareText),
+                          );
+                          if (!modalContext.mounted) return;
+                          Navigator.of(modalContext).pop();
+                          if (mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  context.tr('¡Copiado al portapapeles!'),
+                                ),
+                                duration: const Duration(seconds: 2),
+                                behavior: SnackBarBehavior.floating,
+                              ),
+                            );
+                          }
+                        },
+                      ),
+                      _buildShareActionItem(
+                        modalContext: modalContext,
+                        icon: FontAwesomeIcons.facebookF,
+                        iconColor: Colors.white,
+                        bgColor: const Color(0xFF1877F2),
+                        label: 'Facebook',
+                        onTap: () {
+                          Navigator.of(modalContext).pop();
+                          final url = _verse.videoUrl ?? '';
+                          openExternalUrl(
+                            'https://www.facebook.com/sharer/sharer.php?u=${Uri.encodeComponent(url)}&quote=${Uri.encodeComponent(shareText)}',
+                          );
+                        },
+                      ),
+                      _buildShareActionItem(
+                        modalContext: modalContext,
+                        icon: FontAwesomeIcons.telegram,
+                        iconColor: Colors.white,
+                        bgColor: const Color(0xFF229ED9),
+                        label: 'Telegram',
+                        onTap: () {
+                          Navigator.of(modalContext).pop();
+                          final url = _verse.videoUrl ?? '';
+                          openExternalUrl(
+                            'https://t.me/share/url?url=${Uri.encodeComponent(url)}&text=${Uri.encodeComponent(shareText)}',
+                          );
+                        },
+                      ),
+                      _buildShareActionItem(
+                        modalContext: modalContext,
+                        icon: FontAwesomeIcons.xTwitter,
+                        iconColor: Colors.white,
+                        bgColor: Colors.black,
+                        label: 'X (Twitter)',
+                        onTap: () {
+                          Navigator.of(modalContext).pop();
+                          openExternalUrl(
+                            'https://twitter.com/intent/tweet?text=${Uri.encodeComponent(shareText)}',
+                          );
+                        },
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildShareActionItem({
+    required BuildContext modalContext,
+    required dynamic icon,
+    required Color iconColor,
+    required Color bgColor,
+    required String label,
+    required VoidCallback onTap,
+  }) {
+    final isDark = Theme.of(modalContext).brightness == Brightness.dark;
+    Widget iconWidget;
+    if (icon is FaIconData) {
+      iconWidget = FaIcon(icon, color: iconColor, size: 20);
+    } else if (icon is IconData) {
+      iconWidget = Icon(icon, color: iconColor, size: 20);
+    } else {
+      iconWidget = const SizedBox();
+    }
+
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        width: 78,
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 50,
+              height: 50,
+              decoration: BoxDecoration(
+                color: bgColor,
+                shape: BoxShape.circle,
+                boxShadow: [
+                  BoxShadow(
+                    color: bgColor.withValues(alpha: 0.35),
+                    blurRadius: 8,
+                    offset: const Offset(0, 3),
+                  ),
+                ],
+              ),
+              child: Center(child: iconWidget),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              label,
+              textAlign: TextAlign.center,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w500,
+                color: isDark ? Colors.white70 : Colors.black87,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   void _closeStory() {
