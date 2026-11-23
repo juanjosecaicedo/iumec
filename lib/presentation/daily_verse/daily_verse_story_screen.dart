@@ -874,30 +874,67 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
                     ),
                   ),
                   if (_currentIndex == 1 && _videoController != null)
-                    IconButton(
-                      tooltip: context.tr(
-                        _muted ? 'Activar sonido' : 'Silenciar',
+                    Container(
+                      width: 36,
+                      height: 36,
+                      margin: const EdgeInsets.only(left: 6),
+                      decoration: BoxDecoration(
+                        color: Colors.black.withValues(alpha: 0.38),
+                        shape: BoxShape.circle,
                       ),
-                      onPressed: _toggleMute,
-                      icon: Icon(
-                        _muted ? LucideIcons.volumeX : LucideIcons.volume2,
-                        color: textColor,
+                      child: IconButton(
+                        padding: EdgeInsets.zero,
+                        constraints: const BoxConstraints(),
+                        tooltip: context.tr(
+                          _muted ? 'Activar sonido' : 'Silenciar',
+                        ),
+                        onPressed: _toggleMute,
+                        icon: Icon(
+                          _muted ? LucideIcons.volumeX : LucideIcons.volume2,
+                          color: Colors.white,
+                          size: 18,
+                        ),
+                      ),
+                    ),
+                  Container(
+                    width: 36,
+                    height: 36,
+                    margin: const EdgeInsets.only(left: 6),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withValues(alpha: 0.38),
+                      shape: BoxShape.circle,
+                    ),
+                    child: IconButton(
+                      padding: EdgeInsets.zero,
+                      constraints: const BoxConstraints(),
+                      tooltip: context.tr('Compartir'),
+                      onPressed: _shareStory,
+                      icon: const Icon(
+                        LucideIcons.share2,
+                        color: Colors.white,
+                        size: 18,
+                      ),
+                    ),
+                  ),
+                  Container(
+                    width: 36,
+                    height: 36,
+                    margin: const EdgeInsets.only(left: 6),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withValues(alpha: 0.38),
+                      shape: BoxShape.circle,
+                    ),
+                    child: IconButton(
+                      padding: EdgeInsets.zero,
+                      constraints: const BoxConstraints(),
+                      tooltip: context.tr('Cerrar'),
+                      onPressed: _closeStory,
+                      icon: const Icon(
+                        LucideIcons.x,
+                        color: Colors.white,
                         size: 20,
                       ),
                     ),
-                  IconButton(
-                    tooltip: context.tr('Compartir'),
-                    onPressed: _shareStory,
-                    icon: Icon(
-                      LucideIcons.share2,
-                      color: textColor,
-                      size: 20,
-                    ),
-                  ),
-                  IconButton(
-                    tooltip: context.tr('Cerrar'),
-                    onPressed: _closeStory,
-                    icon: Icon(LucideIcons.x, color: textColor, size: 22),
                   ),
                 ],
               ),
