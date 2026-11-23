@@ -5,7 +5,9 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:video_player/video_player.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 import '../../domain/entities/daily_verse.dart';
 import '../providers/daily_verse_provider.dart';
 import '../widgets/daily_verse/daily_verse_theme_helper.dart';
@@ -21,6 +23,7 @@ class DailyVerseStoryScreen extends StatefulWidget {
   final String? documentNumber;
   final int? churchId;
   final DailyVerseVideoControllerBuilder? videoControllerBuilder;
+  final Future<void> Function(String text, {String? subject})? onShare;
 
   const DailyVerseStoryScreen({
     super.key,
@@ -29,6 +32,7 @@ class DailyVerseStoryScreen extends StatefulWidget {
     this.documentNumber,
     this.churchId,
     this.videoControllerBuilder,
+    this.onShare,
   });
 
   @override
@@ -36,7 +40,7 @@ class DailyVerseStoryScreen extends StatefulWidget {
 }
 
 class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   late final AnimationController _story1Controller;
   late final String _sessionKey;
 
@@ -63,6 +67,8 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _enableWakelock();
     final durationSec = math.max(
       3,
       widget.today.appConfig.storyDurationSeconds,
@@ -341,9 +347,81 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
     }
   }
 
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _enableWakelock();
+    } else if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.inactive ||
+        state == AppLifecycleState.detached) {
+      _disableWakelock();
+    }
+  }
+
+  void _enableWakelock() {
+    WakelockPlus.enable().catchError((_) {});
+  }
+
+  void _disableWakelock() {
+    WakelockPlus.disable().catchError((_) {});
+  }
+
+  Future<void> _shareStory() async {
+    _pauseCurrentStory();
+
+    try {
+      final buffer = StringBuffer();
+      buffer.writeln('«${_verse.verseText.trim()}»');
+      buffer.writeln();
+      buffer.write('— ${_verse.formattedReference} (${_verse.bibleVersion})');
+
+      if (_verse.memberName?.isNotEmpty == true) {
+        buffer.writeln();
+        buffer.write('${context.tr('Compartido por:')} ${_verse.memberName}');
+        if (_verse.memberChurchName?.isNotEmpty == true) {
+          buffer.write(' (${_verse.memberChurchName})');
+        }
+      }
+
+      if (_verse.videoUrl != null && _verse.videoUrl!.trim().isNotEmpty) {
+        buffer.writeln();
+        buffer.writeln();
+        buffer.write('${context.tr('Video:')} ${_verse.videoUrl!.trim()}');
+      }
+
+      final shareText = buffer.toString();
+      final shareSubject =
+          '${_verse.formattedReference} - ${context.tr('Versículo del día')}';
+
+      if (widget.onShare != null) {
+        await widget.onShare!(shareText, subject: shareSubject);
+      } else {
+        final box = context.findRenderObject() as RenderBox?;
+        final rect = box != null
+            ? (box.localToGlobal(Offset.zero) & box.size)
+            : null;
+
+        await SharePlus.instance.share(
+          ShareParams(
+            text: shareText,
+            subject: shareSubject,
+            sharePositionOrigin: rect,
+          ),
+        );
+      }
+    } catch (e) {
+      debugPrint('[DailyVerseStoryScreen] Error sharing story: $e');
+    } finally {
+      if (mounted && !_closing) {
+        _resumeCurrentStory();
+      }
+    }
+  }
+
   void _closeStory() {
     if (_closing) return;
     _closing = true;
+    _disableWakelock();
     _story1Controller.stop();
     _flushVideoProgress();
     _videoController?.pause();
@@ -354,6 +432,8 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _disableWakelock();
     _flushVideoProgress();
     _story1Controller.dispose();
     if (_videoController != null) {
@@ -525,6 +605,15 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
                         size: 20,
                       ),
                     ),
+                  IconButton(
+                    tooltip: context.tr('Compartir'),
+                    onPressed: _shareStory,
+                    icon: Icon(
+                      LucideIcons.share2,
+                      color: textColor,
+                      size: 20,
+                    ),
+                  ),
                   IconButton(
                     tooltip: context.tr('Cerrar'),
                     onPressed: _closeStory,

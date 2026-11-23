@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:iumec/core/errors/failures.dart';
@@ -678,6 +679,58 @@ void main() {
 
       expect(submitted, isNotNull);
       expect(submitted?.id, 99);
+    });
+
+    testWidgets('DailyVerseStoryScreen displays share button and triggers onShare', (tester) async {
+      String? sharedContent;
+      String? sharedSubject;
+
+      const verse = DailyVerse(
+        id: 77,
+        verseText: 'En el principio era el Verbo',
+        referenceBook: 'JHN',
+        referenceChapter: 1,
+        referenceVerses: '1',
+        formattedReference: 'Juan 1:1',
+        bibleVersion: 'RVR1960',
+        memberName: 'Samuel Paz',
+        memberChurchName: 'IUMEC Central',
+      );
+
+      const today = DailyVerseToday(
+        enabled: true,
+        source: 'scheduled',
+        date: '2026-11-23',
+        verse: verse,
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('es'),
+          home: Scaffold(
+            body: DailyVerseStoryScreen(
+              today: today,
+              onShare: (text, {subject}) async {
+                sharedContent = text;
+                sharedSubject = subject;
+              },
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+
+      final shareButton = find.byIcon(LucideIcons.share2);
+      expect(shareButton, findsOneWidget);
+
+      await tester.tap(shareButton);
+      await tester.pump();
+
+      expect(sharedContent, isNotNull);
+      expect(sharedContent, contains('«En el principio era el Verbo»'));
+      expect(sharedContent, contains('— Juan 1:1 (RVR1960)'));
+      expect(sharedContent, contains('Samuel Paz'));
+      expect(sharedSubject, contains('Juan 1:1'));
     });
   });
 }

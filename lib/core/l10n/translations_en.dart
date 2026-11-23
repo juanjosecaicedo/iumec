@@ -621,6 +621,8 @@ const Map<String, String> enTranslations = {
   'Muro': 'Wall',
   'Mis Testimonios': 'My Testimonies',
   'Compartir': 'Share',
+  'Compartido por:': 'Shared by:',
+  'Video:': 'Video:',
   'Compartir Testimonio': 'Share Testimony',
   'Testimonio': 'Testimony',
   'Oración respondida': 'Answered prayer',
