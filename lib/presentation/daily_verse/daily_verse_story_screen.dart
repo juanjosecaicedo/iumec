@@ -395,12 +395,6 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
         }
       }
 
-      if (_verse.videoUrl != null && _verse.videoUrl!.trim().isNotEmpty) {
-        buffer.writeln();
-        buffer.writeln();
-        buffer.write('${context.tr('Video:')} ${_verse.videoUrl!.trim()}');
-      }
-
       shareText = buffer.toString();
       shareSubject =
           '${_verse.formattedReference} - ${context.tr('Versículo del día')}';
