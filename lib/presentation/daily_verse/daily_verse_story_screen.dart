@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
+import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -67,6 +68,7 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
   double _videoProgressFraction = 0.0;
   bool _videoCompletedHandled = false;
   bool _muted = false;
+  bool _isDownloadingVideoForShare = false;
 
   @override
   void initState() {
@@ -371,7 +373,13 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
   }
 
   Future<void> _shareStory() async {
+    if (_isDownloadingVideoForShare) return;
     _pauseCurrentStory();
+
+    String shareText =
+        '«${_verse.verseText.trim()}»\n\n— ${_verse.formattedReference} (${_verse.bibleVersion})';
+    String shareSubject =
+        '${_verse.formattedReference} - ${context.tr('Versículo del día')}';
 
     try {
       final buffer = StringBuffer();
@@ -393,8 +401,8 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
         buffer.write('${context.tr('Video:')} ${_verse.videoUrl!.trim()}');
       }
 
-      final shareText = buffer.toString();
-      final shareSubject =
+      shareText = buffer.toString();
+      shareSubject =
           '${_verse.formattedReference} - ${context.tr('Versículo del día')}';
 
       if (widget.onShare != null) {
@@ -407,10 +415,55 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
         return;
       }
 
+      final videoUrl = _verse.videoUrl?.trim();
+      final hasVideoUrl = videoUrl != null && videoUrl.isNotEmpty;
+
+      File? videoFile;
+      if (hasVideoUrl) {
+        try {
+          final fileInfo =
+              await DefaultCacheManager().getFileFromCache(videoUrl);
+          final isCached = fileInfo != null && fileInfo.file.existsSync();
+          if (!isCached && mounted) {
+            setState(() => _isDownloadingVideoForShare = true);
+          }
+          videoFile = await DefaultCacheManager().getSingleFile(videoUrl);
+        } catch (downloadErr) {
+          debugPrint(
+            '[DailyVerseStoryScreen] Error retrieving video for share: $downloadErr',
+          );
+        } finally {
+          if (mounted && _isDownloadingVideoForShare) {
+            setState(() => _isDownloadingVideoForShare = false);
+          }
+        }
+      }
+
+      if (!mounted || _closing) return;
+
       final box = context.findRenderObject() as RenderBox?;
       final rect = box != null
           ? (box.localToGlobal(Offset.zero) & box.size)
           : null;
+
+      if (videoFile != null && videoFile.existsSync()) {
+        try {
+          await SharePlus.instance.share(
+            ShareParams(
+              files: [XFile(videoFile.path, mimeType: 'video/mp4')],
+              text: shareText,
+              subject: shareSubject,
+              sharePositionOrigin: rect,
+              mailToFallbackEnabled: false,
+            ),
+          );
+          return;
+        } catch (shareFileErr) {
+          debugPrint(
+            '[DailyVerseStoryScreen] Error sharing video file, falling back to text: $shareFileErr',
+          );
+        }
+      }
 
       await SharePlus.instance.share(
         ShareParams(
@@ -423,14 +476,16 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
     } catch (e) {
       debugPrint('[DailyVerseStoryScreen] Error sharing story: $e');
       if (mounted && !_closing) {
-        await _showWebShareModal(
-          '«${_verse.verseText.trim()}»\n\n— ${_verse.formattedReference} (${_verse.bibleVersion})',
-          '${_verse.formattedReference} - ${context.tr('Versículo del día')}',
-        );
+        await _showWebShareModal(shareText, shareSubject);
       }
     } finally {
-      if (mounted && !_closing) {
-        _resumeCurrentStory();
+      if (mounted) {
+        if (_isDownloadingVideoForShare) {
+          setState(() => _isDownloadingVideoForShare = false);
+        }
+        if (!_closing) {
+          _resumeCurrentStory();
+        }
       }
     }
   }
@@ -585,6 +640,45 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
                           }
                         },
                       ),
+                      if (_verse.videoUrl != null &&
+                          _verse.videoUrl!.trim().isNotEmpty) ...[
+                        _buildShareActionItem(
+                          modalContext: modalContext,
+                          icon: LucideIcons.download,
+                          iconColor: Colors.white,
+                          bgColor: const Color(0xFF0D9488),
+                          label: context.tr('Descargar video'),
+                          onTap: () {
+                            Navigator.of(modalContext).pop();
+                            openExternalUrl(_verse.videoUrl!.trim());
+                          },
+                        ),
+                        _buildShareActionItem(
+                          modalContext: modalContext,
+                          icon: LucideIcons.link,
+                          iconColor: Colors.white,
+                          bgColor: const Color(0xFF4F46E5),
+                          label: context.tr('Copiar enlace'),
+                          onTap: () async {
+                            await Clipboard.setData(
+                              ClipboardData(text: _verse.videoUrl!.trim()),
+                            );
+                            if (!modalContext.mounted) return;
+                            Navigator.of(modalContext).pop();
+                            if (mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    context.tr('¡Enlace del video copiado!'),
+                                  ),
+                                  duration: const Duration(seconds: 2),
+                                  behavior: SnackBarBehavior.floating,
+                                ),
+                              );
+                            }
+                          },
+                        ),
+                      ],
                       _buildShareActionItem(
                         modalContext: modalContext,
                         icon: FontAwesomeIcons.facebookF,
@@ -786,6 +880,8 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
                   else
                     _buildVideoStorySlide(),
                   _buildTopOverlay(),
+                  if (_isDownloadingVideoForShare)
+                    _buildDownloadingShareOverlay(),
                 ],
               ),
             ),
@@ -904,17 +1000,28 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
                       color: Colors.black.withValues(alpha: 0.38),
                       shape: BoxShape.circle,
                     ),
-                    child: IconButton(
-                      padding: EdgeInsets.zero,
-                      constraints: const BoxConstraints(),
-                      tooltip: context.tr('Compartir'),
-                      onPressed: _shareStory,
-                      icon: const Icon(
-                        LucideIcons.share2,
-                        color: Colors.white,
-                        size: 18,
-                      ),
-                    ),
+                    child: _isDownloadingVideoForShare
+                        ? const Center(
+                            child: SizedBox(
+                              width: 16,
+                              height: 16,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: Colors.white,
+                              ),
+                            ),
+                          )
+                        : IconButton(
+                            padding: EdgeInsets.zero,
+                            constraints: const BoxConstraints(),
+                            tooltip: context.tr('Compartir'),
+                            onPressed: _shareStory,
+                            icon: const Icon(
+                              LucideIcons.share2,
+                              color: Colors.white,
+                              size: 18,
+                            ),
+                          ),
                   ),
                   Container(
                     width: 36,
@@ -970,6 +1077,67 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
           value: value.clamp(0.0, 1.0),
           backgroundColor: color.withValues(alpha: 0.28),
           valueColor: AlwaysStoppedAnimation<Color>(color),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDownloadingShareOverlay() {
+    return Positioned.fill(
+      child: AbsorbPointer(
+        child: Container(
+          color: Colors.black.withValues(alpha: 0.55),
+          alignment: Alignment.center,
+          child: Container(
+            margin: const EdgeInsets.symmetric(horizontal: 32),
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+            decoration: BoxDecoration(
+              color: const Color(0xFF1E293B),
+              borderRadius: BorderRadius.circular(16),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.4),
+                  blurRadius: 16,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const SizedBox(
+                  width: 32,
+                  height: 32,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 3,
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(height: 14),
+                Text(
+                  context.tr('Preparando video para compartir...'),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    decoration: TextDecoration.none,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  context.tr('Descargando archivo...'),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: Colors.white70,
+                    fontSize: 12,
+                    fontWeight: FontWeight.normal,
+                    decoration: TextDecoration.none,
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );
