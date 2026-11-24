@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import '../../../design_system.dart';
 import '../../providers/auth_provider.dart';
 import 'login_card_shell.dart';
 import 'login_feedback_widgets.dart';
@@ -30,7 +29,7 @@ class LoginTwoFactorCard extends StatelessWidget {
     return LoginCardShell(
       formKey: formKey,
       icon: Icons.shield_outlined,
-      iconColor: LuminaFaithDesignSystem.textPrimary,
+      iconColor: Theme.of(context).colorScheme.onSurface,
       title: context.tr('Código de Seguridad (2FA)'),
       subtitle:
           context.tr('Ingresa el código temporal de 6 dígitos generado por tu aplicación autenticadora (Google Authenticator, Microsoft Authenticator o Authy).'),

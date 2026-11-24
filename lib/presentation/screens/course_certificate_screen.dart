@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import '../../core/l10n/app_strings.dart';
-import '../../design_system.dart';
 import '../providers/courses_provider.dart';
 import '../widgets/prayer_requests/prayer_empty_error_view.dart';
 
@@ -59,7 +58,7 @@ class _CourseCertificateScreenState extends State<CourseCertificateScreen> {
                       elevation: 0,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(20),
-                        side: const BorderSide(color: LuminaFaithDesignSystem.divider, width: 2),
+                        side: BorderSide(color: Theme.of(context).colorScheme.outline, width: 2),
                       ),
                       child: Padding(
                         padding: const EdgeInsets.all(24),
@@ -80,7 +79,7 @@ class _CourseCertificateScreenState extends State<CourseCertificateScreen> {
                             const SizedBox(height: 16),
                             QrImageView(data: cert.certificateCode, size: 140),
                             const SizedBox(height: 8),
-                            Text(cert.certificateCode, style: const TextStyle(fontSize: 11, color: LuminaFaithDesignSystem.textSecondary)),
+                            Text(cert.certificateCode, style: TextStyle(fontSize: 11, color: Theme.of(context).colorScheme.onSurfaceVariant)),
                             if (cert.issuedAt != null) ...[
                               const SizedBox(height: 6),
                               Text(DateFormat.yMMMd().format(cert.issuedAt!), style: const TextStyle(fontSize: 12)),

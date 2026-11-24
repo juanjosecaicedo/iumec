@@ -32,7 +32,7 @@ class OpportunityEnrollSection extends StatelessWidget {
     if (existing.isNotEmpty) {
       return OpportunityStatusBanner(
         icon: Icons.check_circle_outline,
-        color: LuminaFaithDesignSystem.primary,
+        color: Theme.of(context).colorScheme.primary,
         message:
             'Ya estás vinculado a esta oportunidad: '
             '${existing.first.statusLabel}.',
@@ -71,7 +71,7 @@ class OpportunityEnrollSection extends StatelessWidget {
           Text(
             disabledReason,
             style: Theme.of(context).textTheme.bodySmall!.copyWith(
-              color: LuminaFaithDesignSystem.error,
+              color: Theme.of(context).colorScheme.error,
             ),
           ),
           const SizedBox(height: LuminaFaithDesignSystem.spaceXs),

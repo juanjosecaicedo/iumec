@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/l10n/app_strings.dart';
-import '../../../design_system.dart';
 import '../../providers/reading_plans_provider.dart';
 import '../../screens/reading_plan_detail_screen.dart';
 import '../prayer_requests/prayer_empty_error_view.dart';
@@ -59,7 +58,7 @@ class _ReadingPlansListTabState extends State<ReadingPlansListTab> {
       );
     }
     return RefreshIndicator(
-      color: LuminaFaithDesignSystem.primary,
+      color: Theme.of(context).colorScheme.primary,
       onRefresh: reload,
       child: ListView.builder(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),

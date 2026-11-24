@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/l10n/app_strings.dart';
-import '../../../design_system.dart';
 import '../../../domain/entities/member_settings.dart';
 import '../../providers/member_settings_provider.dart';
 import 'add_family_member_dialog.dart';
@@ -60,8 +59,8 @@ class MemberFamilyTab extends StatelessWidget {
                 trailing: m.memberId == profile.id
                     ? null
                     : IconButton(
-                        icon: const Icon(Icons.delete_outline,
-                            color: LuminaFaithDesignSystem.error),
+                        icon: Icon(Icons.delete_outline,
+                            color: Theme.of(context).colorScheme.error),
                         onPressed: p.submitting
                             ? null
                             : () => p.removeFamilyMember(

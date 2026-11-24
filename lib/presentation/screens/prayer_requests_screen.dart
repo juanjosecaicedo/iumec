@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../core/l10n/app_strings.dart';
-import '../../design_system.dart';
 import '../providers/member_session_provider.dart';
 import '../providers/prayer_requests_provider.dart';
 import '../widgets/prayer_requests/create_prayer_request_sheet.dart';
@@ -42,8 +41,8 @@ class PrayerRequestsScreen extends StatelessWidget {
         appBar: AppBar(
           title: Text(context.tr('Muro de Oración')),
           bottom: TabBar(
-            labelColor: LuminaFaithDesignSystem.primary,
-            indicatorColor: LuminaFaithDesignSystem.primary,
+            labelColor: Theme.of(context).colorScheme.primary,
+            indicatorColor: Theme.of(context).colorScheme.primary,
             tabs: [
               Tab(text: context.tr('Muro de Oración')),
               Tab(text: context.tr('Mis Peticiones')),

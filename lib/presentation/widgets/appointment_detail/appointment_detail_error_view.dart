@@ -24,13 +24,13 @@ class AppointmentDetailErrorView extends StatelessWidget {
               width: 72,
               height: 72,
               decoration: BoxDecoration(
-                color: LuminaFaithDesignSystem.error.withValues(alpha: 0.1),
+                color: Theme.of(context).colorScheme.error.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.error_outline,
                 size: 32,
-                color: LuminaFaithDesignSystem.error,
+                color: Theme.of(context).colorScheme.error,
               ),
             ),
             const SizedBox(height: LuminaFaithDesignSystem.spaceSm),

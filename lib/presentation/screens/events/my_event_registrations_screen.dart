@@ -91,10 +91,10 @@ class _MyEventRegistrationsScreenState
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.error_outline,
                       size: 48,
-                      color: LuminaFaithDesignSystem.error,
+                      color: Theme.of(context).colorScheme.error,
                     ),
                     const SizedBox(height: 12),
                     Text(
@@ -390,18 +390,18 @@ class _MyEventRegistrationsScreenState
     switch (status.toLowerCase()) {
       case 'attended':
       case 'asistio':
-        return LuminaFaithDesignSystem.primary;
+        return Theme.of(context).colorScheme.primary;
       case 'confirmed':
       case 'confirmado':
-        return LuminaFaithDesignSystem.textPrimary;
+        return Theme.of(context).colorScheme.onSurface;
       case 'pending':
       case 'pendiente':
-        return LuminaFaithDesignSystem.textPrimary;
+        return Theme.of(context).colorScheme.onSurface;
       case 'cancelled':
       case 'cancelado':
-        return LuminaFaithDesignSystem.error;
+        return Theme.of(context).colorScheme.error;
       default:
-        return LuminaFaithDesignSystem.primary;
+        return Theme.of(context).colorScheme.primary;
     }
   }
 }

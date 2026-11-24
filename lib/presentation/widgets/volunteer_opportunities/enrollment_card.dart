@@ -66,7 +66,7 @@ class EnrollmentCard extends StatelessWidget {
             Text(
               enrollment.rejectionReason!,
               style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                color: LuminaFaithDesignSystem.error,
+                color: Theme.of(context).colorScheme.error,
               ),
             ),
           ],

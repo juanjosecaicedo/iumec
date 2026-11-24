@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/l10n/app_strings.dart';
-import '../../../design_system.dart';
 import '../../providers/offerings_provider.dart';
 
 class OfferingCertificateTab extends StatefulWidget {
@@ -79,7 +78,7 @@ class _OfferingCertificateTabState extends State<OfferingCertificateTab> {
             Container(
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: LuminaFaithDesignSystem.activeFill,
+                color: Theme.of(context).colorScheme.primaryContainer,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Column(

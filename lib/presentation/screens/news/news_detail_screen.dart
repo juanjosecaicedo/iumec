@@ -52,9 +52,6 @@ class _NewsDetailScreenState extends State<NewsDetailScreen> {
     }
   }
 
-  // Monochrome redesign: categories no longer get their own hue.
-  Color _getCategoryColor(String? cat) => LuminaFaithDesignSystem.textPrimary;
-
   @override
   Widget build(BuildContext context) {
     final detailProvider = context.watch<NewsDetailProvider>();
@@ -84,10 +81,10 @@ class _NewsDetailScreenState extends State<NewsDetailScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(
+                Icon(
                   Icons.error_outline,
                   size: 48,
-                  color: LuminaFaithDesignSystem.error,
+                  color: Theme.of(context).colorScheme.error,
                 ),
                 const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
                 Text(
@@ -124,7 +121,7 @@ class _NewsDetailScreenState extends State<NewsDetailScreen> {
       );
     }
 
-    final catColor = _getCategoryColor(news.category);
+    final catColor = Theme.of(context).colorScheme.onSurface;
     final hasImage = news.imageUrl != null && news.imageUrl!.isNotEmpty;
 
     return Scaffold(
@@ -300,9 +297,9 @@ class _NewsDetailScreenState extends State<NewsDetailScreen> {
                           vertical: 8,
                         ),
                         backgroundColor: Theme.of(context).colorScheme.surfaceContainerLow,
-                        border: const Border(
+                        border: Border(
                           left: BorderSide(
-                            color: LuminaFaithDesignSystem.divider,
+                            color: Theme.of(context).colorScheme.outline,
                             width: 4,
                           ),
                         ),

@@ -11,20 +11,20 @@ class RegistrationErrorBanner extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(LuminaFaithDesignSystem.spaceXs),
       decoration: BoxDecoration(
-        color: LuminaFaithDesignSystem.errorContainer,
+        color: Theme.of(context).colorScheme.errorContainer,
         borderRadius: BorderRadius.circular(
           LuminaFaithDesignSystem.radiusDefault,
         ),
       ),
       child: Row(
         children: [
-          const Icon(Icons.error_outline, color: LuminaFaithDesignSystem.error),
+          Icon(Icons.error_outline, color: Theme.of(context).colorScheme.error),
           const SizedBox(width: LuminaFaithDesignSystem.spaceXs),
           Expanded(
             child: Text(
               message,
               style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                color: LuminaFaithDesignSystem.onErrorContainer,
+                color: Theme.of(context).colorScheme.onErrorContainer,
               ),
             ),
           ),

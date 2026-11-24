@@ -154,15 +154,17 @@ class LuminaFaithDesignSystem {
     color: onBackground,
   );
 
-  /// Returns [lightColor] in light mode and a lightened, WCAG-AA-readable
-  /// variant in dark mode.
+  /// Returns [lightColor] in light mode and a readable counterpart in dark
+  /// mode (ink tokens flip to light ink; other colors are lightened).
   static Color adaptiveAccent(BuildContext context, Color lightColor) {
     if (Theme.of(context).brightness == Brightness.light) return lightColor;
+    if (lightColor == textSecondary) return const Color(0xFFA8A8A8);
+    if (lightColor.computeLuminance() < 0.1) return const Color(0xFFF5F5F5);
     return Color.lerp(lightColor, Colors.white, 0.38)!;
   }
 
-  /// Returns [lightBg] (or a soft tint) in light mode and a low-opacity tint
-  /// in dark mode so badges and icon containers blend into dark surfaces.
+  /// Returns [lightBg] (or a soft tint) in light mode and a dark-surface
+  /// equivalent in dark mode so badges and icon containers blend in.
   static Color adaptiveTintedBg(
     BuildContext context,
     Color baseColor, {
@@ -170,6 +172,9 @@ class LuminaFaithDesignSystem {
   }) {
     if (Theme.of(context).brightness == Brightness.light) {
       return lightBg ?? baseColor.withValues(alpha: 0.12);
+    }
+    if (baseColor == textSecondary || baseColor.computeLuminance() < 0.1) {
+      return const Color(0xFF262626);
     }
     return baseColor.withValues(alpha: 0.18);
   }
@@ -456,22 +461,35 @@ class LuminaFaithDesignSystem {
           fontWeight: FontWeight.w500,
         ),
       ),
+      // Chips (filters, choices): pill, no border, no checkmark.
+      // Inactive = muted fill + ink label; selected = active fill + green label.
       chipTheme: ChipThemeData(
+        color: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? activeBg : muted,
+        ),
         backgroundColor: muted,
         disabledColor: muted,
         selectedColor: activeBg,
         secondarySelectedColor: activeBg,
+        showCheckmark: false,
         checkmarkColor: active,
         side: BorderSide.none,
-        padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
+        elevation: 0,
+        pressElevation: 0,
+        padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 8.0),
+        labelPadding: EdgeInsets.zero,
         shape: const StadiumBorder(),
-        labelStyle: GoogleFonts.inter(
-          fontSize: 12.0,
-          fontWeight: FontWeight.w600,
-          color: ink,
+        labelStyle: WidgetStateTextStyle.resolveWith(
+          (s) => GoogleFonts.inter(
+            fontSize: 13.0,
+            fontWeight: s.contains(WidgetState.selected)
+                ? FontWeight.w600
+                : FontWeight.w500,
+            color: s.contains(WidgetState.selected) ? active : ink,
+          ),
         ),
         secondaryLabelStyle: GoogleFonts.inter(
-          fontSize: 12.0,
+          fontSize: 13.0,
           fontWeight: FontWeight.w600,
           color: active,
         ),

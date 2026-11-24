@@ -45,9 +45,9 @@ class LoginMemberCard extends StatelessWidget {
           const SizedBox(height: 8),
           Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.error_outline,
-                color: LuminaFaithDesignSystem.error,
+                color: Theme.of(context).colorScheme.error,
                 size: 16,
               ),
               const SizedBox(width: 6),
@@ -55,7 +55,7 @@ class LoginMemberCard extends StatelessWidget {
                 child: Text(
                   error!,
                   style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                    color: LuminaFaithDesignSystem.error,
+                    color: Theme.of(context).colorScheme.error,
                     fontSize: 12,
                   ),
                 ),

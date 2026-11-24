@@ -13,7 +13,7 @@ class ChurchCardHeader extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     final color = parseHexColor(
       church.color,
-      fallback: LuminaFaithDesignSystem.primary,
+      fallback: Theme.of(context).colorScheme.primary,
     );
     final addressText = [
       church.address,

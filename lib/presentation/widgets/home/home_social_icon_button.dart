@@ -26,15 +26,15 @@ class HomeSocialIconButton extends StatelessWidget {
         onTap: () {
           if (url.isNotEmpty) openExternalUrl(url);
         },
-        borderRadius: BorderRadius.circular(12),
+        customBorder: const CircleBorder(),
         child: Container(
-          width: 44,
-          height: 44,
+          width: 36,
+          height: 36,
           decoration: BoxDecoration(
             color: bgColor,
-            borderRadius: BorderRadius.circular(12),
+            shape: BoxShape.circle,
           ),
-          child: Center(child: FaIcon(icon, color: iconColor, size: 20)),
+          child: Center(child: FaIcon(icon, color: iconColor, size: 15)),
         ),
       ),
     );

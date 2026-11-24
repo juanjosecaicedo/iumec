@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../core/l10n/app_strings.dart';
-import '../../design_system.dart';
 import '../providers/member_session_provider.dart';
 import '../providers/sermons_provider.dart';
 import '../widgets/prayer_requests/prayer_empty_error_view.dart';
@@ -75,7 +74,7 @@ class _SermonsScreenState extends State<SermonsScreen> {
                             subtitle: context.tr('Pronto publicaremos nuevas enseñanzas.'),
                           )
                         : RefreshIndicator(
-                            color: LuminaFaithDesignSystem.primary,
+                            color: Theme.of(context).colorScheme.primary,
                             onRefresh: () => p.load(memberId, seriesId: p.selectedSeriesId),
                             child: ListView.builder(
                               padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),

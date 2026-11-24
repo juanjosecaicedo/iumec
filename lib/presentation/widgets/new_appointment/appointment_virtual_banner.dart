@@ -11,11 +11,11 @@ class AppointmentVirtualBanner extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(LuminaFaithDesignSystem.spaceMd),
       decoration: BoxDecoration(
-        color: LuminaFaithDesignSystem.surfaceMuted,
+        color: Theme.of(context).colorScheme.surfaceContainer,
         borderRadius: BorderRadius.circular(
           LuminaFaithDesignSystem.radiusDefault,
         ),
-        border: Border.all(color: LuminaFaithDesignSystem.divider),
+        border: Border.all(color: Theme.of(context).colorScheme.outline),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -23,12 +23,12 @@ class AppointmentVirtualBanner extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: LuminaFaithDesignSystem.surfaceMuted,
+              color: Theme.of(context).colorScheme.surfaceContainer,
               borderRadius: BorderRadius.circular(10),
             ),
-            child: const Icon(
+            child: Icon(
               Icons.videocam_outlined,
-              color: LuminaFaithDesignSystem.textPrimary,
+              color: Theme.of(context).colorScheme.onSurface,
               size: 22,
             ),
           ),
@@ -41,14 +41,14 @@ class AppointmentVirtualBanner extends StatelessWidget {
                   context.tr('Enlace de reunión virtual'),
                   style: Theme.of(context).textTheme.bodySmall!.copyWith(
                     fontWeight: FontWeight.bold,
-                    color: LuminaFaithDesignSystem.textPrimary,
+                    color: Theme.of(context).colorScheme.onSurface,
                   ),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   context.tr('Un usuario administrador asignará y compartirá el enlace para tu cita virtual una vez confirmada la solicitud.'),
                   style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                    color: LuminaFaithDesignSystem.textPrimary,
+                    color: Theme.of(context).colorScheme.onSurface,
                     fontSize: 12.5,
                     height: 1.35,
                   ),

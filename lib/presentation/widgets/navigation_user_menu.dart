@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../core/l10n/app_strings.dart';
-import '../../design_system.dart';
 import '../providers/auth_provider.dart';
 import '../providers/member_session_provider.dart';
 import '../screens/login_screen.dart';
@@ -41,7 +40,7 @@ class NavigationUserMenu extends StatelessWidget {
           PopupMenuItem(
             value: 'logout',
             child: Row(children: [
-              const Icon(Icons.logout, size: 18, color: LuminaFaithDesignSystem.error),
+              Icon(Icons.logout, size: 18, color: Theme.of(context).colorScheme.error),
               const SizedBox(width: 8),
               Text(ctx.tr('Cerrar sesión')),
             ]),

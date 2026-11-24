@@ -42,11 +42,11 @@ class TicketCardWidget extends StatelessWidget {
               child: Image.network(
                 event.imageUrl!,
                 fit: BoxFit.cover,
-                errorBuilder: (_, _, _) => _buildTicketHeaderFallback(),
+                errorBuilder: (_, _, _) => _buildTicketHeaderFallback(context),
               ),
             )
           else
-            _buildTicketHeaderFallback(),
+            _buildTicketHeaderFallback(context),
 
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
@@ -180,12 +180,12 @@ class TicketCardWidget extends StatelessWidget {
                         vertical: 8,
                       ),
                       decoration: BoxDecoration(
-                        color: LuminaFaithDesignSystem.activeFill,
+                        color: Theme.of(context).colorScheme.primaryContainer,
                         borderRadius: BorderRadius.circular(
                           LuminaFaithDesignSystem.radiusDefault,
                         ),
                         border: Border.all(
-                          color: LuminaFaithDesignSystem.divider,
+                          color: Theme.of(context).colorScheme.outline,
                           width: 1.0,
                         ),
                       ),
@@ -217,14 +217,14 @@ class TicketCardWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildTicketHeaderFallback() {
+  Widget _buildTicketHeaderFallback(BuildContext context) {
     return Container(
       height: 100,
-      color: LuminaFaithDesignSystem.surfaceMuted,
-      child: const Center(
+      color: Theme.of(context).colorScheme.surfaceContainer,
+      child: Center(
         child: Icon(
           Icons.confirmation_number_outlined,
-          color: LuminaFaithDesignSystem.textPrimary,
+          color: Theme.of(context).colorScheme.onSurface,
           size: 44,
         ),
       ),
@@ -294,8 +294,8 @@ class _TicketCutoutDivider extends StatelessWidget {
             child: Container(
               width: 24,
               height: 24,
-              decoration: const BoxDecoration(
-                color: LuminaFaithDesignSystem.surfaceMuted,
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.surfaceContainer,
                 shape: BoxShape.circle,
               ),
             ),
@@ -306,8 +306,8 @@ class _TicketCutoutDivider extends StatelessWidget {
             child: Container(
               width: 24,
               height: 24,
-              decoration: const BoxDecoration(
-                color: LuminaFaithDesignSystem.surfaceMuted,
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.surfaceContainer,
                 shape: BoxShape.circle,
               ),
             ),

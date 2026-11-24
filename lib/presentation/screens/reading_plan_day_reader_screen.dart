@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../core/l10n/app_strings.dart';
-import '../../design_system.dart';
 import '../../domain/entities/reading_plan.dart';
 import '../providers/reading_plans_provider.dart';
 
@@ -77,7 +76,7 @@ class _ReadingPlanDayReaderScreenState
             const SizedBox(height: 16),
             Container(
               padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(color: LuminaFaithDesignSystem.surfaceMuted, borderRadius: BorderRadius.circular(12)),
+              decoration: BoxDecoration(color: Theme.of(context).colorScheme.surfaceContainer, borderRadius: BorderRadius.circular(12)),
               child: Text(d.reflectionQuestion!, style: const TextStyle(fontWeight: FontWeight.w500)),
             ),
           ],

@@ -12,14 +12,14 @@ class LoginErrorContainer extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
-        color: LuminaFaithDesignSystem.errorContainer,
+        color: Theme.of(context).colorScheme.errorContainer,
         borderRadius: BorderRadius.circular(8),
       ),
       child: Row(
         children: [
-          const Icon(
+          Icon(
             Icons.error_outline,
-            color: LuminaFaithDesignSystem.error,
+            color: Theme.of(context).colorScheme.error,
             size: 16,
           ),
           const SizedBox(width: 6),
@@ -27,7 +27,7 @@ class LoginErrorContainer extends StatelessWidget {
             child: Text(
               message,
               style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                color: LuminaFaithDesignSystem.onErrorContainer,
+                color: Theme.of(context).colorScheme.onErrorContainer,
                 fontSize: 12,
               ),
             ),
@@ -92,7 +92,7 @@ InputDecoration twoFactorCodeDecoration() {
     enabledBorder: border,
     focusedBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(14),
-      borderSide: const BorderSide(color: LuminaFaithDesignSystem.divider, width: 2),
+      borderSide: const BorderSide(color: LuminaFaithDesignSystem.primary, width: 1.5),
     ),
   );
 }
