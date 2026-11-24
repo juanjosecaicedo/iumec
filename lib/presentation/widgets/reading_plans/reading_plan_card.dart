@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
-import '../../../design_system.dart';
 import '../../../domain/entities/reading_plan.dart';
 
 class ReadingPlanCard extends StatelessWidget {
@@ -67,14 +66,14 @@ class ReadingPlanCard extends StatelessWidget {
                           TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
                   if (plan.isEnrolled && plan.streakDays > 0) ...[
                     const SizedBox(width: 12),
-                    const Icon(Icons.local_fire_department_outlined,
-                        size: 15, color: LuminaFaithDesignSystem.textPrimary),
+                    Icon(Icons.local_fire_department_outlined,
+                        size: 15, color: Theme.of(context).colorScheme.onSurface),
                     const SizedBox(width: 2),
                     Text('${plan.streakDays}',
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.bold,
-                            color: LuminaFaithDesignSystem.textPrimary)),
+                            color: Theme.of(context).colorScheme.onSurface)),
                   ],
                 ],
               ),

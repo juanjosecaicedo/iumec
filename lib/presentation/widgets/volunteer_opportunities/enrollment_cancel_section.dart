@@ -63,9 +63,9 @@ class EnrollmentCancelSection extends StatelessWidget {
       width: double.infinity,
       child: OutlinedButton(
         style: OutlinedButton.styleFrom(
-          foregroundColor: LuminaFaithDesignSystem.error,
-          side: const BorderSide(
-            color: LuminaFaithDesignSystem.error,
+          foregroundColor: Theme.of(context).colorScheme.error,
+          side: BorderSide(
+            color: Theme.of(context).colorScheme.error,
             width: 1.5,
           ),
         ),

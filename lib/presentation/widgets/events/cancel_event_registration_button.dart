@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/l10n/app_strings.dart';
-import '../../../design_system.dart';
 import '../../providers/my_event_registrations_provider.dart';
 
 class CancelEventRegistrationButton extends StatelessWidget {
@@ -27,7 +26,7 @@ class CancelEventRegistrationButton extends StatelessWidget {
           ),
           FilledButton(
             style: FilledButton.styleFrom(
-              backgroundColor: LuminaFaithDesignSystem.error,
+              backgroundColor: Theme.of(context).colorScheme.error,
             ),
             onPressed: () => Navigator.of(ctx).pop(true),
             child: Text(ctx.tr('Sí, cancelar')),
@@ -57,7 +56,7 @@ class CancelEventRegistrationButton extends StatelessWidget {
       child: TextButton.icon(
         onPressed: () => _confirmAndCancel(context),
         style: TextButton.styleFrom(
-          foregroundColor: LuminaFaithDesignSystem.error,
+          foregroundColor: Theme.of(context).colorScheme.error,
         ),
         icon: const Icon(Icons.cancel_outlined, size: 18),
         label: Text(context.tr('Cancelar inscripción')),

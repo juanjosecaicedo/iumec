@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
-import '../../../design_system.dart';
 import '../../../domain/entities/course.dart';
 import 'course_level_badge.dart';
 
@@ -60,7 +59,7 @@ class CourseEnrollmentCard extends StatelessWidget {
                 child: LinearProgressIndicator(
                   value: (enrollment.progress.clamp(0, 100)) / 100,
                   minHeight: 7,
-                  color: LuminaFaithDesignSystem.primary,
+                  color: Theme.of(context).colorScheme.primary,
                   backgroundColor: cs.surfaceContainerHighest,
                 ),
               ),

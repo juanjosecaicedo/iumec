@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../core/l10n/app_strings.dart';
-import '../../design_system.dart';
 import '../providers/member_session_provider.dart';
 import '../widgets/small_groups/small_groups_list_tab.dart';
 
@@ -17,8 +16,8 @@ class SmallGroupsScreen extends StatelessWidget {
         appBar: AppBar(
           title: Text(context.tr('Células')),
           bottom: TabBar(
-            labelColor: LuminaFaithDesignSystem.primary,
-            indicatorColor: LuminaFaithDesignSystem.primary,
+            labelColor: Theme.of(context).colorScheme.primary,
+            indicatorColor: Theme.of(context).colorScheme.primary,
             tabs: [
               Tab(text: context.tr('Explorar')),
               Tab(text: context.tr('Mis Células')),

@@ -30,7 +30,7 @@ class AppointmentFieldError extends StatelessWidget {
       child: Text(
         msg,
         style: Theme.of(context).textTheme.bodySmall!.copyWith(
-          color: LuminaFaithDesignSystem.error,
+          color: Theme.of(context).colorScheme.error,
         ),
       ),
     );
@@ -47,17 +47,17 @@ class AppointmentSubmitErrorBanner extends StatelessWidget {
       padding: const EdgeInsets.only(top: LuminaFaithDesignSystem.spaceXs),
       child: Row(
         children: [
-          const Icon(
+          Icon(
             Icons.error_outline,
             size: 16,
-            color: LuminaFaithDesignSystem.error,
+            color: Theme.of(context).colorScheme.error,
           ),
           const SizedBox(width: 6),
           Expanded(
             child: Text(
               error,
               style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                color: LuminaFaithDesignSystem.error,
+                color: Theme.of(context).colorScheme.error,
               ),
             ),
           ),

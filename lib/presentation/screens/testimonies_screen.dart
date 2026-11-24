@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../core/l10n/app_strings.dart';
-import '../../design_system.dart';
 import '../providers/member_session_provider.dart';
 import '../providers/testimonies_provider.dart';
 import '../widgets/prayer_requests/prayer_empty_error_view.dart';
@@ -50,8 +49,8 @@ class _TestimoniesScreenState extends State<TestimoniesScreen> {
         appBar: AppBar(
           title: Text(context.tr('Testimonios')),
           bottom: TabBar(
-            labelColor: LuminaFaithDesignSystem.primary,
-            indicatorColor: LuminaFaithDesignSystem.primary,
+            labelColor: Theme.of(context).colorScheme.primary,
+            indicatorColor: Theme.of(context).colorScheme.primary,
             tabs: [
               Tab(text: context.tr('Muro')),
               Tab(text: context.tr('Mis Testimonios')),

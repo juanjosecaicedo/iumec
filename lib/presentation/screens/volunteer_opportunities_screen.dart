@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import '../../design_system.dart';
 import '../providers/member_session_provider.dart';
 import '../providers/my_volunteer_enrollments_provider.dart';
 import '../providers/volunteer_opportunities_provider.dart';
@@ -69,9 +68,9 @@ class _VolunteerOpportunitiesScreenState
             ),
           ],
           bottom: TabBar(
-            labelColor: LuminaFaithDesignSystem.primary,
+            labelColor: Theme.of(context).colorScheme.primary,
             unselectedLabelColor: Theme.of(context).colorScheme.onSurfaceVariant,
-            indicatorColor: LuminaFaithDesignSystem.primary,
+            indicatorColor: Theme.of(context).colorScheme.primary,
             tabs: [
               Tab(text: 'Oportunidades'),
               Tab(text: 'Mis vinculaciones'),

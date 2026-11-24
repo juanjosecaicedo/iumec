@@ -43,7 +43,7 @@ class _ChurchDetailScreenState extends State<ChurchDetailScreen> {
       final hex = widget.church.color?.replaceAll('#', '') ?? '2A6C00';
       return Color(int.parse('FF$hex', radix: 16));
     } catch (_) {
-      return LuminaFaithDesignSystem.primary;
+      return Theme.of(context).colorScheme.primary;
     }
   }
 

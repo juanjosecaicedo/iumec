@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import '../../../core/l10n/app_strings.dart';
-import '../../../design_system.dart';
 import '../../../domain/entities/member_card.dart';
 
 class DigitalCardView extends StatelessWidget {
@@ -30,7 +29,7 @@ class DigitalCardView extends StatelessWidget {
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
-            side: const BorderSide(color: LuminaFaithDesignSystem.divider, width: 1.5),
+            side: BorderSide(color: Theme.of(context).colorScheme.outline, width: 1.5),
           ),
           child: Padding(
             padding: const EdgeInsets.all(24),

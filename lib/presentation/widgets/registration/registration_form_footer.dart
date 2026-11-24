@@ -66,12 +66,12 @@ class RegistrationFormFooter extends StatelessWidget {
                     ? null
                     : (currentStep < 2 ? onNext : onSubmit),
                 child: isLoading
-                    ? const SizedBox(
+                    ? SizedBox(
                         height: 20,
                         width: 20,
                         child: CircularProgressIndicator(
                           strokeWidth: 2,
-                          color: LuminaFaithDesignSystem.textPrimary,
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
                       )
                     : Text(

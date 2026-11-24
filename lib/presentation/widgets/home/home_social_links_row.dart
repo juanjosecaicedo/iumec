@@ -3,7 +3,6 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/utils/home_formatters.dart';
 import 'home_social_icon_button.dart';
-import '../../../design_system.dart';
 
 class HomeSocialLinksRow extends StatelessWidget {
   final HomeSocialUrls urls;
@@ -14,29 +13,35 @@ class HomeSocialLinksRow extends StatelessWidget {
     final channels = [
       (
         FontAwesomeIcons.facebookF,
-        LuminaFaithDesignSystem.textPrimary,
+        Theme.of(context).colorScheme.onSurface,
         0.1,
         urls.facebook,
         'Facebook',
       ),
       (
         FontAwesomeIcons.youtube,
-        LuminaFaithDesignSystem.textPrimary,
+        Theme.of(context).colorScheme.onSurface,
         0.1,
         urls.youtube,
         'YouTube',
       ),
       (
         FontAwesomeIcons.instagram,
-        LuminaFaithDesignSystem.textPrimary,
+        Theme.of(context).colorScheme.onSurface,
         0.1,
         urls.instagram,
         'Instagram',
       ),
-      (FontAwesomeIcons.tiktok, Colors.black87, 0.08, urls.tiktok, 'TikTok'),
+      (
+        FontAwesomeIcons.tiktok,
+        Theme.of(context).colorScheme.onSurface,
+        0.1,
+        urls.tiktok,
+        'TikTok',
+      ),
       (
         FontAwesomeIcons.globe,
-        LuminaFaithDesignSystem.textPrimary,
+        Theme.of(context).colorScheme.onSurface,
         0.1,
         urls.website,
         context.tr('Sitio Web'),

@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
-import '../../../design_system.dart';
 
 class PrayerVisibilitySelector extends StatelessWidget {
   final String value;
@@ -47,7 +46,7 @@ class PrayerVisibilitySelector extends StatelessWidget {
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(
                     color: value == opt.$1
-                        ? LuminaFaithDesignSystem.primary
+                        ? Theme.of(context).colorScheme.primary
                         : cs.outlineVariant,
                     width: value == opt.$1 ? 1.5 : 1,
                   ),
@@ -58,7 +57,7 @@ class PrayerVisibilitySelector extends StatelessWidget {
                       opt.$4,
                       size: 18,
                       color: value == opt.$1
-                          ? LuminaFaithDesignSystem.primary
+                          ? Theme.of(context).colorScheme.primary
                           : cs.onSurfaceVariant,
                     ),
                     const SizedBox(width: 10),

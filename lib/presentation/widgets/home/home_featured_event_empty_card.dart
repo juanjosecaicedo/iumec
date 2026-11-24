@@ -31,8 +31,8 @@ class HomeFeaturedEventEmptyCard extends StatelessWidget {
             decoration: BoxDecoration(
               color: LuminaFaithDesignSystem.adaptiveTintedBg(
                 context,
-                LuminaFaithDesignSystem.textPrimary,
-                lightBg: LuminaFaithDesignSystem.surfaceMuted,
+                Theme.of(context).colorScheme.onSurface,
+                lightBg: Theme.of(context).colorScheme.surfaceContainer,
               ),
               borderRadius: BorderRadius.circular(12),
             ),
@@ -40,7 +40,7 @@ class HomeFeaturedEventEmptyCard extends StatelessWidget {
               Icons.calendar_month_outlined,
               color: LuminaFaithDesignSystem.adaptiveAccent(
                 context,
-                LuminaFaithDesignSystem.textPrimary,
+                Theme.of(context).colorScheme.onSurface,
               ),
               size: 22,
             ),

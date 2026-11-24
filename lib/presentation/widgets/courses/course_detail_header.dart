@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
-import '../../../design_system.dart';
 import '../../../domain/entities/course.dart';
 import 'course_level_badge.dart';
 
@@ -66,7 +65,7 @@ class CourseDetailHeader extends StatelessWidget {
                 child: LinearProgressIndicator(
                   value: (course.progressPercentage.clamp(0, 100)) / 100,
                   minHeight: 8,
-                  color: LuminaFaithDesignSystem.primary,
+                  color: Theme.of(context).colorScheme.primary,
                 ),
               ),
               if (course.certificate != null && onViewCertificate != null) ...[

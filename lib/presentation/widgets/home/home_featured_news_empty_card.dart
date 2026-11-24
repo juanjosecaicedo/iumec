@@ -32,8 +32,8 @@ class HomeFeaturedNewsEmptyCard extends StatelessWidget {
             decoration: BoxDecoration(
               color: LuminaFaithDesignSystem.adaptiveTintedBg(
                 context,
-                LuminaFaithDesignSystem.textPrimary,
-                lightBg: LuminaFaithDesignSystem.surfaceMuted,
+                Theme.of(context).colorScheme.onSurface,
+                lightBg: Theme.of(context).colorScheme.surfaceContainer,
               ),
               borderRadius: BorderRadius.circular(12),
             ),
@@ -41,7 +41,7 @@ class HomeFeaturedNewsEmptyCard extends StatelessWidget {
               Icons.campaign_outlined,
               color: LuminaFaithDesignSystem.adaptiveAccent(
                 context,
-                LuminaFaithDesignSystem.textPrimary,
+                Theme.of(context).colorScheme.onSurface,
               ),
               size: 22,
             ),

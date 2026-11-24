@@ -192,7 +192,7 @@ class EventCardWidget extends StatelessWidget {
                               fontSize: 11,
                               fontWeight: FontWeight.w600,
                               color: event.isFull
-                                  ? LuminaFaithDesignSystem.error
+                                  ? Theme.of(context).colorScheme.error
                                   : Theme.of(context).colorScheme.onSurfaceVariant,
                             ),
                             overflow: TextOverflow.ellipsis,
@@ -267,7 +267,7 @@ class EventCardWidget extends StatelessWidget {
                             vertical: 2,
                           ),
                           decoration: BoxDecoration(
-                            color: LuminaFaithDesignSystem.surfaceMuted,
+                            color: Theme.of(context).colorScheme.surfaceContainer,
                             borderRadius: BorderRadius.circular(4),
                           ),
                           child: Text(

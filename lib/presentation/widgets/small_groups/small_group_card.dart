@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
-import '../../../design_system.dart';
 import '../../../domain/entities/small_group.dart';
 
 class SmallGroupCard extends StatelessWidget {
@@ -43,11 +42,11 @@ class SmallGroupCard extends StatelessWidget {
                     ),
                   ),
                   if (group.isLeader)
-                    _Badge(context.tr('Líder'), LuminaFaithDesignSystem.textPrimary)
+                    _Badge(context.tr('Líder'), Theme.of(context).colorScheme.onSurface)
                   else if (group.isMemberActive)
-                    _Badge(context.tr('Miembro'), LuminaFaithDesignSystem.textPrimary)
+                    _Badge(context.tr('Miembro'), Theme.of(context).colorScheme.onSurface)
                   else if (group.isMemberPending)
-                    _Badge(context.tr('Pendiente'), LuminaFaithDesignSystem.textPrimary),
+                    _Badge(context.tr('Pendiente'), Theme.of(context).colorScheme.onSurface),
                 ],
               ),
               if (schedule.isNotEmpty) ...[

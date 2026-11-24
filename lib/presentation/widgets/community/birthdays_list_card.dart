@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../domain/entities/member_birthday.dart';
-import '../../../design_system.dart';
 
 class BirthdaysListCard extends StatelessWidget {
   final List<MemberBirthday> birthdays;
@@ -23,7 +22,7 @@ class BirthdaysListCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                const Icon(Icons.cake_outlined, color: LuminaFaithDesignSystem.textPrimary),
+                Icon(Icons.cake_outlined, color: Theme.of(context).colorScheme.onSurface),
                 const SizedBox(width: 8),
                 Text(
                   context.tr('Próximos Cumpleaños'),
@@ -45,11 +44,11 @@ class BirthdaysListCard extends StatelessWidget {
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: CircleAvatar(
-                    backgroundColor: LuminaFaithDesignSystem.surfaceMuted,
+                    backgroundColor: Theme.of(context).colorScheme.surfaceContainer,
                     child: Text(
                       b.firstName.isNotEmpty ? b.firstName[0] : '?',
-                      style: const TextStyle(
-                        color: LuminaFaithDesignSystem.textPrimary,
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onSurface,
                         fontWeight: FontWeight.bold,
                       ),
                     ),

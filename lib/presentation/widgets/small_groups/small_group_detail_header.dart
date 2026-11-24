@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
-import '../../../design_system.dart';
 import '../../../domain/entities/small_group.dart';
 
 class SmallGroupDetailHeader extends StatelessWidget {
@@ -55,13 +54,13 @@ class SmallGroupDetailHeader extends StatelessWidget {
                 width: double.infinity,
                 child: OutlinedButton(
                   onPressed: submitting ? null : onLeave,
-                  style: OutlinedButton.styleFrom(foregroundColor: LuminaFaithDesignSystem.error),
+                  style: OutlinedButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.error),
                   child: Text(context.tr('Salir de la célula')),
                 ),
               )
             else if (group.isMemberPending)
               Text(context.tr('Tu solicitud está pendiente de aprobación.'),
-                  style: const TextStyle(color: LuminaFaithDesignSystem.textPrimary, fontWeight: FontWeight.w600))
+                  style: TextStyle(color: Theme.of(context).colorScheme.onSurface, fontWeight: FontWeight.w600))
             else if (!group.isLeader && group.isOpen)
               SizedBox(
                 width: double.infinity,

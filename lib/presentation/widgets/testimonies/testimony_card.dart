@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
-import '../../../design_system.dart';
 import '../../../domain/entities/testimony.dart';
 
 class TestimonyCard extends StatelessWidget {
@@ -49,10 +48,10 @@ class TestimonyCard extends StatelessWidget {
                 if (testimony.status != 'approved')
                   Text(
                     context.tr('En revisión'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
-                      color: LuminaFaithDesignSystem.textPrimary,
+                      color: Theme.of(context).colorScheme.onSurface,
                     ),
                   ),
               ],

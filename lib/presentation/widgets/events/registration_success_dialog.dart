@@ -90,7 +90,7 @@ class _RegistrationSuccessDialogState extends State<RegistrationSuccessDialog> {
           content: Text(
             'No se pudo guardar la imagen: ${e.toString().replaceAll('Exception: ', '')}',
           ),
-          backgroundColor: LuminaFaithDesignSystem.error,
+          backgroundColor: Theme.of(context).colorScheme.error,
         ),
       );
     } finally {
@@ -164,12 +164,12 @@ class _RegistrationSuccessDialogState extends State<RegistrationSuccessDialog> {
               child: ElevatedButton.icon(
                 onPressed: _isSaving ? null : _saveQrToGallery,
                 icon: _isSaving
-                    ? const SizedBox(
+                    ? SizedBox(
                         width: 20,
                         height: 20,
                         child: CircularProgressIndicator(
                           strokeWidth: 2,
-                          color: LuminaFaithDesignSystem.primary,
+                          color: Theme.of(context).colorScheme.primary,
                         ),
                       )
                     : const Icon(Icons.download_rounded),
@@ -181,7 +181,7 @@ class _RegistrationSuccessDialogState extends State<RegistrationSuccessDialog> {
                 ),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.white,
-                  foregroundColor: LuminaFaithDesignSystem.primary,
+                  foregroundColor: Theme.of(context).colorScheme.primary,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(
                       LuminaFaithDesignSystem.radiusFull,

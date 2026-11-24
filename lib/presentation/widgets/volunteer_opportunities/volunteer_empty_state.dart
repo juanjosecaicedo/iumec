@@ -25,7 +25,7 @@ class VolunteerEmptyState extends StatelessWidget {
               width: 88,
               height: 88,
               decoration: BoxDecoration(
-                color: LuminaFaithDesignSystem.surfaceMuted,
+                color: Theme.of(context).colorScheme.surfaceContainer,
                 shape: BoxShape.circle,
               ),
               child: Icon(

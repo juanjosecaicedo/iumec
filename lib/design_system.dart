@@ -154,15 +154,17 @@ class LuminaFaithDesignSystem {
     color: onBackground,
   );
 
-  /// Returns [lightColor] in light mode and a lightened, WCAG-AA-readable
-  /// variant in dark mode.
+  /// Returns [lightColor] in light mode and a readable counterpart in dark
+  /// mode (ink tokens flip to light ink; other colors are lightened).
   static Color adaptiveAccent(BuildContext context, Color lightColor) {
     if (Theme.of(context).brightness == Brightness.light) return lightColor;
+    if (lightColor == textSecondary) return const Color(0xFFA8A8A8);
+    if (lightColor.computeLuminance() < 0.1) return const Color(0xFFF5F5F5);
     return Color.lerp(lightColor, Colors.white, 0.38)!;
   }
 
-  /// Returns [lightBg] (or a soft tint) in light mode and a low-opacity tint
-  /// in dark mode so badges and icon containers blend into dark surfaces.
+  /// Returns [lightBg] (or a soft tint) in light mode and a dark-surface
+  /// equivalent in dark mode so badges and icon containers blend in.
   static Color adaptiveTintedBg(
     BuildContext context,
     Color baseColor, {
@@ -170,6 +172,9 @@ class LuminaFaithDesignSystem {
   }) {
     if (Theme.of(context).brightness == Brightness.light) {
       return lightBg ?? baseColor.withValues(alpha: 0.12);
+    }
+    if (baseColor == textSecondary || baseColor.computeLuminance() < 0.1) {
+      return const Color(0xFF262626);
     }
     return baseColor.withValues(alpha: 0.18);
   }

@@ -270,7 +270,7 @@ class _NewsListViewState extends State<_NewsListView> {
                           Theme.of(context).colorScheme.surfaceContainerLow,
                       side: BorderSide(
                         color: isSelected
-                            ? LuminaFaithDesignSystem.primary
+                            ? Theme.of(context).colorScheme.primary
                             : Theme.of(context).colorScheme.outlineVariant,
                       ),
                       onSelected: (_) => _onCategorySelected(cat),
@@ -298,10 +298,10 @@ class _NewsListViewState extends State<_NewsListView> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(
+              Icon(
                 Icons.error_outline,
                 size: 48,
-                color: LuminaFaithDesignSystem.error,
+                color: Theme.of(context).colorScheme.error,
               ),
               const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
               Text(
@@ -332,7 +332,7 @@ class _NewsListViewState extends State<_NewsListView> {
                 width: 80,
                 height: 80,
                 decoration: BoxDecoration(
-                  color: LuminaFaithDesignSystem.surfaceMuted,
+                  color: Theme.of(context).colorScheme.surfaceContainer,
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(

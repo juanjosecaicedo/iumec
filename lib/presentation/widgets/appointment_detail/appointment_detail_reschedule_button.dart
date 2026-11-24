@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
-import '../../../design_system.dart';
 
 class AppointmentDetailRescheduleButton extends StatelessWidget {
   final bool isLoading;
@@ -19,7 +18,7 @@ class AppointmentDetailRescheduleButton extends StatelessWidget {
       child: OutlinedButton.icon(
         onPressed: isLoading ? null : onReschedule,
         style: OutlinedButton.styleFrom(
-          side: const BorderSide(color: LuminaFaithDesignSystem.divider),
+          side: BorderSide(color: Theme.of(context).colorScheme.outline),
           padding: const EdgeInsets.symmetric(vertical: 14),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),

@@ -152,7 +152,7 @@ class _EventListScreenState extends State<EventListScreen> {
                                       ),
                                       side: BorderSide(
                                         color: isSelected
-                                            ? LuminaFaithDesignSystem.primary
+                                            ? Theme.of(context).colorScheme.primary
                                             : LuminaFaithDesignSystem
                                                   .cardBorderColor,
                                       ),
@@ -181,10 +181,10 @@ class _EventListScreenState extends State<EventListScreen> {
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.error_outline,
                               size: 48,
-                              color: LuminaFaithDesignSystem.error,
+                              color: Theme.of(context).colorScheme.error,
                             ),
                             const SizedBox(height: 12),
                             Text(

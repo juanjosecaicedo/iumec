@@ -49,7 +49,7 @@ class _ChurchPlanningCalendarWidgetState
       final hex = widget.church.color?.replaceAll('#', '') ?? '2A6C00';
       return Color(int.parse('FF$hex', radix: 16));
     } catch (_) {
-      return LuminaFaithDesignSystem.primary;
+      return Theme.of(context).colorScheme.primary;
     }
   }
 
@@ -392,7 +392,7 @@ class _ChurchPlanningCalendarWidgetState
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w500,
-                color: LuminaFaithDesignSystem.textSecondary,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
             ),
           ),
@@ -516,7 +516,7 @@ class _ChurchPlanningCalendarWidgetState
                       ? Colors.white
                       : (isCurrentMonth
                             ? Theme.of(context).colorScheme.onSurface
-                            : LuminaFaithDesignSystem.textSecondary),
+                            : Theme.of(context).colorScheme.onSurfaceVariant),
                 ),
               ),
 
@@ -531,8 +531,8 @@ class _ChurchPlanningCalendarWidgetState
                       color: isSelected
                           ? Colors.white
                           : (isCurrentMonth
-                                ? LuminaFaithDesignSystem.primary
-                                : LuminaFaithDesignSystem.textSecondary),
+                                ? Theme.of(context).colorScheme.primary
+                                : Theme.of(context).colorScheme.onSurfaceVariant),
                       shape: BoxShape.circle,
                     ),
                   ),
@@ -611,12 +611,12 @@ class _ChurchPlanningCalendarWidgetState
                   Icon(
                     Icons.event_available,
                     size: 18,
-                    color: LuminaFaithDesignSystem.textSecondary,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
                   const SizedBox(width: 10),
                   Text(
                     context.tr('No hay eventos programados para este día.'),
-                    style: TextStyle(fontSize: 12, color: LuminaFaithDesignSystem.textSecondary),
+                    style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant),
                   ),
                 ],
               ),
@@ -643,7 +643,7 @@ class _ChurchPlanningCalendarWidgetState
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
           color: isDraft
-              ? LuminaFaithDesignSystem.textPrimary
+              ? Theme.of(context).colorScheme.onSurface
               : Theme.of(context).colorScheme.outlineVariant,
         ),
       ),
@@ -674,12 +674,12 @@ class _ChurchPlanningCalendarWidgetState
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 decoration: BoxDecoration(
-                  color: isDraft ? LuminaFaithDesignSystem.surfaceMuted : LuminaFaithDesignSystem.surfaceMuted,
+                  color: isDraft ? Theme.of(context).colorScheme.surfaceContainer : Theme.of(context).colorScheme.surfaceContainer,
                   borderRadius: BorderRadius.circular(6),
                   border: Border.all(
                     color: isDraft
-                        ? LuminaFaithDesignSystem.textPrimary
-                        : LuminaFaithDesignSystem.textPrimary,
+                        ? Theme.of(context).colorScheme.onSurface
+                        : Theme.of(context).colorScheme.onSurface,
                   ),
                 ),
                 child: Text(
@@ -688,8 +688,8 @@ class _ChurchPlanningCalendarWidgetState
                     fontSize: 10,
                     fontWeight: FontWeight.bold,
                     color: isDraft
-                        ? LuminaFaithDesignSystem.textPrimary
-                        : LuminaFaithDesignSystem.textPrimary,
+                        ? Theme.of(context).colorScheme.onSurface
+                        : Theme.of(context).colorScheme.onSurface,
                   ),
                 ),
               ),
@@ -714,13 +714,13 @@ class _ChurchPlanningCalendarWidgetState
                 Icon(
                   Icons.location_on_outlined,
                   size: 13,
-                  color: LuminaFaithDesignSystem.textSecondary,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
                 const SizedBox(width: 4),
                 Expanded(
                   child: Text(
                     evt.location!,
-                    style: TextStyle(fontSize: 11, color: LuminaFaithDesignSystem.textSecondary),
+                    style: TextStyle(fontSize: 11, color: Theme.of(context).colorScheme.onSurfaceVariant),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),

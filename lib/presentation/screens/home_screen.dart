@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import '../../design_system.dart';
 import '../widgets/home/home_body.dart';
 import '../widgets/home/home_refresh_helper.dart';
 import '../widgets/home/home_session_sync.dart';
@@ -28,7 +27,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return HomeSessionSync(
       child: RefreshIndicator(
         onRefresh: () => loadHomeData(context, refresh: true),
-        color: LuminaFaithDesignSystem.primary,
+        color: Theme.of(context).colorScheme.primary,
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.only(bottom: 12),

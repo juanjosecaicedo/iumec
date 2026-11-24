@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
-import '../../../design_system.dart';
 import '../../../domain/entities/reading_plan.dart';
 
 class ReadingPlanDetailHeader extends StatelessWidget {
@@ -45,8 +44,8 @@ class ReadingPlanDetailHeader extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text('${context.tr('Racha')}: ${plan.streakDays} ${context.tr('días')}',
-                      style: const TextStyle(
-                          fontWeight: FontWeight.w600, color: LuminaFaithDesignSystem.textPrimary)),
+                      style: TextStyle(
+                          fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.onSurface)),
                   Text('${plan.progressPercentage}%',
                       style: const TextStyle(
                           fontWeight: FontWeight.bold)),
@@ -58,7 +57,7 @@ class ReadingPlanDetailHeader extends StatelessWidget {
                 child: LinearProgressIndicator(
                   value: (plan.progressPercentage.clamp(0, 100)) / 100,
                   minHeight: 8,
-                  color: LuminaFaithDesignSystem.primary,
+                  color: Theme.of(context).colorScheme.primary,
                 ),
               ),
             ] else

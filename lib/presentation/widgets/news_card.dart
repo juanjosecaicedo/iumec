@@ -20,9 +20,6 @@ class NewsCard extends StatelessWidget {
     }
   }
 
-  // Monochrome redesign: categories no longer get their own hue.
-  Color _getCategoryColor(String? cat) => LuminaFaithDesignSystem.textPrimary;
-
   static String _extractPlainText(String htmlOrText) {
     if (htmlOrText.isEmpty) return '';
     var text = htmlOrText;
@@ -42,7 +39,7 @@ class NewsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final catColor = _getCategoryColor(news.category);
+    final catColor = Theme.of(context).colorScheme.onSurface;
     final hasImage = news.imageUrl != null && news.imageUrl!.isNotEmpty;
     final plainContent = _extractPlainText(news.content);
 
@@ -230,7 +227,7 @@ class NewsCard extends StatelessWidget {
       height: 90,
       width: double.infinity,
       decoration: BoxDecoration(
-        color: LuminaFaithDesignSystem.surfaceMuted,
+        color: accentColor.withValues(alpha: 0.06),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(

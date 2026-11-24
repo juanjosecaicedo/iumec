@@ -107,7 +107,7 @@ class _InscriptionBottomSheetState extends State<InscriptionBottomSheet> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(provider.registrationError!),
-          backgroundColor: LuminaFaithDesignSystem.error,
+          backgroundColor: Theme.of(context).colorScheme.error,
         ),
       );
     }
@@ -134,7 +134,7 @@ class _InscriptionBottomSheetState extends State<InscriptionBottomSheet> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(provider.registrationError!),
-          backgroundColor: LuminaFaithDesignSystem.error,
+          backgroundColor: Theme.of(context).colorScheme.error,
         ),
       );
     }
@@ -274,7 +274,7 @@ class _InscriptionBottomSheetState extends State<InscriptionBottomSheet> {
                 Container(
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    color: LuminaFaithDesignSystem.errorContainer.withValues(
+                    color: Theme.of(context).colorScheme.errorContainer.withValues(
                       alpha: 0.5,
                     ),
                     borderRadius: BorderRadius.circular(
@@ -283,17 +283,17 @@ class _InscriptionBottomSheetState extends State<InscriptionBottomSheet> {
                   ),
                   child: Row(
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.error_outline,
                         size: 18,
-                        color: LuminaFaithDesignSystem.error,
+                        color: Theme.of(context).colorScheme.error,
                       ),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
                           provider.memberLookupError!,
                           style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                            color: LuminaFaithDesignSystem.error,
+                            color: Theme.of(context).colorScheme.error,
                           ),
                         ),
                       ),
@@ -306,12 +306,12 @@ class _InscriptionBottomSheetState extends State<InscriptionBottomSheet> {
                 Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: LuminaFaithDesignSystem.surfaceMuted,
+                    color: Theme.of(context).colorScheme.surfaceContainer,
                     borderRadius: BorderRadius.circular(
                       LuminaFaithDesignSystem.radiusLg,
                     ),
                     border: Border.all(
-                      color: LuminaFaithDesignSystem.border,
+                      color: Theme.of(context).colorScheme.outlineVariant,
                     ),
                   ),
                   child: Row(
