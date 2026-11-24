@@ -45,22 +45,6 @@ class GradientHeader extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  width: 48,
-                  height: 48,
-                  padding: const EdgeInsets.all(3),
-                  decoration: BoxDecoration(
-                    border: Border.all(color: cs.outlineVariant),
-                    shape: BoxShape.circle,
-                  ),
-                  child: const ClipOval(
-                    child: Image(
-                      image: AssetImage('assets/logo.png'),
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
                 Text(
                   title,
                   style: Theme.of(context).textTheme.headlineLarge!.copyWith(
