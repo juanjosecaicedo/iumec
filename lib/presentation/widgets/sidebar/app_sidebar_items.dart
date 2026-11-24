@@ -12,6 +12,7 @@ import '../../screens/reading_plans_shell_screen.dart';
 import '../../screens/sermons_shell_screen.dart';
 import '../../screens/small_groups_shell_screen.dart';
 import '../../screens/testimonies_shell_screen.dart';
+import '../../../design_system.dart';
 import 'app_sidebar_item_config.dart';
 
 /// Builds the 15 quick-action items for [AppSidebar], preserving existing
@@ -20,26 +21,26 @@ List<AppSidebarItemConfig> buildQuickActionSidebarItems({
   required bool volunteeringEnabled,
 }) {
   return [
-    const AppSidebarItemConfig(id: 'churches', labelKey: 'Sedes', icon: Icons.home_work_outlined, color: Color(0xFF2A6C00), tabIndex: 1),
-    AppSidebarItemConfig(id: 'events', labelKey: 'Eventos', icon: Icons.calendar_month_outlined, color: const Color(0xFFB45309), screenBuilder: (_) => const EventListScreen()),
-    const AppSidebarItemConfig(id: 'appointments', labelKey: 'Citas', icon: Icons.access_time_outlined, color: Color(0xFF1D4ED8), tabIndex: 3),
+    const AppSidebarItemConfig(id: 'churches', labelKey: 'Sedes', icon: Icons.home_work_outlined, color: LuminaFaithDesignSystem.textPrimary, tabIndex: 1),
+    AppSidebarItemConfig(id: 'events', labelKey: 'Eventos', icon: Icons.calendar_month_outlined, color: LuminaFaithDesignSystem.textPrimary, screenBuilder: (_) => const EventListScreen()),
+    const AppSidebarItemConfig(id: 'appointments', labelKey: 'Citas', icon: Icons.access_time_outlined, color: LuminaFaithDesignSystem.textPrimary, tabIndex: 3),
     AppSidebarItemConfig(
       id: volunteeringEnabled ? 'serve' : 'register',
       labelKey: volunteeringEnabled ? 'Servir' : 'Registro',
       icon: volunteeringEnabled ? LucideIcons.heartHandshake : Icons.person_add_alt_outlined,
-      color: const Color(0xFFBE123C),
+      color: LuminaFaithDesignSystem.textPrimary,
       tabIndex: volunteeringEnabled ? 5 : 2,
     ),
-    AppSidebarItemConfig(id: 'prayer', labelKey: 'Oración', icon: Icons.volunteer_activism_outlined, color: const Color(0xFF6D28D9), screenBuilder: (_) => const PrayerRequestsShellScreen()),
-    AppSidebarItemConfig(id: 'community', labelKey: 'Comunidad', icon: Icons.auto_awesome_outlined, color: const Color(0xFF0F766E), screenBuilder: (_) => const MemberCommunityShellScreen()),
-    AppSidebarItemConfig(id: 'courses', labelKey: 'Cursos', icon: Icons.school_outlined, color: const Color(0xFF1D4ED8), screenBuilder: (_) => const CoursesShellScreen()),
-    AppSidebarItemConfig(id: 'digital_card', labelKey: 'Carnet', icon: Icons.qr_code_2_outlined, color: const Color(0xFF2A6C00), screenBuilder: (_) => const DigitalCardShellScreen()),
-    AppSidebarItemConfig(id: 'offerings', labelKey: 'Ofrendas', icon: Icons.volunteer_activism, color: const Color(0xFFB45309), screenBuilder: (_) => const OfferingsShellScreen()),
-    AppSidebarItemConfig(id: 'small_groups', labelKey: 'Células', icon: Icons.groups_2_outlined, color: const Color(0xFF0369A1), screenBuilder: (_) => const SmallGroupsShellScreen()),
-    AppSidebarItemConfig(id: 'profile', labelKey: 'Mi Perfil', icon: Icons.manage_accounts_outlined, color: const Color(0xFF475569), screenBuilder: (_) => const MemberSettingsShellScreen()),
-    AppSidebarItemConfig(id: 'reading', labelKey: 'Lectura', icon: Icons.menu_book_outlined, color: const Color(0xFF7C3AED), screenBuilder: (_) => const ReadingPlansShellScreen()),
-    AppSidebarItemConfig(id: 'sermons', labelKey: 'Prédicas', icon: Icons.mic_none_outlined, color: const Color(0xFF9333EA), screenBuilder: (_) => const SermonsShellScreen()),
-    AppSidebarItemConfig(id: 'visits', labelKey: 'Visitas', icon: Icons.home_outlined, color: const Color(0xFF047857), screenBuilder: (_) => const PastoralVisitsShellScreen()),
-    AppSidebarItemConfig(id: 'testimonies', labelKey: 'Testimonios', icon: Icons.favorite_border, color: const Color(0xFFBE185D), screenBuilder: (_) => const TestimoniesShellScreen()),
+    AppSidebarItemConfig(id: 'prayer', labelKey: 'Oración', icon: Icons.volunteer_activism_outlined, color: LuminaFaithDesignSystem.textPrimary, screenBuilder: (_) => const PrayerRequestsShellScreen()),
+    AppSidebarItemConfig(id: 'community', labelKey: 'Comunidad', icon: Icons.auto_awesome_outlined, color: LuminaFaithDesignSystem.textPrimary, screenBuilder: (_) => const MemberCommunityShellScreen()),
+    AppSidebarItemConfig(id: 'courses', labelKey: 'Cursos', icon: Icons.school_outlined, color: LuminaFaithDesignSystem.textPrimary, screenBuilder: (_) => const CoursesShellScreen()),
+    AppSidebarItemConfig(id: 'digital_card', labelKey: 'Carnet', icon: Icons.qr_code_2_outlined, color: LuminaFaithDesignSystem.textPrimary, screenBuilder: (_) => const DigitalCardShellScreen()),
+    AppSidebarItemConfig(id: 'offerings', labelKey: 'Ofrendas', icon: Icons.volunteer_activism, color: LuminaFaithDesignSystem.textPrimary, screenBuilder: (_) => const OfferingsShellScreen()),
+    AppSidebarItemConfig(id: 'small_groups', labelKey: 'Células', icon: Icons.groups_2_outlined, color: LuminaFaithDesignSystem.textPrimary, screenBuilder: (_) => const SmallGroupsShellScreen()),
+    AppSidebarItemConfig(id: 'profile', labelKey: 'Mi Perfil', icon: Icons.manage_accounts_outlined, color: LuminaFaithDesignSystem.textPrimary, screenBuilder: (_) => const MemberSettingsShellScreen()),
+    AppSidebarItemConfig(id: 'reading', labelKey: 'Lectura', icon: Icons.menu_book_outlined, color: LuminaFaithDesignSystem.textPrimary, screenBuilder: (_) => const ReadingPlansShellScreen()),
+    AppSidebarItemConfig(id: 'sermons', labelKey: 'Prédicas', icon: Icons.mic_none_outlined, color: LuminaFaithDesignSystem.textPrimary, screenBuilder: (_) => const SermonsShellScreen()),
+    AppSidebarItemConfig(id: 'visits', labelKey: 'Visitas', icon: Icons.home_outlined, color: LuminaFaithDesignSystem.textPrimary, screenBuilder: (_) => const PastoralVisitsShellScreen()),
+    AppSidebarItemConfig(id: 'testimonies', labelKey: 'Testimonios', icon: Icons.favorite_border, color: LuminaFaithDesignSystem.textPrimary, screenBuilder: (_) => const TestimoniesShellScreen()),
   ];
 }

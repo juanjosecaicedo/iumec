@@ -377,9 +377,9 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   Widget _buildAvatarStack() {
     final colors = [
       LuminaFaithDesignSystem.textPrimary,
-      const Color(0xFF404040),
+      LuminaFaithDesignSystem.secondary,
       LuminaFaithDesignSystem.textSecondary,
-      const Color(0xFF404040),
+      LuminaFaithDesignSystem.secondary,
     ];
     return SizedBox(
       width: 72,

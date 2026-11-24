@@ -10,6 +10,17 @@
 - **100-line maximum**: Presentation files (such as those in `lib/presentation/screens/` and `lib/presentation/widgets/`, including subdirectories) must have a **maximum of 100 lines**. If a file exceeds 100 lines, split it into smaller, focused, reusable widget files.
 - **Mandatory i18n**: All user-facing UI strings must be translatable using `context.tr('...')` or `AppStrings.of(context)` (never hardcode raw UI strings in screens or widgets) and include their English translation in `lib/core/l10n/translations_en.dart`.
 
+## Design System Rules (mandatory)
+- **Single source of truth**: Every color must come from `Theme.of(context).colorScheme` (preferred, adapts to dark mode) or the tokens in `LuminaFaithDesignSystem` (`lib/design_system.dart`). Follow `DESIGN.md`.
+- **No hardcoded colors** in `lib/presentation/**`: never use `Color(0x...)`, `Color.fromARGB/RGBO`, `Colors.blue/green/red/amber/orange/purple/grey...` or `Colors.x.shadeN`. Only `Colors.transparent`, and `Colors.white`/`Colors.black` for scrims or content over photos, are allowed. If a color is missing, add a token to `LuminaFaithDesignSystem` (and the light/dark `ThemeData`) and update `DESIGN.md`; do not define it locally.
+- **Monochrome UI**: white surfaces, ink text (`onSurface`) and gray secondary text (`onSurfaceVariant`). Green is used **only** for active/selected states: `primaryContainer` fill + `primary` text/icon (active tab, selected chip/filter/segment, main CTA, positive status badge).
+- **No gradients and no colored shadows**, except black scrims over photos. Cards: white surface, 1px `outlineVariant` border, `radiusLg`, elevation 0.
+- **Prefer the theme over overrides**: do not pass `backgroundColor`/`foregroundColor` to buttons, FABs or SnackBars unless the state requires it (e.g. destructive = `error`).
+- **Dynamic colors** from the API (category, church, verse theme) never paint surfaces; show them only as a small dot.
+- **Exceptions** (keep their own palette): `lib/presentation/widgets/statistics/**`, `member_growth_chart.dart`, `attendance_summary_card.dart`, and the full-screen daily verse story (`daily_verse_story_screen.dart` + `daily_verse_theme_helper.dart`, which render user-chosen verse themes).
+- **Before finishing**, this must return nothing outside the exceptions (black photo scrims are the only allowed `Gradient(`):
+  `grep -rnE "Color\(0x|Colors\.(red|green|blue|amber|orange|purple|grey|teal|indigo|pink|yellow|cyan|brown)|Gradient\(" lib/presentation`
+
 ## Dependency Injection (Injectable + GetIt)
 - Run code generation: `dart run build_runner build --delete-conflicting-outputs`
 - Data Sources, Services & UseCases: `@lazySingleton`
