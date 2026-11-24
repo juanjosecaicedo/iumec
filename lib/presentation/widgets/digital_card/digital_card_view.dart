@@ -30,7 +30,7 @@ class DigitalCardView extends StatelessWidget {
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
-            side: const BorderSide(color: LuminaFaithDesignSystem.primary, width: 1.5),
+            side: const BorderSide(color: LuminaFaithDesignSystem.divider, width: 1.5),
           ),
           child: Padding(
             padding: const EdgeInsets.all(24),
@@ -41,7 +41,6 @@ class DigitalCardView extends StatelessWidget {
                   card.churchName,
                   style: const TextStyle(
                     fontWeight: FontWeight.bold,
-                    color: LuminaFaithDesignSystem.primary,
                     fontSize: 14,
                   ),
                 ),

@@ -27,7 +27,6 @@ class LoginMemberCard extends StatelessWidget {
       formKey: formKey,
       icon: Icons.badge_outlined,
       title: context.tr('Identificación por Cédula'),
-      titleColor: LuminaFaithDesignSystem.primary,
       subtitle:
           context.tr('No necesitas contraseña. Ingresa tu número de documento para consultar tus citas, asistencias y voluntariado.'),
       children: [
@@ -69,8 +68,6 @@ class LoginMemberCard extends StatelessWidget {
           label: context.tr('Consultar mi Perfil'),
           isLoading: loading,
           onPressed: onSubmit,
-          backgroundColor: LuminaFaithDesignSystem.primaryContainer,
-          foregroundColor: const Color(0xFF082100),
         ),
         const SizedBox(height: 16),
         const LoginRegisterPrompt(),

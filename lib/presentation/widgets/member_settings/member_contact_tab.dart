@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/utils/registration_formatters.dart';
-import '../../../design_system.dart';
 import '../../../domain/entities/member_settings.dart';
 import '../../providers/member_settings_provider.dart';
 import 'member_contact_fields.dart';
@@ -69,7 +68,6 @@ class _MemberContactTabState extends State<MemberContactTab> {
           FilledButton(
             key: const ValueKey('profile_save_btn'),
             style: FilledButton.styleFrom(
-              backgroundColor: LuminaFaithDesignSystem.primary,
               padding: const EdgeInsets.symmetric(vertical: 14),
             ),
             onPressed: p.submitting ? null : () => _form.save(context, p),

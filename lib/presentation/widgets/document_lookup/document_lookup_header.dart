@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../design_system.dart';
 
 class DocumentLookupHeader extends StatelessWidget {
   final String title;
@@ -19,22 +18,15 @@ class DocumentLookupHeader extends StatelessWidget {
           width: 52,
           height: 52,
           decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [Color(0xFF2A6C00), Color(0xFF4DB806)],
-            ),
+            color: Theme.of(context).colorScheme.surfaceContainer,
             borderRadius: BorderRadius.circular(16),
-            boxShadow: [
-              BoxShadow(
-                color: const Color(0xFF2A6C00).withValues(alpha: 0.25),
-                blurRadius: 12,
-                offset: const Offset(0, 4),
-              ),
-            ],
           ),
-          child: const Center(
-            child: Icon(Icons.badge_outlined, color: Colors.white, size: 26),
+          child: Center(
+            child: Icon(
+              Icons.badge_outlined,
+              color: Theme.of(context).colorScheme.onSurface,
+              size: 26,
+            ),
           ),
         ),
         const SizedBox(height: 14),

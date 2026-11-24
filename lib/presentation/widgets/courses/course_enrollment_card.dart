@@ -42,7 +42,6 @@ class CourseEnrollmentCard extends StatelessWidget {
                     '${enrollment.progress}%',
                     style: const TextStyle(
                       fontWeight: FontWeight.bold,
-                      color: LuminaFaithDesignSystem.primary,
                     ),
                   ),
                 ],

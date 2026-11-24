@@ -115,9 +115,7 @@ class EventCardWidget extends StatelessWidget {
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: event.isPaid
-                            ? LuminaFaithDesignSystem.primaryContainer
-                            : const Color(0xFF1B5E20),
+                        color: LuminaFaithDesignSystem.textPrimary,
                         borderRadius: BorderRadius.circular(
                           LuminaFaithDesignSystem.radiusFull,
                         ),
@@ -194,8 +192,8 @@ class EventCardWidget extends StatelessWidget {
                               fontSize: 11,
                               fontWeight: FontWeight.w600,
                               color: event.isFull
-                                  ? LuminaFaithDesignSystem.warning
-                                  : LuminaFaithDesignSystem.primary,
+                                  ? LuminaFaithDesignSystem.error
+                                  : Theme.of(context).colorScheme.onSurfaceVariant,
                             ),
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -269,9 +267,7 @@ class EventCardWidget extends StatelessWidget {
                             vertical: 2,
                           ),
                           decoration: BoxDecoration(
-                            color: LuminaFaithDesignSystem.primary.withValues(
-                              alpha: 0.1,
-                            ),
+                            color: LuminaFaithDesignSystem.surfaceMuted,
                             borderRadius: BorderRadius.circular(4),
                           ),
                           child: Text(
@@ -279,7 +275,6 @@ class EventCardWidget extends StatelessWidget {
                             style: const TextStyle(
                               fontSize: 9,
                               fontWeight: FontWeight.bold,
-                              color: LuminaFaithDesignSystem.primary,
                             ),
                           ),
                         ),
@@ -332,9 +327,7 @@ class EventCardWidget extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
-                        color: event.isPaid
-                            ? LuminaFaithDesignSystem.primary
-                            : const Color(0xFF2E7D32),
+                        color: Theme.of(context).colorScheme.onSurface,
                       ),
                     ),
                   ],
@@ -358,11 +351,10 @@ class EventCardWidget extends StatelessWidget {
 
   Widget _buildPlaceholderImage() {
     return Container(
-      color: LuminaFaithDesignSystem.primary.withValues(alpha: 0.12),
+      color: LuminaFaithDesignSystem.surfaceMuted,
       alignment: Alignment.center,
       child: const Icon(
         Icons.event_outlined,
-        color: LuminaFaithDesignSystem.primary,
         size: 36,
       ),
     );
@@ -370,9 +362,9 @@ class EventCardWidget extends StatelessWidget {
 
   Widget _buildAttendeeAvatarStack(int count) {
     final colors = [
-      const Color(0xFF6C63FF),
-      const Color(0xFFFF6584),
-      const Color(0xFF38EF7D),
+      LuminaFaithDesignSystem.textPrimary,
+      const Color(0xFF404040),
+      LuminaFaithDesignSystem.textSecondary,
     ];
     return SizedBox(
       width: 52,

@@ -4,6 +4,7 @@ import '../../../core/l10n/app_strings.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/statistics_provider.dart';
 import '../statistics/statistics_formatters.dart';
+import '../../../design_system.dart';
 
 class HomeAdminHeaderBar extends StatelessWidget {
   final bool showMetrics;
@@ -24,22 +25,20 @@ class HomeAdminHeaderBar extends StatelessWidget {
         ? '${StatisticsFormatters.formatInt(sys.members.totalMembers)} ${context.tr('miembros')} • ${StatisticsFormatters.formatInt(sys.eventAttendance.activeMembers)} ${context.tr('activos')}'
         : context.tr('Pastores & Líderes IUMEC');
 
+    final cs = Theme.of(context).colorScheme;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        color: const Color(0xFF0F172A),
-        borderRadius: BorderRadius.circular(14),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.08),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
+        color: cs.surface,
+        borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusLg),
+        border: Border.all(color: cs.outlineVariant),
       ),
       child: Row(
         children: [
-          const CircleAvatar(radius: 4, backgroundColor: Color(0xFF10B981)),
+          const CircleAvatar(
+            radius: 4,
+            backgroundColor: LuminaFaithDesignSystem.primaryContainer,
+          ),
           const SizedBox(width: 10),
           Expanded(
             child: Column(
@@ -47,28 +46,24 @@ class HomeAdminHeaderBar extends StatelessWidget {
               children: [
                 Text(
                   '${context.tr('Sesión Administrativa')}: ${auth.user?.name ?? context.tr('Pastores & Líderes')}',
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 12,
+                  style: TextStyle(
+                    color: cs.onSurface,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 13,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
                 Text(
                   subtitle,
-                  style: const TextStyle(
-                    color: Color(0xFF94A3B8),
-                    fontSize: 10,
-                  ),
+                  style: TextStyle(color: cs.onSurfaceVariant, fontSize: 11),
                 ),
               ],
             ),
           ),
           OutlinedButton.icon(
             style: OutlinedButton.styleFrom(
-              foregroundColor: const Color(0xFF34D399),
-              side: const BorderSide(color: Color(0xFF059669)),
+              side: BorderSide(color: cs.outline),
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
               minimumSize: Size.zero,
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,

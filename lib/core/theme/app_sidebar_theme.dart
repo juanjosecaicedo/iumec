@@ -32,30 +32,30 @@ class AppSidebarTheme extends ThemeExtension<AppSidebarTheme> {
 
   static const light = AppSidebarTheme(
     background: Color(0xFFFFFFFF),
-    headerBackground: Color(0xFFF3F4F5),
-    activeBackground: Color(0x1F2A6C00), // Soft IUMEC green tint
+    headerBackground: Color(0xFFFFFFFF),
+    activeBackground: Color(0xFFEAF6E1), // Soft IUMEC green fill (active only)
     activeForeground: Color(0xFF2A6C00),
-    textPrimary: Color(0xFF191C1D),
-    textSecondary: Color(0xFF3F4A37),
-    divider: Color(0xFFE0E0E0),
+    textPrimary: Color(0xFF0A0A0A),
+    textSecondary: Color(0xFF737373),
+    divider: Color(0xFFEFEFEF),
     scrim: Color(0x73000000),
-    avatarBackground: Color(0xFF1E5200),
+    avatarBackground: Color(0xFF0A0A0A),
     avatarForeground: Color(0xFFFFFFFF),
-    iconBadgeAlpha: 0.12,
+    iconBadgeAlpha: 0.0,
   );
 
   static const dark = AppSidebarTheme(
-    background: Color(0xFF1A1D1F),
-    headerBackground: Color(0xFF202427),
-    activeBackground: Color(0x2972DF39), // Adjusted green tint for dark surface
+    background: Color(0xFF000000),
+    headerBackground: Color(0xFF000000),
+    activeBackground: Color(0xFF122409), // #72DF39 at 16%
     activeForeground: Color(0xFF72DF39),
-    textPrimary: Color(0xFFECEEEF),
-    textSecondary: Color(0xFFA7B0A4),
-    divider: Color(0xFF2D3236),
+    textPrimary: Color(0xFFF5F5F5),
+    textSecondary: Color(0xFFA8A8A8),
+    divider: Color(0xFF262626),
     scrim: Color(0x99000000),
-    avatarBackground: Color(0xFF2A6C00),
-    avatarForeground: Color(0xFFFFFFFF),
-    iconBadgeAlpha: 0.18,
+    avatarBackground: Color(0xFFF5F5F5),
+    avatarForeground: Color(0xFF0A0A0A),
+    iconBadgeAlpha: 0.0,
   );
 
   static AppSidebarTheme of(BuildContext context) {

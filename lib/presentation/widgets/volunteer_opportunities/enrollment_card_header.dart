@@ -9,28 +9,28 @@ class EnrollmentCardHeader extends StatelessWidget {
 
   (Color, Color) get _statusColors => switch (enrollment.status) {
     VolunteerEnrollmentStatus.pending => (
-      const Color(0xFFFEF3C7),
-      const Color(0xFF92400E),
+      LuminaFaithDesignSystem.surfaceMuted,
+      LuminaFaithDesignSystem.textPrimary,
     ),
     VolunteerEnrollmentStatus.approved => (
-      const Color(0xFFDBEAFE),
-      const Color(0xFF1E40AF),
+      LuminaFaithDesignSystem.surfaceMuted,
+      LuminaFaithDesignSystem.textPrimary,
     ),
     VolunteerEnrollmentStatus.waitlisted => (
-      const Color(0xFFEDE9FE),
-      const Color(0xFF5B21B6),
+      LuminaFaithDesignSystem.surfaceMuted,
+      LuminaFaithDesignSystem.textPrimary,
     ),
     VolunteerEnrollmentStatus.completed => (
-      const Color(0xFFDCFCE7),
-      const Color(0xFF166534),
+      LuminaFaithDesignSystem.activeFill,
+      LuminaFaithDesignSystem.primary,
     ),
     VolunteerEnrollmentStatus.withdrawn => (
-      const Color(0xFFF3F4F6),
-      const Color(0xFF6B7280),
+      LuminaFaithDesignSystem.surfaceMuted,
+      LuminaFaithDesignSystem.textSecondary,
     ),
     VolunteerEnrollmentStatus.rejected => (
-      const Color(0xFFFEE2E2),
-      const Color(0xFF991B1B),
+      LuminaFaithDesignSystem.errorFill,
+      LuminaFaithDesignSystem.error,
     ),
   };
 

@@ -14,25 +14,16 @@ class HomeHeroCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final churches = context.watch<ChurchesProvider>().churches;
     final nextServiceLabel = getNextServiceLabel(churches);
+    final cs = Theme.of(context).colorScheme;
 
     return Column(
       children: [
         Container(
           width: double.infinity,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(22),
-            gradient: const LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [Color(0xFF1E5200), Color(0xFF2A6C00), Color(0xFF164100)],
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: const Color(0xFF164100).withValues(alpha: 0.25),
-                blurRadius: 18,
-                offset: const Offset(0, 8),
-              ),
-            ],
+            color: cs.surface,
+            borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusLg),
+            border: Border.all(color: cs.outlineVariant),
           ),
           padding: const EdgeInsets.all(20),
           child: Column(
@@ -41,32 +32,20 @@ class HomeHeroCard extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 4,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.16),
-                      borderRadius: BorderRadius.circular(
-                        LuminaFaithDesignSystem.radiusFull,
-                      ),
-                    ),
-                    child: Text(
-                      context.tr('IUMEC • CASA DE ORACIÓN'),
-                      style: Theme.of(context).textTheme.labelMedium!.copyWith(
-                        color: Colors.white,
-                        fontSize: 10,
-                        fontWeight: FontWeight.bold,
-                        letterSpacing: 0.8,
-                      ),
+                  Text(
+                    context.tr('IUMEC • CASA DE ORACIÓN'),
+                    style: Theme.of(context).textTheme.labelMedium!.copyWith(
+                      color: cs.onSurfaceVariant,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: 0.8,
                     ),
                   ),
                   Text(
                     context.tr('+Palabra +Fe +Acción'),
                     style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                      color: Colors.white.withValues(alpha: 0.75),
-                      fontWeight: FontWeight.w600,
+                      color: cs.onSurfaceVariant,
+                      fontWeight: FontWeight.w500,
                       fontSize: 11,
                     ),
                   ),
@@ -76,16 +55,16 @@ class HomeHeroCard extends StatelessWidget {
               Text(
                 context.tr('Bienvenidos a Casa'),
                 style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-                  color: Colors.white,
+                  color: cs.onSurface,
                   fontWeight: FontWeight.bold,
-                  fontSize: 26,
+                  fontSize: 24,
                 ),
               ),
               const SizedBox(height: 6),
               Text(
                 context.tr('Encuentra tu lugar de crecimiento espiritual, comunión fraternal y servicio en nuestras sedes.'),
                 style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                  color: Colors.white.withValues(alpha: 0.9),
+                  color: cs.onSurface.withValues(alpha: 0.78),
                   height: 1.4,
                 ),
               ),

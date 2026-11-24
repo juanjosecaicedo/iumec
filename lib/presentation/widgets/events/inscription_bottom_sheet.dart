@@ -190,7 +190,6 @@ class _InscriptionBottomSheetState extends State<InscriptionBottomSheet> {
             Text(
               widget.event.title,
               style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                color: LuminaFaithDesignSystem.primary,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -250,7 +249,6 @@ class _InscriptionBottomSheetState extends State<InscriptionBottomSheet> {
                           ? null
                           : () => _onLookupMember(provider),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: LuminaFaithDesignSystem.primary,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(
                             LuminaFaithDesignSystem.radiusDefault,
@@ -308,22 +306,18 @@ class _InscriptionBottomSheetState extends State<InscriptionBottomSheet> {
                 Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: LuminaFaithDesignSystem.primaryContainer.withValues(
-                      alpha: 0.12,
-                    ),
+                    color: LuminaFaithDesignSystem.surfaceMuted,
                     borderRadius: BorderRadius.circular(
                       LuminaFaithDesignSystem.radiusLg,
                     ),
                     border: Border.all(
-                      color: LuminaFaithDesignSystem.primary.withValues(
-                        alpha: 0.3,
-                      ),
+                      color: LuminaFaithDesignSystem.border,
                     ),
                   ),
                   child: Row(
                     children: [
                       const CircleAvatar(
-                        backgroundColor: LuminaFaithDesignSystem.primary,
+                        backgroundColor: LuminaFaithDesignSystem.textPrimary,
                         child: Icon(Icons.check, color: Colors.white),
                       ),
                       const SizedBox(width: 12),
@@ -357,8 +351,6 @@ class _InscriptionBottomSheetState extends State<InscriptionBottomSheet> {
                         ? null
                         : () => _submitMemberRegistration(provider),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: LuminaFaithDesignSystem.primaryContainer,
-                      foregroundColor: const Color(0xFF082100),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(
                           LuminaFaithDesignSystem.radiusFull,
@@ -439,9 +431,6 @@ class _InscriptionBottomSheetState extends State<InscriptionBottomSheet> {
                             ? null
                             : () => _submitGuestRegistration(provider),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor:
-                              LuminaFaithDesignSystem.primaryContainer,
-                          foregroundColor: const Color(0xFF082100),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(
                               LuminaFaithDesignSystem.radiusFull,

@@ -18,15 +18,13 @@ class HomeFeaturedNewsBanner extends StatelessWidget {
         ? '${publishedAt!.day} ${shortMonthLabel(publishedAt!.month)} ${publishedAt!.year}'
         : context.tr('Publicado recientemente');
 
+    final cs = Theme.of(context).colorScheme;
     return Container(
       height: 100,
       width: double.infinity,
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFF1E3A8A), Color(0xFF3B82F6)],
-        ),
+      decoration: BoxDecoration(
+        color: cs.surfaceContainer,
+        border: Border(bottom: BorderSide(color: cs.outlineVariant)),
       ),
       padding: const EdgeInsets.all(12),
       child: Column(
@@ -36,13 +34,13 @@ class HomeFeaturedNewsBanner extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.2),
+              color: cs.surface,
               borderRadius: BorderRadius.circular(6),
             ),
             child: Text(
               category ?? context.tr('Comunicado'),
-              style: const TextStyle(
-                color: Colors.white,
+              style: TextStyle(
+                color: cs.onSurface,
                 fontSize: 10,
                 fontWeight: FontWeight.bold,
               ),
@@ -51,7 +49,7 @@ class HomeFeaturedNewsBanner extends StatelessWidget {
           Text(
             dateText,
             style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.8),
+              color: cs.onSurfaceVariant,
               fontSize: 11,
             ),
           ),

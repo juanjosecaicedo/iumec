@@ -7,16 +7,17 @@ class AppointmentDetailHeroBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.22),
+        color: cs.surfaceContainer,
         borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusFull),
       ),
       child: Text(
         label,
-        style: const TextStyle(
-          color: Colors.white,
+        style: TextStyle(
+          color: cs.onSurface,
           fontSize: 12,
           fontWeight: FontWeight.w600,
         ),

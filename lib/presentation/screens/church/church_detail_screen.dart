@@ -87,14 +87,7 @@ class _ChurchDetailScreenState extends State<ChurchDetailScreen> {
                 width: double.infinity,
                 padding: EdgeInsets.all(margin),
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [
-                      color.withValues(alpha: 0.18),
-                      color.withValues(alpha: 0.05),
-                    ],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
+                  color: Theme.of(context).colorScheme.surfaceContainerLow,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

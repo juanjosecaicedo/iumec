@@ -12,10 +12,10 @@ class PrayerAnsweredBanner extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: const Color(0xFFE8F5E9),
+        color: LuminaFaithDesignSystem.activeFill,
         borderRadius: BorderRadius.circular(10),
         border: Border.all(
-          color: LuminaFaithDesignSystem.primary.withValues(alpha: 0.25),
+          color: LuminaFaithDesignSystem.border,
         ),
       ),
       child: Column(
@@ -26,7 +26,6 @@ class PrayerAnsweredBanner extends StatelessWidget {
               const Icon(
                 Icons.check_circle_outline,
                 size: 15,
-                color: LuminaFaithDesignSystem.primary,
               ),
               const SizedBox(width: 6),
               Text(
@@ -34,7 +33,6 @@ class PrayerAnsweredBanner extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 11.5,
                   fontWeight: FontWeight.bold,
-                  color: LuminaFaithDesignSystem.primary,
                 ),
               ),
             ],
@@ -42,7 +40,7 @@ class PrayerAnsweredBanner extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             note,
-            style: const TextStyle(fontSize: 12.5, color: Color(0xFF1E293B)),
+            style: const TextStyle(fontSize: 12.5, color: LuminaFaithDesignSystem.textPrimary),
           ),
         ],
       ),

@@ -68,7 +68,6 @@ class _OfferingCertificateTabState extends State<OfferingCertificateTab> {
           const SizedBox(height: 16),
           FilledButton.icon(
             style: FilledButton.styleFrom(
-              backgroundColor: LuminaFaithDesignSystem.primary,
               padding: const EdgeInsets.symmetric(vertical: 14),
             ),
             onPressed: p.submitting ? null : () => _request(p),
@@ -80,7 +79,7 @@ class _OfferingCertificateTabState extends State<OfferingCertificateTab> {
             Container(
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: const Color(0xFFE8F5E9),
+                color: LuminaFaithDesignSystem.activeFill,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Column(
@@ -88,7 +87,7 @@ class _OfferingCertificateTabState extends State<OfferingCertificateTab> {
                 children: [
                   Text(
                     res.message.isNotEmpty ? res.message : context.tr('Certificado enviado'),
-                    style: const TextStyle(fontWeight: FontWeight.bold, color: LuminaFaithDesignSystem.primary),
+                    style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
                   if (res.sentToEmail != null) Text('Email: ${res.sentToEmail}'),
                   if (res.sentToWhatsapp != null) Text('WhatsApp: ${res.sentToWhatsapp}'),

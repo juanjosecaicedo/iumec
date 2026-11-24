@@ -70,14 +70,14 @@ class _ReadingPlanDayReaderScreenState
         children: [
           Text(d.title, style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
           const SizedBox(height: 6),
-          Text(d.scriptureReference, style: const TextStyle(fontWeight: FontWeight.w600, color: LuminaFaithDesignSystem.primary)),
+          Text(d.scriptureReference, style: const TextStyle(fontWeight: FontWeight.w600)),
           const SizedBox(height: 16),
           Text(d.devotionalContent, style: const TextStyle(fontSize: 15, height: 1.5)),
           if (d.reflectionQuestion?.isNotEmpty ?? false) ...[
             const SizedBox(height: 16),
             Container(
               padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(color: const Color(0xFFF3E8FF), borderRadius: BorderRadius.circular(12)),
+              decoration: BoxDecoration(color: LuminaFaithDesignSystem.surfaceMuted, borderRadius: BorderRadius.circular(12)),
               child: Text(d.reflectionQuestion!, style: const TextStyle(fontWeight: FontWeight.w500)),
             ),
           ],
@@ -89,7 +89,7 @@ class _ReadingPlanDayReaderScreenState
           ),
           const SizedBox(height: 16),
           FilledButton.icon(
-            style: FilledButton.styleFrom(backgroundColor: LuminaFaithDesignSystem.primary, padding: const EdgeInsets.symmetric(vertical: 14)),
+            style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 14)),
             onPressed: p.submitting || !widget.plan.isEnrolled ? null : () => _complete(p),
             icon: Icon(done ? Icons.check_circle : Icons.check),
             label: Text(done ? context.tr('Actualizar Nota') : context.tr('Completar Día')),

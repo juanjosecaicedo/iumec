@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/di/injection.dart';
-import '../../../design_system.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/member_session_provider.dart';
 
@@ -66,7 +65,6 @@ void _showWelcome(BuildContext context, String message) {
         message,
         style: const TextStyle(fontWeight: FontWeight.bold),
       ),
-      backgroundColor: LuminaFaithDesignSystem.primary,
       behavior: SnackBarBehavior.floating,
     ),
   );

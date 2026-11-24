@@ -34,7 +34,7 @@ class NavigationUserMenu extends StatelessWidget {
             enabled: false,
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(user.name, style: TextStyle(fontWeight: FontWeight.bold, color: theme.colorScheme.onSurface)),
-              Text(ctx.tr('Administrador / Pastor'), style: const TextStyle(fontSize: 11, color: LuminaFaithDesignSystem.primary)),
+              Text(ctx.tr('Administrador / Pastor'), style: const TextStyle(fontSize: 11)),
             ]),
           ),
           const PopupMenuDivider(),
@@ -48,7 +48,7 @@ class NavigationUserMenu extends StatelessWidget {
           ),
         ],
         child: Row(mainAxisSize: MainAxisSize.min, children: [
-          CircleAvatar(radius: 14, backgroundColor: LuminaFaithDesignSystem.primaryContainer, child: Text(_initials(user.name), style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold))),
+          CircleAvatar(radius: 14, backgroundColor: theme.colorScheme.onSurface, child: Text(_initials(user.name), style: TextStyle(color: theme.colorScheme.surface, fontSize: 12, fontWeight: FontWeight.bold))),
           const SizedBox(width: 8),
           ConstrainedBox(constraints: const BoxConstraints(maxWidth: 100), child: Text(user.name, style: theme.textTheme.bodySmall!.copyWith(color: theme.colorScheme.onSurface, fontWeight: FontWeight.w600), overflow: TextOverflow.ellipsis, maxLines: 1)),
           Icon(Icons.arrow_drop_down, size: 18, color: theme.colorScheme.onSurfaceVariant),

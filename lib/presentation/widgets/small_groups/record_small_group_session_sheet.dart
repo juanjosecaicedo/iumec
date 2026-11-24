@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/l10n/app_strings.dart';
-import '../../../design_system.dart';
 import '../../../domain/entities/small_group.dart';
 import '../../providers/small_groups_provider.dart';
 
@@ -92,7 +91,7 @@ class _RecordSmallGroupSessionSheetState
               ),
             const SizedBox(height: 10),
             FilledButton(
-              style: FilledButton.styleFrom(backgroundColor: LuminaFaithDesignSystem.primary),
+              style: FilledButton.styleFrom(),
               onPressed: submitting ? null : _submit,
               child: Text(context.tr('Guardar Sesión')),
             ),

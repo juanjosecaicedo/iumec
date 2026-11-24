@@ -77,14 +77,11 @@ class _AppUpgradeAlertState extends UpgradeAlertState {
             Container(
               width: double.infinity,
               padding: const EdgeInsets.only(top: 32, bottom: 24),
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    LuminaFaithDesignSystem.primary,
-                    LuminaFaithDesignSystem.primaryContainer,
-                  ],
+              decoration: BoxDecoration(
+                border: Border(
+                  bottom: BorderSide(
+                    color: Theme.of(context).colorScheme.outlineVariant,
+                  ),
                 ),
               ),
               child: Column(
@@ -93,12 +90,12 @@ class _AppUpgradeAlertState extends UpgradeAlertState {
                     width: 64,
                     height: 64,
                     decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.18),
+                      color: Theme.of(context).colorScheme.surfaceContainer,
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.system_update_rounded,
-                      color: Colors.white,
+                      color: Theme.of(context).colorScheme.onSurface,
                       size: 32,
                     ),
                   ),
@@ -110,7 +107,7 @@ class _AppUpgradeAlertState extends UpgradeAlertState {
                       key: const Key('upgrader.dialog.title'),
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.headlineSmall!.copyWith(
-                        color: Colors.white,
+                        color: Theme.of(context).colorScheme.onSurface,
                       ),
                     ),
                   ),

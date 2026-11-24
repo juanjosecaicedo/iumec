@@ -17,13 +17,13 @@ class AppointmentSlotChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final bg = isBooked
         ? Theme.of(context).colorScheme.surfaceContainerHigh
-        : LuminaFaithDesignSystem.primaryContainer.withValues(alpha: 0.1);
+        : Theme.of(context).colorScheme.surface;
     final border = isBooked
         ? Theme.of(context).colorScheme.outlineVariant
-        : LuminaFaithDesignSystem.primaryContainer.withValues(alpha: 0.4);
+        : Theme.of(context).colorScheme.outline;
     final fg = isBooked
         ? Theme.of(context).colorScheme.onSurfaceVariant
-        : LuminaFaithDesignSystem.primary;
+        : Theme.of(context).colorScheme.onSurface;
 
     return GestureDetector(
       onTap: onTap,

@@ -100,7 +100,6 @@ class _SkillsInputFieldState extends State<SkillsInputField> {
               tooltip: context.tr('Agregar habilidad'),
               icon: const Icon(
                 Icons.add_circle_outline,
-                color: LuminaFaithDesignSystem.primary,
               ),
               onPressed: () => _addSkill(_ctrl.text),
             ),
@@ -128,14 +127,11 @@ class _SkillsInputFieldState extends State<SkillsInputField> {
                   style: const TextStyle(
                     fontSize: 12.5,
                     fontWeight: FontWeight.w600,
-                    color: LuminaFaithDesignSystem.primary,
                   ),
                 ),
-                backgroundColor: const Color(0xFFE8F5E9),
+                backgroundColor: LuminaFaithDesignSystem.activeFill,
                 side: BorderSide(
-                  color: LuminaFaithDesignSystem.primaryContainer.withValues(
-                    alpha: 0.4,
-                  ),
+                  color: LuminaFaithDesignSystem.border,
                 ),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(999),
@@ -143,7 +139,6 @@ class _SkillsInputFieldState extends State<SkillsInputField> {
                 deleteIcon: const Icon(
                   Icons.close,
                   size: 16,
-                  color: LuminaFaithDesignSystem.primary,
                 ),
                 deleteButtonTooltipMessage: 'Quitar $skill',
                 onDeleted: () => _removeSkill(skill),

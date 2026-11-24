@@ -46,8 +46,6 @@ class _PastoralVisitsScreenState extends State<PastoralVisitsScreen> {
       appBar: AppBar(title: Text(context.tr('Visitas Pastorales'))),
       floatingActionButton: FloatingActionButton.extended(
         heroTag: 'pastoral_visits_fab',
-        backgroundColor: LuminaFaithDesignSystem.primary,
-        foregroundColor: Colors.white,
         onPressed: () => _openCreateSheet(p, memberId),
         icon: const Icon(Icons.add),
         label: Text(context.tr('Solicitar Visita')),

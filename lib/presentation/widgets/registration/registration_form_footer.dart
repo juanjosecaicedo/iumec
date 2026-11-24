@@ -54,8 +54,6 @@ class RegistrationFormFooter extends StatelessWidget {
             Expanded(
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: LuminaFaithDesignSystem.primaryContainer,
-                  foregroundColor: const Color(0xFF082100),
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(
@@ -73,7 +71,7 @@ class RegistrationFormFooter extends StatelessWidget {
                         width: 20,
                         child: CircularProgressIndicator(
                           strokeWidth: 2,
-                          color: Color(0xFF082100),
+                          color: LuminaFaithDesignSystem.textPrimary,
                         ),
                       )
                     : Text(

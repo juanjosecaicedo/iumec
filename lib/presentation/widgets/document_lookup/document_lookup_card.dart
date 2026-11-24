@@ -44,7 +44,6 @@ class DocumentLookupCard extends StatelessWidget {
           Text(
             context.tr('Identifícate con tu Cédula'),
             style: Theme.of(context).textTheme.labelMedium!.copyWith(
-              color: LuminaFaithDesignSystem.primary,
               fontWeight: FontWeight.bold,
               fontSize: 13.5,
             ),

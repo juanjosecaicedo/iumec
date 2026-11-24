@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/l10n/app_strings.dart';
-import '../../../design_system.dart';
 import '../../../domain/entities/create_prayer_request_params.dart';
 import '../../providers/prayer_requests_provider.dart';
 import 'prayer_visibility_selector.dart';
@@ -84,7 +83,7 @@ class _CreatePrayerRequestSheetState extends State<CreatePrayerRequestSheet> {
               PrayerVisibilitySelector(value: _visibility, onChanged: (v) => setState(() => _visibility = v)),
               const SizedBox(height: 12),
               FilledButton(
-                style: FilledButton.styleFrom(backgroundColor: LuminaFaithDesignSystem.primary, padding: const EdgeInsets.symmetric(vertical: 14)),
+                style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 14)),
                 onPressed: submitting ? null : _submit,
                 child: submitting
                     ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))

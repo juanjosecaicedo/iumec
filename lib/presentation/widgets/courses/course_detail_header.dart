@@ -57,8 +57,7 @@ class CourseDetailHeader extends StatelessWidget {
                       style: const TextStyle(fontWeight: FontWeight.w600)),
                   Text('${course.progressPercentage}%',
                       style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          color: LuminaFaithDesignSystem.primary)),
+                          fontWeight: FontWeight.bold)),
                 ],
               ),
               const SizedBox(height: 6),
@@ -75,7 +74,7 @@ class CourseDetailHeader extends StatelessWidget {
                 SizedBox(
                   width: double.infinity,
                   child: FilledButton.icon(
-                    style: FilledButton.styleFrom(backgroundColor: LuminaFaithDesignSystem.primary),
+                    style: FilledButton.styleFrom(),
                     onPressed: onViewCertificate,
                     icon: const Icon(Icons.workspace_premium_outlined),
                     label: Text(context.tr('Ver Certificado')),
@@ -86,8 +85,7 @@ class CourseDetailHeader extends StatelessWidget {
               SizedBox(
                 width: double.infinity,
                 child: FilledButton(
-                  style: FilledButton.styleFrom(
-                      backgroundColor: LuminaFaithDesignSystem.primary),
+                  style: FilledButton.styleFrom(),
                   onPressed: submitting ? null : onEnroll,
                   child: Text(context.tr('Inscribirme en este curso')),
                 ),

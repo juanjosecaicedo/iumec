@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
-import '../../../design_system.dart';
 
 class PrayerPrayButton extends StatelessWidget {
   final bool hasPrayed;
@@ -19,15 +18,15 @@ class PrayerPrayButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final activeColor = LuminaFaithDesignSystem.primary;
+    final activeColor = cs.primary;
 
     return OutlinedButton.icon(
       onPressed: loading ? null : onPressed,
       style: OutlinedButton.styleFrom(
-        foregroundColor: hasPrayed ? Colors.white : activeColor,
-        backgroundColor: hasPrayed ? activeColor : Colors.transparent,
+        foregroundColor: hasPrayed ? activeColor : cs.onSurface,
+        backgroundColor: hasPrayed ? cs.primaryContainer : Colors.transparent,
         side: BorderSide(
-          color: hasPrayed ? activeColor : cs.outlineVariant,
+          color: hasPrayed ? cs.primaryContainer : cs.outlineVariant,
         ),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         minimumSize: const Size(0, 34),
@@ -39,7 +38,7 @@ class PrayerPrayButton extends StatelessWidget {
               height: 14,
               child: CircularProgressIndicator(
                 strokeWidth: 2,
-                color: hasPrayed ? Colors.white : activeColor,
+                color: activeColor,
               ),
             )
           : Icon(
