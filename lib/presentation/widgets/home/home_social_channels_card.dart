@@ -18,7 +18,7 @@ class HomeSocialChannelsCard extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsets.only(top: 8),
-      child: HomeSocialLinksRow(urls: urls),
+      child: Center(child: HomeSocialLinksRow(urls: urls)),
     );
   }
 }
