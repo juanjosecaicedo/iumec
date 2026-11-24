@@ -130,33 +130,9 @@ class _EventListScreenState extends State<EventListScreen> {
                                     provider.selectedCategory == cat;
                                 return Padding(
                                   padding: const EdgeInsets.only(right: 8),
-                                  child: FilterChip(
+                                  child: ChoiceChip(
                                     selected: isSelected,
                                     label: Text(cat),
-                                    checkmarkColor: Colors.white,
-                                    labelStyle: TextStyle(
-                                      color: isSelected
-                                          ? Colors.white
-                                          : LuminaFaithDesignSystem
-                                                .onBackground,
-                                      fontWeight: isSelected
-                                          ? FontWeight.bold
-                                          : FontWeight.w500,
-                                      fontSize: 12,
-                                    ),
-                                    backgroundColor: LuminaFaithDesignSystem
-                                        .surfaceContainerLowest,
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(
-                                        LuminaFaithDesignSystem.radiusFull,
-                                      ),
-                                      side: BorderSide(
-                                        color: isSelected
-                                            ? Theme.of(context).colorScheme.primary
-                                            : LuminaFaithDesignSystem
-                                                  .cardBorderColor,
-                                      ),
-                                    ),
                                     onSelected: (_) =>
                                         provider.setCategory(cat),
                                   ),

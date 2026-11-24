@@ -48,14 +48,16 @@ class HomeSocialLinksRow extends StatelessWidget {
       ),
     ];
 
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceAround,
+    return Wrap(
+      alignment: WrapAlignment.center,
+      spacing: 8,
+      runSpacing: 8,
       children: [
         for (final ch in channels)
           HomeSocialIconButton(
             icon: ch.$1,
             iconColor: ch.$2,
-            bgColor: ch.$2.withValues(alpha: ch.$3),
+            bgColor: ch.$2.withValues(alpha: ch.$3 * 0.6),
             url: ch.$4,
             tooltip: ch.$5,
           ),

@@ -461,22 +461,35 @@ class LuminaFaithDesignSystem {
           fontWeight: FontWeight.w500,
         ),
       ),
+      // Chips (filters, choices): pill, no border, no checkmark.
+      // Inactive = muted fill + ink label; selected = active fill + green label.
       chipTheme: ChipThemeData(
+        color: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? activeBg : muted,
+        ),
         backgroundColor: muted,
         disabledColor: muted,
         selectedColor: activeBg,
         secondarySelectedColor: activeBg,
+        showCheckmark: false,
         checkmarkColor: active,
         side: BorderSide.none,
-        padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
+        elevation: 0,
+        pressElevation: 0,
+        padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 8.0),
+        labelPadding: EdgeInsets.zero,
         shape: const StadiumBorder(),
-        labelStyle: GoogleFonts.inter(
-          fontSize: 12.0,
-          fontWeight: FontWeight.w600,
-          color: ink,
+        labelStyle: WidgetStateTextStyle.resolveWith(
+          (s) => GoogleFonts.inter(
+            fontSize: 13.0,
+            fontWeight: s.contains(WidgetState.selected)
+                ? FontWeight.w600
+                : FontWeight.w500,
+            color: s.contains(WidgetState.selected) ? active : ink,
+          ),
         ),
         secondaryLabelStyle: GoogleFonts.inter(
-          fontSize: 12.0,
+          fontSize: 13.0,
           fontWeight: FontWeight.w600,
           color: active,
         ),

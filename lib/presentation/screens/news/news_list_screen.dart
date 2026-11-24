@@ -253,26 +253,8 @@ class _NewsListViewState extends State<_NewsListView> {
                   return Padding(
                     padding: const EdgeInsets.only(right: 8),
                     child: ChoiceChip(
-                      label: Text(
-                        cat,
-                        style: TextStyle(
-                          color: isSelected
-                              ? Colors.white
-                              : Theme.of(context).colorScheme.onSurface,
-                          fontWeight: isSelected
-                              ? FontWeight.bold
-                              : FontWeight.normal,
-                          fontSize: 13,
-                        ),
-                      ),
+                      label: Text(cat),
                       selected: isSelected,
-                      backgroundColor:
-                          Theme.of(context).colorScheme.surfaceContainerLow,
-                      side: BorderSide(
-                        color: isSelected
-                            ? Theme.of(context).colorScheme.primary
-                            : Theme.of(context).colorScheme.outlineVariant,
-                      ),
                       onSelected: (_) => _onCategorySelected(cat),
                     ),
                   );
