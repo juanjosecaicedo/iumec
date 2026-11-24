@@ -12,9 +12,15 @@ import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:video_player/video_player.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
+import '../../core/utils/daily_verse_formatters.dart';
 import '../../core/utils/url_launcher_util.dart';
 import '../../domain/entities/daily_verse.dart';
+import '../providers/daily_verse_engagement_provider.dart';
 import '../providers/daily_verse_provider.dart';
+import '../widgets/daily_verse/engagement/comments_sheet.dart';
+import '../widgets/daily_verse/engagement/story_engagement_factory.dart';
+import '../widgets/daily_verse/engagement/story_engagement_bar.dart';
+import '../widgets/daily_verse/summary/summary_story_slide.dart';
 import '../widgets/daily_verse/daily_verse_theme_helper.dart';
 import '../widgets/daily_verse/daily_verse_video_player_factory.dart';
 
@@ -45,12 +51,25 @@ class DailyVerseStoryScreen extends StatefulWidget {
 }
 
 class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
-    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
+    with TickerProviderStateMixin, WidgetsBindingObserver {
   late final AnimationController _story1Controller;
+  late final AnimationController _summaryController;
   late final String _sessionKey;
+  DailyVerseEngagementProvider? _engagement;
 
   DailyVerse get _verse => widget.today.verse!;
-  int get _storyCount => _verse.hasVideo ? 2 : 1;
+  bool get _hasSummary => _verse.hasSummary;
+  int get _storyCount => 1 + (_verse.hasVideo ? 1 : 0) + (_hasSummary ? 1 : 0);
+  int get _summaryIndex => _hasSummary ? _storyCount - 1 : -1;
+  bool get _onVideo => _verse.hasVideo && _currentIndex == 1;
+  bool get _onSummary => _hasSummary && _currentIndex == _summaryIndex;
+  bool get _showEngagement => _engagement != null;
+  double get _barInset => _showEngagement ? 76 : 0;
+
+  /// Timer of the current non-video story (verse or summary).
+  AnimationController? get _activeTimer => _currentIndex == 0
+      ? _story1Controller
+      : (_onSummary ? _summaryController : null);
 
   int _currentIndex = 0;
   bool _isHoldingPause = false;
@@ -59,6 +78,7 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
 
   bool _story1Reported = false;
   bool _story2Reported = false;
+  bool _story3Reported = false;
   int _maxVideoProgressPercent = 0;
   int _lastSentVideoProgressPercent = 0;
 
@@ -99,6 +119,17 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
           }
         });
 
+    _summaryController = AnimationController(
+      vsync: this,
+      duration: Duration(seconds: dailyVerseSummarySeconds(_verse.summaryHtml, durationSec)),
+    )..addStatusListener((status) {
+        if (status == AnimationStatus.completed && _onSummary && mounted && !_closing) {
+          _closeStory();
+        }
+      });
+
+    unawaited(_initEngagement());
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       _reportStoryOpen(1);
@@ -107,6 +138,56 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
       }
       _story1Controller.forward();
     });
+  }
+
+  Future<void> _initEngagement() async {
+    final engagement = await createStoryEngagement(
+      today: widget.today,
+      dailyVerseProvider: _safeProvider(),
+      memberId: widget.memberId,
+      documentNumber: widget.documentNumber,
+    );
+    if (!mounted) {
+      engagement?.dispose();
+      return;
+    }
+    setState(() => _engagement = engagement);
+  }
+
+  Future<void> _openComments() async {
+    final engagement = _engagement;
+    if (engagement == null) return;
+    _pauseForInteraction();
+    await showDailyVerseComments(context, engagement);
+    if (mounted) _resumeAfterInteraction();
+  }
+
+  void _onPickerToggled(bool open) =>
+      open ? _pauseForInteraction() : _resumeAfterInteraction();
+
+  /// Pauses without the "hold" dimming (reaction picker, comments sheet).
+  void _pauseForInteraction() {
+    _activeTimer?.stop();
+    if (_onVideo) _videoController?.pause();
+  }
+
+  void _resumeAfterInteraction() {
+    if (_closing || _isHoldingPause) return;
+    final timer = _activeTimer;
+    final video = _videoController;
+    if (timer != null) {
+      timer.forward();
+    } else if (video != null && video.value.isInitialized && !_videoCompletedHandled) {
+      video.play();
+    }
+  }
+
+  void _advanceOrClose() {
+    if (_currentIndex < _storyCount - 1) {
+      _goToStory(_currentIndex + 1);
+    } else {
+      _closeStory();
+    }
   }
 
   DailyVerseProvider? _safeProvider() {
@@ -120,8 +201,10 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
   void _reportStoryOpen(int storyIndex) {
     if (storyIndex == 1 && _story1Reported) return;
     if (storyIndex == 2 && _story2Reported) return;
+    if (storyIndex == 3 && _story3Reported) return;
     if (storyIndex == 1) _story1Reported = true;
     if (storyIndex == 2) _story2Reported = true;
+    if (storyIndex == 3) _story3Reported = true;
 
     _safeProvider()?.recordStoryOpen(
       verse: _verse,
@@ -152,7 +235,7 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
     if (!_verse.hasVideo || _verse.videoUrl == null) return;
     if (_videoController != null && _videoController!.value.isInitialized) {
       await _videoController!.seekTo(Duration.zero);
-      if (mounted && _currentIndex == 1 && !_isHoldingPause) {
+      if (mounted && _onVideo && !_isHoldingPause) {
         if (widget.today.appConfig.videoAutoplay) {
           await _videoController!.play();
         }
@@ -226,7 +309,7 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
         _videoInitializing = false;
       });
 
-      if (_currentIndex == 1 &&
+      if (_onVideo &&
           !_isHoldingPause &&
           widget.today.appConfig.videoAutoplay) {
         await controller.play();
@@ -266,40 +349,46 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
 
     if (positionMs >= durationMs - 150 &&
         !_videoCompletedHandled &&
-        _currentIndex == 1 &&
+        _onVideo &&
         !_isHoldingPause) {
       _videoCompletedHandled = true;
       _maxVideoProgressPercent = 100;
       _flushVideoProgress();
-      _closeStory();
+      _advanceOrClose();
     }
   }
 
   void _goToStory(int index) {
     if (index < 0 || index >= _storyCount || _closing) return;
 
-    if (index == 0) {
+    if (_onVideo) {
       _flushVideoProgress();
       _videoController?.pause();
-      setState(() {
-        _currentIndex = 0;
-      });
+    }
+    _story1Controller.stop();
+    _summaryController.stop();
+    setState(() {
+      _currentIndex = index;
+    });
+
+    if (index == 0) {
       _story1Controller.forward(from: 0.0);
-    } else if (index == 1) {
-      _story1Controller.stop();
-      setState(() {
-        _currentIndex = 1;
-      });
+    } else if (_onVideo) {
+      _videoCompletedHandled = false;
       _reportStoryOpen(2);
       unawaited(_initVideoIfNeeded());
+    } else if (_onSummary) {
+      _reportStoryOpen(3);
+      _summaryController.forward(from: 0.0);
     }
   }
 
   void _pauseCurrentStory() {
     if (_isHoldingPause || _closing) return;
     setState(() => _isHoldingPause = true);
-    if (_currentIndex == 0) {
-      _story1Controller.stop();
+    final timer = _activeTimer;
+    if (timer != null) {
+      timer.stop();
     } else {
       _videoController?.pause();
     }
@@ -308,8 +397,9 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
   void _resumeCurrentStory() {
     if (!_isHoldingPause || _closing) return;
     setState(() => _isHoldingPause = false);
-    if (_currentIndex == 0) {
-      _story1Controller.forward();
+    final timer = _activeTimer;
+    if (timer != null) {
+      timer.forward();
     } else if (_videoController != null &&
         _videoController!.value.isInitialized &&
         !_videoCompletedHandled) {
@@ -340,16 +430,12 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
     final dx = details.localPosition.dx;
     if (dx < width * 0.30) {
       if (_currentIndex > 0) {
-        _goToStory(0);
+        _goToStory(_currentIndex - 1);
       } else {
         _story1Controller.forward(from: 0.0);
       }
     } else {
-      if (_currentIndex == 0 && _storyCount > 1) {
-        _goToStory(1);
-      } else {
-        _closeStory();
-      }
+      _advanceOrClose();
     }
   }
 
@@ -804,6 +890,8 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
     _disableWakelock();
     _flushVideoProgress();
     _story1Controller.dispose();
+    _summaryController.dispose();
+    _engagement?.dispose();
     if (_videoController != null) {
       _videoController!.removeListener(_onVideoTick);
       _videoController!.dispose();
@@ -827,8 +915,9 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
         onLongPressEnd: (_) => _resumeCurrentStory(),
         onLongPressCancel: _resumeCurrentStory,
         onVerticalDragStart: (_) {
-          if (_currentIndex == 0) {
-            _story1Controller.stop();
+          final timer = _activeTimer;
+          if (timer != null) {
+            timer.stop();
           } else {
             _videoController?.pause();
           }
@@ -850,8 +939,9 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
           } else {
             setState(() => _dragOffsetY = 0);
             if (!_isHoldingPause) {
-              if (_currentIndex == 0) {
-                _story1Controller.forward();
+              final timer = _activeTimer;
+              if (timer != null) {
+                timer.forward();
               } else if (_videoController != null &&
                   _videoController!.value.isInitialized &&
                   widget.today.appConfig.videoAutoplay) {
@@ -871,9 +961,32 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
                 children: [
                   if (_currentIndex == 0)
                     _buildVerseStorySlide()
+                  else if (_onVideo)
+                    _buildVideoStorySlide()
                   else
-                    _buildVideoStorySlide(),
+                    SummaryStorySlide(
+                      verse: _verse,
+                      bottomInset: _barInset,
+                      dimmed: _isHoldingPause,
+                    ),
                   _buildTopOverlay(),
+                  if (_engagement != null)
+                    Positioned(
+                      left: 0,
+                      right: 0,
+                      bottom: 0,
+                      child: ChangeNotifierProvider.value(
+                        value: _engagement!,
+                        child: AnimatedOpacity(
+                          duration: const Duration(milliseconds: 150),
+                          opacity: _isHoldingPause ? 0 : 1,
+                          child: StoryEngagementBar(
+                            onOpenComments: _openComments,
+                            onPickerToggled: _onPickerToggled,
+                          ),
+                        ),
+                      ),
+                    ),
                   if (_isDownloadingVideoForShare)
                     _buildDownloadingShareOverlay(),
                 ],
@@ -886,7 +999,7 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
   }
 
   Widget _buildTopOverlay() {
-    final textColor = _currentIndex == 0
+    final textColor = !_onVideo
         ? DailyVerseThemeHelper.parseHexColor(
             _verse.themeTextColor,
             fallback: Colors.white,
@@ -963,7 +1076,7 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
                       ],
                     ),
                   ),
-                  if (_currentIndex == 1 && _videoController != null)
+                  if (_onVideo && _videoController != null)
                     Container(
                       width: 36,
                       height: 36,
@@ -1057,6 +1170,12 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
       return AnimatedBuilder(
         animation: _story1Controller,
         builder: (_, _) => _progressBarTrack(_story1Controller.value, barColor),
+      );
+    }
+    if (idx == _summaryIndex) {
+      return AnimatedBuilder(
+        animation: _summaryController,
+        builder: (_, _) => _progressBarTrack(_summaryController.value, barColor),
       );
     }
     return _progressBarTrack(_videoProgressFraction, barColor);
@@ -1158,7 +1277,7 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
       decoration: DailyVerseThemeHelper.buildBackgroundDecoration(_verse),
       child: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(28, 92, 28, 32),
+          padding: EdgeInsets.fromLTRB(28, 92, 28, 32 + _barInset),
           child: Column(
             children: [
               Expanded(
@@ -1226,7 +1345,7 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Icon(
-                      _storyCount > 1
+                      _verse.hasVideo
                           ? LucideIcons.play
                           : LucideIcons.arrowDown,
                       size: 14,
@@ -1235,9 +1354,11 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
                     const SizedBox(width: 6),
                     Text(
                       context.tr(
-                        _storyCount > 1
+                        _verse.hasVideo
                             ? 'Mantén presionado para pausar · Toca para ver video'
-                            : 'Mantén presionado para pausar · Desliza para cerrar',
+                            : _hasSummary
+                                ? 'Mantén presionado para pausar · Toca para leer la reflexión'
+                                : 'Mantén presionado para pausar · Desliza para cerrar',
                       ),
                       style: TextStyle(
                         color: textColor,
@@ -1381,7 +1502,7 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
                       colors: [Colors.transparent, Colors.black87],
                     ),
                   ),
-                  padding: const EdgeInsets.fromLTRB(20, 48, 20, 28),
+                  padding: EdgeInsets.fromLTRB(20, 48, 20, 28 + _barInset),
                   child: SafeArea(
                     top: false,
                     child: Column(

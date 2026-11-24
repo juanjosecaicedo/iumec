@@ -7,6 +7,7 @@ import '../../../domain/entities/daily_verse_my_assignment.dart';
 import '../../providers/daily_verse_provider.dart';
 import '../../providers/member_session_provider.dart';
 import '../daily_verse/daily_verse_home_card.dart';
+import '../daily_verse/my_daily_verses_link.dart';
 
 class HomeDailyVerseSection extends StatefulWidget {
   const HomeDailyVerseSection({super.key});
@@ -90,6 +91,10 @@ class _HomeDailyVerseSectionState extends State<HomeDailyVerseSection> {
             );
           },
         ),
+        if (member != null) ...[
+          const SizedBox(height: 10),
+          const MyDailyVersesLink(),
+        ],
       ],
     );
   }

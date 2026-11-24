@@ -21,6 +21,7 @@ class DailyVerseConfig {
   final List<String> bibleVersions;
   final List<BibleBookOption> bibleBooks;
   final int maxLength;
+  final int summaryMaxLength;
   final bool videoRequired;
   final int videoMaxDurationSeconds;
   final int videoMaxSizeMb;
@@ -33,6 +34,7 @@ class DailyVerseConfig {
     this.bibleVersions = const ['RVR1960', 'NVI', 'DHH', 'TLA'],
     this.bibleBooks = const [],
     this.maxLength = 500,
+    this.summaryMaxLength = 5000,
     this.videoRequired = false,
     this.videoMaxDurationSeconds = 180,
     this.videoMaxSizeMb = 150,

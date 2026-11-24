@@ -1,4 +1,5 @@
 import '../../domain/entities/daily_verse.dart';
+import 'daily_verse_engagement_model.dart';
 
 class DailyVerseAppConfigModel extends DailyVerseAppConfig {
   const DailyVerseAppConfigModel({
@@ -6,6 +7,7 @@ class DailyVerseAppConfigModel extends DailyVerseAppConfig {
     super.videoAutoplay,
     super.metricsEnabled,
     super.timezone,
+    super.engagement,
   });
 
   factory DailyVerseAppConfigModel.fromJson(Map<String, dynamic>? json) {
@@ -16,6 +18,9 @@ class DailyVerseAppConfigModel extends DailyVerseAppConfig {
       videoAutoplay: json['video_autoplay'] as bool? ?? true,
       metricsEnabled: json['metrics_enabled'] as bool? ?? true,
       timezone: json['timezone'] as String? ?? 'America/Bogota',
+      engagement: DailyVerseEngagementConfigModel.fromJson(
+        json['engagement'] as Map<String, dynamic>?,
+      ),
     );
   }
 
@@ -25,6 +30,7 @@ class DailyVerseAppConfigModel extends DailyVerseAppConfig {
       'video_autoplay': videoAutoplay,
       'metrics_enabled': metricsEnabled,
       'timezone': timezone,
+      'engagement': DailyVerseEngagementConfigModel.toJson(engagement),
     };
   }
 }
@@ -55,6 +61,7 @@ class DailyVerseModel extends DailyVerse {
     super.memberChurchId,
     super.memberChurchName,
     super.publishedAt,
+    super.summaryHtml,
   });
 
   static DateTime? _parseDate(dynamic raw) {
@@ -112,6 +119,7 @@ class DailyVerseModel extends DailyVerse {
       memberChurchId: (attrs['member_church_id'] as num?)?.toInt(),
       memberChurchName: attrs['member_church_name'] as String?,
       publishedAt: _parseDate(attrs['published_at']),
+      summaryHtml: attrs['summary_html'] as String?,
     );
   }
 
@@ -145,6 +153,7 @@ class DailyVerseModel extends DailyVerse {
         'member_church_id': memberChurchId,
         'member_church_name': memberChurchName,
         'published_at': publishedAt?.toIso8601String(),
+        'summary_html': summaryHtml,
       },
     };
   }
@@ -157,6 +166,7 @@ class DailyVerseTodayModel extends DailyVerseToday {
     required super.date,
     super.appConfig,
     super.verse,
+    super.engagement,
   });
 
   factory DailyVerseTodayModel.fromJson(Map<String, dynamic> json) {
@@ -176,6 +186,11 @@ class DailyVerseTodayModel extends DailyVerseToday {
         meta['app_config'] as Map<String, dynamic>?,
       ),
       verse: verseModel,
+      engagement: meta['engagement'] is Map<String, dynamic>
+          ? DailyVerseEngagementSummaryModel.fromJson(
+              meta['engagement'] as Map<String, dynamic>,
+            )
+          : null,
     );
   }
 
@@ -187,6 +202,7 @@ class DailyVerseTodayModel extends DailyVerseToday {
             videoAutoplay: appConfig.videoAutoplay,
             metricsEnabled: appConfig.metricsEnabled,
             timezone: appConfig.timezone,
+            engagement: appConfig.engagement,
           ).toJson();
 
     final verseJson = verse is DailyVerseModel
@@ -217,6 +233,7 @@ class DailyVerseTodayModel extends DailyVerseToday {
                 memberChurchId: verse!.memberChurchId,
                 memberChurchName: verse!.memberChurchName,
                 publishedAt: verse!.publishedAt,
+                summaryHtml: verse!.summaryHtml,
               ).toJson()
             : null);
 

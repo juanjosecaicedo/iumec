@@ -38,6 +38,7 @@ class DailyVerseConfigModel extends DailyVerseConfig {
     super.bibleVersions,
     super.bibleBooks,
     super.maxLength,
+    super.summaryMaxLength,
     super.videoRequired,
     super.videoMaxDurationSeconds,
     super.videoMaxSizeMb,
@@ -65,6 +66,7 @@ class DailyVerseConfigModel extends DailyVerseConfig {
           const ['RVR1960', 'NVI', 'DHH', 'TLA'],
       bibleBooks: books,
       maxLength: (json['max_length'] as num?)?.toInt() ?? 500,
+      summaryMaxLength: (json['summary_max_length'] as num?)?.toInt() ?? 5000,
       videoRequired: json['video_required'] as bool? ?? false,
       videoMaxDurationSeconds:
           (json['video_max_duration_seconds'] as num?)?.toInt() ?? 180,
