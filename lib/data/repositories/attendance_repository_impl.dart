@@ -2,6 +2,7 @@ import 'package:injectable/injectable.dart';
 import '../../domain/entities/attendance.dart';
 import '../../domain/entities/attendance_page.dart';
 import '../../domain/entities/attendance_summary.dart';
+import '../../domain/entities/auto_attendance_context.dart';
 import '../../domain/entities/create_attendance_params.dart';
 import '../../domain/repositories/attendance_repository.dart';
 import '../sources/remote/attendance_remote_data_source.dart';
@@ -14,6 +15,26 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
   @override
   Future<AttendanceSummary> getAttendanceSummary({required int memberId}) =>
       _remote.getAttendanceSummary(memberId: memberId);
+
+  @override
+  Future<AutoAttendanceContext> getAutoAttendanceContext({
+    required int memberId,
+  }) => _remote.getAutoAttendanceContext(memberId: memberId);
+
+  @override
+  Future<AutoAttendanceCheckInResult> autoCheckIn({
+    required int memberId,
+    required double latitude,
+    required double longitude,
+    int? serviceId,
+    int? eventId,
+  }) => _remote.autoCheckIn(
+    memberId: memberId,
+    latitude: latitude,
+    longitude: longitude,
+    serviceId: serviceId,
+    eventId: eventId,
+  );
 
   @override
   Future<List<PendingEvent>> getPendingEvents({required int memberId}) =>

@@ -278,6 +278,35 @@ class PushNotificationService {
     );
   }
 
+  Future<void> showLocalNotification({
+    required String title,
+    required String body,
+  }) async {
+    if (kIsWeb) return;
+    try {
+      const androidDetails = AndroidNotificationDetails(
+        _androidChannelId,
+        _androidChannelName,
+        channelDescription: _androidChannelDescription,
+        importance: Importance.high,
+        priority: Priority.high,
+        icon: '@mipmap/launcher_icon',
+      );
+      const details = NotificationDetails(
+        android: androidDetails,
+        iOS: DarwinNotificationDetails(),
+      );
+      await _localNotifications.show(
+        id: DateTime.now().millisecondsSinceEpoch.remainder(100000),
+        title: title,
+        body: body,
+        notificationDetails: details,
+      );
+    } catch (e) {
+      debugPrint('[Push] showLocalNotification error: $e');
+    }
+  }
+
   String _resolvePlatform() {
     if (kIsWeb) return 'web';
     switch (defaultTargetPlatform) {

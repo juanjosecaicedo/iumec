@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 
 import '../../../core/l10n/app_strings.dart';
+
 class ChurchesEmptyState extends StatelessWidget {
   final bool hasQuery;
   const ChurchesEmptyState({super.key, required this.hasQuery});
@@ -18,7 +19,9 @@ class ChurchesEmptyState extends StatelessWidget {
               width: 72,
               height: 72,
               decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.onSurfaceVariant.withValues(alpha: 0.1),
+                color: Theme.of(
+                  context,
+                ).colorScheme.onSurfaceVariant.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
               child: Icon(
@@ -32,9 +35,9 @@ class ChurchesEmptyState extends StatelessWidget {
               hasQuery
                   ? 'No se encontraron iglesias'
                   : 'No hay iglesias disponibles',
-              style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyLarge!.copyWith(fontWeight: FontWeight.bold),
             ),
             if (hasQuery) ...[
               const SizedBox(height: 8),

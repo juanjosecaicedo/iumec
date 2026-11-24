@@ -8,6 +8,11 @@ class MemberProfile {
   final String? documentType;
   final String documentNumber;
   final int? churchId;
+  final String? churchName;
+  final String? churchAddress;
+  final String? churchCity;
+  final double? churchLatitude;
+  final double? churchLongitude;
 
   const MemberProfile({
     required this.id,
@@ -19,5 +24,10 @@ class MemberProfile {
     this.phone,
     this.documentType,
     this.churchId,
+    this.churchName,
+    this.churchAddress,
+    this.churchCity,
+    this.churchLatitude,
+    this.churchLongitude,
   });
 }

@@ -12,6 +12,13 @@ const Map<String, String> enTranslations = {
   'Agregar habilidad': 'Add skill',
   'Aprobados': 'Approved',
   'Asistencia': 'Attendance',
+  'Asistencia automática registrada': 'Automatic attendance recorded',
+  'Activa el permiso de ubicación para asistencia automática.':
+      'Enable location permission for automatic attendance.',
+  'Mi Iglesia': 'My Church',
+  'Sin servicios o eventos pendientes por registrar hoy.':
+      'No pending services or events to record today.',
+  'Verificar ubicación ahora': 'Check location now',
   'Atrás': 'Back',
   'Audiencia': 'Audience',
   'Ausencias': 'Absences',

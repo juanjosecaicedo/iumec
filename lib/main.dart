@@ -2,8 +2,8 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart'
     show debugPrint, defaultTargetPlatform, kIsWeb, TargetPlatform;
-import 'package:material_ui/material_ui.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:video_player_media_kit/video_player_media_kit.dart';
 import 'core/di/injection.dart';
@@ -14,6 +14,7 @@ import 'firebase_options.dart';
 import 'presentation/providers/app_config_provider.dart';
 import 'presentation/providers/app_settings_provider.dart';
 import 'presentation/providers/auth_provider.dart';
+import 'presentation/providers/auto_attendance_provider.dart';
 import 'presentation/providers/daily_verse_provider.dart';
 import 'presentation/providers/member_session_provider.dart';
 import 'presentation/providers/volunteering_config_provider.dart';
@@ -25,44 +26,32 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 }
 
-void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  if (!kIsWeb) {
-    VideoPlayerMediaKit.ensureInitialized(
-      android: true,
-      iOS: true,
-      linux: true,
-      windows: true,
-      macOS: true,
-    );
-  }
-
-  final bool isFirebaseConfigured = kIsWeb ||
+Future<void> _initFirebaseIfSupported() async {
+  final isSupported = kIsWeb ||
       defaultTargetPlatform == TargetPlatform.android ||
       defaultTargetPlatform == TargetPlatform.iOS ||
       defaultTargetPlatform == TargetPlatform.macOS ||
       defaultTargetPlatform == TargetPlatform.windows;
-
-  if (isFirebaseConfigured) {
-    try {
-      await Firebase.initializeApp(
-        options: DefaultFirebaseOptions.currentPlatform,
-      );
-      if (defaultTargetPlatform == TargetPlatform.android ||
-          defaultTargetPlatform == TargetPlatform.iOS) {
-        FirebaseMessaging.onBackgroundMessage(
-          _firebaseMessagingBackgroundHandler,
-        );
-      }
-    } catch (e) {
-      debugPrint('[Firebase] initializeApp skipped or failed: $e');
+  if (!isSupported) return;
+  try {
+    await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+    if (defaultTargetPlatform == TargetPlatform.android ||
+        defaultTargetPlatform == TargetPlatform.iOS) {
+      FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
     }
-  } else {
-    debugPrint(
-      '[Firebase] Not configured for $defaultTargetPlatform; skipping initialization.',
+  } catch (e) {
+    debugPrint('[Firebase] initializeApp skipped or failed: $e');
+  }
+}
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  if (!kIsWeb) {
+    VideoPlayerMediaKit.ensureInitialized(
+      android: true, iOS: true, linux: true, windows: true, macOS: true,
     );
   }
-
+  await _initFirebaseIfSupported();
   await initializeDateFormatting('es_CO', null);
   await initializeDateFormatting('en', null);
   setupDependencies();
@@ -78,33 +67,30 @@ class IumecApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider.value(
-          value: sl<AuthProvider>()..restoreSession(),
-        ),
-        ChangeNotifierProvider.value(
-          value: sl<MemberSessionProvider>()..init(),
-        ),
+        ChangeNotifierProvider.value(value: sl<AuthProvider>()..restoreSession()),
+        ChangeNotifierProvider.value(value: sl<MemberSessionProvider>()..init()),
         ChangeNotifierProvider.value(value: sl<AppConfigProvider>()..load()),
         ChangeNotifierProvider.value(value: sl<AppSettingsProvider>()..init()),
-        ChangeNotifierProvider.value(
-          value: sl<VolunteeringConfigProvider>()..ensureLoaded(),
-        ),
+        ChangeNotifierProvider.value(value: sl<VolunteeringConfigProvider>()..ensureLoaded()),
         ChangeNotifierProvider.value(value: sl<DailyVerseProvider>()),
+        ChangeNotifierProxyProvider<MemberSessionProvider, AutoAttendanceProvider>(
+          create: (_) => sl<AutoAttendanceProvider>(),
+          update: (_, session, auto) => (auto ?? sl<AutoAttendanceProvider>())
+            ..syncMemberSession(session.profile?.id, churchId: session.profile?.churchId),
+        ),
       ],
       child: Consumer2<AppSettingsProvider, AppConfigProvider>(
-        builder: (context, settings, appConfig, _) {
-          return MaterialApp(
-            debugShowCheckedModeBanner: false,
-            title: 'IUMEC',
-            theme: LuminaFaithDesignSystem.themeData,
-            darkTheme: LuminaFaithDesignSystem.darkThemeData,
-            themeMode: settings.flutterThemeMode,
-            home: AppUpgradeAlert(child: const NavigationShell()),
-            supportedLocales: const [Locale('es'), Locale('en')],
-            localizationsDelegates: GlobalMaterialLocalizations.delegates,
-            locale: settings.resolveLocale(appConfig.config?.systemLanguage),
-          );
-        },
+        builder: (context, settings, appConfig, _) => MaterialApp(
+          debugShowCheckedModeBanner: false,
+          title: 'IUMEC',
+          theme: LuminaFaithDesignSystem.themeData,
+          darkTheme: LuminaFaithDesignSystem.darkThemeData,
+          themeMode: settings.flutterThemeMode,
+          home: AppUpgradeAlert(child: const NavigationShell()),
+          supportedLocales: const [Locale('es'), Locale('en')],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          locale: settings.resolveLocale(appConfig.config?.systemLanguage),
+        ),
       ),
     );
   }

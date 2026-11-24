@@ -7,6 +7,7 @@ import '../../../domain/entities/create_attendance_params.dart';
 import '../../models/attendance_model.dart';
 import '../../models/attendance_page_model.dart';
 import '../../models/attendance_summary_model.dart';
+import '../../models/auto_attendance_context_model.dart';
 
 @lazySingleton
 class AttendanceRemoteDataSource {
@@ -37,6 +38,70 @@ class AttendanceRemoteDataSource {
       throw ServerFailure(
         'Error ${response.statusCode} al cargar el resumen de asistencia.',
       );
+    } on ServerFailure {
+      rethrow;
+    } catch (_) {
+      throw const NetworkFailure();
+    }
+  }
+
+  Future<AutoAttendanceContextModel> getAutoAttendanceContext({
+    required int memberId,
+  }) async {
+    try {
+      final uri = Uri.parse(
+        '$_base/auto-context',
+      ).replace(queryParameters: {'member_id': memberId.toString()});
+      final response = await _client.get(uri, headers: _headers);
+      if (response.statusCode == 200) {
+        final body = jsonDecode(response.body) as Map<String, dynamic>;
+        return AutoAttendanceContextModel.fromJson(body);
+      }
+      throw ServerFailure(
+        'Error ${response.statusCode} al cargar el contexto de asistencia automática.',
+      );
+    } on ServerFailure {
+      rethrow;
+    } catch (_) {
+      throw const NetworkFailure();
+    }
+  }
+
+  Future<AutoAttendanceCheckInResultModel> autoCheckIn({
+    required int memberId,
+    required double latitude,
+    required double longitude,
+    int? serviceId,
+    int? eventId,
+  }) async {
+    try {
+      final body = {
+        'member_id': memberId,
+        'latitude': latitude,
+        'longitude': longitude,
+        'service_id': ?serviceId,
+        'event_id': ?eventId,
+      };
+      final response = await _client.post(
+        Uri.parse('$_base/auto-check-in'),
+        headers: _headers,
+        body: jsonEncode(body),
+      );
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        final json = jsonDecode(response.body) as Map<String, dynamic>;
+        return AutoAttendanceCheckInResultModel.fromJson(json);
+      }
+      if (response.statusCode == 422) {
+        final json = jsonDecode(response.body) as Map<String, dynamic>;
+        throw ValidationFailure(
+          json['message'] as String? ?? 'Error de validación.',
+        );
+      }
+      throw ServerFailure(
+        'Error ${response.statusCode} al procesar asistencia automática.',
+      );
+    } on ValidationFailure {
+      rethrow;
     } on ServerFailure {
       rethrow;
     } catch (_) {

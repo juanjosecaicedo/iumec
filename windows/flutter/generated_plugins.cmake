@@ -6,6 +6,7 @@ list(APPEND FLUTTER_PLUGIN_LIST
   file_selector_windows
   firebase_core
   gal
+  geolocator_windows
   media_kit_libs_windows_video
   url_launcher_windows
   share_plus
