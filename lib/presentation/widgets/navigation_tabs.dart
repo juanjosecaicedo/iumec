@@ -8,12 +8,10 @@ import '../providers/my_appointments_provider.dart';
 import '../providers/my_attendances_provider.dart';
 import '../providers/my_volunteer_enrollments_provider.dart';
 import '../providers/news_provider.dart';
-import '../providers/registration_provider.dart';
 import '../providers/statistics_provider.dart';
 import '../providers/volunteer_opportunities_provider.dart';
 import '../screens/churches_screen.dart';
 import '../screens/home_screen.dart';
-import '../screens/registration_screen.dart';
 import 'appointments_tab_shell.dart';
 import 'attendance_tab_shell.dart';
 import 'volunteering_tab_shell.dart';
@@ -40,7 +38,8 @@ List<Widget> buildNavigationTabs({
       child: HomeScreen(onNavigateToTab: onTabChanged),
     ),
     const ChurchesScreen(),
-    ChangeNotifierProvider(create: (_) => sl<RegistrationProvider>(), child: const RegistrationScreen()),
+    // Index 2 (Registro) opens a full-screen onboarding route instead.
+    const SizedBox.shrink(),
     MultiProvider(
       providers: [
         ChangeNotifierProvider.value(value: sl<MemberSessionProvider>()),

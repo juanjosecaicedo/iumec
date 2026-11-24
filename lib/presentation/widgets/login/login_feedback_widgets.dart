@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
-import '../../screens/registration_screen.dart';
+import '../registration/open_registration_onboarding.dart';
 
 import '../../../core/l10n/app_strings.dart';
 class LoginErrorContainer extends StatelessWidget {
@@ -56,9 +56,7 @@ class LoginRegisterPrompt extends StatelessWidget {
             ),
           ),
           GestureDetector(
-            onTap: () => Navigator.of(context).pushReplacement(
-              MaterialPageRoute(builder: (_) => const RegistrationScreen()),
-            ),
+            onTap: () => openRegistrationOnboarding(context),
             child: Text(
               context.tr('Regístrate aquí'),
               style: Theme.of(context).textTheme.bodySmall!.copyWith(

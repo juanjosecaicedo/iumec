@@ -65,8 +65,52 @@ void main() {
     sl.allowReassignment = false;
   });
 
+  final nextBtn = find.byKey(const ValueKey('btn_registration_next'));
+
+  Future<void> tapNext(WidgetTester tester) async {
+    await tester.tap(nextBtn);
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> tapVisible(WidgetTester tester, Finder finder) async {
+    await tester.ensureVisible(finder);
+    await tester.pumpAndSettle();
+    await tester.tap(finder);
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> pickToday(WidgetTester tester, String fieldKey) async {
+    await tapVisible(tester, find.byKey(ValueKey(fieldKey)));
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+  }
+
+  /// Fills steps 1–5 (name → church) with valid data.
+  Future<void> completeFirstSteps(
+    WidgetTester tester, {
+    String marital = 'Soltero/a',
+  }) async {
+    await tester.tap(find.byKey(const ValueKey('btn_registration_start')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const ValueKey('field_first_name')), 'Ana');
+    await tester.enterText(find.byKey(const ValueKey('field_last_name')), 'Ruiz');
+    await tapNext(tester);
+    await tapVisible(tester, find.text('Cédula de ciudadanía'));
+    await tester.enterText(find.byKey(const ValueKey('field_doc_number')), '987654');
+    await pickToday(tester, 'field_birth_date');
+    await tapNext(tester);
+    await tapVisible(tester, find.byKey(const ValueKey('gender_female')));
+    await tapVisible(tester, find.text(marital));
+    await tapNext(tester);
+    await tester.enterText(find.byKey(const ValueKey('field_email')), 'ana@example.com');
+    await tester.enterText(find.byKey(const ValueKey('field_phone')), '3001112233');
+    await tapNext(tester);
+    await tapVisible(tester, find.text('IUMEC Central'));
+    await tapNext(tester);
+  }
+
   testWidgets(
-    'Registration form validates all required fields and renders Step 3 cleanly',
+    'Registration onboarding validates every step before advancing',
     (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
@@ -76,149 +120,74 @@ void main() {
           ),
         ),
       );
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
-
-      final nextBtn = find.widgetWithText(ElevatedButton, 'Siguiente paso');
-
-      // Step 1: Attempt to advance without filling anything
-      await tester.ensureVisible(nextBtn);
-      await tester.tap(nextBtn);
-      await tester.pump();
-
-      // Still on Step 1 and required errors are shown
-      expect(find.text('Identificación Básica'), findsOneWidget);
-      expect(find.text('Selecciona tu estado civil'), findsOneWidget);
-
-      // Fill Step 1 required fields
-      await tester.enterText(
-        find.byKey(const ValueKey('field_first_name')),
-        'Carlos',
-      );
-      await tester.enterText(
-        find.byKey(const ValueKey('field_last_name')),
-        'Gomez',
-      );
-
-      final docTypeField = find.byKey(const ValueKey('field_doc_type'));
-      await tester.ensureVisible(docTypeField);
-      await tester.tap(docTypeField);
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Cédula de ciudadanía').last);
       await tester.pumpAndSettle();
 
-      await tester.enterText(
-        find.byKey(const ValueKey('field_doc_number')),
-        '1020304050',
-      );
-
-      final genderField = find.byKey(const ValueKey('field_gender'));
-      await tester.ensureVisible(genderField);
-      await tester.tap(genderField);
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Masculino').last);
+      // Welcome
+      expect(find.text('Te damos la bienvenida a la familia IUMEC'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('btn_registration_start')));
       await tester.pumpAndSettle();
 
-      final maritalField = find.byKey(const ValueKey('field_marital_status'));
-      await tester.ensureVisible(maritalField);
-      await tester.tap(maritalField);
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Soltero/a').last);
-      await tester.pumpAndSettle();
+      // Step 1: names are required
+      expect(find.text('¿Cómo te llamas?'), findsOneWidget);
+      expect(find.text('Paso 1 de 7'), findsOneWidget);
+      await tapNext(tester);
+      expect(find.text('Requerido'), findsNWidgets(2));
+      await tester.enterText(find.byKey(const ValueKey('field_first_name')), 'Carlos');
+      await tester.enterText(find.byKey(const ValueKey('field_last_name')), 'Gomez');
+      await tapNext(tester);
 
-      // Birth date is still empty -> should not advance to Step 2 yet
-      await tester.ensureVisible(nextBtn);
-      await tester.tap(nextBtn);
-      await tester.pump();
-      expect(find.text('Identificación Básica'), findsOneWidget);
-      expect(find.text('Requerido'), findsOneWidget);
-
-      // Pick birth date
-      final birthDateField = find.byKey(const ValueKey('field_birth_date'));
-      await tester.ensureVisible(birthDateField);
-      await tester.tap(birthDateField);
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('OK'));
-      await tester.pumpAndSettle();
+      // Step 2: document type, number and birth date are required
+      expect(find.text('Tu identificación'), findsOneWidget);
+      await tapNext(tester);
+      expect(find.text('Selecciona el tipo de documento'), findsOneWidget);
+      expect(find.text('Requerido'), findsNWidgets(2));
+      await tapVisible(tester, find.text('Cédula de ciudadanía'));
+      await tester.enterText(find.byKey(const ValueKey('field_doc_number')), '1020304050');
+      await pickToday(tester, 'field_birth_date');
       expect(find.text('Requerido'), findsNothing);
+      await tapNext(tester);
 
-      // Advance to Step 2
-      await tester.ensureVisible(nextBtn);
-      await tester.tap(nextBtn);
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
+      // Step 3: gender and marital status are required
+      expect(find.text('Cuéntanos sobre ti'), findsOneWidget);
+      await tapNext(tester);
+      expect(find.text('Selecciona tu estado civil'), findsOneWidget);
+      await tapVisible(tester, find.byKey(const ValueKey('gender_male')));
+      await tapVisible(tester, find.text('Soltero/a'));
+      await tapNext(tester);
 
-      // Verify we are on Step 2
-      expect(find.text('Información de Contacto'), findsOneWidget);
-
-      // Attempt to advance without filling email, phone, or church
-      await tester.ensureVisible(nextBtn);
-      await tester.tap(nextBtn);
-      await tester.pump();
-
+      // Step 4: email and phone are required
+      expect(find.text('¿Cómo te contactamos?'), findsOneWidget);
+      await tapNext(tester);
       expect(find.text('El correo es requerido'), findsOneWidget);
       expect(find.text('El teléfono es requerido'), findsOneWidget);
+      await tester.enterText(find.byKey(const ValueKey('field_email')), 'carlos@example.com');
+      await tester.enterText(find.byKey(const ValueKey('field_phone')), '3001234567');
+      await tapNext(tester);
+
+      // Step 5: a church must be selected
+      expect(find.text('Elige tu sede'), findsOneWidget);
+      await tapNext(tester);
       expect(find.text('Selecciona tu iglesia'), findsOneWidget);
-
-      // Fill email and phone
-      final emailField = find.byKey(const ValueKey('field_email'));
-      await tester.ensureVisible(emailField);
-      await tester.enterText(emailField, 'carlos@example.com');
-      await tester.pump();
-      expect(find.text('El correo es requerido'), findsNothing);
-
-      final phoneField = find.byKey(const ValueKey('field_phone'));
-      await tester.ensureVisible(phoneField);
-      await tester.enterText(phoneField, '3001234567');
-      await tester.pump();
-      expect(find.text('El teléfono es requerido'), findsNothing);
-
-      // Select church
-      final churchSelector = find.byKey(const ValueKey('field_church'));
-      await tester.ensureVisible(churchSelector);
-      await tester.tap(churchSelector);
-      await tester.pumpAndSettle();
-
-      await tester.tap(find.text('IUMEC Central'));
-      await tester.pumpAndSettle();
+      await tapVisible(tester, find.text('IUMEC Central'));
       expect(find.text('Selecciona tu iglesia'), findsNothing);
+      await tapNext(tester);
 
-      // Advance to Step 3
-      await tester.ensureVisible(nextBtn);
-      await tester.tap(nextBtn);
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
-
-      // Verify Step 3 renders without ListTile assertion and without leaked email error
-      expect(find.text('Trayectoria de Fe'), findsOneWidget);
-      expect(find.text('Fecha de ingreso a la congregación'), findsOneWidget);
-      expect(find.text('El correo es requerido'), findsNothing);
-
-      // Toggle both CheckboxListTiles to verify ink splash & Material ancestor work cleanly
-      await tester.tap(
-        find.text('He tomado profesión de fe / decisión por Cristo'),
-      );
-      await tester.pump();
+      // Step 6: toggles reveal their date fields
+      expect(find.text('Tu caminar con Dios'), findsOneWidget);
+      await tapVisible(tester, find.text('He tomado una decisión por Cristo'));
       expect(find.text('Fecha de la decisión'), findsOneWidget);
-
-      await tester.tap(find.text('He sido bautizado/a en agua'));
-      await tester.pump();
+      await tapVisible(tester, find.text('He sido bautizado/a en agua'));
       expect(find.text('Fecha de bautismo'), findsOneWidget);
 
-      // Verify status selector defaults to Activo and allows selecting another status
-      expect(find.text('Estado del miembro *'), findsOneWidget);
-      expect(find.text('Activo'), findsOneWidget);
-
-      await tester.ensureVisible(find.text('Activo'));
-      await tester.tap(find.text('Activo'));
+      // Back returns to the previous step keeping the selection
+      await tester.tap(find.byTooltip('Atrás'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Trasladado').last);
-      await tester.pumpAndSettle();
-      expect(find.text('Trasladado'), findsOneWidget);
+      expect(find.text('Elige tu sede'), findsOneWidget);
+      expect(find.text('Selecciona tu iglesia'), findsNothing);
     },
   );
 
-  testWidgets('Status selector sends selected status on registration submit', (
+  testWidgets('Onboarding submits selected status, marital status and skills', (
     WidgetTester tester,
   ) async {
     final fakeRepo = _FakeMemberRepository();
@@ -233,114 +202,41 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    await completeFirstSteps(tester, marital: 'Unión libre');
 
-    // Step 1
-    await tester.enterText(
-      find.byKey(const ValueKey('field_first_name')),
-      'Ana',
-    );
-    await tester.enterText(
-      find.byKey(const ValueKey('field_last_name')),
-      'Ruiz',
-    );
-    await tester.tap(find.byKey(const ValueKey('field_doc_type')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Cédula de ciudadanía').last);
-    await tester.pumpAndSettle();
-    await tester.enterText(
-      find.byKey(const ValueKey('field_doc_number')),
-      '987654',
-    );
-    await tester.ensureVisible(find.byKey(const ValueKey('field_birth_date')));
-    await tester.tap(find.byKey(const ValueKey('field_birth_date')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('OK'));
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(find.byKey(const ValueKey('field_gender')));
-    await tester.tap(find.byKey(const ValueKey('field_gender')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Femenino').last);
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(
-      find.byKey(const ValueKey('field_marital_status')),
-    );
-    await tester.tap(find.byKey(const ValueKey('field_marital_status')));
-    await tester.pumpAndSettle();
-    expect(find.text('Unión libre'), findsWidgets);
-    await tester.tap(find.text('Unión libre').last);
-    await tester.pumpAndSettle();
+    // Step 6: change status to Inactivo
+    await tapVisible(tester, find.byKey(const ValueKey('status_inactive')));
+    await tapNext(tester);
 
-    await tester.ensureVisible(
-      find.widgetWithText(ElevatedButton, 'Siguiente paso'),
-    );
-    await tester.tap(find.widgetWithText(ElevatedButton, 'Siguiente paso'));
-    await tester.pumpAndSettle();
-
-    // Step 2
-    await tester.enterText(
-      find.byKey(const ValueKey('field_email')),
-      'ana@example.com',
-    );
-    await tester.enterText(
-      find.byKey(const ValueKey('field_phone')),
-      '3001112233',
-    );
-    await tester.ensureVisible(find.byKey(const ValueKey('field_church')));
-    await tester.tap(find.byKey(const ValueKey('field_church')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('IUMEC Central'));
-    await tester.pumpAndSettle();
-
-    await tester.ensureVisible(
-      find.widgetWithText(ElevatedButton, 'Siguiente paso'),
-    );
-    await tester.tap(find.widgetWithText(ElevatedButton, 'Siguiente paso'));
-    await tester.pumpAndSettle();
-
-    // Step 3: Change status to Inactivo, add skills via Enter & delete one, and submit
-    await tester.ensureVisible(find.text('Activo'));
-    await tester.tap(find.text('Activo'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Inactivo').last);
-    await tester.pumpAndSettle();
-
+    // Step 7: skills (dedupe + remove) and submit
     final skillsField = find.byKey(const ValueKey('field_skills_input'));
-    await tester.ensureVisible(skillsField);
     await tester.enterText(skillsField, 'Guitarra');
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();
-    expect(find.widgetWithText(Chip, 'Guitarra'), findsOneWidget);
-
-    // Duplicate (case-insensitive) should not duplicate chip
     await tester.enterText(skillsField, 'guitarra');
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();
     expect(find.byType(Chip), findsOneWidget);
-
     await tester.enterText(skillsField, 'Canto');
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();
     await tester.enterText(skillsField, 'Audio');
-    await tester.tap(find.byKey(const ValueKey('btn_add_skill')));
-    await tester.pumpAndSettle();
+    await tapVisible(tester, find.byKey(const ValueKey('btn_add_skill')));
     expect(find.byType(Chip), findsNWidgets(3));
-
-    // Remove 'Audio' chip
-    await tester.tap(find.byTooltip('Quitar Audio'));
-    await tester.pumpAndSettle();
+    await tapVisible(tester, find.byTooltip('Quitar Audio'));
     expect(find.byType(Chip), findsNWidgets(2));
-    expect(find.text('2 habilidades agregadas'), findsOneWidget);
 
-    await tester.ensureVisible(
-      find.widgetWithText(ElevatedButton, 'Completar Registro'),
-    );
-    await tester.tap(find.widgetWithText(ElevatedButton, 'Completar Registro'));
-    await tester.pumpAndSettle();
+    expect(find.text('Completar registro'), findsOneWidget);
+    await tapNext(tester);
 
     expect(fakeRepo.lastParams, isNotNull);
     expect(fakeRepo.lastParams!.maritalStatus, 'free_union');
+    expect(fakeRepo.lastParams!.gender, 'female');
+    expect(fakeRepo.lastParams!.documentType, 'national_id');
+    expect(fakeRepo.lastParams!.churchId, 1);
     expect(fakeRepo.lastParams!.status, 'inactive');
     expect(fakeRepo.lastParams!.skills, ['Guitarra', 'Canto']);
+    expect(find.text('¡Ya eres parte de la familia!'), findsOneWidget);
   });
 
   group('MemberRemoteDataSource status & endpoint routing', () {
