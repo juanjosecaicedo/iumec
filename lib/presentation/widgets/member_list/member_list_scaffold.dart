@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../design_system.dart';
 import 'member_list_app_bar.dart';
 
 class MemberListScaffold extends StatelessWidget {
@@ -31,8 +30,6 @@ class MemberListScaffold extends StatelessWidget {
       floatingActionButton: FloatingActionButton(
         heroTag: fabHeroTag,
         onPressed: onAdd,
-        backgroundColor: LuminaFaithDesignSystem.primaryContainer,
-        foregroundColor: Colors.white,
         child: const Icon(Icons.add),
       ),
       body: body,

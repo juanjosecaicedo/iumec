@@ -10,18 +10,18 @@ class CourseLevelBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final (lightBg, lightFg, label) = switch (level) {
       'intermediate' => (
-          const Color(0xFFFEF3C7),
-          const Color(0xFFB45309),
+          LuminaFaithDesignSystem.surfaceMuted,
+          LuminaFaithDesignSystem.textPrimary,
           context.tr('Intermedio'),
         ),
       'advanced' => (
-          const Color(0xFFF3E8FF),
-          const Color(0xFF6D28D9),
+          LuminaFaithDesignSystem.surfaceMuted,
+          LuminaFaithDesignSystem.textPrimary,
           context.tr('Avanzado'),
         ),
       _ => (
-          const Color(0xFFE8F5E9),
-          const Color(0xFF2A6C00),
+          LuminaFaithDesignSystem.surfaceMuted,
+          LuminaFaithDesignSystem.textPrimary,
           context.tr('Básico'),
         ),
     };

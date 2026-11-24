@@ -138,8 +138,8 @@ class _CapacityBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isFull = opportunity.isFull;
-    final bg = isFull ? const Color(0xFFFEE2E2) : const Color(0xFFDCFCE7);
-    final fg = isFull ? const Color(0xFF991B1B) : const Color(0xFF166534);
+    final bg = isFull ? LuminaFaithDesignSystem.errorFill : LuminaFaithDesignSystem.activeFill;
+    final fg = isFull ? LuminaFaithDesignSystem.error : LuminaFaithDesignSystem.primary;
     final label = isFull ? 'Cupo lleno' : '${opportunity.spotsRemaining} cupos';
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),

@@ -20,15 +20,8 @@ class NewsCard extends StatelessWidget {
     }
   }
 
-  Color _getCategoryColor(String? cat) {
-    if (cat == null) return LuminaFaithDesignSystem.primary;
-    final lower = cat.toLowerCase();
-    if (lower.contains('anuncio')) return const Color(0xFFE65100);
-    if (lower.contains('evento')) return const Color(0xFF1565C0);
-    if (lower.contains('ministerio')) return const Color(0xFF6A1B9A);
-    if (lower.contains('comunidad')) return const Color(0xFF00838F);
-    return LuminaFaithDesignSystem.primary;
-  }
+  // Monochrome redesign: categories no longer get their own hue.
+  Color _getCategoryColor(String? cat) => LuminaFaithDesignSystem.textPrimary;
 
   static String _extractPlainText(String htmlOrText) {
     if (htmlOrText.isEmpty) return '';
@@ -211,7 +204,6 @@ class NewsCard extends StatelessWidget {
                           Text(
                             context.tr('Leer más'),
                             style: Theme.of(context).textTheme.labelMedium!.copyWith(
-                              color: LuminaFaithDesignSystem.primary,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
@@ -219,7 +211,6 @@ class NewsCard extends StatelessWidget {
                           const Icon(
                             Icons.arrow_forward_ios_rounded,
                             size: 12,
-                            color: LuminaFaithDesignSystem.primary,
                           ),
                         ],
                       ),
@@ -239,14 +230,7 @@ class NewsCard extends StatelessWidget {
       height: 90,
       width: double.infinity,
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            accentColor.withValues(alpha: 0.15),
-            accentColor.withValues(alpha: 0.05),
-          ],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        color: LuminaFaithDesignSystem.surfaceMuted,
       ),
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(

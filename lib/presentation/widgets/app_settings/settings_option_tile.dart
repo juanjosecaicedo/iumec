@@ -19,7 +19,7 @@ class SettingsOptionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final activeColor = colorScheme.primaryContainer;
+    final activeColor = colorScheme.primary;
 
     return ListTile(
       onTap: onTap,

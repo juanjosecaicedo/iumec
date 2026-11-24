@@ -29,7 +29,6 @@ class RegistrationSuccessCard extends StatelessWidget {
           children: [
             const Icon(
               Icons.check_circle_outline,
-              color: LuminaFaithDesignSystem.primaryContainer,
               size: 72,
             ),
             const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
@@ -50,8 +49,6 @@ class RegistrationSuccessCard extends StatelessWidget {
             const SizedBox(height: LuminaFaithDesignSystem.spaceLg),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: LuminaFaithDesignSystem.primary,
-                foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(
                     LuminaFaithDesignSystem.radiusDefault,

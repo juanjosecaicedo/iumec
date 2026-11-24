@@ -15,24 +15,15 @@ class AppointmentDetailHero extends StatelessWidget {
       appointment.category?.color,
       fallback: LuminaFaithDesignSystem.primary,
     );
+    final cs = Theme.of(context).colorScheme;
 
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(LuminaFaithDesignSystem.spaceMd),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [color, color.withValues(alpha: 0.75)],
-        ),
+        color: cs.surface,
         borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusLg),
-        boxShadow: [
-          BoxShadow(
-            color: color.withValues(alpha: 0.3),
-            blurRadius: 16,
-            offset: const Offset(0, 6),
-          ),
-        ],
+        border: Border.all(color: cs.outlineVariant),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -45,12 +36,12 @@ class AppointmentDetailHero extends StatelessWidget {
                 height: 48,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.2),
+                  color: cs.surfaceContainer,
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.event_outlined,
-                  color: Colors.white,
+                  color: cs.onSurface,
                   size: 24,
                 ),
               ),
@@ -59,20 +50,25 @@ class AppointmentDetailHero extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      appointment.category?.name ?? 'Cita',
-                      style: Theme.of(context).textTheme.headlineSmall!.copyWith(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
+                    Row(children: [
+                      // Category color only as a small dot (monochrome UI).
+                      CircleAvatar(radius: 4, backgroundColor: color),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          appointment.category?.name ?? 'Cita',
+                          style: Theme.of(context).textTheme.headlineSmall!
+                              .copyWith(color: cs.onSurface, fontWeight: FontWeight.bold),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
+                    ]),
                     const SizedBox(height: 4),
                     Text(
                       AppointmentCard.formatDate(appointment.scheduledAt),
                       style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                        color: Colors.white.withValues(alpha: 0.9),
+                        color: cs.onSurfaceVariant,
                       ),
                     ),
                   ],

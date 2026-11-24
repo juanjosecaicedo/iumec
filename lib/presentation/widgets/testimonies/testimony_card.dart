@@ -52,7 +52,7 @@ class TestimonyCard extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
-                      color: Color(0xFFD97706),
+                      color: LuminaFaithDesignSystem.textPrimary,
                     ),
                   ),
               ],
@@ -72,10 +72,10 @@ class TestimonyCard extends StatelessWidget {
               onPressed: onEncourage,
               style: OutlinedButton.styleFrom(
                 foregroundColor: testimony.hasEncouraged
-                    ? Colors.white
-                    : LuminaFaithDesignSystem.primary,
+                    ? Theme.of(context).colorScheme.primary
+                    : Theme.of(context).colorScheme.onSurface,
                 backgroundColor: testimony.hasEncouraged
-                    ? LuminaFaithDesignSystem.primary
+                    ? Theme.of(context).colorScheme.primaryContainer
                     : Colors.transparent,
               ),
               icon: Icon(

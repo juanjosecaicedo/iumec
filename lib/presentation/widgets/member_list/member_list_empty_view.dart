@@ -29,15 +29,12 @@ class MemberListEmptyView extends StatelessWidget {
               width: 88,
               height: 88,
               decoration: BoxDecoration(
-                color: LuminaFaithDesignSystem.primaryContainer.withValues(
-                  alpha: 0.1,
-                ),
+                color: LuminaFaithDesignSystem.surfaceMuted,
                 shape: BoxShape.circle,
               ),
               child: Icon(
                 icon,
                 size: 40,
-                color: LuminaFaithDesignSystem.primary,
               ),
             ),
             const SizedBox(height: LuminaFaithDesignSystem.spaceSm),

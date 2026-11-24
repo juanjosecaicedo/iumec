@@ -37,15 +37,12 @@ class PendingAttendanceTile extends StatelessWidget {
                 height: 36,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: LuminaFaithDesignSystem.primaryContainer.withValues(
-                    alpha: 0.12,
-                  ),
+                  color: LuminaFaithDesignSystem.surfaceMuted,
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
                   icon,
                   size: 18,
-                  color: LuminaFaithDesignSystem.primary,
                 ),
               ),
               const SizedBox(width: 12),

@@ -43,11 +43,11 @@ class SmallGroupCard extends StatelessWidget {
                     ),
                   ),
                   if (group.isLeader)
-                    _Badge(context.tr('Líder'), LuminaFaithDesignSystem.primary)
+                    _Badge(context.tr('Líder'), LuminaFaithDesignSystem.textPrimary)
                   else if (group.isMemberActive)
-                    _Badge(context.tr('Miembro'), const Color(0xFF1D4ED8))
+                    _Badge(context.tr('Miembro'), LuminaFaithDesignSystem.textPrimary)
                   else if (group.isMemberPending)
-                    _Badge(context.tr('Pendiente'), const Color(0xFFD97706)),
+                    _Badge(context.tr('Pendiente'), LuminaFaithDesignSystem.textPrimary),
                 ],
               ),
               if (schedule.isNotEmpty) ...[

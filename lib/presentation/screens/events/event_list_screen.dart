@@ -86,7 +86,6 @@ class _EventListScreenState extends State<EventListScreen> {
                               const Icon(
                                 Icons.location_on_outlined,
                                 size: 16,
-                                color: LuminaFaithDesignSystem.primary,
                               ),
                               const SizedBox(width: 4),
                               Text(
@@ -147,8 +146,6 @@ class _EventListScreenState extends State<EventListScreen> {
                                     ),
                                     backgroundColor: LuminaFaithDesignSystem
                                         .surfaceContainerLowest,
-                                    selectedColor:
-                                        LuminaFaithDesignSystem.primary,
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(
                                         LuminaFaithDesignSystem.radiusFull,
@@ -319,8 +316,6 @@ class _EventListScreenState extends State<EventListScreen> {
               ),
             );
           },
-          backgroundColor: LuminaFaithDesignSystem.primary,
-          foregroundColor: Colors.white,
           icon: const Icon(Icons.confirmation_number_outlined),
           label: Text(
             context.tr('Mis Inscripciones'),

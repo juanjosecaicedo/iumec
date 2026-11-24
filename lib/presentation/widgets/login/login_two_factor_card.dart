@@ -30,7 +30,7 @@ class LoginTwoFactorCard extends StatelessWidget {
     return LoginCardShell(
       formKey: formKey,
       icon: Icons.shield_outlined,
-      iconColor: const Color(0xFF0F766E),
+      iconColor: LuminaFaithDesignSystem.textPrimary,
       title: context.tr('Código de Seguridad (2FA)'),
       subtitle:
           context.tr('Ingresa el código temporal de 6 dígitos generado por tu aplicación autenticadora (Google Authenticator, Microsoft Authenticator o Authy).'),

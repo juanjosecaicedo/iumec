@@ -323,11 +323,10 @@ class _ChurchSelectorSheetState extends State<_ChurchSelectorSheet> {
                           return ListTile(
                             leading: CircleAvatar(
                               radius: 20,
-                              backgroundColor: LuminaFaithDesignSystem.primary
+                              backgroundColor: LuminaFaithDesignSystem.textPrimary
                                   .withValues(alpha: 0.12),
                               child: const Icon(
                                 Icons.domain_outlined,
-                                color: LuminaFaithDesignSystem.primary,
                                 size: 20,
                               ),
                             ),
@@ -335,7 +334,6 @@ class _ChurchSelectorSheetState extends State<_ChurchSelectorSheet> {
                               context.tr(widget.allChurchesLabel),
                               style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                                 fontWeight: FontWeight.w700,
-                                color: LuminaFaithDesignSystem.primary,
                               ),
                             ),
                             subtitle: Text(

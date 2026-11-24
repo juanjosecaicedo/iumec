@@ -74,7 +74,6 @@ class MemberFamilyTab extends StatelessWidget {
         const SizedBox(height: 14),
         FilledButton.icon(
           style: FilledButton.styleFrom(
-            backgroundColor: LuminaFaithDesignSystem.primary,
             padding: const EdgeInsets.symmetric(vertical: 14),
           ),
           onPressed: p.submitting ? null : () => _add(context, p),

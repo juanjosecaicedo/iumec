@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
-import '../../../design_system.dart';
 import '../../../domain/entities/sermon.dart';
 
 class SermonCard extends StatelessWidget {
@@ -33,7 +32,6 @@ class SermonCard extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 11.5,
                     fontWeight: FontWeight.bold,
-                    color: LuminaFaithDesignSystem.primary,
                   ),
                 ),
               const SizedBox(height: 4),

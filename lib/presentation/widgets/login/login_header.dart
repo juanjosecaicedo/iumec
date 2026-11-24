@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../design_system.dart';
 import '../../providers/auth_provider.dart';
 
 PreferredSizeWidget buildLoginAppBar(
@@ -28,12 +27,7 @@ class LoginHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final gradientColors = is2FaRequired
-        ? const [Color(0xFF0F766E), Color(0xFF14B8A6)]
-        : const [Color(0xFF2A6C00), Color(0xFF4DB806)];
-    final shadowColor = is2FaRequired
-        ? const Color(0xFF0F766E)
-        : const Color(0xFF2A6C00);
+    final cs = Theme.of(context).colorScheme;
 
     return Column(
       children: [
@@ -41,24 +35,13 @@ class LoginHeader extends StatelessWidget {
           width: 52,
           height: 52,
           decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: gradientColors,
-            ),
+            color: cs.surfaceContainer,
             borderRadius: BorderRadius.circular(16),
-            boxShadow: [
-              BoxShadow(
-                color: shadowColor.withValues(alpha: 0.25),
-                blurRadius: 12,
-                offset: const Offset(0, 4),
-              ),
-            ],
           ),
           child: Center(
             child: Icon(
               is2FaRequired ? Icons.security_rounded : Icons.person_outline,
-              color: Colors.white,
+              color: cs.onSurface,
               size: 28,
             ),
           ),

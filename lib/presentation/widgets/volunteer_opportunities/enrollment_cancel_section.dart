@@ -45,7 +45,7 @@ class EnrollmentCancelSection extends StatelessWidget {
       return Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
         decoration: BoxDecoration(
-          color: LuminaFaithDesignSystem.warningContainer.withAlpha(50),
+          color: Theme.of(context).colorScheme.surfaceContainer,
           borderRadius: BorderRadius.circular(
             LuminaFaithDesignSystem.radiusDefault,
           ),
@@ -53,7 +53,7 @@ class EnrollmentCancelSection extends StatelessWidget {
         child: Text(
           window.reason ?? '',
           style: Theme.of(context).textTheme.bodySmall!.copyWith(
-            color: LuminaFaithDesignSystem.warning,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
             fontSize: 12,
           ),
         ),

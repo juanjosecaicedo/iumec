@@ -11,7 +11,7 @@ class AttendanceCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isEvent = attendance.type == AttendanceTargetType.event;
-    const color = LuminaFaithDesignSystem.primary;
+    final color = Theme.of(context).colorScheme.onSurface;
 
     return Container(
       margin: const EdgeInsets.only(bottom: LuminaFaithDesignSystem.spaceSm),

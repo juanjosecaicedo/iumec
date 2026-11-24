@@ -266,7 +266,6 @@ class _NewsListViewState extends State<_NewsListView> {
                         ),
                       ),
                       selected: isSelected,
-                      selectedColor: LuminaFaithDesignSystem.primary,
                       backgroundColor:
                           Theme.of(context).colorScheme.surfaceContainerLow,
                       side: BorderSide(
@@ -333,15 +332,12 @@ class _NewsListViewState extends State<_NewsListView> {
                 width: 80,
                 height: 80,
                 decoration: BoxDecoration(
-                  color: LuminaFaithDesignSystem.primaryContainer.withValues(
-                    alpha: 0.1,
-                  ),
+                  color: LuminaFaithDesignSystem.surfaceMuted,
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(
                   LucideIcons.newspaper,
                   size: 38,
-                  color: LuminaFaithDesignSystem.primary,
                 ),
               ),
               const SizedBox(height: LuminaFaithDesignSystem.spaceSm),

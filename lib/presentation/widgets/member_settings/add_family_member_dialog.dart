@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
-import '../../../design_system.dart';
 
 Future<(String, String)?> showAddFamilyMemberDialog(BuildContext context) {
   final docCtrl = TextEditingController();
@@ -45,8 +44,7 @@ Future<(String, String)?> showAddFamilyMemberDialog(BuildContext context) {
             child: Text(ctx.tr('Cancelar')),
           ),
           FilledButton(
-            style: FilledButton.styleFrom(
-                backgroundColor: LuminaFaithDesignSystem.primary),
+            style: FilledButton.styleFrom(),
             onPressed: () {
               final doc = docCtrl.text.trim();
               if (doc.isNotEmpty) Navigator.of(ctx).pop((doc, relationship));

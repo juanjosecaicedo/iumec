@@ -22,7 +22,8 @@ class AppSidebarItemTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sidebarTheme = AppSidebarTheme.of(context);
-    final effectiveColor = isActive ? sidebarTheme.activeForeground : iconColor;
+    final effectiveColor =
+        isActive ? sidebarTheme.activeForeground : sidebarTheme.textPrimary;
 
     return Semantics(
       button: true,

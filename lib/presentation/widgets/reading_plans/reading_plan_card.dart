@@ -43,7 +43,6 @@ class ReadingPlanCard extends StatelessWidget {
                       '${plan.progressPercentage}%',
                       style: const TextStyle(
                         fontWeight: FontWeight.bold,
-                        color: LuminaFaithDesignSystem.primary,
                       ),
                     ),
                 ],
@@ -69,13 +68,13 @@ class ReadingPlanCard extends StatelessWidget {
                   if (plan.isEnrolled && plan.streakDays > 0) ...[
                     const SizedBox(width: 12),
                     const Icon(Icons.local_fire_department_outlined,
-                        size: 15, color: Color(0xFFD97706)),
+                        size: 15, color: LuminaFaithDesignSystem.textPrimary),
                     const SizedBox(width: 2),
                     Text('${plan.streakDays}',
                         style: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFFD97706))),
+                            color: LuminaFaithDesignSystem.textPrimary)),
                   ],
                 ],
               ),

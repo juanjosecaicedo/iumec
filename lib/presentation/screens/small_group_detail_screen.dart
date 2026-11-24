@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../core/l10n/app_strings.dart';
-import '../../design_system.dart';
 import '../providers/small_groups_provider.dart';
 import '../widgets/prayer_requests/prayer_empty_error_view.dart';
 import '../widgets/small_groups/record_small_group_session_sheet.dart';
@@ -56,8 +55,6 @@ class _SmallGroupDetailScreenState extends State<SmallGroupDetailScreen> {
       floatingActionButton: g != null && g.isLeader
           ? FloatingActionButton.extended(
               heroTag: 'small_group_session_fab',
-              backgroundColor: LuminaFaithDesignSystem.primary,
-              foregroundColor: Colors.white,
               onPressed: () => _openRecordSession(p),
               icon: const Icon(Icons.playlist_add_check),
               label: Text(context.tr('Registrar Sesión')),

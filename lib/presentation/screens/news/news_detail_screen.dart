@@ -52,15 +52,8 @@ class _NewsDetailScreenState extends State<NewsDetailScreen> {
     }
   }
 
-  Color _getCategoryColor(String? cat) {
-    if (cat == null) return LuminaFaithDesignSystem.primary;
-    final lower = cat.toLowerCase();
-    if (lower.contains('anuncio')) return const Color(0xFFE65100);
-    if (lower.contains('evento')) return const Color(0xFF1565C0);
-    if (lower.contains('ministerio')) return const Color(0xFF6A1B9A);
-    if (lower.contains('comunidad')) return const Color(0xFF00838F);
-    return LuminaFaithDesignSystem.primary;
-  }
+  // Monochrome redesign: categories no longer get their own hue.
+  Color _getCategoryColor(String? cat) => LuminaFaithDesignSystem.textPrimary;
 
   @override
   Widget build(BuildContext context) {
@@ -309,13 +302,12 @@ class _NewsDetailScreenState extends State<NewsDetailScreen> {
                         backgroundColor: Theme.of(context).colorScheme.surfaceContainerLow,
                         border: const Border(
                           left: BorderSide(
-                            color: LuminaFaithDesignSystem.primary,
+                            color: LuminaFaithDesignSystem.divider,
                             width: 4,
                           ),
                         ),
                       ),
                       "a": Style(
-                        color: LuminaFaithDesignSystem.primary,
                         textDecoration: TextDecoration.underline,
                       ),
                     },
@@ -353,14 +345,7 @@ class _NewsDetailScreenState extends State<NewsDetailScreen> {
       height: 140,
       width: double.infinity,
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            accentColor.withValues(alpha: 0.18),
-            accentColor.withValues(alpha: 0.05),
-          ],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        color: Theme.of(context).colorScheme.surfaceContainer,
       ),
       child: Center(
         child: Icon(

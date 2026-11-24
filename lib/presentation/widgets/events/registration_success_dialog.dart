@@ -80,7 +80,6 @@ class _RegistrationSuccessDialogState extends State<RegistrationSuccessDialog> {
               ),
             ],
           ),
-          backgroundColor: Color(0xFF2E7D32),
           duration: Duration(seconds: 3),
         ),
       );
@@ -114,7 +113,7 @@ class _RegistrationSuccessDialogState extends State<RegistrationSuccessDialog> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               decoration: BoxDecoration(
-                color: const Color(0xFF2E7D32),
+                color: LuminaFaithDesignSystem.textPrimary,
                 borderRadius: BorderRadius.circular(
                   LuminaFaithDesignSystem.radiusFull,
                 ),

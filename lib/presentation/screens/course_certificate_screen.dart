@@ -59,14 +59,14 @@ class _CourseCertificateScreenState extends State<CourseCertificateScreen> {
                       elevation: 0,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(20),
-                        side: const BorderSide(color: LuminaFaithDesignSystem.primary, width: 2),
+                        side: const BorderSide(color: LuminaFaithDesignSystem.divider, width: 2),
                       ),
                       child: Padding(
                         padding: const EdgeInsets.all(24),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Icon(Icons.workspace_premium, size: 48, color: LuminaFaithDesignSystem.primary),
+                            const Icon(Icons.workspace_premium, size: 48),
                             const SizedBox(height: 10),
                             Text(cert.churchName, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
                             const SizedBox(height: 8),
@@ -76,11 +76,11 @@ class _CourseCertificateScreenState extends State<CourseCertificateScreen> {
                             const SizedBox(height: 6),
                             Text(cert.courseName,
                                 textAlign: TextAlign.center,
-                                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: LuminaFaithDesignSystem.primary)),
+                                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
                             const SizedBox(height: 16),
                             QrImageView(data: cert.certificateCode, size: 140),
                             const SizedBox(height: 8),
-                            Text(cert.certificateCode, style: const TextStyle(fontSize: 11, color: Color(0xFF64748B))),
+                            Text(cert.certificateCode, style: const TextStyle(fontSize: 11, color: LuminaFaithDesignSystem.textSecondary)),
                             if (cert.issuedAt != null) ...[
                               const SizedBox(height: 6),
                               Text(DateFormat.yMMMd().format(cert.issuedAt!), style: const TextStyle(fontSize: 12)),

@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/l10n/app_strings.dart';
-import '../../../design_system.dart';
 import '../../../domain/entities/member_settings.dart';
 import '../../providers/member_settings_provider.dart';
 
@@ -87,7 +86,6 @@ class _MemberPreferencesTabState extends State<MemberPreferencesTab> {
         const SizedBox(height: 20),
         FilledButton(
           style: FilledButton.styleFrom(
-              backgroundColor: LuminaFaithDesignSystem.primary,
               padding: const EdgeInsets.symmetric(vertical: 14)),
           onPressed: p.submitting ? null : () => _save(p),
           child: Text(context.tr('Guardar Preferencias')),

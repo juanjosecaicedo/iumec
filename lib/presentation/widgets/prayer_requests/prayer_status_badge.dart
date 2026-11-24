@@ -11,18 +11,18 @@ class PrayerStatusBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final (lightBg, lightFg, label) = switch (request.status) {
       'answered' => (
-          const Color(0xFFE8F5E9),
+          LuminaFaithDesignSystem.activeFill,
           LuminaFaithDesignSystem.primary,
           context.tr('Respondida'),
         ),
       'archived' => (
-          const Color(0xFFF1F5F9),
-          const Color(0xFF64748B),
+          LuminaFaithDesignSystem.surfaceMuted,
+          LuminaFaithDesignSystem.textSecondary,
           context.tr('Archivada'),
         ),
       _ => (
-          const Color(0xFFEFF6FF),
-          const Color(0xFF1D4ED8),
+          LuminaFaithDesignSystem.surfaceMuted,
+          LuminaFaithDesignSystem.textPrimary,
           context.tr('Activa'),
         ),
     };

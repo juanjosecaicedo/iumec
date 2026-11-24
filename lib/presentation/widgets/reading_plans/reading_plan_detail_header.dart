@@ -46,11 +46,10 @@ class ReadingPlanDetailHeader extends StatelessWidget {
                 children: [
                   Text('${context.tr('Racha')}: ${plan.streakDays} ${context.tr('días')}',
                       style: const TextStyle(
-                          fontWeight: FontWeight.w600, color: Color(0xFFD97706))),
+                          fontWeight: FontWeight.w600, color: LuminaFaithDesignSystem.textPrimary)),
                   Text('${plan.progressPercentage}%',
                       style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          color: LuminaFaithDesignSystem.primary)),
+                          fontWeight: FontWeight.bold)),
                 ],
               ),
               const SizedBox(height: 6),
@@ -66,8 +65,7 @@ class ReadingPlanDetailHeader extends StatelessWidget {
               SizedBox(
                 width: double.infinity,
                 child: FilledButton(
-                  style: FilledButton.styleFrom(
-                      backgroundColor: LuminaFaithDesignSystem.primary),
+                  style: FilledButton.styleFrom(),
                   onPressed: submitting ? null : onStart,
                   child: Text(context.tr('Iniciar Plan')),
                 ),

@@ -11,7 +11,6 @@ class ChurchCardServices extends StatelessWidget {
   Widget build(BuildContext context) {
     final chips = groupChurchServices(services);
     final cs = Theme.of(context).colorScheme;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -38,18 +37,10 @@ class ChurchCardServices extends StatelessWidget {
               return Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
-                  color: isPrimary
-                      ? (isDark
-                            ? const Color(0xFF064E3B).withValues(alpha: 0.45)
-                            : const Color(0xFFECFDF5))
-                      : cs.surfaceContainerLow,
+                  color: isPrimary ? cs.surfaceContainer : cs.surfaceContainerLow,
                   borderRadius: BorderRadius.circular(6),
                   border: Border.all(
-                    color: isPrimary
-                        ? (isDark
-                              ? const Color(0xFF10B981).withValues(alpha: 0.5)
-                              : const Color(0xFFA7F3D0))
-                        : cs.outlineVariant,
+                    color: isPrimary ? cs.outline : cs.outlineVariant,
                   ),
                 ),
                 child: Text(
@@ -57,11 +48,7 @@ class ChurchCardServices extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 10.5,
                     fontWeight: isPrimary ? FontWeight.w600 : FontWeight.w500,
-                    color: isPrimary
-                        ? (isDark
-                              ? const Color(0xFF6EE7B7)
-                              : const Color(0xFF065F46))
-                        : cs.onSurface,
+                    color: cs.onSurface,
                   ),
                 ),
               );

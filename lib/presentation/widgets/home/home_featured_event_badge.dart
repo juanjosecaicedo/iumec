@@ -15,27 +15,12 @@ class HomeFeaturedEventBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Container(
       width: 54,
       height: 62,
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: isDark
-              ? [
-                  cs.primary.withValues(alpha: 0.22),
-                  cs.primary.withValues(alpha: 0.12),
-                ]
-              : const [Color(0xFFE8F5E9), Color(0xFFC8E6C9)],
-        ),
+        color: cs.surfaceContainer,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: isDark
-              ? cs.primary.withValues(alpha: 0.35)
-              : const Color(0xFFA5D6A7),
-        ),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -43,7 +28,7 @@ class HomeFeaturedEventBadge extends StatelessWidget {
           Text(
             month,
             style: Theme.of(context).textTheme.labelMedium!.copyWith(
-              color: cs.primary,
+              color: cs.onSurfaceVariant,
               fontSize: 9,
               fontWeight: FontWeight.bold,
             ),

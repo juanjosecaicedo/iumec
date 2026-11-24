@@ -14,11 +14,12 @@ class HomeHeroFooter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return Container(
       padding: const EdgeInsets.only(top: 14),
       decoration: BoxDecoration(
         border: Border(
-          top: BorderSide(color: Colors.white.withValues(alpha: 0.15)),
+          top: BorderSide(color: cs.outlineVariant),
         ),
       ),
       child: Row(
@@ -42,14 +43,17 @@ class HomeHeroFooter extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     text: TextSpan(
                       style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                        color: Colors.white.withValues(alpha: 0.9),
+                        color: cs.onSurfaceVariant,
                         fontSize: 12,
                       ),
                       children: [
                         TextSpan(text: '${context.tr('Próximo Culto')}: '),
                         TextSpan(
                           text: nextServiceLabel,
-                          style: const TextStyle(fontWeight: FontWeight.bold),
+                          style: TextStyle(
+                            fontWeight: FontWeight.w600,
+                            color: cs.onSurface,
+                          ),
                         ),
                       ],
                     ),
@@ -61,18 +65,13 @@ class HomeHeroFooter extends StatelessWidget {
           const SizedBox(width: 8),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: LuminaFaithDesignSystem.primaryContainer,
-              foregroundColor: const Color(0xFF082100),
+              minimumSize: const Size(0, 40),
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
-              ),
-              elevation: 1,
             ),
             onPressed: onViewSchedules,
             child: Text(
               context.tr('Ver Horarios'),
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+              style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
             ),
           ),
         ],

@@ -32,8 +32,8 @@ class HomeFeaturedNewsEmptyCard extends StatelessWidget {
             decoration: BoxDecoration(
               color: LuminaFaithDesignSystem.adaptiveTintedBg(
                 context,
-                const Color(0xFF1D4ED8),
-                lightBg: const Color(0xFFEFF6FF),
+                LuminaFaithDesignSystem.textPrimary,
+                lightBg: LuminaFaithDesignSystem.surfaceMuted,
               ),
               borderRadius: BorderRadius.circular(12),
             ),
@@ -41,7 +41,7 @@ class HomeFeaturedNewsEmptyCard extends StatelessWidget {
               Icons.campaign_outlined,
               color: LuminaFaithDesignSystem.adaptiveAccent(
                 context,
-                const Color(0xFF1D4ED8),
+                LuminaFaithDesignSystem.textPrimary,
               ),
               size: 22,
             ),
@@ -77,7 +77,7 @@ class HomeFeaturedNewsEmptyCard extends StatelessWidget {
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: 12,
-                color: cs.primary,
+                color: cs.onSurface,
               ),
             ),
           ),

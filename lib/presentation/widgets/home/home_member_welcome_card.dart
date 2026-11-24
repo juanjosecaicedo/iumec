@@ -81,7 +81,7 @@ class HomeMemberWelcomeCard extends StatelessWidget {
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 12,
-                  color: cs.primary,
+                  color: cs.onSurface,
                 ),
               ),
             ),
