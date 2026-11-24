@@ -4,6 +4,7 @@ import '../../../core/utils/daily_verse_formatters.dart';
 import '../../../domain/entities/daily_verse_engagement.dart';
 import '../../../domain/entities/my_daily_verse.dart';
 import 'detail_section_card.dart';
+import '../daily_verse/engagement/reaction_emoji.dart';
 
 class ReactionsBreakdownCard extends StatelessWidget {
   final MyDailyVerseStats stats;
@@ -25,7 +26,7 @@ class ReactionsBreakdownCard extends StatelessWidget {
             child: Row(children: [
               SizedBox(
                 width: 28,
-                child: Text(dailyVerseReactionEmoji[type] ?? '', style: const TextStyle(fontSize: 16)),
+                child: ReactionEmoji(type: type, size: 16),
               ),
               Expanded(child: Text(context.tr(dailyVerseReactionLabel[type] ?? type))),
               Text(

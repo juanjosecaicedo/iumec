@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../../core/l10n/app_strings.dart';
-import '../../../../core/utils/daily_verse_formatters.dart';
 import '../../../../domain/entities/daily_verse_engagement.dart';
+import 'reaction_emoji.dart';
 
 /// Row with the comment entry pill, comment count and reaction button.
 class StoryEngagementButtons extends StatelessWidget {
@@ -58,7 +58,7 @@ class StoryEngagementButtons extends StatelessWidget {
         if (showReactions)
           _CountButton(
             icon: mine != null
-                ? Text(dailyVerseReactionEmoji[mine] ?? '', style: const TextStyle(fontSize: 22))
+                ? ReactionEmoji(type: mine, size: 22)
                 : const Icon(LucideIcons.heart, color: white, size: 24),
             count: summary.reactionsTotal,
             label: context.tr('Reaccionar'),

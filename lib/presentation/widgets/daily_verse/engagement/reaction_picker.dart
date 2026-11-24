@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../core/utils/daily_verse_formatters.dart';
 import '../../../../domain/entities/daily_verse_engagement.dart';
+import 'reaction_emoji.dart';
 
 /// Floating row of reactions shown above the story bar.
 /// Rendered over the story (black scrim + white), so it keeps story colors.
@@ -43,10 +44,7 @@ class ReactionPicker extends StatelessWidget {
                           ? Colors.white.withValues(alpha: 0.22)
                           : Colors.transparent,
                     ),
-                    child: Text(
-                      dailyVerseReactionEmoji[type] ?? '',
-                      style: TextStyle(fontSize: selected == type ? 28 : 25),
-                    ),
+                    child: ReactionEmoji(type: type, size: selected == type ? 28 : 25),
                   ),
                 ),
               ),
