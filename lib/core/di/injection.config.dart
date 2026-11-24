@@ -332,6 +332,30 @@ import 'package:iumec/presentation/providers/volunteer_opportunity_detail_provid
 import 'package:iumec/presentation/providers/volunteering_config_provider.dart'
     as _i916;
 import 'package:iumec/services/event_api_service.dart' as _i179;
+import 'package:iumec/data/sources/remote/daily_verse_engagement_remote_data_source.dart'
+    as _i9001;
+import 'package:iumec/domain/repositories/daily_verse_engagement_repository.dart'
+    as _i9002;
+import 'package:iumec/data/repositories/daily_verse_engagement_repository_impl.dart'
+    as _i9003;
+import 'package:iumec/domain/usecases/set_daily_verse_reaction_usecase.dart'
+    as _i9004;
+import 'package:iumec/domain/usecases/get_daily_verse_engagement_usecase.dart'
+    as _i9005;
+import 'package:iumec/domain/usecases/get_daily_verse_comments_usecase.dart'
+    as _i9006;
+import 'package:iumec/domain/usecases/add_daily_verse_comment_usecase.dart'
+    as _i9007;
+import 'package:iumec/domain/usecases/delete_daily_verse_comment_usecase.dart'
+    as _i9008;
+import 'package:iumec/domain/usecases/get_my_daily_verses_usecase.dart'
+    as _i9009;
+import 'package:iumec/presentation/providers/daily_verse_engagement_provider.dart'
+    as _i9010;
+import 'package:iumec/presentation/providers/daily_verse_comments_provider.dart'
+    as _i9011;
+import 'package:iumec/presentation/providers/my_daily_verses_provider.dart'
+    as _i9012;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -1034,6 +1058,60 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i422.ApproveSmallGroupMemberUseCase>(),
         gh<_i80.RecordSmallGroupSessionUseCase>(),
       ),
+    );
+    gh.lazySingleton<_i9001.DailyVerseEngagementRemoteDataSource>(
+      () => _i9001.DailyVerseEngagementRemoteDataSource(gh<_i519.Client>()),
+    );
+    gh.lazySingleton<_i9002.DailyVerseEngagementRepository>(
+      () => _i9003.DailyVerseEngagementRepositoryImpl(
+        gh<_i9001.DailyVerseEngagementRemoteDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i9004.SetDailyVerseReactionUseCase>(
+      () => _i9004.SetDailyVerseReactionUseCase(
+        gh<_i9002.DailyVerseEngagementRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i9005.GetDailyVerseEngagementUseCase>(
+      () => _i9005.GetDailyVerseEngagementUseCase(
+        gh<_i9002.DailyVerseEngagementRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i9006.GetDailyVerseCommentsUseCase>(
+      () => _i9006.GetDailyVerseCommentsUseCase(
+        gh<_i9002.DailyVerseEngagementRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i9007.AddDailyVerseCommentUseCase>(
+      () => _i9007.AddDailyVerseCommentUseCase(
+        gh<_i9002.DailyVerseEngagementRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i9008.DeleteDailyVerseCommentUseCase>(
+      () => _i9008.DeleteDailyVerseCommentUseCase(
+        gh<_i9002.DailyVerseEngagementRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i9009.GetMyDailyVersesUseCase>(
+      () => _i9009.GetMyDailyVersesUseCase(
+        gh<_i9002.DailyVerseEngagementRepository>(),
+      ),
+    );
+    gh.factory<_i9010.DailyVerseEngagementProvider>(
+      () => _i9010.DailyVerseEngagementProvider(
+        gh<_i9004.SetDailyVerseReactionUseCase>(),
+        gh<_i9005.GetDailyVerseEngagementUseCase>(),
+      ),
+    );
+    gh.factory<_i9011.DailyVerseCommentsProvider>(
+      () => _i9011.DailyVerseCommentsProvider(
+        gh<_i9006.GetDailyVerseCommentsUseCase>(),
+        gh<_i9007.AddDailyVerseCommentUseCase>(),
+        gh<_i9008.DeleteDailyVerseCommentUseCase>(),
+      ),
+    );
+    gh.factory<_i9012.MyDailyVersesProvider>(
+      () => _i9012.MyDailyVersesProvider(gh<_i9009.GetMyDailyVersesUseCase>()),
     );
     return this;
   }

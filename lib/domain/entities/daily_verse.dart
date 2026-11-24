@@ -1,14 +1,18 @@
+import 'daily_verse_engagement.dart';
+
 class DailyVerseAppConfig {
   final int storyDurationSeconds;
   final bool videoAutoplay;
   final bool metricsEnabled;
   final String timezone;
+  final DailyVerseEngagementConfig engagement;
 
   const DailyVerseAppConfig({
     this.storyDurationSeconds = 8,
     this.videoAutoplay = true,
     this.metricsEnabled = true,
     this.timezone = 'America/Bogota',
+    this.engagement = const DailyVerseEngagementConfig(),
   });
 }
 
@@ -37,6 +41,7 @@ class DailyVerse {
   final int? memberChurchId;
   final String? memberChurchName;
   final DateTime? publishedAt;
+  final String? summaryHtml;
 
   const DailyVerse({
     required this.id,
@@ -63,7 +68,13 @@ class DailyVerse {
     this.memberChurchId,
     this.memberChurchName,
     this.publishedAt,
+    this.summaryHtml,
   });
+
+  /// Optional HTML summary, shown in the app as a third story.
+  bool get hasSummary =>
+      summaryHtml != null &&
+      summaryHtml!.replaceAll(RegExp(r'<[^>]*>'), '').trim().isNotEmpty;
 
   bool get hasVideo => videoUrl != null && videoUrl!.trim().isNotEmpty;
 
@@ -90,6 +101,7 @@ class DailyVerseToday {
   final String date;
   final DailyVerseAppConfig appConfig;
   final DailyVerse? verse;
+  final DailyVerseEngagementSummary? engagement;
 
   const DailyVerseToday({
     required this.enabled,
@@ -97,7 +109,12 @@ class DailyVerseToday {
     required this.date,
     this.appConfig = const DailyVerseAppConfig(),
     this.verse,
+    this.engagement,
   });
+
+  /// Reactions/comments only apply to published member verses, not fallbacks.
+  bool get supportsEngagement =>
+      verse != null && !verse!.isFallback && appConfig.engagement.anyEnabled;
 
   bool get isOptedOut => !enabled || source == 'opted_out';
   bool get hasVerse => enabled && verse != null;
@@ -107,7 +124,7 @@ class DailyVerseToday {
 
 class RecordDailyVerseViewParams {
   final int verseId;
-  final int storyIndex; // 1 | 2
+  final int storyIndex; // 1 verse | 2 video | 3 summary
   final String sourceType; // 'daily_verse' | 'fallback'
   final int? memberId;
   final String? documentNumber;

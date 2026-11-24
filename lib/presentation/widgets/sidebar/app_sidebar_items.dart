@@ -5,6 +5,7 @@ import '../../screens/digital_card_shell_screen.dart';
 import '../../screens/events/event_list_screen.dart';
 import '../../screens/member_community_shell_screen.dart';
 import '../../screens/member_settings_shell_screen.dart';
+import '../../screens/my_daily_verses/my_daily_verses_shell_screen.dart';
 import '../../screens/offerings_shell_screen.dart';
 import '../../screens/pastoral_visits_shell_screen.dart';
 import '../../screens/prayer_requests_shell_screen.dart';
@@ -15,7 +16,7 @@ import '../../screens/testimonies_shell_screen.dart';
 import '../../../design_system.dart';
 import 'app_sidebar_item_config.dart';
 
-/// Builds the 15 quick-action items for [AppSidebar], preserving existing
+/// Builds the 16 quick-action items for [AppSidebar], preserving existing
 /// routes, colors, icons, and the volunteering feature flag.
 List<AppSidebarItemConfig> buildQuickActionSidebarItems({
   required bool volunteeringEnabled,
@@ -42,5 +43,6 @@ List<AppSidebarItemConfig> buildQuickActionSidebarItems({
     AppSidebarItemConfig(id: 'sermons', labelKey: 'Prédicas', icon: Icons.mic_none_outlined, color: LuminaFaithDesignSystem.textPrimary, screenBuilder: (_) => const SermonsShellScreen()),
     AppSidebarItemConfig(id: 'visits', labelKey: 'Visitas', icon: Icons.home_outlined, color: LuminaFaithDesignSystem.textPrimary, screenBuilder: (_) => const PastoralVisitsShellScreen()),
     AppSidebarItemConfig(id: 'testimonies', labelKey: 'Testimonios', icon: Icons.favorite_border, color: LuminaFaithDesignSystem.textPrimary, screenBuilder: (_) => const TestimoniesShellScreen()),
+    AppSidebarItemConfig(id: 'my_daily_verses', labelKey: 'Mis versículos', icon: LucideIcons.bookOpen, color: LuminaFaithDesignSystem.textPrimary, screenBuilder: (_) => const MyDailyVersesShellScreen()),
   ];
 }

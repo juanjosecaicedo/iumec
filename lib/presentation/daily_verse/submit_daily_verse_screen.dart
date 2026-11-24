@@ -4,10 +4,12 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
+import '../../core/utils/summary_markup.dart';
 import '../../domain/entities/daily_verse_my_assignment.dart';
 import '../providers/daily_verse_provider.dart';
 import '../providers/member_session_provider.dart';
 import '../widgets/daily_verse/daily_verse_theme_helper.dart';
+import '../widgets/daily_verse/submit/summary_editor_section.dart';
 import '../../design_system.dart';
 
 const List<BibleBookOption> _fallbackBibleBooks = [
@@ -111,6 +113,7 @@ class _SubmitDailyVerseScreenState extends State<SubmitDailyVerseScreen> {
   late TextEditingController _chapterController;
   late TextEditingController _versesController;
   late TextEditingController _textController;
+  late TextEditingController _summaryController;
   late String _bibleVersion;
   late String _backgroundColor;
   late String _textColor;
@@ -141,6 +144,9 @@ class _SubmitDailyVerseScreenState extends State<SubmitDailyVerseScreen> {
     _textController = TextEditingController(
       text: existing?.verseText ?? '',
     );
+    _summaryController = TextEditingController(
+      text: summaryHtmlToMarkup(existing?.summaryHtml),
+    );
 
     _bibleVersion = existing?.bibleVersion ??
         (widget.config.bibleVersions.isNotEmpty
@@ -158,6 +164,7 @@ class _SubmitDailyVerseScreenState extends State<SubmitDailyVerseScreen> {
     _chapterController.dispose();
     _versesController.dispose();
     _textController.dispose();
+    _summaryController.dispose();
     super.dispose();
   }
 
@@ -283,6 +290,7 @@ class _SubmitDailyVerseScreenState extends State<SubmitDailyVerseScreen> {
         'theme_text_color': _textColor,
         'theme_font': 'sans',
         'theme_alignment': _alignment,
+        'summary_html': summaryMarkupToHtml(_summaryController.text),
       };
 
       if (uploadedVideoPath != null) {
@@ -358,6 +366,13 @@ class _SubmitDailyVerseScreenState extends State<SubmitDailyVerseScreen> {
 
               // Video upload section
               _buildVideoSection(theme, isDark),
+              const SizedBox(height: 20),
+
+              // Optional summary (third story)
+              SummaryEditorSection(
+                controller: _summaryController,
+                maxLength: widget.config.summaryMaxLength,
+              ),
               const SizedBox(height: 20),
 
               // Guidelines & Confirmation

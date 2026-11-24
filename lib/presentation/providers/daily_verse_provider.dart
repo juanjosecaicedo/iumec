@@ -50,6 +50,9 @@ class DailyVerseProvider extends ChangeNotifier {
   bool get assignmentLoading => _assignmentLoading;
   String? get assignmentError => _assignmentError;
 
+  /// Stable anonymous id of this device (shared by views, reactions and comments).
+  Future<String> resolveViewerIdentifier() => _resolveViewerIdentifier();
+
   Future<String> _resolveViewerIdentifier() async {
     if (_viewerIdentifier != null) return _viewerIdentifier!;
     try {
