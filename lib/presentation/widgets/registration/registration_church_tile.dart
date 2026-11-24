@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../domain/entities/church.dart';
+import 'registration_church_logo.dart';
 
 /// Selectable church card with a radio indicator.
 class RegistrationChurchTile extends StatelessWidget {
@@ -43,17 +44,9 @@ class RegistrationChurchTile extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             child: Row(
               children: [
-                Container(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(
-                    color: selected ? cs.surface : cs.surfaceContainer,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Icon(
-                    Icons.home_work_outlined,
-                    color: selected ? cs.primary : cs.onSurface,
-                  ),
+                RegistrationChurchLogo(
+                  logoUrl: church.logoUrl,
+                  selected: selected,
                 ),
                 const SizedBox(width: 14),
                 Expanded(
