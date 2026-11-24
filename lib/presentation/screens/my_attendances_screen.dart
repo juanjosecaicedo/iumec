@@ -1,17 +1,18 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import '../../core/l10n/app_strings.dart';
 import '../../domain/entities/attendance.dart';
 import '../providers/member_session_provider.dart';
 import '../providers/my_attendances_provider.dart';
 import '../widgets/attendance_card.dart';
 import '../widgets/attendance_summary_card.dart';
+import '../widgets/auto_attendance_status_banner.dart';
 import '../widgets/member_list/member_list_empty_view.dart';
 import '../widgets/member_list/member_list_navigation.dart';
 import '../widgets/member_list/member_list_scaffold.dart';
 import '../widgets/member_list/member_logout_dialog.dart';
 import '../widgets/member_list/member_paginated_list_view.dart';
 
-import '../../core/l10n/app_strings.dart';
 class MyAttendancesScreen extends StatefulWidget {
   const MyAttendancesScreen({super.key});
 
@@ -26,8 +27,7 @@ class _MyAttendancesScreenState extends State<MyAttendancesScreen> {
   void initState() {
     super.initState();
     _scrollController.addListener(() {
-      if (_scrollController.position.pixels >=
-          _scrollController.position.maxScrollExtent - 200) {
+      if (_scrollController.position.pixels >= _scrollController.position.maxScrollExtent - 200) {
         context.read<MyAttendancesProvider>().loadMore(_memberId);
       }
     });
@@ -64,8 +64,8 @@ class _MyAttendancesScreenState extends State<MyAttendancesScreen> {
       onAdd: () => openNewAttendanceScreen(context, memberId: _memberId),
       body: Column(
         children: [
-          if (list.summary != null)
-            AttendanceSummaryCard(summary: list.summary!),
+          const AutoAttendanceStatusBanner(),
+          if (list.summary != null) AttendanceSummaryCard(summary: list.summary!),
           Expanded(
             child: MemberPaginatedListView<Attendance>(
               loading: list.loading,
@@ -74,24 +74,17 @@ class _MyAttendancesScreenState extends State<MyAttendancesScreen> {
               isEmpty: list.isEmpty,
               hasMore: list.hasMore,
               scrollController: _scrollController,
-              onRefresh: () =>
-                  context.read<MyAttendancesProvider>().refresh(_memberId),
+              onRefresh: () => context.read<MyAttendancesProvider>().refresh(_memberId),
               emptyView: MemberListEmptyView(
                 icon: Icons.event_available_outlined,
                 title: context.tr('Aún no tienes asistencias'),
-                subtitle: context.tr(
-                    'Registra tu asistencia a un evento o servicio con el botón +'),
+                subtitle: context.tr('Registra tu asistencia a un evento o servicio con el botón +'),
                 buttonLabel: 'Registrar mi asistencia',
-                onAction: () =>
-                    openNewAttendanceScreen(context, memberId: _memberId),
+                onAction: () => openNewAttendanceScreen(context, memberId: _memberId),
               ),
               itemBuilder: (_, a) => AttendanceCard(
                 attendance: a,
-                onTap: () => openAttendanceDetailScreen(
-                  context,
-                  attendanceId: a.id,
-                  memberId: _memberId,
-                ),
+                onTap: () => openAttendanceDetailScreen(context, attendanceId: a.id, memberId: _memberId),
               ),
             ),
           ),

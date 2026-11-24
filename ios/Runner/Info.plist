@@ -68,5 +68,7 @@
 	</array>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Requerimos permiso para guardar la entrada del evento con código QR en tu galería de fotos.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Usamos tu ubicación para registrar automáticamente tu asistencia cuando llegas a tu iglesia en día de servicio o a la ubicación de un evento.</string>
 </dict>
 </plist>

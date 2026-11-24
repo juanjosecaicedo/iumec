@@ -147,6 +147,8 @@ import 'package:iumec/domain/repositories/volunteering_config_repository.dart'
 import 'package:iumec/domain/usecases/add_family_member_usecase.dart' as _i129;
 import 'package:iumec/domain/usecases/approve_small_group_member_usecase.dart'
     as _i422;
+import 'package:iumec/domain/usecases/auto_check_in_attendance_usecase.dart'
+    as _i867;
 import 'package:iumec/domain/usecases/cancel_appointment_usecase.dart' as _i280;
 import 'package:iumec/domain/usecases/cancel_volunteer_enrollment_usecase.dart'
     as _i15;
@@ -183,6 +185,8 @@ import 'package:iumec/domain/usecases/get_attendance_summary_usecase.dart'
     as _i364;
 import 'package:iumec/domain/usecases/get_attendances_paged_usecase.dart'
     as _i906;
+import 'package:iumec/domain/usecases/get_auto_attendance_context_usecase.dart'
+    as _i566;
 import 'package:iumec/domain/usecases/get_available_slots_usecase.dart'
     as _i528;
 import 'package:iumec/domain/usecases/get_cached_daily_verse_video_usecase.dart'
@@ -278,6 +282,8 @@ import 'package:iumec/presentation/providers/appointment_detail_provider.dart'
 import 'package:iumec/presentation/providers/attendance_detail_provider.dart'
     as _i2;
 import 'package:iumec/presentation/providers/auth_provider.dart' as _i643;
+import 'package:iumec/presentation/providers/auto_attendance_provider.dart'
+    as _i1023;
 import 'package:iumec/presentation/providers/church_planning_provider.dart'
     as _i482;
 import 'package:iumec/presentation/providers/church_selector_provider.dart'
@@ -699,6 +705,10 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i872.CourseRepository>(
       () => _i977.CourseRepositoryImpl(gh<_i961.CourseRemoteDataSource>()),
     );
+    gh.lazySingleton<_i867.AutoCheckInAttendanceUseCase>(
+      () =>
+          _i867.AutoCheckInAttendanceUseCase(gh<_i614.AttendanceRepository>()),
+    );
     gh.lazySingleton<_i429.CreateAttendanceUseCase>(
       () => _i429.CreateAttendanceUseCase(gh<_i614.AttendanceRepository>()),
     );
@@ -710,6 +720,11 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i906.GetAttendancesPagedUseCase>(
       () => _i906.GetAttendancesPagedUseCase(gh<_i614.AttendanceRepository>()),
+    );
+    gh.lazySingleton<_i566.GetAutoAttendanceContextUseCase>(
+      () => _i566.GetAutoAttendanceContextUseCase(
+        gh<_i614.AttendanceRepository>(),
+      ),
     );
     gh.lazySingleton<_i333.GetPendingEventsUseCase>(
       () => _i333.GetPendingEventsUseCase(gh<_i614.AttendanceRepository>()),
@@ -932,6 +947,15 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i411.UnregisterDeviceTokenUseCase>(),
       ),
     );
+    gh.lazySingleton<_i1023.AutoAttendanceProvider>(
+      () => _i1023.AutoAttendanceProvider(
+        gh<_i566.GetAutoAttendanceContextUseCase>(),
+        gh<_i867.AutoCheckInAttendanceUseCase>(),
+        gh<_i362.MyAttendancesProvider>(),
+        gh<_i1052.PushNotificationService>(),
+        gh<_i519.Client>(),
+      ),
+    );
     gh.lazySingleton<_i213.NewsProvider>(
       () => _i213.NewsProvider(gh<_i502.GetNewsPagedUseCase>()),
     );
@@ -965,14 +989,6 @@ extension GetItInjectableX on _i174.GetIt {
       () =>
           _i97.MyAppointmentsProvider(gh<_i615.GetAppointmentsPagedUseCase>()),
     );
-    gh.lazySingleton<_i477.DailyVerseProvider>(
-      () => _i477.DailyVerseProvider(
-        gh<_i964.GetTodayDailyVerseUseCase>(),
-        gh<_i721.RecordDailyVerseViewUseCase>(),
-        gh<_i87.GetCachedDailyVerseVideoUseCase>(),
-        gh<_i563.DailyVerseRepository>(),
-      ),
-    );
     gh.lazySingleton<_i607.CreateTestimonyUseCase>(
       () => _i607.CreateTestimonyUseCase(gh<_i501.TestimonyRepository>()),
     );
@@ -988,6 +1004,14 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i227.GetCurrentUserUseCase>(),
         gh<_i1055.LogoutUseCase>(),
         gh<_i316.Verify2FaUseCase>(),
+      ),
+    );
+    gh.lazySingleton<_i477.DailyVerseProvider>(
+      () => _i477.DailyVerseProvider(
+        gh<_i964.GetTodayDailyVerseUseCase>(),
+        gh<_i721.RecordDailyVerseViewUseCase>(),
+        gh<_i87.GetCachedDailyVerseVideoUseCase>(),
+        gh<_i563.DailyVerseRepository>(),
       ),
     );
     gh.lazySingleton<_i422.ApproveSmallGroupMemberUseCase>(

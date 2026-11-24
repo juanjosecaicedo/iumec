@@ -115,6 +115,13 @@ class MemberSessionProvider extends MemberLookupSession {
           ? full.documentNumber
           : current.documentNumber,
       churchId: current.churchId,
+      churchName: full.churchName.isNotEmpty
+          ? full.churchName
+          : current.churchName,
+      churchAddress: current.churchAddress,
+      churchCity: current.churchCity,
+      churchLatitude: current.churchLatitude,
+      churchLongitude: current.churchLongitude,
     );
     await _persistProfile(_profile!);
     notifyListeners();
@@ -132,6 +139,11 @@ class MemberSessionProvider extends MemberLookupSession {
       'document_type': p.documentType,
       'document_number': p.documentNumber,
       'church_id': p.churchId,
+      'church_name': p.churchName,
+      'church_address': p.churchAddress,
+      'church_city': p.churchCity,
+      'church_latitude': p.churchLatitude,
+      'church_longitude': p.churchLongitude,
     };
     await prefs.setString(_profileKey, jsonEncode(map));
     await prefs.setInt(_timestampKey, DateTime.now().millisecondsSinceEpoch);

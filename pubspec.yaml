@@ -70,8 +70,10 @@ dependencies:
   media_kit_libs_video: ^1.0.7
   wakelock_plus: ^1.8.2
   share_plus: ^13.3.1
+  geolocator: ^14.1.2
 dependency_overrides:
   html: 0.15.6
+  dbus: ^0.8.0
 
 dev_dependencies:
   flutter_test:
