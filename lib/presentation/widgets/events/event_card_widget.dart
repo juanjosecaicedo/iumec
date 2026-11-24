@@ -363,7 +363,7 @@ class EventCardWidget extends StatelessWidget {
   Widget _buildAttendeeAvatarStack(int count) {
     final colors = [
       LuminaFaithDesignSystem.textPrimary,
-      const Color(0xFF404040),
+      LuminaFaithDesignSystem.secondary,
       LuminaFaithDesignSystem.textSecondary,
     ];
     return SizedBox(
