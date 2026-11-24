@@ -13,8 +13,8 @@ class LoginSubmitButton extends StatelessWidget {
     required this.label,
     required this.isLoading,
     required this.onPressed,
-    this.backgroundColor = LuminaFaithDesignSystem.primary,
-    this.foregroundColor = Colors.white,
+    this.backgroundColor = LuminaFaithDesignSystem.activeFill,
+    this.foregroundColor = LuminaFaithDesignSystem.primary,
   });
 
   @override
@@ -26,7 +26,7 @@ class LoginSubmitButton extends StatelessWidget {
         style: ElevatedButton.styleFrom(
           backgroundColor: backgroundColor,
           foregroundColor: foregroundColor,
-          elevation: 1,
+          elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),

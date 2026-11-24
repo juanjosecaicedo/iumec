@@ -34,7 +34,7 @@ class NavigationAppBar extends StatelessWidget implements PreferredSizeWidget {
         button: true,
         child: IconButton(
           focusNode: menuFocusNode,
-          icon: Icon(Icons.menu, color: theme.colorScheme.onSurfaceVariant),
+          icon: Icon(Icons.menu, color: theme.colorScheme.onSurface),
           tooltip: menuLabel,
           onPressed: onOpenMenu,
         ),

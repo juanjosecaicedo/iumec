@@ -12,7 +12,6 @@ class RegistrationSectionHeader extends StatelessWidget {
       child: Text(
         label,
         style: Theme.of(context).textTheme.labelMedium!.copyWith(
-          color: LuminaFaithDesignSystem.primary,
           fontWeight: FontWeight.bold,
         ),
       ),

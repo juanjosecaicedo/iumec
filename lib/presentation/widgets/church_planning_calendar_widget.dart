@@ -392,7 +392,7 @@ class _ChurchPlanningCalendarWidgetState
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w500,
-                color: Colors.grey.shade500,
+                color: LuminaFaithDesignSystem.textSecondary,
               ),
             ),
           ),
@@ -516,7 +516,7 @@ class _ChurchPlanningCalendarWidgetState
                       ? Colors.white
                       : (isCurrentMonth
                             ? Theme.of(context).colorScheme.onSurface
-                            : Colors.grey.shade400),
+                            : LuminaFaithDesignSystem.textSecondary),
                 ),
               ),
 
@@ -531,8 +531,8 @@ class _ChurchPlanningCalendarWidgetState
                       color: isSelected
                           ? Colors.white
                           : (isCurrentMonth
-                                ? Colors.green
-                                : Colors.grey.shade400),
+                                ? LuminaFaithDesignSystem.primary
+                                : LuminaFaithDesignSystem.textSecondary),
                       shape: BoxShape.circle,
                     ),
                   ),
@@ -611,12 +611,12 @@ class _ChurchPlanningCalendarWidgetState
                   Icon(
                     Icons.event_available,
                     size: 18,
-                    color: Colors.grey.shade400,
+                    color: LuminaFaithDesignSystem.textSecondary,
                   ),
                   const SizedBox(width: 10),
                   Text(
                     context.tr('No hay eventos programados para este día.'),
-                    style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                    style: TextStyle(fontSize: 12, color: LuminaFaithDesignSystem.textSecondary),
                   ),
                 ],
               ),
@@ -643,7 +643,7 @@ class _ChurchPlanningCalendarWidgetState
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
           color: isDraft
-              ? Colors.amber.shade300
+              ? LuminaFaithDesignSystem.textPrimary
               : Theme.of(context).colorScheme.outlineVariant,
         ),
       ),
@@ -674,12 +674,12 @@ class _ChurchPlanningCalendarWidgetState
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 decoration: BoxDecoration(
-                  color: isDraft ? Colors.amber.shade50 : Colors.blue.shade50,
+                  color: isDraft ? LuminaFaithDesignSystem.surfaceMuted : LuminaFaithDesignSystem.surfaceMuted,
                   borderRadius: BorderRadius.circular(6),
                   border: Border.all(
                     color: isDraft
-                        ? Colors.amber.shade300
-                        : Colors.blue.shade200,
+                        ? LuminaFaithDesignSystem.textPrimary
+                        : LuminaFaithDesignSystem.textPrimary,
                   ),
                 ),
                 child: Text(
@@ -688,8 +688,8 @@ class _ChurchPlanningCalendarWidgetState
                     fontSize: 10,
                     fontWeight: FontWeight.bold,
                     color: isDraft
-                        ? Colors.amber.shade800
-                        : Colors.blue.shade800,
+                        ? LuminaFaithDesignSystem.textPrimary
+                        : LuminaFaithDesignSystem.textPrimary,
                   ),
                 ),
               ),
@@ -714,13 +714,13 @@ class _ChurchPlanningCalendarWidgetState
                 Icon(
                   Icons.location_on_outlined,
                   size: 13,
-                  color: Colors.grey.shade600,
+                  color: LuminaFaithDesignSystem.textSecondary,
                 ),
                 const SizedBox(width: 4),
                 Expanded(
                   child: Text(
                     evt.location!,
-                    style: TextStyle(fontSize: 11, color: Colors.grey.shade600),
+                    style: TextStyle(fontSize: 11, color: LuminaFaithDesignSystem.textSecondary),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),

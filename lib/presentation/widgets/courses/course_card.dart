@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
-import '../../../design_system.dart';
 import '../../../domain/entities/course.dart';
 import 'course_level_badge.dart';
 
@@ -38,7 +37,6 @@ class CourseCard extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
-                        color: LuminaFaithDesignSystem.primary,
                       ),
                     ),
                 ],
@@ -77,7 +75,6 @@ class CourseCard extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
-                      color: LuminaFaithDesignSystem.primary,
                     ),
                   ),
                 ],

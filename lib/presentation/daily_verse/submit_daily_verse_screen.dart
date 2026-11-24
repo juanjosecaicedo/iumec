@@ -8,6 +8,7 @@ import '../../domain/entities/daily_verse_my_assignment.dart';
 import '../providers/daily_verse_provider.dart';
 import '../providers/member_session_provider.dart';
 import '../widgets/daily_verse/daily_verse_theme_helper.dart';
+import '../../design_system.dart';
 
 const List<BibleBookOption> _fallbackBibleBooks = [
   BibleBookOption(value: 'GEN', label: 'Génesis'),
@@ -214,7 +215,7 @@ class _SubmitDailyVerseScreenState extends State<SubmitDailyVerseScreen> {
             content: Text(
               'El video supera el tamaño máximo permitido de ${widget.config.videoMaxSizeMb} MB.',
             ),
-            backgroundColor: Colors.red,
+            backgroundColor: LuminaFaithDesignSystem.error,
           ),
         );
         return;
@@ -233,7 +234,7 @@ class _SubmitDailyVerseScreenState extends State<SubmitDailyVerseScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Por favor confirma que cumples las pautas de publicación.'),
-          backgroundColor: Colors.orange,
+          backgroundColor: LuminaFaithDesignSystem.textPrimary,
         ),
       );
       return;
@@ -245,7 +246,7 @@ class _SubmitDailyVerseScreenState extends State<SubmitDailyVerseScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('El video es obligatorio para esta publicación.'),
-          backgroundColor: Colors.red,
+          backgroundColor: LuminaFaithDesignSystem.error,
         ),
       );
       return;
@@ -302,7 +303,6 @@ class _SubmitDailyVerseScreenState extends State<SubmitDailyVerseScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('¡Versículo diario enviado exitosamente!'),
-          backgroundColor: Colors.green,
         ),
       );
 
@@ -368,18 +368,18 @@ class _SubmitDailyVerseScreenState extends State<SubmitDailyVerseScreen> {
                 Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: Colors.red.withAlpha(25),
+                    color: LuminaFaithDesignSystem.error.withAlpha(25),
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: Colors.red.withAlpha(80)),
+                    border: Border.all(color: LuminaFaithDesignSystem.error.withAlpha(80)),
                   ),
                   child: Row(
                     children: [
-                      const Icon(LucideIcons.alertCircle, color: Colors.red, size: 20),
+                      const Icon(LucideIcons.alertCircle, color: LuminaFaithDesignSystem.error, size: 20),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
                           _errorMessage!,
-                          style: const TextStyle(color: Colors.red, fontSize: 13),
+                          style: const TextStyle(color: LuminaFaithDesignSystem.error, fontSize: 13),
                         ),
                       ),
                     ],
@@ -431,16 +431,16 @@ class _SubmitDailyVerseScreenState extends State<SubmitDailyVerseScreen> {
       return Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: Colors.amber.withAlpha(30),
+          color: LuminaFaithDesignSystem.textPrimary.withAlpha(30),
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: Colors.amber.withAlpha(120)),
+          border: Border.all(color: LuminaFaithDesignSystem.divider.withAlpha(120)),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Row(
               children: [
-                Icon(LucideIcons.alertTriangle, color: Colors.amber, size: 20),
+                Icon(LucideIcons.alertTriangle, color: LuminaFaithDesignSystem.textPrimary, size: 20),
                 SizedBox(width: 8),
                 Text(
                   'Se solicitaron cambios en tu versículo',
@@ -451,7 +451,7 @@ class _SubmitDailyVerseScreenState extends State<SubmitDailyVerseScreen> {
             const SizedBox(height: 6),
             Text(
               reason,
-              style: TextStyle(fontSize: 13, color: isDark ? Colors.amber[200] : Colors.amber[900]),
+              style: TextStyle(fontSize: 13, color: isDark ? LuminaFaithDesignSystem.surfaceMuted : LuminaFaithDesignSystem.textPrimary),
             ),
           ],
         ),
@@ -461,13 +461,13 @@ class _SubmitDailyVerseScreenState extends State<SubmitDailyVerseScreen> {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: theme.colorScheme.primary.withAlpha(18),
+        color: theme.colorScheme.onSurface.withAlpha(18),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: theme.colorScheme.primary.withAlpha(50)),
+        border: Border.all(color: theme.colorScheme.onSurface.withAlpha(50)),
       ),
       child: Row(
         children: [
-          Icon(LucideIcons.calendar, color: theme.colorScheme.primary, size: 22),
+          Icon(LucideIcons.calendar, color: theme.colorScheme.onSurface, size: 22),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -696,7 +696,7 @@ class _SubmitDailyVerseScreenState extends State<SubmitDailyVerseScreen> {
         const SizedBox(height: 12),
         const Text(
           'Color de fondo',
-          style: TextStyle(fontSize: 13, color: Colors.grey),
+          style: TextStyle(fontSize: 13, color: LuminaFaithDesignSystem.textSecondary),
         ),
         const SizedBox(height: 8),
         SizedBox(
@@ -742,7 +742,7 @@ class _SubmitDailyVerseScreenState extends State<SubmitDailyVerseScreen> {
         const SizedBox(height: 16),
         const Text(
           'Alineación del texto',
-          style: TextStyle(fontSize: 13, color: Colors.grey),
+          style: TextStyle(fontSize: 13, color: LuminaFaithDesignSystem.textSecondary),
         ),
         const SizedBox(height: 8),
         SegmentedButton<String>(
@@ -789,7 +789,7 @@ class _SubmitDailyVerseScreenState extends State<SubmitDailyVerseScreen> {
               widget.config.videoRequired ? '(Obligatorio)' : '(Opcional)',
               style: TextStyle(
                 fontSize: 12,
-                color: widget.config.videoRequired ? Colors.red : Colors.grey,
+                color: widget.config.videoRequired ? LuminaFaithDesignSystem.error : LuminaFaithDesignSystem.textSecondary,
               ),
             ),
           ],
@@ -797,20 +797,20 @@ class _SubmitDailyVerseScreenState extends State<SubmitDailyVerseScreen> {
         const SizedBox(height: 6),
         Text(
           'Máx. ${widget.config.videoMaxDurationSeconds}s · ${widget.config.videoMaxSizeMb} MB (Grabación en formato vertical)',
-          style: const TextStyle(fontSize: 12, color: Colors.grey),
+          style: const TextStyle(fontSize: 12, color: LuminaFaithDesignSystem.textSecondary),
         ),
         const SizedBox(height: 12),
         if (_pickedVideo != null) ...[
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: theme.colorScheme.primary.withAlpha(20),
+              color: theme.colorScheme.onSurface.withAlpha(20),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: theme.colorScheme.primary.withAlpha(60)),
+              border: Border.all(color: theme.colorScheme.onSurface.withAlpha(60)),
             ),
             child: Row(
               children: [
-                const Icon(LucideIcons.video, color: Colors.green, size: 24),
+                const Icon(LucideIcons.video, size: 24),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(
@@ -824,7 +824,7 @@ class _SubmitDailyVerseScreenState extends State<SubmitDailyVerseScreen> {
                       ),
                       const Text(
                         'Video seleccionado listo para subir',
-                        style: TextStyle(fontSize: 11, color: Colors.green),
+                        style: TextStyle(fontSize: 11),
                       ),
                     ],
                   ),
@@ -841,13 +841,13 @@ class _SubmitDailyVerseScreenState extends State<SubmitDailyVerseScreen> {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: Colors.blue.withAlpha(20),
+              color: LuminaFaithDesignSystem.textPrimary.withAlpha(20),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: Colors.blue.withAlpha(60)),
+              border: Border.all(color: LuminaFaithDesignSystem.divider.withAlpha(60)),
             ),
             child: const Row(
               children: [
-                Icon(LucideIcons.checkCircle2, color: Colors.blue, size: 24),
+                Icon(LucideIcons.checkCircle2, color: LuminaFaithDesignSystem.textPrimary, size: 24),
                 SizedBox(width: 10),
                 Expanded(
                   child: Text(
@@ -881,7 +881,7 @@ class _SubmitDailyVerseScreenState extends State<SubmitDailyVerseScreen> {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: isDark ? Colors.grey[900] : Colors.grey[100],
+        color: isDark ? LuminaFaithDesignSystem.textPrimary : LuminaFaithDesignSystem.surfaceMuted,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: theme.dividerColor.withAlpha(40)),
       ),
@@ -890,7 +890,7 @@ class _SubmitDailyVerseScreenState extends State<SubmitDailyVerseScreen> {
         children: [
           const Row(
             children: [
-              Icon(LucideIcons.info, size: 18, color: Colors.blue),
+              Icon(LucideIcons.info, size: 18, color: LuminaFaithDesignSystem.textPrimary),
               SizedBox(width: 8),
               Text(
                 'Pautas para tu grabación',
@@ -980,7 +980,7 @@ class _BibleBookPickerSheetState extends State<_BibleBookPickerSheet> {
               width: 40,
               height: 4,
               decoration: BoxDecoration(
-                color: Colors.grey[400],
+                color: LuminaFaithDesignSystem.textSecondary,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -1028,7 +1028,7 @@ class _BibleBookPickerSheetState extends State<_BibleBookPickerSheet> {
                     ),
                     subtitle: Text(
                       book.value,
-                      style: const TextStyle(fontSize: 11, color: Colors.grey),
+                      style: const TextStyle(fontSize: 11, color: LuminaFaithDesignSystem.textSecondary),
                     ),
                     trailing: isSelected
                         ? Icon(LucideIcons.check, color: Theme.of(context).colorScheme.primary)

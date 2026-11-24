@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../design_system.dart';
 
 class FloatingDateBadge extends StatelessWidget {
   final String month;
@@ -38,7 +37,6 @@ class FloatingDateBadge extends StatelessWidget {
             style: const TextStyle(
               fontSize: 10,
               fontWeight: FontWeight.w800,
-              color: LuminaFaithDesignSystem.primary,
               letterSpacing: 0.5,
               height: 1.0,
             ),

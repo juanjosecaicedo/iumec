@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../design_system.dart';
 
-/// Shared gradient hero header used at the top of full-page forms
+/// Shared hero header (white, monochrome) used at the top of full-page forms
 /// (login, registration, ...) to give them a consistent brand identity.
 class GradientHeader extends StatelessWidget {
   final String title;
@@ -19,6 +19,7 @@ class GradientHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return Container(
       width: double.infinity,
       padding: EdgeInsets.fromLTRB(
@@ -27,13 +28,9 @@ class GradientHeader extends StatelessWidget {
         20,
         48,
       ),
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFF1E5200), Color(0xFF2A6C00), Color(0xFF164100)],
-        ),
-        borderRadius: BorderRadius.vertical(bottom: Radius.circular(28)),
+      decoration: BoxDecoration(
+        color: Theme.of(context).scaffoldBackgroundColor,
+        border: Border(bottom: BorderSide(color: cs.outlineVariant)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -41,7 +38,7 @@ class GradientHeader extends StatelessWidget {
           if (showBackButton)
             IconButton(
               onPressed: onBack ?? () => Navigator.of(context).maybePop(),
-              icon: const Icon(Icons.arrow_back, color: Colors.white),
+              icon: Icon(Icons.arrow_back, color: cs.onSurface),
             ),
           Padding(
             padding: EdgeInsets.only(left: showBackButton ? 16 : 0),
@@ -53,7 +50,7 @@ class GradientHeader extends StatelessWidget {
                   height: 48,
                   padding: const EdgeInsets.all(3),
                   decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.18),
+                    border: Border.all(color: cs.outlineVariant),
                     shape: BoxShape.circle,
                   ),
                   child: const ClipOval(
@@ -67,7 +64,7 @@ class GradientHeader extends StatelessWidget {
                 Text(
                   title,
                   style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-                    color: Colors.white,
+                    color: cs.onSurface,
                     fontWeight: FontWeight.bold,
                     fontSize: 24,
                   ),
@@ -76,7 +73,7 @@ class GradientHeader extends StatelessWidget {
                 Text(
                   subtitle,
                   style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                    color: Colors.white.withValues(alpha: 0.88),
+                    color: cs.onSurfaceVariant,
                     fontSize: 13,
                     height: 1.4,
                   ),

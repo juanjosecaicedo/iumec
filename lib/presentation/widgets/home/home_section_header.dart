@@ -36,7 +36,7 @@ class HomeSectionHeader extends StatelessWidget {
               child: Text(
                 resolvedActionLabel,
                 style: Theme.of(context).textTheme.labelMedium!.copyWith(
-                  color: cs.primary,
+                  color: cs.onSurface,
                   fontWeight: FontWeight.bold,
                   fontSize: 12,
                 ),

@@ -31,7 +31,7 @@ class SpiritualProfileCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                const Icon(Icons.auto_awesome, color: LuminaFaithDesignSystem.primary),
+                const Icon(Icons.auto_awesome),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(context.tr('Perfil Espiritual'),
@@ -39,9 +39,11 @@ class SpiritualProfileCard extends StatelessWidget {
                 ),
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(color: const Color(0xFFE8F5E9), borderRadius: BorderRadius.circular(12)),
+                  decoration: BoxDecoration(color: LuminaFaithDesignSystem.activeFill, borderRadius: BorderRadius.circular(12)),
                   child: Text('${profile.score} pts',
-                      style: const TextStyle(fontWeight: FontWeight.bold, color: LuminaFaithDesignSystem.primary)),
+                      style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: LuminaFaithDesignSystem.primary)),
                 ),
               ],
             ),
@@ -55,22 +57,18 @@ class SpiritualProfileCard extends StatelessWidget {
                     avatar: Icon(
                       c.$3,
                       size: 16,
-                      color: c.$1
-                          ? LuminaFaithDesignSystem.primary
-                          : cs.onSurfaceVariant,
+                      color: c.$1 ? cs.onSurface : cs.onSurfaceVariant,
                     ),
                     label: Text(
                       c.$2,
                       style: TextStyle(
                         fontSize: 12,
-                        color: c.$1
-                            ? LuminaFaithDesignSystem.primary
-                            : cs.onSurfaceVariant,
+                        color: c.$1 ? cs.onSurface : cs.onSurfaceVariant,
                         fontWeight: c.$1 ? FontWeight.w600 : FontWeight.normal,
                       ),
                     ),
                     backgroundColor: c.$1
-                        ? const Color(0xFFE8F5E9)
+                        ? cs.surfaceContainer
                         : cs.surfaceContainerLow,
                     side: BorderSide.none,
                   ),

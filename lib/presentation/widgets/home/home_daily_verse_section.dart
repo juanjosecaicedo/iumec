@@ -101,7 +101,7 @@ class _HomeDailyVerseSectionState extends State<HomeDailyVerseSection> {
     dynamic member,
   ) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final cs = theme.colorScheme;
     final isNotified = assignment.isNotified;
     final provider = context.read<DailyVerseProvider>();
 
@@ -109,22 +109,9 @@ class _HomeDailyVerseSectionState extends State<HomeDailyVerseSection> {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: isNotified
-            ? (isDark ? const Color(0xFF1E293B) : const Color(0xFFEFF6FF))
-            : (isDark ? const Color(0xFF14532D).withAlpha(50) : const Color(0xFFF0FDF4)),
+        color: cs.surface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: isNotified
-              ? (isDark ? Colors.blue.withAlpha(80) : Colors.blue.withAlpha(100))
-              : (isDark ? Colors.green.withAlpha(80) : Colors.green.withAlpha(100)),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withAlpha(15),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
+        border: Border.all(color: cs.outlineVariant),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -134,15 +121,13 @@ class _HomeDailyVerseSectionState extends State<HomeDailyVerseSection> {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: isNotified
-                      ? Colors.blue.withAlpha(40)
-                      : Colors.green.withAlpha(40),
+                  color: cs.surfaceContainer,
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
                   isNotified ? LucideIcons.bell : LucideIcons.bookOpen,
                   size: 20,
-                  color: isNotified ? Colors.blue : Colors.green,
+                  color: cs.onSurface,
                 ),
               ),
               const SizedBox(width: 10),
@@ -169,9 +154,7 @@ class _HomeDailyVerseSectionState extends State<HomeDailyVerseSection> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
-                  color: isNotified
-                      ? Colors.blue.withAlpha(25)
-                      : Colors.green.withAlpha(25),
+                  color: isNotified ? cs.surfaceContainer : cs.primaryContainer,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
@@ -179,7 +162,7 @@ class _HomeDailyVerseSectionState extends State<HomeDailyVerseSection> {
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
-                    color: isNotified ? Colors.blue : Colors.green,
+                    color: isNotified ? cs.onSurfaceVariant : cs.primary,
                   ),
                 ),
               ),
@@ -200,18 +183,17 @@ class _HomeDailyVerseSectionState extends State<HomeDailyVerseSection> {
             Container(
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: Colors.amber.withAlpha(25),
+                color: cs.surfaceContainer,
                 borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: Colors.amber.withAlpha(80)),
               ),
               child: Row(
                 children: [
-                  const Icon(LucideIcons.alertTriangle, size: 16, color: Colors.amber),
+                  Icon(LucideIcons.alertTriangle, size: 16, color: cs.onSurface),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
                       'Ajustes solicitados: ${assignment.changesRequestedReason}',
-                      style: const TextStyle(fontSize: 12, color: Colors.amber),
+                      style: TextStyle(fontSize: 12, color: cs.onSurface),
                     ),
                   ),
                 ],
@@ -238,7 +220,10 @@ class _HomeDailyVerseSectionState extends State<HomeDailyVerseSection> {
                               child: const Text('Cancelar'),
                             ),
                             FilledButton(
-                              style: FilledButton.styleFrom(backgroundColor: Colors.red),
+                              style: FilledButton.styleFrom(
+                                backgroundColor: cs.error,
+                                foregroundColor: cs.onError,
+                              ),
                               onPressed: () => Navigator.of(ctx).pop(true),
                               child: const Text('Rechazar'),
                             ),
@@ -257,7 +242,7 @@ class _HomeDailyVerseSectionState extends State<HomeDailyVerseSection> {
                     },
                     style: OutlinedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 10),
-                      side: const BorderSide(color: Colors.grey),
+                      side: BorderSide(color: cs.outline),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                     ),
                     child: const Text('No puedo', style: TextStyle(fontSize: 13)),
@@ -310,7 +295,6 @@ class _HomeDailyVerseSectionState extends State<HomeDailyVerseSection> {
                   style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
                 ),
                 style: FilledButton.styleFrom(
-                  backgroundColor: Colors.green[700],
                   padding: const EdgeInsets.symmetric(vertical: 11),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                 ),

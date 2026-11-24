@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
-import '../../../design_system.dart';
 import '../../../domain/entities/small_group.dart';
 
 class SmallGroupMembersSection extends StatelessWidget {
@@ -39,8 +38,7 @@ class SmallGroupMembersSection extends StatelessWidget {
               subtitle: Text(m.role, style: const TextStyle(fontSize: 12)),
               trailing: m.isPending && group.isLeader
                   ? FilledButton(
-                      style: FilledButton.styleFrom(
-                          backgroundColor: LuminaFaithDesignSystem.primary),
+                      style: FilledButton.styleFrom(),
                       onPressed: submitting ? null : () => onApprove(m.memberId),
                       child: Text(context.tr('Aprobar')),
                     )

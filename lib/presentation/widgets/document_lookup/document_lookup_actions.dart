@@ -26,8 +26,6 @@ class DocumentLookupActions extends StatelessWidget {
           height: 48,
           child: ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: LuminaFaithDesignSystem.primaryContainer,
-              foregroundColor: const Color(0xFF082100),
               elevation: 1,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
@@ -40,7 +38,7 @@ class DocumentLookupActions extends StatelessWidget {
                     width: 20,
                     child: CircularProgressIndicator(
                       strokeWidth: 2,
-                      color: Color(0xFF082100),
+                      color: LuminaFaithDesignSystem.textPrimary,
                     ),
                   )
                 : Text(

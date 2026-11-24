@@ -52,8 +52,6 @@ class PrayerRequestsScreen extends StatelessWidget {
         ),
         floatingActionButton: FloatingActionButton.extended(
           heroTag: 'prayer_requests_fab',
-          backgroundColor: LuminaFaithDesignSystem.primary,
-          foregroundColor: Colors.white,
           onPressed: () => _openCreateSheet(context, memberId),
           icon: const Icon(Icons.add),
           label: Text(context.tr('Nueva Petición')),

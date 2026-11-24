@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/utils/url_launcher_util.dart';
-import '../../../design_system.dart';
 import '../../providers/offerings_provider.dart';
 import '../prayer_requests/prayer_empty_error_view.dart';
 
@@ -103,7 +102,7 @@ class _OfferingCheckoutTabState extends State<OfferingCheckoutTab> {
             ),
             const SizedBox(height: 14),
             FilledButton.icon(
-              style: FilledButton.styleFrom(backgroundColor: LuminaFaithDesignSystem.primary, padding: const EdgeInsets.symmetric(vertical: 14)),
+              style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 14)),
               onPressed: p.submitting || p.categories.isEmpty ? null : () => _submit(p),
               icon: const Icon(Icons.lock_outline),
               label: Text(context.tr('Continuar al pago seguro')),

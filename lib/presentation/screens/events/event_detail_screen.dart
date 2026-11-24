@@ -145,7 +145,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                             vertical: 6,
                           ),
                           decoration: BoxDecoration(
-                            color: LuminaFaithDesignSystem.primary,
+                            color: LuminaFaithDesignSystem.textPrimary,
                             borderRadius: BorderRadius.circular(
                               LuminaFaithDesignSystem.radiusFull,
                             ),
@@ -217,7 +217,6 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                                 const Icon(
                                   Icons.location_on,
                                   size: 16,
-                                  color: LuminaFaithDesignSystem.primary,
                                 ),
                                 const SizedBox(width: 4),
                                 Expanded(
@@ -243,21 +242,9 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                           vertical: 8,
                         ),
                         decoration: BoxDecoration(
-                          color: LuminaFaithDesignSystem.adaptiveTintedBg(
-                            context,
-                            event.isPaid
-                                ? LuminaFaithDesignSystem.primaryContainer
-                                : const Color(0xFF2E7D32),
-                            lightBg: event.isPaid
-                                ? LuminaFaithDesignSystem.primaryContainer
-                                      .withValues(alpha: 0.15)
-                                : const Color(0xFFE8F5E9),
-                          ),
+                          color: Theme.of(context).colorScheme.surfaceContainer,
                           borderRadius: BorderRadius.circular(
                             LuminaFaithDesignSystem.radiusFull,
-                          ),
-                          border: Border.all(
-                            color: Theme.of(context).colorScheme.primary,
                           ),
                         ),
                         child: Text(
@@ -265,7 +252,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w800,
-                            color: Theme.of(context).colorScheme.primary,
+                            color: Theme.of(context).colorScheme.onSurface,
                           ),
                         ),
                       ),
@@ -305,7 +292,6 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                               Text(
                                 '${event.availableSpots} cupos libres',
                                 style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                                  color: LuminaFaithDesignSystem.primary,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
@@ -379,22 +365,21 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
 
   Widget _buildPlaceholderHeader() {
     return Container(
-      color: LuminaFaithDesignSystem.primary.withValues(alpha: 0.2),
+      color: LuminaFaithDesignSystem.surfaceMuted,
       alignment: Alignment.center,
       child: const Icon(
         Icons.event_available_outlined,
         size: 72,
-        color: LuminaFaithDesignSystem.primary,
       ),
     );
   }
 
   Widget _buildAvatarStack() {
     final colors = [
-      const Color(0xFF6C63FF),
-      const Color(0xFFFF6584),
-      const Color(0xFF38EF7D),
-      const Color(0xFFFFB900),
+      LuminaFaithDesignSystem.textPrimary,
+      LuminaFaithDesignSystem.secondary,
+      LuminaFaithDesignSystem.textSecondary,
+      LuminaFaithDesignSystem.secondary,
     ];
     return SizedBox(
       width: 72,
@@ -505,10 +490,10 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: LuminaFaithDesignSystem.primary.withValues(alpha: 0.1),
+              color: LuminaFaithDesignSystem.surfaceMuted,
               borderRadius: BorderRadius.circular(8),
             ),
-            child: Icon(icon, color: LuminaFaithDesignSystem.primary, size: 20),
+            child: Icon(icon, size: 20),
           ),
           const SizedBox(width: 10),
           Expanded(
@@ -606,7 +591,6 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                   child: Text(
                     _isDescriptionExpanded ? 'Mostrar menos' : 'Leer más...',
                     style: const TextStyle(
-                      color: LuminaFaithDesignSystem.primary,
                       fontWeight: FontWeight.bold,
                       fontSize: 14,
                     ),
@@ -627,7 +611,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
         child: Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: LuminaFaithDesignSystem.primary.withValues(alpha: 0.1),
+            color: LuminaFaithDesignSystem.surfaceMuted,
             borderRadius: BorderRadius.circular(
               LuminaFaithDesignSystem.radiusDefault,
             ),
@@ -635,12 +619,11 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.info_outline, color: LuminaFaithDesignSystem.primary),
+              Icon(Icons.info_outline),
               SizedBox(width: 8),
               Text(
                 context.tr('Este evento no requiere inscripción previa.'),
                 style: TextStyle(
-                  color: LuminaFaithDesignSystem.primary,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -687,7 +670,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                   style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                     fontSize: 16,
                     fontWeight: FontWeight.w900,
-                    color: Theme.of(context).colorScheme.primary,
+                    color: Theme.of(context).colorScheme.onSurface,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -712,20 +695,18 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
               style: ElevatedButton.styleFrom(
                 minimumSize: const Size(0, 50),
                 backgroundColor: event.isFull
-                    ? LuminaFaithDesignSystem.warning
-                    : (event.isPaid
-                          ? LuminaFaithDesignSystem.primaryContainer
-                          : const Color(0xFF2E7D32)),
-                foregroundColor: event.isFull || !event.isPaid
-                    ? Colors.white
-                    : const Color(0xFF082100),
+                    ? Theme.of(context).colorScheme.onSurface
+                    : null,
+                foregroundColor: event.isFull
+                    ? Theme.of(context).colorScheme.surface
+                    : null,
                 padding: const EdgeInsets.symmetric(horizontal: 28),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(
                     LuminaFaithDesignSystem.radiusFull,
                   ),
                 ),
-                elevation: 4,
+                elevation: 0,
               ),
               child: Text(
                 !event.isRegistrationOpen

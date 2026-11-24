@@ -12,13 +12,10 @@ class AppointmentCard extends StatelessWidget {
     required this.onTap,
   });
 
-  Color get _accentColor => appointment.category != null
-      ? _hexColor(appointment.category!.color)
-      : LuminaFaithDesignSystem.primary;
-
   @override
   Widget build(BuildContext context) {
-    final color = _accentColor;
+    // Monochrome date badge; category color is not used as a surface.
+    final color = Theme.of(context).colorScheme.onSurface;
     return Container(
       margin: const EdgeInsets.only(bottom: LuminaFaithDesignSystem.spaceSm),
       decoration: BoxDecoration(
@@ -167,14 +164,6 @@ class AppointmentCard extends StatelessWidget {
   }
 }
 
-Color _hexColor(String hex) {
-  final h = hex.replaceFirst('#', '');
-  if (h.length == 6) {
-    return Color(int.parse('FF$h', radix: 16));
-  }
-  return LuminaFaithDesignSystem.primary;
-}
-
 class _DateBadge extends StatelessWidget {
   final DateTime date;
   final Color color;
@@ -257,28 +246,28 @@ class _StatusChip extends StatelessWidget {
 
   static (Color, Color) _colors(AppointmentStatus s) => switch (s) {
     AppointmentStatus.pending => (
-      const Color(0xFFFEF3C7),
-      const Color(0xFF92400E),
+      LuminaFaithDesignSystem.surfaceMuted,
+      LuminaFaithDesignSystem.textPrimary,
     ),
     AppointmentStatus.confirmed => (
-      const Color(0xFFDBEAFE),
-      const Color(0xFF1E40AF),
+      LuminaFaithDesignSystem.surfaceMuted,
+      LuminaFaithDesignSystem.textPrimary,
     ),
     AppointmentStatus.completed => (
-      const Color(0xFFDCFCE7),
-      const Color(0xFF166534),
+      LuminaFaithDesignSystem.activeFill,
+      LuminaFaithDesignSystem.primary,
     ),
     AppointmentStatus.cancelled => (
-      const Color(0xFFF3F4F6),
-      const Color(0xFF6B7280),
+      LuminaFaithDesignSystem.surfaceMuted,
+      LuminaFaithDesignSystem.textSecondary,
     ),
     AppointmentStatus.rejected => (
-      const Color(0xFFFEE2E2),
-      const Color(0xFF991B1B),
+      LuminaFaithDesignSystem.errorFill,
+      LuminaFaithDesignSystem.error,
     ),
     AppointmentStatus.absent => (
-      const Color(0xFFFED7AA),
-      const Color(0xFF9A3412),
+      LuminaFaithDesignSystem.surfaceMuted,
+      LuminaFaithDesignSystem.textPrimary,
     ),
   };
 }

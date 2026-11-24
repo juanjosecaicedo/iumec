@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
-import '../../../design_system.dart';
 
 class PrayerEmptyOrErrorView extends StatelessWidget {
   final IconData icon;
@@ -46,7 +45,6 @@ class PrayerEmptyOrErrorView extends StatelessWidget {
               const SizedBox(height: 16),
               FilledButton(
                 style: FilledButton.styleFrom(
-                  backgroundColor: LuminaFaithDesignSystem.primary,
                 ),
                 onPressed: onAction,
                 child: Text(context.tr(actionLabel!)),

@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../design_system.dart';
 import '../../../domain/entities/reading_plan.dart';
 
 class ReadingPlanDayTile extends StatelessWidget {
@@ -28,9 +27,9 @@ class ReadingPlanDayTile extends StatelessWidget {
         onTap: onTap,
         leading: CircleAvatar(
           backgroundColor: isCompleted
-              ? LuminaFaithDesignSystem.primary
+              ? cs.primaryContainer
               : cs.surfaceContainerHighest,
-          foregroundColor: isCompleted ? Colors.white : cs.onSurface,
+          foregroundColor: isCompleted ? cs.primary : cs.onSurface,
           child: isCompleted
               ? const Icon(Icons.check, size: 18)
               : Text('${day.dayNumber}'),

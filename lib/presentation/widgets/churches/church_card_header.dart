@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/utils/color_utils.dart';
 import '../../../domain/entities/church.dart';
 import 'church_card_logo.dart';
+import '../../../design_system.dart';
 
 class ChurchCardHeader extends StatelessWidget {
   final Church church;
@@ -12,7 +13,7 @@ class ChurchCardHeader extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     final color = parseHexColor(
       church.color,
-      fallback: const Color(0xFF2A6C00),
+      fallback: LuminaFaithDesignSystem.primary,
     );
     final addressText = [
       church.address,
@@ -47,7 +48,7 @@ class ChurchCardHeader extends StatelessWidget {
                     width: 7,
                     height: 7,
                     decoration: const BoxDecoration(
-                      color: Color(0xFF10B981),
+                      color: LuminaFaithDesignSystem.textPrimary,
                       shape: BoxShape.circle,
                     ),
                   ),

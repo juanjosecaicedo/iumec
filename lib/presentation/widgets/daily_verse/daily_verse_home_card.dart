@@ -144,7 +144,7 @@ class DailyVerseHomeCard extends StatelessWidget {
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: 12,
-                color: LuminaFaithDesignSystem.primary,
+                color: Theme.of(context).colorScheme.onSurface,
               ),
             ),
           ),
@@ -168,14 +168,12 @@ class DailyVerseHomeCard extends StatelessWidget {
             width: 38,
             height: 38,
             decoration: BoxDecoration(
-              color: LuminaFaithDesignSystem.primaryContainer.withValues(
-                alpha: 0.14,
-              ),
+              color: Theme.of(context).colorScheme.surfaceContainer,
               borderRadius: BorderRadius.circular(10),
             ),
-            child: const Icon(
+            child: Icon(
               LucideIcons.bookOpen,
-              color: LuminaFaithDesignSystem.primary,
+              color: Theme.of(context).colorScheme.onSurface,
               size: 18,
             ),
           ),
@@ -212,10 +210,10 @@ class DailyVerseHomeCard extends StatelessWidget {
     DailyVerseToday state,
     DailyVerse verse,
   ) {
-    final textColor = DailyVerseThemeHelper.parseHexColor(
-      verse.themeTextColor,
-      fallback: Colors.white,
-    );
+    // Home card stays neutral (white card, ink text); the verse's own colors
+    // are only used in the full-screen story.
+    final cs = Theme.of(context).colorScheme;
+    final textColor = cs.onSurface;
     final align = DailyVerseThemeHelper.resolveTextAlign(verse.themeAlignment);
     final crossAlign = DailyVerseThemeHelper.resolveCrossAxisAlignment(
       verse.themeAlignment,
@@ -234,24 +232,14 @@ class DailyVerseHomeCard extends StatelessWidget {
 
     return InkWell(
       onTap: () => onOpenStory(state),
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusLg),
       child: Container(
         width: double.infinity,
-        decoration:
-            DailyVerseThemeHelper.buildBackgroundDecoration(
-              verse,
-              borderRadius: BorderRadius.circular(20),
-            ).copyWith(
-              boxShadow: [
-                BoxShadow(
-                  color: DailyVerseThemeHelper.parseHexColor(
-                    verse.themeBackgroundColor,
-                  ).withValues(alpha: 0.22),
-                  blurRadius: 14,
-                  offset: const Offset(0, 6),
-                ),
-              ],
-            ),
+        decoration: BoxDecoration(
+          color: cs.surface,
+          borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusLg),
+          border: Border.all(color: cs.outlineVariant),
+        ),
         padding: const EdgeInsets.all(18),
         child: Column(
           crossAxisAlignment: crossAlign,
@@ -266,10 +254,10 @@ class DailyVerseHomeCard extends StatelessWidget {
                       vertical: 4,
                     ),
                     decoration: BoxDecoration(
-                      color: textColor.withValues(alpha: 0.16),
+                      color: cs.surfaceContainer,
                       borderRadius: BorderRadius.circular(999),
                       border: Border.all(
-                        color: textColor.withValues(alpha: 0.25),
+                        color: Colors.transparent,
                       ),
                     ),
                     child: Row(
@@ -303,7 +291,7 @@ class DailyVerseHomeCard extends StatelessWidget {
                       vertical: 4,
                     ),
                     decoration: BoxDecoration(
-                      color: textColor.withValues(alpha: 0.18),
+                      color: cs.surfaceContainer,
                       borderRadius: BorderRadius.circular(999),
                     ),
                     child: Row(
@@ -344,7 +332,7 @@ class DailyVerseHomeCard extends StatelessWidget {
                 verse.displayReference,
                 textAlign: align,
                 style: TextStyle(
-                  color: textColor.withValues(alpha: 0.9),
+                  color: cs.onSurfaceVariant,
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
                 ),
@@ -399,7 +387,7 @@ class DailyVerseHomeCard extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            color: textColor.withValues(alpha: 0.8),
+                            color: cs.onSurfaceVariant,
                             fontSize: 11,
                           ),
                         ),
@@ -412,10 +400,10 @@ class DailyVerseHomeCard extends StatelessWidget {
                     vertical: 7,
                   ),
                   decoration: BoxDecoration(
-                    color: textColor.withValues(alpha: 0.22),
+                    color: Colors.transparent,
                     borderRadius: BorderRadius.circular(999),
                     border: Border.all(
-                      color: textColor.withValues(alpha: 0.35),
+                      color: cs.outline,
                     ),
                   ),
                   child: Row(

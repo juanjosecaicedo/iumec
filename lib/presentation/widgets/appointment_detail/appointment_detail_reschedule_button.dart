@@ -19,8 +19,7 @@ class AppointmentDetailRescheduleButton extends StatelessWidget {
       child: OutlinedButton.icon(
         onPressed: isLoading ? null : onReschedule,
         style: OutlinedButton.styleFrom(
-          foregroundColor: LuminaFaithDesignSystem.primary,
-          side: const BorderSide(color: LuminaFaithDesignSystem.primary),
+          side: const BorderSide(color: LuminaFaithDesignSystem.divider),
           padding: const EdgeInsets.symmetric(vertical: 14),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),

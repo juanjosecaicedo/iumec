@@ -50,7 +50,7 @@ class PastoralVisitCard extends StatelessWidget {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFE8F5E9),
+                    color: LuminaFaithDesignSystem.activeFill,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Text(
@@ -58,7 +58,6 @@ class PastoralVisitCard extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
-                      color: LuminaFaithDesignSystem.primary,
                     ),
                   ),
                 ),

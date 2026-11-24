@@ -1,30 +1,30 @@
 ---
 name: Lumina Faith
 colors:
-  surface: '#f8f9fa'
-  surface-dim: '#d9dadb'
-  surface-bright: '#f8f9fa'
+  surface: '#ffffff'
+  surface-dim: '#dbdbdb'
+  surface-bright: '#ffffff'
   surface-container-lowest: '#ffffff'
-  surface-container-low: '#f3f4f5'
-  surface-container: '#edeeef'
-  surface-container-high: '#e7e8e9'
-  surface-container-highest: '#e1e3e4'
-  on-surface: '#191c1d'
-  on-surface-variant: '#3f4a37'
-  inverse-surface: '#2e3132'
+  surface-container-low: '#fafafa'
+  surface-container: '#f5f5f5'
+  surface-container-high: '#efefef'
+  surface-container-highest: '#ebebeb'
+  on-surface: '#0a0a0a'
+  on-surface-variant: '#737373'
+  inverse-surface: '#262626'
   inverse-on-surface: '#f0f1f2'
-  outline: '#6f7b65'
-  outline-variant: '#becbb2'
-  surface-tint: '#2a6c00'
+  outline: '#dbdbdb'
+  outline-variant: '#efefef'
+  surface-tint: 'transparent'
   primary: '#2a6c00'
   on-primary: '#ffffff'
-  primary-container: '#4db806'
-  on-primary-container: '#164100'
+  primary-container: '#eaf6e1'
+  on-primary-container: '#2a6c00'
   inverse-primary: '#72df39'
-  secondary: '#5f5e5e'
+  secondary: '#404040'
   on-secondary: '#ffffff'
-  secondary-container: '#e4e2e1'
-  on-secondary-container: '#656464'
+  secondary-container: '#f5f5f5'
+  on-secondary-container: '#0a0a0a'
   tertiary: '#5e5e5e'
   on-tertiary: '#ffffff'
   tertiary-container: '#a2a1a1'
@@ -45,9 +45,17 @@ colors:
   tertiary-fixed-dim: '#c7c6c6'
   on-tertiary-fixed: '#1b1c1c'
   on-tertiary-fixed-variant: '#464747'
-  background: '#f8f9fa'
-  on-background: '#191c1d'
-  surface-variant: '#e1e3e4'
+  background: '#ffffff'
+  on-background: '#0a0a0a'
+  surface-variant: '#ebebeb'
+  text-primary: '#0a0a0a'
+  text-secondary: '#737373'
+  surface-muted: '#f5f5f5'
+  border: '#efefef'
+  divider: '#dbdbdb'
+  active-fill: '#eaf6e1'
+  error-fill: '#ffdad6'
+  brand-green: '#4db806'
 typography:
   headline-xl:
     fontFamily: Plus Jakarta Sans
@@ -121,13 +129,21 @@ The brand personality is rooted in hope, unity, and community service. It balanc
 The design style is **Corporate / Modern** with a **Minimalist** focus on clarity. It prioritizes legibility and whitespace to create a "breathable," peaceful interface. The goal is to evoke a sense of welcome and transparency, moving away from heavy ornamentation toward a functional, community-driven digital space that feels both institutional and accessible.
 
 ## Colors
-The palette is derived directly from the institutional identity.
-- **Primary Green (#4DB806):** Used for calls to action, active states, and highlighting key spiritual messages. It represents life and growth.
-- **Deep Charcoal (#333333):** Used for primary headings and body text to ensure maximum readability and a professional tone.
-- **Muted Slate (#767676):** Used for secondary information, meta-data, and iconography.
-- **Surface White (#FFFFFF) & Cloud (#F8F9FA):** These provide the foundation for a clean, light-filled layout.
+The interface is **monochrome** (white surfaces, black and gray text and icons), in the spirit of Instagram. Green is reserved exclusively for **active / selected** states so the eye always knows where it is.
 
-The color mode is strictly **light** to maintain a sense of openness and "daylight," though the dark grays provide enough contrast for high-accessibility standards.
+- **Text Primary (#0A0A0A):** Headings, body text, inactive icons.
+- **Text Secondary (#737373):** Metadata, subtitles, placeholders, dates.
+- **Surface (#FFFFFF) & Surface Muted (#F5F5F5):** Screens, cards and app bars are white; inputs, chips and neutral badges use Surface Muted.
+- **Border (#EFEFEF) & Divider (#DBDBDB):** 1px card borders and separators; Divider for the bottom bar edge and outlined buttons.
+- **Primary Green (#2A6C00) + Active Fill (#EAF6E1):** Every active/selected element (bottom tab, top tab, selected chip/filter/segment, main CTA, positive status badge) uses Active Fill as background and Primary Green for its text and icon. Nothing else is green.
+- **Error (#BA1A1A) + Error Fill (#FFDAD6):** Errors, cancelled states and destructive actions only.
+- **Brand Green (#4DB806):** Kept only for statistics/charts and tiny live indicators (status dots).
+
+Dynamic colors coming from the backend (category, church, verse theme) never paint surfaces: they appear only as an 8px dot, or inside the full-screen daily-verse story.
+
+**Exception — Statistics:** `widgets/statistics/**`, `member_growth_chart.dart` and `attendance_summary_card.dart` keep their original colors and charts.
+
+Light and dark modes share the same concept. Dark: background #000000, cards #121212, border #262626, text #F5F5F5 / #A8A8A8, active #72DF39 over a 16% tint (#122409).
 
 ## Typography
 We use **Plus Jakarta Sans** for headings to introduce a modern, friendly geometric character that feels welcoming. Its slightly rounded terminals echo the approachable nature of the community.
@@ -145,14 +161,10 @@ The layout follows a **Fluid Grid** philosophy based on an 8px stepping system.
 Spacing should be generous between major sections (`lg` or `xl`) to create a sense of calm. Content blocks should use `md` (24px) for internal padding to maintain a structured, professional appearance.
 
 ## Elevation & Depth
-This design system uses **Tonal Layers** and **Low-Contrast Outlines** rather than heavy shadows. 
-
-Hierarchy is established through subtle background shifts:
-1. **Level 0 (Base):** Pure White (#FFFFFF).
-2. **Level 1 (Cards/Containers):** Cloud (#F8F9FA) with a 1px border in #E0E0E0.
-3. **Level 2 (Interactive):** When hovered, elements may gain a very soft, diffused ambient shadow (10% opacity of the secondary color) to indicate "lift."
-
-This approach keeps the interface light and prevents it from feeling digitally "heavy," reflecting a spirit of simplicity.
+Flat. No colored shadows and no gradients (except black scrims over photos for legibility, and the statistics exception).
+1. **Level 0 (Base):** White (#FFFFFF).
+2. **Level 1 (Cards/Containers):** White with a 1px #EFEFEF border, elevation 0.
+3. **Floating actions:** Solid ink (#0A0A0A) with a white icon and a very soft neutral shadow.
 
 ## Shapes
 The shape language is **Rounded**. This mirrors the friendly, inclusive nature of the church. 
@@ -161,9 +173,13 @@ The shape language is **Rounded**. This mirrors the friendly, inclusive nature o
 - Full pills are reserved for decorative tags or "Join Us" badges to create a distinct visual "pop" against the more structured grid.
 
 ## Components
-- **Buttons:** Primary buttons use a solid Green (#4DB806) background with White text. Secondary buttons use a transparent background with a 2px Green border. All buttons have a height of 48px for touch-friendliness.
-- **Cards:** Cards should have a 1px soft gray border and 24px internal padding. They are used for event listings, news, and ministry descriptions.
-- **Input Fields:** Use a light gray background (#F8F9FA) with a 1px bottom-border that turns Primary Green on focus.
-- **Chips/Tags:** Used for categorizing ministries (e.g., "Youth," "Missions"). These use the Primary Green at 10% opacity with Green text for a subtle, modern look.
-- **Lists:** Clean, borderless lists with 16px vertical padding and chevron indicators for navigation items.
-- **Ministry Progress Bars:** For mission-based fundraising or goal tracking, use a thick Green track on a light gray base to show "Action" in progress.
+- **Bottom navigation:** White, 0.5px #DBDBDB top border, no shadow. Inactive tab: outline icon + label in Text Primary. Active tab: filled icon + label in Primary Green over an Active Fill pill. Center "Registro" action: solid ink circle with an inverted icon.
+- **Buttons (48px, 12px radius):** Primary = Active Fill background + Primary Green text. Secondary = transparent with 1px Divider border and Text Primary label. Destructive = Error text (Error Fill background only when it is the main action).
+- **Cards:** White, 1px Border, 16px radius, 16–24px padding, no shadow.
+- **App bar:** White, elevation 0, Text Primary title and icons, 1px Border bottom line.
+- **Input fields:** Surface Muted fill, no border at rest, 1.5px Primary Green border on focus.
+- **Tabs, chips, filters, segmented controls:** Inactive = Surface Muted / transparent with Text Primary; selected = Active Fill + Primary Green.
+- **Status badges:** positive/completed = Active Fill + Primary Green; error/cancelled = Error Fill + Error; any other state = Surface Muted + Text Secondary.
+- **Icons:** Outline style in Text Primary. Decorative per-feature colors are not used.
+- **Lists:** Borderless rows with 1px Border separators, 16px vertical padding and chevrons for navigation.
+- **Progress bars:** Primary Green track on a Surface Muted base.

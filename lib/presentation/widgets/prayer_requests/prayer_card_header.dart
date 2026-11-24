@@ -58,13 +58,13 @@ class PrayerCardHeader extends StatelessWidget {
           const SizedBox(height: 6),
           Row(
             children: [
-              Icon(Icons.lock_outline, size: 13, color: cs.primary),
+              Icon(Icons.lock_outline, size: 13, color: cs.onSurfaceVariant),
               const SizedBox(width: 4),
               Text(
                 context.tr('Solo Equipo Pastoral'),
                 style: TextStyle(
                   fontSize: 11,
-                  color: cs.primary,
+                  color: cs.onSurfaceVariant,
                   fontWeight: FontWeight.w600,
                 ),
               ),

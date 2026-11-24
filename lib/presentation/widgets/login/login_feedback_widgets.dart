@@ -62,7 +62,6 @@ class LoginRegisterPrompt extends StatelessWidget {
             child: Text(
               context.tr('Regístrate aquí'),
               style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                color: LuminaFaithDesignSystem.primary,
                 fontWeight: FontWeight.bold,
                 fontSize: 12,
               ),
@@ -77,7 +76,7 @@ class LoginRegisterPrompt extends StatelessWidget {
 InputDecoration twoFactorCodeDecoration() {
   final border = OutlineInputBorder(
     borderRadius: BorderRadius.circular(14),
-    borderSide: const BorderSide(color: Color(0xFFCBD5E1)),
+    borderSide: const BorderSide(color: LuminaFaithDesignSystem.divider),
   );
   return InputDecoration(
     counterText: '',
@@ -85,7 +84,7 @@ InputDecoration twoFactorCodeDecoration() {
     hintStyle: TextStyle(
       fontSize: 22,
       letterSpacing: 8,
-      color: Colors.grey.shade400,
+      color: LuminaFaithDesignSystem.textSecondary,
       fontFamily: 'monospace',
     ),
     filled: true,
@@ -93,7 +92,7 @@ InputDecoration twoFactorCodeDecoration() {
     enabledBorder: border,
     focusedBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(14),
-      borderSide: const BorderSide(color: Color(0xFF0F766E), width: 2),
+      borderSide: const BorderSide(color: LuminaFaithDesignSystem.divider, width: 2),
     ),
   );
 }

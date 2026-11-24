@@ -72,7 +72,6 @@ class _MyEventRegistrationsScreenState
           IconButton(
             icon: const Icon(
               Icons.person_search_outlined,
-              color: LuminaFaithDesignSystem.primary,
             ),
             tooltip: context.tr('Cambiar documento'),
             onPressed: () => session.clearSession(),
@@ -216,7 +215,6 @@ class _MyEventRegistrationsScreenState
                 const Icon(
                   Icons.church_outlined,
                   size: 16,
-                  color: LuminaFaithDesignSystem.primary,
                 ),
                 const SizedBox(width: 4),
                 Expanded(
@@ -289,7 +287,6 @@ class _MyEventRegistrationsScreenState
                           style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                             fontSize: 14,
                             fontWeight: FontWeight.w900,
-                            color: LuminaFaithDesignSystem.primary,
                           ),
                         ),
                       ],
@@ -368,8 +365,6 @@ class _MyEventRegistrationsScreenState
                   style: TextStyle(fontWeight: FontWeight.bold),
                 ),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: LuminaFaithDesignSystem.primary,
-                  foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(
                       LuminaFaithDesignSystem.radiusFull,
@@ -395,16 +390,16 @@ class _MyEventRegistrationsScreenState
     switch (status.toLowerCase()) {
       case 'attended':
       case 'asistio':
-        return const Color(0xFF2E7D32);
+        return LuminaFaithDesignSystem.primary;
       case 'confirmed':
       case 'confirmado':
-        return const Color(0xFF1565C0);
+        return LuminaFaithDesignSystem.textPrimary;
       case 'pending':
       case 'pendiente':
-        return const Color(0xFFE65100);
+        return LuminaFaithDesignSystem.textPrimary;
       case 'cancelled':
       case 'cancelado':
-        return const Color(0xFFC62828);
+        return LuminaFaithDesignSystem.error;
       default:
         return LuminaFaithDesignSystem.primary;
     }

@@ -50,17 +50,17 @@ class NavigationMemberMenu extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
         decoration: BoxDecoration(
-          color: LuminaFaithDesignSystem.primaryContainer.withValues(alpha: 0.12),
+          color: theme.colorScheme.surface,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: LuminaFaithDesignSystem.primaryContainer.withValues(alpha: 0.3)),
+          border: Border.all(color: theme.colorScheme.outlineVariant),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             CircleAvatar(
               radius: 12,
-              backgroundColor: LuminaFaithDesignSystem.primary,
-              child: Text(initials, style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold)),
+              backgroundColor: theme.colorScheme.onSurface,
+              child: Text(initials, style: TextStyle(color: theme.colorScheme.surface, fontSize: 10, fontWeight: FontWeight.bold)),
             ),
             const SizedBox(width: 6),
             ConstrainedBox(
@@ -68,7 +68,7 @@ class NavigationMemberMenu extends StatelessWidget {
               child: Text(
                 member.firstName,
                 style: theme.textTheme.bodySmall!.copyWith(
-                  color: theme.colorScheme.primary,
+                  color: theme.colorScheme.onSurface,
                   fontWeight: FontWeight.bold,
                   fontSize: 12,
                 ),
@@ -76,7 +76,7 @@ class NavigationMemberMenu extends StatelessWidget {
                 maxLines: 1,
               ),
             ),
-            Icon(Icons.arrow_drop_down, size: 16, color: theme.colorScheme.primary),
+            Icon(Icons.arrow_drop_down, size: 16, color: theme.colorScheme.onSurfaceVariant),
           ],
         ),
       ),

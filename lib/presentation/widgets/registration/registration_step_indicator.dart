@@ -25,7 +25,6 @@ class RegistrationStepIndicator extends StatelessWidget {
               Text(
                 'Paso ${currentStep + 1} de 3: ${steps[currentStep]}',
                 style: Theme.of(context).textTheme.labelMedium!.copyWith(
-                  color: LuminaFaithDesignSystem.primary,
                   fontWeight: FontWeight.bold,
                   fontSize: 13,
                 ),

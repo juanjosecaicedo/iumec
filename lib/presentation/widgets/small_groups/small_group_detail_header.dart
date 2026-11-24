@@ -61,12 +61,12 @@ class SmallGroupDetailHeader extends StatelessWidget {
               )
             else if (group.isMemberPending)
               Text(context.tr('Tu solicitud está pendiente de aprobación.'),
-                  style: const TextStyle(color: Color(0xFFD97706), fontWeight: FontWeight.w600))
+                  style: const TextStyle(color: LuminaFaithDesignSystem.textPrimary, fontWeight: FontWeight.w600))
             else if (!group.isLeader && group.isOpen)
               SizedBox(
                 width: double.infinity,
                 child: FilledButton(
-                  style: FilledButton.styleFrom(backgroundColor: LuminaFaithDesignSystem.primary),
+                  style: FilledButton.styleFrom(),
                   onPressed: submitting ? null : onJoin,
                   child: Text(context.tr('Unirme a esta célula')),
                 ),

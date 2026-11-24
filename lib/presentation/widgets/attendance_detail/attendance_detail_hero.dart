@@ -9,25 +9,15 @@ class AttendanceDetailHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const color = LuminaFaithDesignSystem.primary;
+    final cs = Theme.of(context).colorScheme;
 
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(LuminaFaithDesignSystem.spaceMd),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [color, color.withValues(alpha: 0.75)],
-        ),
+        color: cs.surface,
         borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusLg),
-        boxShadow: [
-          BoxShadow(
-            color: color.withValues(alpha: 0.3),
-            blurRadius: 16,
-            offset: const Offset(0, 6),
-          ),
-        ],
+        border: Border.all(color: cs.outlineVariant),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -37,14 +27,14 @@ class AttendanceDetailHero extends StatelessWidget {
             height: 48,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.2),
+              color: cs.surfaceContainer,
               shape: BoxShape.circle,
             ),
             child: Icon(
               attendance.type == AttendanceTargetType.event
                   ? Icons.event_outlined
                   : Icons.groups_outlined,
-              color: Colors.white,
+              color: cs.onSurface,
               size: 24,
             ),
           ),
@@ -56,7 +46,7 @@ class AttendanceDetailHero extends StatelessWidget {
                 Text(
                   attendance.title,
                   style: Theme.of(context).textTheme.headlineSmall!.copyWith(
-                    color: Colors.white,
+                    color: cs.onSurface,
                     fontWeight: FontWeight.bold,
                   ),
                   maxLines: 2,
@@ -66,7 +56,7 @@ class AttendanceDetailHero extends StatelessWidget {
                 Text(
                   AttendanceCard.formatDate(attendance.date),
                   style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                    color: Colors.white.withValues(alpha: 0.9),
+                    color: cs.onSurfaceVariant,
                   ),
                 ),
               ],

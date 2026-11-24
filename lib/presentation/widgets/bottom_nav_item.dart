@@ -1,0 +1,69 @@
+import 'package:material_ui/material_ui.dart';
+
+/// Single tab of [BottomNavBar]. Inactive: outline icon in the text color.
+/// Active: filled icon and label in the primary green over a soft green pill.
+class BottomNavItem extends StatelessWidget {
+  final int index;
+  final int currentIndex;
+  final IconData icon;
+  final IconData activeIcon;
+  final String label;
+  final ValueChanged<int> onTap;
+
+  const BottomNavItem({
+    super.key,
+    required this.index,
+    required this.currentIndex,
+    required this.icon,
+    required this.activeIcon,
+    required this.label,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isSelected = currentIndex == index;
+    final cs = Theme.of(context).colorScheme;
+    final color = isSelected ? cs.primary : cs.onSurface;
+
+    return Expanded(
+      child: Semantics(
+        label: label,
+        button: true,
+        selected: isSelected,
+        child: InkResponse(
+          onTap: () => onTap(index),
+          radius: 32,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 180),
+                width: 56,
+                height: 30,
+                decoration: BoxDecoration(
+                  color: isSelected ? cs.primaryContainer : Colors.transparent,
+                  borderRadius: BorderRadius.circular(15),
+                ),
+                child: Icon(isSelected ? activeIcon : icon, size: 23, color: color),
+              ),
+              const SizedBox(height: 4),
+              ExcludeSemantics(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
+                    color: color,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

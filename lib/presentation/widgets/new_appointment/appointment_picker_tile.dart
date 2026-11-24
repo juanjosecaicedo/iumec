@@ -34,7 +34,7 @@ class AppointmentPickerTile extends StatelessWidget {
               icon,
               size: 20,
               color: hasValue
-                  ? LuminaFaithDesignSystem.primary
+                  ? Theme.of(context).colorScheme.onSurface
                   : Theme.of(context).colorScheme.onSurfaceVariant,
             ),
             const SizedBox(width: 12),

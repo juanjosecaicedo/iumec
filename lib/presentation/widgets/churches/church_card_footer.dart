@@ -3,6 +3,7 @@ import '../../../core/utils/church_formatters.dart';
 import '../../../domain/entities/church.dart';
 
 import '../../../core/l10n/app_strings.dart';
+import '../../../design_system.dart';
 class ChurchCardFooter extends StatelessWidget {
   final Church church;
   const ChurchCardFooter({super.key, required this.church});
@@ -55,11 +56,11 @@ class ChurchCardFooter extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             decoration: BoxDecoration(
-              color: const Color(0xFF4DB806),
+              color: LuminaFaithDesignSystem.surfaceMuted,
               borderRadius: BorderRadius.circular(8),
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFF4DB806).withValues(alpha: 0.25),
+                  color: Colors.black.withValues(alpha: 0.05),
                   blurRadius: 4,
                   offset: const Offset(0, 1),
                 ),
@@ -71,7 +72,7 @@ class ChurchCardFooter extends StatelessWidget {
                 Icon(
                   Icons.directions_outlined,
                   size: 13,
-                  color: Color(0xFF082100),
+                  color: LuminaFaithDesignSystem.textPrimary,
                 ),
                 SizedBox(width: 4),
                 Text(
@@ -79,7 +80,7 @@ class ChurchCardFooter extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 11.5,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF082100),
+                    color: LuminaFaithDesignSystem.textPrimary,
                   ),
                 ),
               ],

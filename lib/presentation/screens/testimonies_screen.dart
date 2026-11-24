@@ -60,8 +60,6 @@ class _TestimoniesScreenState extends State<TestimoniesScreen> {
         ),
         floatingActionButton: FloatingActionButton.extended(
           heroTag: 'testimonies_fab',
-          backgroundColor: LuminaFaithDesignSystem.primary,
-          foregroundColor: Colors.white,
           onPressed: () => _openCreate(p, memberId),
           icon: const Icon(Icons.add),
           label: Text(context.tr('Compartir')),

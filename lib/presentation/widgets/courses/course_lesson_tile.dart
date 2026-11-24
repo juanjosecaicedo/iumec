@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
-import '../../../design_system.dart';
 import '../../../domain/entities/course.dart';
 
 class CourseLessonTile extends StatelessWidget {
@@ -32,9 +31,9 @@ class CourseLessonTile extends StatelessWidget {
       child: ListTile(
         leading: CircleAvatar(
           backgroundColor: isCompleted
-              ? LuminaFaithDesignSystem.primary
+              ? cs.primaryContainer
               : cs.surfaceContainerHighest,
-          foregroundColor: isCompleted ? Colors.white : cs.onSurface,
+          foregroundColor: isCompleted ? cs.primary : cs.onSurface,
           child: isCompleted
               ? const Icon(Icons.check, size: 18)
               : Text('${lesson.order}'),
@@ -53,8 +52,7 @@ class CourseLessonTile extends StatelessWidget {
                 ? Text(context.tr('Completada'),
                     style: const TextStyle(
                         fontSize: 11.5,
-                        fontWeight: FontWeight.bold,
-                        color: LuminaFaithDesignSystem.primary))
+                        fontWeight: FontWeight.bold))
                 : isCompleting
                     ? const SizedBox(
                         width: 18,

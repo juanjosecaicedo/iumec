@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../core/l10n/app_strings.dart';
 import '../../core/utils/url_launcher_util.dart';
-import '../../design_system.dart';
 import '../providers/sermons_provider.dart';
 import '../widgets/prayer_requests/prayer_empty_error_view.dart';
 
@@ -59,8 +58,7 @@ class _SermonDetailScreenState extends State<SermonDetailScreen> {
                     const SizedBox(height: 6),
                     Text(s.speakerName,
                         style: const TextStyle(
-                            fontWeight: FontWeight.w600,
-                            color: LuminaFaithDesignSystem.primary)),
+                            fontWeight: FontWeight.w600)),
                     if (s.scriptureReference?.isNotEmpty ?? false) ...[
                       const SizedBox(height: 4),
                       Text(s.scriptureReference!),
@@ -73,8 +71,7 @@ class _SermonDetailScreenState extends State<SermonDetailScreen> {
                     const SizedBox(height: 16),
                     if (s.videoUrl?.isNotEmpty ?? false)
                       FilledButton.icon(
-                        style: FilledButton.styleFrom(
-                            backgroundColor: LuminaFaithDesignSystem.primary),
+                        style: FilledButton.styleFrom(),
                         onPressed: () => openExternalUrl(s.videoUrl),
                         icon: const Icon(Icons.play_circle_outline),
                         label: Text(context.tr('Ver Video')),

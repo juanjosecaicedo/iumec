@@ -14,7 +14,7 @@ class LoginCardShell extends StatelessWidget {
     super.key,
     required this.formKey,
     required this.icon,
-    this.iconColor = LuminaFaithDesignSystem.primary,
+    this.iconColor = LuminaFaithDesignSystem.textPrimary,
     required this.title,
     this.titleColor,
     required this.subtitle,

@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
-import '../../../design_system.dart';
 
 Future<String?> showMarkAnsweredDialog(BuildContext context) {
   final noteCtrl = TextEditingController();
@@ -24,7 +23,6 @@ Future<String?> showMarkAnsweredDialog(BuildContext context) {
         ),
         FilledButton(
           style: FilledButton.styleFrom(
-            backgroundColor: LuminaFaithDesignSystem.primary,
           ),
           onPressed: () => Navigator.of(ctx).pop(noteCtrl.text.trim()),
           child: Text(ctx.tr('Confirmar')),
