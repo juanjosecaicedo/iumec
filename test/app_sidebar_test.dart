@@ -94,7 +94,7 @@ void main() {
 
     await tester.scrollUntilVisible(find.text('Configuración'), 200);
     expect(find.text('Configuración'), findsOneWidget);
-    expect(find.textContaining('1.20.0'), findsOneWidget);
+    expect(find.textContaining('1.21.0'), findsOneWidget);
 
     await tester.sendKeyEvent(LogicalKeyboardKey.escape);
     await tester.pump();

@@ -7,8 +7,10 @@ import '../../presentation/providers/volunteering_config_provider.dart';
 import 'bottom_nav_bar.dart';
 import 'navigation_app_bar.dart';
 import 'navigation_tabs.dart';
+import 'registration/open_registration_onboarding.dart';
 import 'sidebar/app_sidebar.dart';
 
+const _registrationTabIndex = 2;
 const _volunteeringTabIndex = 5;
 
 class NavigationShell extends StatefulWidget {
@@ -30,6 +32,11 @@ class _NavigationShellState extends State<NavigationShell> {
   }
 
   void _onTabChanged(int index) {
+    // Registration opens as a full-screen onboarding instead of a tab.
+    if (index == _registrationTabIndex) {
+      openRegistrationOnboarding(context);
+      return;
+    }
     setState(() => _currentIndex = index);
     if (index == _volunteeringTabIndex) {
       sl<VolunteeringConfigProvider>().ensureLoaded();
