@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../design_system.dart';
 
 import '../../../core/l10n/app_strings.dart';
 class ChurchesLoadMoreIndicator extends StatelessWidget {
@@ -30,9 +29,9 @@ class ChurchesLoadMoreIndicator extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
         child: Row(
           children: [
-            const Icon(
+            Icon(
               Icons.error_outline,
-              color: LuminaFaithDesignSystem.error,
+              color: Theme.of(context).colorScheme.error,
               size: 18,
             ),
             const SizedBox(width: 8),
@@ -40,7 +39,7 @@ class ChurchesLoadMoreIndicator extends StatelessWidget {
               child: Text(
                 error!,
                 style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                  color: LuminaFaithDesignSystem.error,
+                  color: Theme.of(context).colorScheme.error,
                 ),
               ),
             ),

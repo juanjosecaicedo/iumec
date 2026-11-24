@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
-import '../../../design_system.dart';
 
 class PrayerAnsweredBanner extends StatelessWidget {
   final String note;
@@ -12,10 +11,10 @@ class PrayerAnsweredBanner extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: LuminaFaithDesignSystem.activeFill,
+        color: Theme.of(context).colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(10),
         border: Border.all(
-          color: LuminaFaithDesignSystem.border,
+          color: Theme.of(context).colorScheme.outlineVariant,
         ),
       ),
       child: Column(
@@ -40,7 +39,7 @@ class PrayerAnsweredBanner extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             note,
-            style: const TextStyle(fontSize: 12.5, color: LuminaFaithDesignSystem.textPrimary),
+            style: TextStyle(fontSize: 12.5, color: Theme.of(context).colorScheme.onSurface),
           ),
         ],
       ),

@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
-import '../../../design_system.dart';
 import '../../../domain/entities/spiritual_profile.dart';
 
 class SpiritualProfileCard extends StatelessWidget {
@@ -39,11 +38,11 @@ class SpiritualProfileCard extends StatelessWidget {
                 ),
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(color: LuminaFaithDesignSystem.activeFill, borderRadius: BorderRadius.circular(12)),
+                  decoration: BoxDecoration(color: Theme.of(context).colorScheme.primaryContainer, borderRadius: BorderRadius.circular(12)),
                   child: Text('${profile.score} pts',
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontWeight: FontWeight.bold,
-                          color: LuminaFaithDesignSystem.primary)),
+                          color: Theme.of(context).colorScheme.primary)),
                 ),
               ],
             ),

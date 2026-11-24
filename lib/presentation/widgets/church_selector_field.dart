@@ -393,7 +393,7 @@ class _ChurchTile extends StatelessWidget {
         final hex = church.color?.replaceAll('#', '') ?? '2A6C00';
         return Color(int.parse('FF$hex', radix: 16));
       } catch (_) {
-        return LuminaFaithDesignSystem.primary;
+        return Theme.of(context).colorScheme.primary;
       }
     }
 
@@ -454,10 +454,10 @@ class _ErrorView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(
+            Icon(
               Icons.wifi_off_outlined,
               size: 48,
-              color: LuminaFaithDesignSystem.error,
+              color: Theme.of(context).colorScheme.error,
             ),
             const SizedBox(height: 12),
             Text(

@@ -3,7 +3,6 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/utils/home_formatters.dart';
 import 'home_social_icon_button.dart';
-import '../../../design_system.dart';
 
 class HomeSocialLinksRow extends StatelessWidget {
   final HomeSocialUrls urls;
@@ -14,43 +13,51 @@ class HomeSocialLinksRow extends StatelessWidget {
     final channels = [
       (
         FontAwesomeIcons.facebookF,
-        LuminaFaithDesignSystem.textPrimary,
+        Theme.of(context).colorScheme.onSurface,
         0.1,
         urls.facebook,
         'Facebook',
       ),
       (
         FontAwesomeIcons.youtube,
-        LuminaFaithDesignSystem.textPrimary,
+        Theme.of(context).colorScheme.onSurface,
         0.1,
         urls.youtube,
         'YouTube',
       ),
       (
         FontAwesomeIcons.instagram,
-        LuminaFaithDesignSystem.textPrimary,
+        Theme.of(context).colorScheme.onSurface,
         0.1,
         urls.instagram,
         'Instagram',
       ),
-      (FontAwesomeIcons.tiktok, Colors.black87, 0.08, urls.tiktok, 'TikTok'),
+      (
+        FontAwesomeIcons.tiktok,
+        Theme.of(context).colorScheme.onSurface,
+        0.1,
+        urls.tiktok,
+        'TikTok',
+      ),
       (
         FontAwesomeIcons.globe,
-        LuminaFaithDesignSystem.textPrimary,
+        Theme.of(context).colorScheme.onSurface,
         0.1,
         urls.website,
         context.tr('Sitio Web'),
       ),
     ];
 
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceAround,
+    return Wrap(
+      alignment: WrapAlignment.center,
+      spacing: 8,
+      runSpacing: 8,
       children: [
         for (final ch in channels)
           HomeSocialIconButton(
             icon: ch.$1,
             iconColor: ch.$2,
-            bgColor: ch.$2.withValues(alpha: ch.$3),
+            bgColor: ch.$2.withValues(alpha: ch.$3 * 0.6),
             url: ch.$4,
             tooltip: ch.$5,
           ),

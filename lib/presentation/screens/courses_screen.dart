@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../core/l10n/app_strings.dart';
-import '../../design_system.dart';
 import '../providers/member_session_provider.dart';
 import '../widgets/courses/course_catalog_tab.dart';
 import '../widgets/courses/my_courses_tab.dart';
@@ -18,8 +17,8 @@ class CoursesScreen extends StatelessWidget {
         appBar: AppBar(
           title: Text(context.tr('Escuela Bíblica')),
           bottom: TabBar(
-            labelColor: LuminaFaithDesignSystem.primary,
-            indicatorColor: LuminaFaithDesignSystem.primary,
+            labelColor: Theme.of(context).colorScheme.primary,
+            indicatorColor: Theme.of(context).colorScheme.primary,
             tabs: [
               Tab(text: context.tr('Catálogo')),
               Tab(text: context.tr('Mis Cursos')),

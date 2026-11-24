@@ -22,7 +22,7 @@ class RegistrationFaithCheckbox extends StatelessWidget {
       child: CheckboxListTile(
         value: value,
         controlAffinity: ListTileControlAffinity.leading,
-        activeColor: LuminaFaithDesignSystem.primary,
+        activeColor: Theme.of(context).colorScheme.primary,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusMd),
         ),

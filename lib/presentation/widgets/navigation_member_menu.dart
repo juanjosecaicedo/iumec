@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../core/l10n/app_strings.dart';
-import '../../design_system.dart';
 import '../../domain/entities/member_profile.dart';
 import '../providers/member_session_provider.dart';
 
@@ -40,7 +39,7 @@ class NavigationMemberMenu extends StatelessWidget {
           value: 'clear_member',
           child: Row(
             children: [
-              const Icon(Icons.exit_to_app, size: 18, color: LuminaFaithDesignSystem.error),
+              Icon(Icons.exit_to_app, size: 18, color: Theme.of(context).colorScheme.error),
               const SizedBox(width: 8),
               Text(ctx.tr('Cambiar documento')),
             ],

@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/utils/home_formatters.dart';
-import '../../../design_system.dart';
 import '../../../domain/entities/public_event.dart';
 
 class HomeFeaturedEventDetails extends StatelessWidget {
@@ -23,7 +22,7 @@ class HomeFeaturedEventDetails extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
               decoration: BoxDecoration(
-                color: LuminaFaithDesignSystem.surfaceMuted,
+                color: Theme.of(context).colorScheme.surfaceContainer,
                 borderRadius: BorderRadius.circular(4),
               ),
               child: Text(

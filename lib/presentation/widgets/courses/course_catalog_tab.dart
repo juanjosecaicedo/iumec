@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/l10n/app_strings.dart';
-import '../../../design_system.dart';
 import '../../providers/courses_provider.dart';
 import '../../screens/course_detail_screen.dart';
 import '../prayer_requests/prayer_empty_error_view.dart';
@@ -77,7 +76,7 @@ class _CourseCatalogTabState extends State<CourseCatalogTab> {
       );
     }
     return RefreshIndicator(
-      color: LuminaFaithDesignSystem.primary,
+      color: Theme.of(context).colorScheme.primary,
       onRefresh: () => p.loadCatalog(widget.memberId, level: p.levelFilter),
       child: ListView.builder(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),

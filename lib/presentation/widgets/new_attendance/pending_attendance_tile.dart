@@ -37,7 +37,7 @@ class PendingAttendanceTile extends StatelessWidget {
                 height: 36,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: LuminaFaithDesignSystem.surfaceMuted,
+                  color: Theme.of(context).colorScheme.surfaceContainer,
                   shape: BoxShape.circle,
                 ),
                 child: Icon(

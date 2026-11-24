@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../core/l10n/app_strings.dart';
-import '../../design_system.dart';
 import '../providers/member_community_provider.dart';
 import '../providers/member_session_provider.dart';
 import '../widgets/community/birthdays_list_card.dart';
@@ -43,7 +42,7 @@ class _MemberCommunityScreenState extends State<MemberCommunityScreen> {
                   onAction: () => p.load(memberId),
                 )
               : RefreshIndicator(
-                  color: LuminaFaithDesignSystem.primary,
+                  color: Theme.of(context).colorScheme.primary,
                   onRefresh: () => p.load(memberId),
                   child: ListView(
                     padding: const EdgeInsets.all(16),

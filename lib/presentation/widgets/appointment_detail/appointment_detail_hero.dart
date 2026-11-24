@@ -13,7 +13,7 @@ class AppointmentDetailHero extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = parseHexColor(
       appointment.category?.color,
-      fallback: LuminaFaithDesignSystem.primary,
+      fallback: Theme.of(context).colorScheme.primary,
     );
     final cs = Theme.of(context).colorScheme;
 

@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
-import '../../../design_system.dart';
 import '../../../domain/entities/prayer_request.dart';
 import 'prayer_empty_error_view.dart';
 import 'prayer_request_card.dart';
@@ -59,7 +58,7 @@ class PrayerPaginatedList extends StatelessWidget {
       );
     }
     return RefreshIndicator(
-      color: LuminaFaithDesignSystem.primary,
+      color: Theme.of(context).colorScheme.primary,
       onRefresh: onRefresh,
       child: ListView.builder(
         controller: scrollController,

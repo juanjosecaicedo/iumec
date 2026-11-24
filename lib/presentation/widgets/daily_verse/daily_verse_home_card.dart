@@ -105,12 +105,12 @@ class DailyVerseHomeCard extends StatelessWidget {
             width: 38,
             height: 38,
             decoration: BoxDecoration(
-              color: LuminaFaithDesignSystem.errorContainer,
+              color: Theme.of(context).colorScheme.errorContainer,
               borderRadius: BorderRadius.circular(10),
             ),
-            child: const Icon(
+            child: Icon(
               LucideIcons.bookOpen,
-              color: LuminaFaithDesignSystem.error,
+              color: Theme.of(context).colorScheme.error,
               size: 18,
             ),
           ),

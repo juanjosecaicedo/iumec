@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../core/l10n/app_strings.dart';
-import '../../design_system.dart';
 import '../providers/member_session_provider.dart';
 import '../providers/member_settings_provider.dart';
 import '../widgets/member_settings/member_contact_tab.dart';
@@ -38,8 +37,8 @@ class _MemberSettingsScreenState extends State<MemberSettingsScreen> {
         appBar: AppBar(
           title: Text(context.tr('Mi Perfil')),
           bottom: TabBar(
-            labelColor: LuminaFaithDesignSystem.primary,
-            indicatorColor: LuminaFaithDesignSystem.primary,
+            labelColor: Theme.of(context).colorScheme.primary,
+            indicatorColor: Theme.of(context).colorScheme.primary,
             tabs: [
               Tab(text: context.tr('Contacto')),
               Tab(text: context.tr('Preferencias')),

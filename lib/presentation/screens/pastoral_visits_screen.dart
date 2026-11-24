@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../core/l10n/app_strings.dart';
-import '../../design_system.dart';
 import '../providers/member_session_provider.dart';
 import '../providers/pastoral_visits_provider.dart';
 import '../widgets/pastoral_visits/create_pastoral_visit_sheet.dart';
@@ -67,7 +66,7 @@ class _PastoralVisitsScreenState extends State<PastoralVisitsScreen> {
                       subtitle: context.tr('Solicita una visita o acompañamiento pastoral.'),
                     )
                   : RefreshIndicator(
-                      color: LuminaFaithDesignSystem.primary,
+                      color: Theme.of(context).colorScheme.primary,
                       onRefresh: () => p.load(memberId),
                       child: ListView.builder(
                         padding: const EdgeInsets.fromLTRB(16, 12, 16, 88),

@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../design_system.dart';
 
 class DocumentLookupErrorBanner extends StatelessWidget {
   final String error;
@@ -10,22 +9,22 @@ class DocumentLookupErrorBanner extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
-        color: LuminaFaithDesignSystem.errorContainer,
+        color: Theme.of(context).colorScheme.errorContainer,
         borderRadius: BorderRadius.circular(8),
       ),
       child: Row(
         children: [
-          const Icon(
+          Icon(
             Icons.error_outline,
             size: 16,
-            color: LuminaFaithDesignSystem.error,
+            color: Theme.of(context).colorScheme.error,
           ),
           const SizedBox(width: 6),
           Expanded(
             child: Text(
               error,
               style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                color: LuminaFaithDesignSystem.onErrorContainer,
+                color: Theme.of(context).colorScheme.onErrorContainer,
                 fontSize: 12,
               ),
             ),

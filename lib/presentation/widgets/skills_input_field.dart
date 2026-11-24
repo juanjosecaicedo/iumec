@@ -129,9 +129,9 @@ class _SkillsInputFieldState extends State<SkillsInputField> {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                backgroundColor: LuminaFaithDesignSystem.activeFill,
+                backgroundColor: Theme.of(context).colorScheme.primaryContainer,
                 side: BorderSide(
-                  color: LuminaFaithDesignSystem.border,
+                  color: Theme.of(context).colorScheme.outlineVariant,
                 ),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(999),

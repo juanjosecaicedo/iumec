@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../design_system.dart';
 import '../../screens/login_screen.dart';
 
 import '../../../core/l10n/app_strings.dart';
@@ -33,12 +32,12 @@ class DocumentLookupActions extends StatelessWidget {
             ),
             onPressed: (isLoading || rateLimited) ? null : onSubmit,
             child: isLoading
-                ? const SizedBox(
+                ? SizedBox(
                     height: 20,
                     width: 20,
                     child: CircularProgressIndicator(
                       strokeWidth: 2,
-                      color: LuminaFaithDesignSystem.textPrimary,
+                      color: Theme.of(context).colorScheme.onSurface,
                     ),
                   )
                 : Text(

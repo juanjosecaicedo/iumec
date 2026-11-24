@@ -309,8 +309,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                                   Theme.of(context).colorScheme.surfaceContainerHigh,
                               valueColor: AlwaysStoppedAnimation<Color>(
                                 event.isFull
-                                    ? LuminaFaithDesignSystem.error
-                                    : LuminaFaithDesignSystem.primary,
+                                    ? Theme.of(context).colorScheme.error
+                                    : Theme.of(context).colorScheme.primary,
                               ),
                             ),
                           ),
@@ -365,7 +365,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
 
   Widget _buildPlaceholderHeader() {
     return Container(
-      color: LuminaFaithDesignSystem.surfaceMuted,
+      color: Theme.of(context).colorScheme.surfaceContainer,
       alignment: Alignment.center,
       child: const Icon(
         Icons.event_available_outlined,
@@ -490,7 +490,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: LuminaFaithDesignSystem.surfaceMuted,
+              color: Theme.of(context).colorScheme.surfaceContainer,
               borderRadius: BorderRadius.circular(8),
             ),
             child: Icon(icon, size: 20),
@@ -611,7 +611,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
         child: Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: LuminaFaithDesignSystem.surfaceMuted,
+            color: Theme.of(context).colorScheme.surfaceContainer,
             borderRadius: BorderRadius.circular(
               LuminaFaithDesignSystem.radiusDefault,
             ),

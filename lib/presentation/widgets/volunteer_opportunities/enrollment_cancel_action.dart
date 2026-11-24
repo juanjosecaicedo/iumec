@@ -27,7 +27,7 @@ Future<void> cancelVolunteerEnrollment(
         TextButton(
           onPressed: () => Navigator.pop(context, true),
           style: TextButton.styleFrom(
-            foregroundColor: LuminaFaithDesignSystem.error,
+            foregroundColor: Theme.of(context).colorScheme.error,
           ),
           child: Text(context.tr('Sí, cancelar')),
         ),

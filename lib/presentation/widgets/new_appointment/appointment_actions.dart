@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import '../../../design_system.dart';
 import '../../../domain/entities/appointment.dart';
 import '../../../domain/entities/create_appointment_params.dart';
 import '../../providers/new_appointment_provider.dart';
@@ -65,7 +64,7 @@ void _showError(BuildContext context, String msg) {
   ScaffoldMessenger.of(context).showSnackBar(
     SnackBar(
       content: Text(msg),
-      backgroundColor: LuminaFaithDesignSystem.error,
+      backgroundColor: Theme.of(context).colorScheme.error,
     ),
   );
 }

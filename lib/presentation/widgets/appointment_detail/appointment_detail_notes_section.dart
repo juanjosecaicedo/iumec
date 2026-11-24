@@ -37,7 +37,7 @@ class AppointmentDetailNotesSection extends StatelessWidget {
                 child: Text(
                   a.rejectionReason!,
                   style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                    color: LuminaFaithDesignSystem.error,
+                    color: Theme.of(context).colorScheme.error,
                   ),
                 ),
               ),
