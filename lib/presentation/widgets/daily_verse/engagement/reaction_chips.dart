@@ -4,6 +4,7 @@ import '../../../../core/l10n/app_strings.dart';
 import '../../../../core/utils/daily_verse_formatters.dart';
 import '../../../../domain/entities/daily_verse_engagement.dart';
 import '../../../providers/daily_verse_engagement_provider.dart';
+import 'reaction_emoji.dart';
 
 /// Reaction counters at the top of the comments sheet. Tapping one reacts
 /// (when allowed); the viewer's own reaction uses the active green style.
@@ -59,7 +60,7 @@ class ReactionChips extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(dailyVerseReactionEmoji[type] ?? '', style: const TextStyle(fontSize: 14)),
+              ReactionEmoji(type: type, size: 14),
               const SizedBox(width: 4),
               Text(
                 '$count',
