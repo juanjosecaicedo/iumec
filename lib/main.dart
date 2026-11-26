@@ -4,10 +4,12 @@ import 'package:flutter/foundation.dart'
     show debugPrint, defaultTargetPlatform, kIsWeb, TargetPlatform;
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
+import 'core/l10n/app_localization_delegates.dart';
 import 'package:provider/provider.dart';
 import 'package:video_player_media_kit/video_player_media_kit.dart';
 import 'core/di/injection.dart';
 import 'core/services/in_app_update_service.dart';
+import 'core/services/notification_navigation_service.dart';
 import 'core/services/push_notification_service.dart';
 import 'design_system.dart';
 import 'firebase_options.dart';
@@ -27,16 +29,13 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 }
 
 Future<void> _initFirebaseIfSupported() async {
-  final isSupported = kIsWeb ||
-      defaultTargetPlatform == TargetPlatform.android ||
-      defaultTargetPlatform == TargetPlatform.iOS ||
-      defaultTargetPlatform == TargetPlatform.macOS ||
+  final isSupported = kIsWeb || defaultTargetPlatform == TargetPlatform.android ||
+      defaultTargetPlatform == TargetPlatform.iOS || defaultTargetPlatform == TargetPlatform.macOS ||
       defaultTargetPlatform == TargetPlatform.windows;
   if (!isSupported) return;
   try {
     await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-    if (defaultTargetPlatform == TargetPlatform.android ||
-        defaultTargetPlatform == TargetPlatform.iOS) {
+    if (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS) {
       FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
     }
   } catch (e) {
@@ -56,6 +55,7 @@ void main() async {
   await initializeDateFormatting('en', null);
   setupDependencies();
   sl<PushNotificationService>().init();
+  sl<NotificationNavigationService>().init();
   sl<InAppUpdateService>().checkAndUpdateIfAvailable();
   runApp(const IumecApp());
 }
@@ -81,6 +81,7 @@ class IumecApp extends StatelessWidget {
       ],
       child: Consumer2<AppSettingsProvider, AppConfigProvider>(
         builder: (context, settings, appConfig, _) => MaterialApp(
+          navigatorKey: sl<NotificationNavigationService>().navigatorKey,
           debugShowCheckedModeBanner: false,
           title: 'IUMEC',
           theme: LuminaFaithDesignSystem.themeData,
@@ -88,7 +89,7 @@ class IumecApp extends StatelessWidget {
           themeMode: settings.flutterThemeMode,
           home: AppUpgradeAlert(child: const NavigationShell()),
           supportedLocales: const [Locale('es'), Locale('en')],
-          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          localizationsDelegates: appLocalizationDelegates,
           locale: settings.resolveLocale(appConfig.config?.systemLanguage),
         ),
       ),

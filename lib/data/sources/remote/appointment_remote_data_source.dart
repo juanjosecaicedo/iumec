@@ -6,11 +6,9 @@ import '../../../core/errors/failures.dart';
 import '../../../domain/entities/appointment.dart';
 import '../../../domain/entities/booked_slot.dart';
 import '../../../domain/entities/create_appointment_params.dart';
-import '../../../domain/entities/member_profile.dart';
 import '../../models/appointment_category_model.dart';
 import '../../models/appointment_model.dart';
 import '../../models/appointment_page_model.dart';
-import '../../models/member_profile_model.dart';
 
 @lazySingleton
 class AppointmentRemoteDataSource {
@@ -19,45 +17,12 @@ class AppointmentRemoteDataSource {
 
   static const _base =
       '${ApiConstants.baseUrl}/api/v1/public/member/appointments';
-  static const lookup = '${ApiConstants.baseUrl}/api/v1/public/member/lookup';
 
   static const _headers = {
     'Accept': 'application/json',
     'Content-Type': 'application/json',
     'X-Public-Api-Key': ApiConstants.publicApiKey,
   };
-
-  Future<MemberProfile> lookupMember(String documentNumber) async {
-    try {
-      final uri = Uri.parse(
-        lookup,
-      ).replace(queryParameters: {'document_number': documentNumber});
-      final response = await _client.get(uri, headers: _headers);
-      if (response.statusCode == 200) {
-        final body = jsonDecode(response.body) as Map<String, dynamic>;
-        return MemberProfileModel.fromJson(body);
-      }
-      if (response.statusCode == 404) {
-        final body = jsonDecode(response.body) as Map<String, dynamic>;
-        throw NotFoundFailure(
-          body['message'] as String? ??
-              'No se encontró ningún miembro con ese número de documento.',
-        );
-      }
-      if (response.statusCode == 429) {
-        throw const TooManyRequestsFailure();
-      }
-      throw ServerFailure('Error ${response.statusCode} al buscar el miembro.');
-    } on NotFoundFailure {
-      rethrow;
-    } on TooManyRequestsFailure {
-      rethrow;
-    } on ServerFailure {
-      rethrow;
-    } catch (_) {
-      throw const NetworkFailure();
-    }
-  }
 
   Future<AppointmentPageModel> getAppointments({
     required int memberId,

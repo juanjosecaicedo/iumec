@@ -13,6 +13,9 @@ class DocumentLookupBody extends StatelessWidget {
   final String? error;
   final VoidCallback onSubmit;
 
+  /// Replaces the document card while a code is expected.
+  final Widget? codeStep;
+
   const DocumentLookupBody({
     super.key,
     required this.title,
@@ -23,6 +26,7 @@ class DocumentLookupBody extends StatelessWidget {
     required this.cooldownSeconds,
     required this.error,
     required this.onSubmit,
+    this.codeStep,
   });
 
   @override
@@ -42,7 +46,7 @@ class DocumentLookupBody extends StatelessWidget {
               children: [
                 DocumentLookupHeader(title: title, subtitle: subtitle),
                 const SizedBox(height: 24),
-                DocumentLookupCard(
+                codeStep ?? DocumentLookupCard(
                   controller: controller,
                   isLoading: isLoading,
                   rateLimited: rateLimited,

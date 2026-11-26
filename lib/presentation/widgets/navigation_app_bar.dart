@@ -8,11 +8,13 @@ import 'navigation_user_menu.dart';
 class NavigationAppBar extends StatelessWidget implements PreferredSizeWidget {
   final VoidCallback onOpenMenu;
   final FocusNode menuFocusNode;
+  final bool showMenuButton;
 
   const NavigationAppBar({
     super.key,
     required this.onOpenMenu,
     required this.menuFocusNode,
+    this.showMenuButton = true,
   });
 
   @override
@@ -28,18 +30,22 @@ class NavigationAppBar extends StatelessWidget implements PreferredSizeWidget {
       elevation: 0,
       scrolledUnderElevation: 0,
       centerTitle: false,
-      titleSpacing: 0,
-      leading: Semantics(
-        label: menuLabel,
-        button: true,
-        child: IconButton(
-          focusNode: menuFocusNode,
-          icon: Icon(Icons.menu, color: theme.colorScheme.onSurface),
-          tooltip: menuLabel,
-          onPressed: onOpenMenu,
-        ),
-      ),
+      automaticallyImplyLeading: false,
+      titleSpacing: showMenuButton ? 0 : 16,
+      leading: showMenuButton
+          ? Semantics(
+              label: menuLabel,
+              button: true,
+              child: IconButton(
+                focusNode: menuFocusNode,
+                icon: Icon(Icons.menu, color: theme.colorScheme.onSurface),
+                tooltip: menuLabel,
+                onPressed: onOpenMenu,
+              ),
+            )
+          : null,
       title: Row(
+        mainAxisSize: MainAxisSize.min,
         children: [
           const ClipOval(
             child: SizedBox(
@@ -52,12 +58,15 @@ class NavigationAppBar extends StatelessWidget implements PreferredSizeWidget {
             ),
           ),
           const SizedBox(width: 8),
-          Text(
-            AppConstants.appName,
-            style: theme.textTheme.headlineSmall!.copyWith(
-              color: theme.colorScheme.onSurface,
-              fontWeight: FontWeight.bold,
-              letterSpacing: 0.5,
+          Flexible(
+            child: Text(
+              AppConstants.appName,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.headlineSmall!.copyWith(
+                color: theme.colorScheme.onSurface,
+                fontWeight: FontWeight.bold,
+                letterSpacing: 0.5,
+              ),
             ),
           ),
         ],

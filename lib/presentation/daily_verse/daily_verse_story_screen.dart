@@ -5,7 +5,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
@@ -684,7 +683,7 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
                     children: [
                       _buildShareActionItem(
                         modalContext: modalContext,
-                        icon: FontAwesomeIcons.whatsapp,
+                        icon: LucideIcons.messageCircle,
                         iconColor: Colors.white,
                         bgColor: const Color(0xFF25D366),
                         label: 'WhatsApp',
@@ -761,7 +760,7 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
                       ],
                       _buildShareActionItem(
                         modalContext: modalContext,
-                        icon: FontAwesomeIcons.facebookF,
+                        icon: LucideIcons.share2,
                         iconColor: Colors.white,
                         bgColor: const Color(0xFF1877F2),
                         label: 'Facebook',
@@ -775,7 +774,7 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
                       ),
                       _buildShareActionItem(
                         modalContext: modalContext,
-                        icon: FontAwesomeIcons.telegram,
+                        icon: LucideIcons.send,
                         iconColor: Colors.white,
                         bgColor: const Color(0xFF229ED9),
                         label: 'Telegram',
@@ -789,7 +788,7 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
                       ),
                       _buildShareActionItem(
                         modalContext: modalContext,
-                        icon: FontAwesomeIcons.xTwitter,
+                        icon: LucideIcons.atSign,
                         iconColor: Colors.white,
                         bgColor: Colors.black,
                         label: 'X (Twitter)',
@@ -813,21 +812,14 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
 
   Widget _buildShareActionItem({
     required BuildContext modalContext,
-    required dynamic icon,
+    required IconData icon,
     required Color iconColor,
     required Color bgColor,
     required String label,
     required VoidCallback onTap,
   }) {
     final isDark = Theme.of(modalContext).brightness == Brightness.dark;
-    Widget iconWidget;
-    if (icon is FaIconData) {
-      iconWidget = FaIcon(icon, color: iconColor, size: 20);
-    } else if (icon is IconData) {
-      iconWidget = Icon(icon, color: iconColor, size: 20);
-    } else {
-      iconWidget = const SizedBox();
-    }
+    final Widget iconWidget = Icon(icon, color: iconColor, size: 20);
 
     return InkWell(
       onTap: onTap,

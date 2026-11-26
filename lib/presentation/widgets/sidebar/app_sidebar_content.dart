@@ -13,16 +13,18 @@ import 'app_sidebar_items.dart';
 /// and app version footer.
 class AppSidebarContent extends StatelessWidget {
   final int currentTabIndex;
-  final VoidCallback onClose;
+  final VoidCallback? onClose;
   final ValueChanged<AppSidebarItemConfig> onSelectItem;
   final VoidCallback onOpenSettings;
+  final bool showHomeItem;
 
   const AppSidebarContent({
     super.key,
     required this.currentTabIndex,
-    required this.onClose,
+    this.onClose,
     required this.onSelectItem,
     required this.onOpenSettings,
+    this.showHomeItem = false,
   });
 
   @override
@@ -32,9 +34,7 @@ class AppSidebarContent extends StatelessWidget {
     final strings = AppStrings.of(context);
     final volunteeringEnabled =
         context.watch<VolunteeringConfigProvider>().config?.enabled ?? false;
-    final items = buildQuickActionSidebarItems(
-      volunteeringEnabled: volunteeringEnabled,
-    );
+    final items = buildQuickActionSidebarItems(volunteeringEnabled: volunteeringEnabled);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -44,13 +44,22 @@ class AppSidebarContent extends StatelessWidget {
           child: ListView(
             padding: const EdgeInsets.symmetric(vertical: 10),
             children: [
+              if (showHomeItem)
+                AppSidebarItemTile(
+                  label: context.tr('Inicio'),
+                  icon: Icons.home_outlined,
+                  iconColor: sidebarTheme.textPrimary,
+                  isActive: currentTabIndex == 0,
+                  onTap: () => onSelectItem(
+                    AppSidebarItemConfig(id: 'home', labelKey: 'Inicio', icon: Icons.home_outlined, color: sidebarTheme.textPrimary, tabIndex: 0),
+                  ),
+                ),
               for (final item in items)
                 AppSidebarItemTile(
                   label: context.tr(item.labelKey),
                   icon: item.icon,
                   iconColor: item.resolveIconColor(brightness),
-                  isActive:
-                      item.tabIndex != null && item.tabIndex == currentTabIndex,
+                  isActive: item.tabIndex != null && item.tabIndex == currentTabIndex,
                   onTap: () => onSelectItem(item),
                 ),
               Padding(

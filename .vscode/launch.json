@@ -5,6 +5,15 @@
     "version": "0.2.0",
     "configurations": [
         {
+            "name": "iumec (API local) chrome",
+            "request": "launch",
+            "type": "dart",
+            "deviceId": "chrome",
+            "toolArgs": [
+                "--dart-define-from-file=env/local.json"
+            ]
+        },
+        {
             "name": "iumec",
             "request": "launch",
             "type": "dart"

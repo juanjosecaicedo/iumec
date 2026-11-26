@@ -30,6 +30,11 @@ abstract class CourseRepository {
     required int memberId,
   });
 
+  Future<int> recordLessonVideoView({
+    required int lessonId,
+    required int memberId,
+  });
+
   Future<CourseCertificateDetail> getCertificate({
     required int enrollmentId,
     required int memberId,

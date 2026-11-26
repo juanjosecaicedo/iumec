@@ -3,7 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:iumec/core/di/injection.dart';
 import 'package:iumec/main.dart';
+import 'package:iumec/presentation/widgets/adaptive_navigation_rail.dart';
 import 'package:iumec/presentation/widgets/bottom_nav_bar.dart';
+import 'package:iumec/presentation/widgets/sidebar/app_docked_sidebar.dart';
 
 void main() {
   setUpAll(() {
@@ -11,78 +13,85 @@ void main() {
     setupDependencies();
   });
 
-  testWidgets('Navigation and Home Redesign Test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
+  testWidgets('Navigation and Home Redesign Test (compact mobile < 600px)', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
     await tester.pumpWidget(const IumecApp());
 
-    // Verify initial home screen content is present (without quick actions grid)
     expect(find.text('Bienvenidos a Casa'), findsOneWidget);
     expect(find.text('IUMEC'), findsOneWidget);
     expect(find.text('Acciones Rápidas'), findsNothing);
     expect(find.byIcon(Icons.menu), findsOneWidget);
 
-    // Find the bottom navigation tabs
     final navBarFinder = find.byType(BottomNavBar);
-    final inicioTab = find.descendant(of: navBarFinder, matching: find.bySemanticsLabel('Inicio'));
-    final sedesTab = find.descendant(of: navBarFinder, matching: find.bySemanticsLabel('Sedes'));
-    final registroTab = find.descendant(of: navBarFinder, matching: find.bySemanticsLabel('Registro'));
+    final inicioTab = find.descendant(
+      of: navBarFinder,
+      matching: find.bySemanticsLabel('Inicio'),
+    );
+    final sedesTab = find.descendant(
+      of: navBarFinder,
+      matching: find.bySemanticsLabel('Sedes'),
+    );
+    final registroTab = find.descendant(
+      of: navBarFinder,
+      matching: find.bySemanticsLabel('Registro'),
+    );
 
     expect(inicioTab, findsOneWidget);
     expect(sedesTab, findsOneWidget);
     expect(registroTab, findsOneWidget);
 
-    // Tap "Sedes" tab
     await tester.tap(sedesTab);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
 
-    // Verify Sedes page loaded
     expect(find.text('Nuestras Sedes'), findsOneWidget);
 
-    // Tap "Registro" tab
     await tester.tap(registroTab);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
 
-    // Verify Registro page loaded
-    expect(find.text('Únete a la Comunidad'), findsOneWidget);
-
-    // Fill in the registration form
-    final nameField = find.widgetWithText(TextFormField, 'Nombres *');
-    if (nameField.evaluate().isNotEmpty) {
-      await tester.ensureVisible(nameField);
-      await tester.enterText(nameField, 'Juan Perez');
-
-      final emailField = find.widgetWithText(TextFormField, 'Correo electrónico *');
-      if (emailField.evaluate().isNotEmpty) {
-        await tester.ensureVisible(emailField);
-        await tester.enterText(emailField, 'juan.perez@example.com');
-      }
-
-      final phoneField = find.widgetWithText(TextFormField, 'Teléfono / Celular *');
-      if (phoneField.evaluate().isNotEmpty) {
-        await tester.ensureVisible(phoneField);
-        await tester.enterText(phoneField, '1234567890');
-      }
-    }
-
-    final dropdownField = find.widgetWithText(
-      DropdownButtonFormField<String>,
-      'Tu iglesia local más cercana',
+    expect(
+      find.text('Te damos la bienvenida a la familia IUMEC'),
+      findsOneWidget,
     );
-    if (dropdownField.evaluate().isNotEmpty) {
-      await tester.ensureVisible(dropdownField);
-      await tester.tap(dropdownField);
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 500));
-    }
-
-    final submitBtn = find.widgetWithText(ElevatedButton, 'Guardar Miembro');
-    if (submitBtn.evaluate().isNotEmpty) {
-      await tester.ensureVisible(submitBtn);
-      await tester.tap(submitBtn);
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 500));
-    }
+    await tester.pump(const Duration(seconds: 16));
   });
+
+  testWidgets('Adaptive Navigation shows NavigationRail on tablet (600-839px)', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(768, 1024);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(const IumecApp());
+
+    expect(find.byType(AdaptiveNavigationRail), findsOneWidget);
+    expect(find.byType(BottomNavBar), findsNothing);
+    expect(find.byType(AppDockedSidebar), findsNothing);
+    expect(find.byIcon(Icons.menu), findsOneWidget);
+    await tester.pump(const Duration(seconds: 16));
+  });
+
+  testWidgets(
+    'Adaptive Navigation shows AppDockedSidebar on expanded desktop (>= 840px)',
+    (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(1280, 800);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(const IumecApp());
+
+      expect(find.byType(AppDockedSidebar), findsOneWidget);
+      expect(find.byType(AdaptiveNavigationRail), findsNothing);
+      expect(find.byType(BottomNavBar), findsNothing);
+      expect(find.byIcon(Icons.menu), findsNothing);
+      await tester.pump(const Duration(seconds: 16));
+    },
+  );
 }

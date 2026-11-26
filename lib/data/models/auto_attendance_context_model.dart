@@ -62,6 +62,7 @@ class AutoAttendanceServiceTargetModel extends AutoAttendanceServiceTarget {
     required super.day,
     required super.startTime,
     required super.endTime,
+    super.isActiveNowFromServer,
     super.churchId,
     super.latitude,
     super.longitude,
@@ -75,6 +76,9 @@ class AutoAttendanceServiceTargetModel extends AutoAttendanceServiceTarget {
       day: _toInt(json['day']),
       startTime: json['start_time'] as String? ?? '',
       endTime: json['end_time'] as String? ?? '',
+      isActiveNowFromServer: json.containsKey('is_active_now')
+          ? _toBool(json['is_active_now'])
+          : null,
       churchId: json['church_id'] != null ? _toInt(json['church_id']) : null,
       latitude: _toDouble(json['latitude']),
       longitude: _toDouble(json['longitude']),
@@ -92,6 +96,7 @@ class AutoAttendanceEventTargetModel extends AutoAttendanceEventTarget {
     super.locationType,
     super.startDate,
     super.endDate,
+    super.isActiveNowFromServer,
     super.churchId,
     super.latitude,
     super.longitude,
@@ -107,6 +112,9 @@ class AutoAttendanceEventTargetModel extends AutoAttendanceEventTarget {
       locationType: json['location_type'] as String?,
       startDate: _parseDate(json['start_date'] as String?),
       endDate: _parseDate(json['end_date'] as String?),
+      isActiveNowFromServer: json.containsKey('is_active_now')
+          ? _toBool(json['is_active_now'])
+          : null,
       churchId: json['church_id'] != null ? _toInt(json['church_id']) : null,
       latitude: _toDouble(json['latitude']),
       longitude: _toDouble(json['longitude']),
@@ -118,6 +126,7 @@ class AutoAttendanceContextModel extends AutoAttendanceContext {
   const AutoAttendanceContextModel({
     required super.enabled,
     required super.radiusMeters,
+    super.earlyArrivalMinutes,
     required super.servicesEnabled,
     required super.eventsEnabled,
     required super.todayDate,
@@ -136,6 +145,7 @@ class AutoAttendanceContextModel extends AutoAttendanceContext {
     return AutoAttendanceContextModel(
       enabled: _toBool(data['enabled']),
       radiusMeters: _toInt(data['radius_meters'], 100),
+      earlyArrivalMinutes: _toInt(data['early_arrival_minutes'], 15),
       servicesEnabled: _toBool(data['services_enabled'], true),
       eventsEnabled: _toBool(data['events_enabled'], true),
       todayDate: data['today_date'] as String? ?? '',

@@ -3,6 +3,8 @@ import 'package:provider/provider.dart';
 import '../../../core/di/injection.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/member_session_provider.dart';
+import '../../screens/document_lookup_screen.dart';
+import '../../../core/l10n/app_strings.dart';
 
 Future<void> submitAdminLogin(
   BuildContext context, {
@@ -47,6 +49,24 @@ Future<String?> lookupMemberLogin(
   final session = sl<MemberSessionProvider>();
   await session.lookup(doc);
   if (!context.mounted) return null;
+  if (session.codeRequestedFor != null) {
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (codeContext) => DocumentLookupScreen(
+          session: session,
+          title: codeContext.tr('Revisa tu correo'),
+          subtitle: codeContext.tr('Escribe el código para iniciar sesión.'),
+          onIdentified: () => Navigator.of(codeContext).pop(),
+        ),
+      ),
+    );
+    if (!context.mounted) return null;
+    if (!session.isIdentified) {
+      // Leaving the code screen abandons this attempt.
+      session.cancelCode();
+      return null;
+    }
+  }
   if (session.isIdentified && session.profile != null) {
     _showWelcome(
       context,

@@ -29,6 +29,9 @@ class MemberContactFields extends StatelessWidget {
           emailCtrl,
           context.tr('Correo electrónico'),
           TextInputType.emailAddress,
+          lockedNote: context.tr(
+            'Para cambiar tu correo o teléfono, contacta a un administrador.',
+          ),
         ),
         const SizedBox(height: 12),
         _field(
@@ -36,6 +39,9 @@ class MemberContactFields extends StatelessWidget {
           phoneCtrl,
           context.tr('Teléfono'),
           TextInputType.phone,
+          lockedNote: context.tr(
+            'Para cambiar tu correo o teléfono, contacta a un administrador.',
+          ),
         ),
         const SizedBox(height: 12),
         _field(
@@ -73,14 +79,18 @@ class MemberContactFields extends StatelessWidget {
     Key key,
     TextEditingController c,
     String label,
-    TextInputType type,
-  ) {
+    TextInputType type, {
+    String? lockedNote,
+  }) {
     return TextField(
       key: key,
       controller: c,
       keyboardType: type,
+      readOnly: lockedNote != null,
       decoration: InputDecoration(
         labelText: label,
+        helperText: lockedNote,
+        helperMaxLines: 2,
         border: const OutlineInputBorder(),
       ),
     );

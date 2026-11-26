@@ -2,14 +2,19 @@ import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
+import '../constants/api_constants.dart';
+import '../utils/member_token_storage.dart';
+
 /// HTTP client wrapper that attaches a descriptive User-Agent header on native
 /// platforms so backend audit logs identify the app and device instead of
-/// `Dart/x.x (dart:io)`.
+/// `Dart/x.x (dart:io)`, and the member's token on public API requests.
 class AppHttpClient extends http.BaseClient {
   final http.Client _inner;
+  final MemberTokenStorage? _memberTokens;
   Future<String?>? _userAgentFuture;
 
-  AppHttpClient([http.Client? inner]) : _inner = inner ?? http.Client();
+  AppHttpClient([http.Client? inner, this._memberTokens])
+      : _inner = inner ?? http.Client();
 
   @override
   Future<http.StreamedResponse> send(http.BaseRequest request) async {
@@ -19,7 +24,29 @@ class AppHttpClient extends http.BaseClient {
         request.headers['User-Agent'] = userAgent;
       }
     }
-    return _inner.send(request);
+    final memberToken = await _memberTokenFor(request);
+    if (memberToken != null) {
+      request.headers['Authorization'] = 'Bearer $memberToken';
+    }
+
+    final response = await _inner.send(request);
+    if (memberToken != null && response.statusCode == 401) {
+      await _memberTokens!.reject(memberToken);
+    }
+    return response;
+  }
+
+  static final _api = Uri.parse(ApiConstants.baseUrl);
+
+  /// Only our public API gets the member token, and never over a caller's own
+  /// Authorization header (staff requests).
+  Future<String?> _memberTokenFor(http.BaseRequest request) async {
+    final isPublicApi = request.url.origin == _api.origin &&
+        request.url.path.startsWith('/api/v1/public/');
+    if (!isPublicApi || request.headers.containsKey('Authorization')) {
+      return null;
+    }
+    return _memberTokens?.read();
   }
 
   Future<String?> _buildUserAgent() async {

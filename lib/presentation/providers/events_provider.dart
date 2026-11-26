@@ -52,16 +52,6 @@ class EventsProvider extends ChangeNotifier {
     'Adultos Mayores': 'seniors',
   };
 
-  // Member Lookup state
-  bool _isLookingUpMember = false;
-  bool get isLookingUpMember => _isLookingUpMember;
-
-  Map<String, dynamic>? _memberLookupResult;
-  Map<String, dynamic>? get memberLookupResult => _memberLookupResult;
-
-  String? _memberLookupError;
-  String? get memberLookupError => _memberLookupError;
-
   // Event Registration state
   bool _isRegistering = false;
   bool get isRegistering => _isRegistering;
@@ -114,39 +104,6 @@ class EventsProvider extends ChangeNotifier {
     loadEvents(forceRefresh: true);
   }
 
-  void clearMemberLookup() {
-    _memberLookupResult = null;
-    _memberLookupError = null;
-    _isLookingUpMember = false;
-    notifyListeners();
-  }
-
-  Future<bool> lookupMember(String documentNumber) async {
-    if (documentNumber.trim().isEmpty) {
-      _memberLookupError = 'Ingresa un número de documento válido.';
-      notifyListeners();
-      return false;
-    }
-
-    _isLookingUpMember = true;
-    _memberLookupError = null;
-    _memberLookupResult = null;
-    notifyListeners();
-
-    try {
-      final res = await _apiService.lookupMemberByDocument(documentNumber);
-      _memberLookupResult = res;
-      _isLookingUpMember = false;
-      notifyListeners();
-      return true;
-    } catch (e) {
-      _memberLookupError = e.toString().replaceAll('Exception: ', '');
-      _isLookingUpMember = false;
-      notifyListeners();
-      return false;
-    }
-  }
-
   Future<PublicRegistrationResponse?> registerForEvent({
     required int eventId,
     required bool isMember,
@@ -162,16 +119,16 @@ class EventsProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
+      // The names the API reads; it silently ignores any other.
       final payload = <String, dynamic>{
-        'is_member': isMember,
-        if (isMember) ...{
-          'document_number': documentNumber,
-          if (memberId != null) ...{'member_id': memberId},
-        } else ...{
-          'full_name': fullName,
-          'email': email,
-          'phone': phone,
-          'document_number': documentNumber,
+        'registrant_type': isMember ? 'member' : 'guest',
+        if (isMember)
+          'member_id': memberId
+        else ...{
+          'guest_name': fullName,
+          'guest_email': email,
+          'guest_phone': phone,
+          'guest_document_id': documentNumber,
         },
       };
 
