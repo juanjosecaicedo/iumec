@@ -1,0 +1,107 @@
+import 'dart:async';
+import 'package:injectable/injectable.dart';
+import 'package:material_ui/material_ui.dart';
+import '../di/injection.dart';
+import 'push_notification_service.dart';
+import '../../presentation/providers/member_session_provider.dart';
+import '../../presentation/providers/daily_verse_provider.dart';
+import '../../presentation/daily_verse/daily_verse_story_screen.dart';
+
+@lazySingleton
+class NotificationNavigationService {
+  final PushNotificationService _pushService;
+  final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+  StreamSubscription<Map<String, dynamic>>? _subscription;
+  bool _isNavigating = false;
+
+  NotificationNavigationService(this._pushService);
+
+  void init() {
+    _subscription?.cancel();
+    _subscription = _pushService.onNotificationOpened.listen((data) {
+      handleNotification(data);
+    });
+
+    final initialData = _pushService.pendingNotificationData;
+    if (initialData != null) {
+      _pushService.clearPendingNotificationData();
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        handleNotification(initialData);
+      });
+    }
+  }
+
+  void dispose() {
+    _subscription?.cancel();
+    _subscription = null;
+  }
+
+  Future<void> handleNotification(Map<String, dynamic> data) async {
+    final type = data['type']?.toString();
+    final action = data['action']?.toString();
+
+    if (type == 'daily_verse' ||
+        type == 'daily_verse_published' ||
+        action == 'open_story') {
+      await _openDailyVerseStory();
+    }
+  }
+
+  Future<void> _openDailyVerseStory() async {
+    if (_isNavigating) return;
+    _isNavigating = true;
+
+    try {
+      for (var i = 0; i < 10; i++) {
+        if (navigatorKey.currentContext != null) break;
+        await Future<void>.delayed(const Duration(milliseconds: 200));
+      }
+
+      final memberSession = sl<MemberSessionProvider>();
+      final member = memberSession.profile;
+      final dailyVerseProvider = sl<DailyVerseProvider>();
+
+      if (dailyVerseProvider.today == null ||
+          dailyVerseProvider.today?.hasVerse != true) {
+        await dailyVerseProvider.loadToday(
+          churchId: member?.churchId,
+          memberId: member?.id,
+          documentNumber: member?.documentNumber,
+          forceRefresh: true,
+        );
+      }
+
+      final today = dailyVerseProvider.today;
+      if (today == null || !today.hasVerse) {
+        debugPrint(
+          '[NotificationNavigationService] No daily verse available today',
+        );
+        return;
+      }
+
+      final navState = navigatorKey.currentState;
+      if (navState == null) {
+        debugPrint(
+          '[NotificationNavigationService] Navigator state unavailable',
+        );
+        return;
+      }
+
+      await navState.push<void>(
+        MaterialPageRoute<void>(
+          fullscreenDialog: true,
+          builder: (_) => DailyVerseStoryScreen(
+            today: today,
+            memberId: member?.id,
+            documentNumber: member?.documentNumber,
+            churchId: member?.churchId,
+          ),
+        ),
+      );
+    } catch (e) {
+      debugPrint('[NotificationNavigationService] Error opening story: $e');
+    } finally {
+      _isNavigating = false;
+    }
+  }
+}

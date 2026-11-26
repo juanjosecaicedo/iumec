@@ -32,6 +32,10 @@ class PushNotificationService {
   Stream<Map<String, dynamic>> get onNotificationOpened =>
       _openedNotificationController.stream;
 
+  Map<String, dynamic>? _pendingNotificationData;
+  Map<String, dynamic>? get pendingNotificationData => _pendingNotificationData;
+  void clearPendingNotificationData() => _pendingNotificationData = null;
+
   bool _initialized = false;
   bool _supported = true;
   int? _currentMemberId;
@@ -76,6 +80,7 @@ class PushNotificationService {
 
     FirebaseMessaging.onMessageOpenedApp.listen((message) {
       if (message.data.isNotEmpty) {
+        _pendingNotificationData = message.data;
         _openedNotificationController.add(message.data);
       }
     });
@@ -84,6 +89,7 @@ class PushNotificationService {
       final initialMessage = await FirebaseMessaging.instance
           .getInitialMessage();
       if (initialMessage != null && initialMessage.data.isNotEmpty) {
+        _pendingNotificationData = initialMessage.data;
         _openedNotificationController.add(initialMessage.data);
       }
     } catch (e) {
@@ -135,6 +141,7 @@ class PushNotificationService {
           try {
             final decoded = jsonDecode(payload);
             if (decoded is Map<String, dynamic>) {
+              _pendingNotificationData = decoded;
               _openedNotificationController.add(decoded);
             }
           } catch (_) {}

@@ -53,6 +53,12 @@ class CourseRepositoryImpl implements CourseRepository {
   }) => _remote.completeLesson(lessonId: lessonId, memberId: memberId);
 
   @override
+  Future<int> recordLessonVideoView({
+    required int lessonId,
+    required int memberId,
+  }) => _remote.recordLessonVideoView(lessonId: lessonId, memberId: memberId);
+
+  @override
   Future<CourseCertificateDetail> getCertificate({
     required int enrollmentId,
     required int memberId,

@@ -31,62 +31,70 @@ class HomeBody extends StatelessWidget {
     final isAuthenticated = context.watch<AuthProvider>().isAuthenticated;
     final hasMember = context.watch<MemberSessionProvider>().profile != null;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        if (isAuthenticated)
-          Padding(
-            padding: EdgeInsets.fromLTRB(
-              horizontalMargin,
-              12,
-              horizontalMargin,
-              0,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final isTwoColumn = constraints.maxWidth >= 720;
+
+        return Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              maxWidth: LuminaFaithDesignSystem.maxContentWidth,
             ),
-            child: HomeAdminHeaderBar(
-              showMetrics: showAdminMetrics,
-              onToggleMetrics: onToggleAdminMetrics,
-            ),
-          ),
-        if (hasMember)
-          Padding(
-            padding: EdgeInsets.fromLTRB(
-              horizontalMargin,
-              12,
-              horizontalMargin,
-              0,
-            ),
-            child: HomeMemberWelcomeCard(
-              onOpenAppointments: () => onNavigateToTab(3),
-            ),
-          ),
-        Padding(
-          padding: EdgeInsets.fromLTRB(
-            horizontalMargin,
-            14,
-            horizontalMargin,
-            16,
-          ),
-          child: const HomeDailyVerseSection(),
-        ),
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: horizontalMargin),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              HomeHeroCard(onViewSchedules: () => onNavigateToTab(1)),
-              HomeAdminMetricsSection(showMetrics: showAdminMetrics),
-              HomeFeaturedEventSection(
-                onViewChurches: () => onNavigateToTab(1),
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: horizontalMargin),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (isAuthenticated)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 12),
+                      child: HomeAdminHeaderBar(
+                        showMetrics: showAdminMetrics,
+                        onToggleMetrics: onToggleAdminMetrics,
+                      ),
+                    ),
+                  if (hasMember)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 12),
+                      child: HomeMemberWelcomeCard(
+                        onOpenAppointments: () => onNavigateToTab(3),
+                      ),
+                    ),
+                  const Padding(
+                    padding: EdgeInsets.only(top: 14, bottom: 16),
+                    child: HomeDailyVerseSection(),
+                  ),
+                  HomeHeroCard(onViewSchedules: () => onNavigateToTab(1)),
+                  HomeAdminMetricsSection(showMetrics: showAdminMetrics),
+                  if (isTwoColumn)
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: HomeFeaturedEventSection(
+                            onViewChurches: () => onNavigateToTab(1),
+                          ),
+                        ),
+                        const SizedBox(width: LuminaFaithDesignSystem.spaceMd),
+                        const Expanded(child: HomeFeaturedNewsSection()),
+                      ],
+                    )
+                  else ...[
+                    HomeFeaturedEventSection(
+                      onViewChurches: () => onNavigateToTab(1),
+                    ),
+                    const HomeFeaturedNewsSection(),
+                  ],
+                  const HomeSocialChannelsCard(),
+                  const SizedBox(height: 16),
+                  const HomeFooter(),
+                  const SizedBox(height: 8),
+                ],
               ),
-              const HomeFeaturedNewsSection(),
-              const HomeSocialChannelsCard(),
-              const SizedBox(height: 16),
-              const HomeFooter(),
-              const SizedBox(height: 8),
-            ],
+            ),
           ),
-        ),
-      ],
+        );
+      },
     );
   }
 }

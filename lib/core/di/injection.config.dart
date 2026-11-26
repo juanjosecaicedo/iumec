@@ -15,6 +15,8 @@ import 'package:http/http.dart' as _i519;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:iumec/core/di/register_module.dart' as _i152;
 import 'package:iumec/core/services/in_app_update_service.dart' as _i248;
+import 'package:iumec/core/services/notification_navigation_service.dart'
+    as _i1041;
 import 'package:iumec/core/services/push_notification_service.dart' as _i1052;
 import 'package:iumec/core/utils/member_token_storage.dart' as _i833;
 import 'package:iumec/core/utils/token_storage.dart' as _i1051;
@@ -215,6 +217,8 @@ import 'package:iumec/domain/usecases/get_course_certificate_usecase.dart'
     as _i994;
 import 'package:iumec/domain/usecases/get_course_detail_usecase.dart' as _i46;
 import 'package:iumec/domain/usecases/get_courses_usecase.dart' as _i577;
+import 'package:iumec/domain/usecases/record_course_lesson_video_view_usecase.dart'
+    as _i2001;
 import 'package:iumec/domain/usecases/get_current_user_usecase.dart' as _i228;
 import 'package:iumec/domain/usecases/get_daily_verse_comments_usecase.dart'
     as _i476;
@@ -1039,6 +1043,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i245.GetMyCourseEnrollmentsUseCase>(
       () => _i245.GetMyCourseEnrollmentsUseCase(gh<_i872.CourseRepository>()),
     );
+    gh.lazySingleton<_i2001.RecordCourseLessonVideoViewUseCase>(
+      () => _i2001.RecordCourseLessonVideoViewUseCase(gh<_i872.CourseRepository>()),
+    );
     gh.lazySingleton<_i192.ReadingPlansProvider>(
       () => _i192.ReadingPlansProvider(
         gh<_i172.GetReadingPlansUseCase>(),
@@ -1104,6 +1111,11 @@ extension GetItInjectableX on _i174.GetIt {
       () =>
           _i80.RecordSmallGroupSessionUseCase(gh<_i109.SmallGroupRepository>()),
     );
+    gh.lazySingleton<_i1041.NotificationNavigationService>(
+      () => _i1041.NotificationNavigationService(
+        gh<_i1052.PushNotificationService>(),
+      ),
+    );
     gh.lazySingleton<_i766.CoursesProvider>(
       () => _i766.CoursesProvider(
         gh<_i577.GetCoursesUseCase>(),
@@ -1112,6 +1124,7 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i245.GetMyCourseEnrollmentsUseCase>(),
         gh<_i168.CompleteCourseLessonUseCase>(),
         gh<_i994.GetCourseCertificateUseCase>(),
+        gh<_i2001.RecordCourseLessonVideoViewUseCase>(),
       ),
     );
     gh.lazySingleton<_i911.ChurchesProvider>(

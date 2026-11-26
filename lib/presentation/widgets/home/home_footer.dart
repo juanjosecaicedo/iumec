@@ -1,6 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../design_system.dart';
-
 import '../../../core/l10n/app_strings.dart';
 class HomeFooter extends StatelessWidget {
   const HomeFooter({super.key});
@@ -25,12 +23,15 @@ class HomeFooter extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 6),
-              Text(
-                context.tr('Iglesia Unión Misionera Evangélica Colombia'),
-                style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                  color: onSurfaceVariant.withValues(alpha: 0.9),
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
+              Flexible(
+                child: Text(
+                  context.tr('Iglesia Unión Misionera Evangélica Colombia'),
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                    color: onSurfaceVariant.withValues(alpha: 0.9),
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ],

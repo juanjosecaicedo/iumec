@@ -78,6 +78,33 @@ class CourseCertificateDetailModel extends CourseCertificateDetail {
   }
 }
 
+class CourseLessonResourceFileModel extends CourseLessonResourceFile {
+  const CourseLessonResourceFileModel({
+    required super.id,
+    required super.name,
+    required super.originalName,
+    required super.fileType,
+    required super.fileExtension,
+    required super.size,
+    required super.url,
+  });
+
+  factory CourseLessonResourceFileModel.fromJson(Map<String, dynamic> json) {
+    final attrs = json['attributes'] is Map<String, dynamic>
+        ? json['attributes'] as Map<String, dynamic>
+        : json;
+    return CourseLessonResourceFileModel(
+      id: _toInt(json['id'] ?? attrs['id']) ?? 0,
+      name: _toStr(attrs['name']) ?? _toStr(attrs['original_name']) ?? 'Documento',
+      originalName: _toStr(attrs['original_name']) ?? '',
+      fileType: _toStr(attrs['file_type']) ?? '',
+      fileExtension: _toStr(attrs['file_extension']) ?? '',
+      size: _toInt(attrs['size']) ?? 0,
+      url: _toStr(attrs['url']) ?? '',
+    );
+  }
+}
+
 class CourseLessonModel extends CourseLesson {
   const CourseLessonModel({
     required super.id,
@@ -88,12 +115,24 @@ class CourseLessonModel extends CourseLesson {
     super.durationMinutes,
     super.isPublished,
     super.videoUrl,
+    super.videoFileId,
+    super.videoFileUrl,
+    super.videoViewsCount,
+    super.lastWatchedAt,
+    super.resources,
   });
 
   factory CourseLessonModel.fromJson(Map<String, dynamic> json) {
     final attrs = json['attributes'] is Map<String, dynamic>
         ? json['attributes'] as Map<String, dynamic>
         : json;
+    final rawResources = attrs['resources'] is List<dynamic>
+        ? attrs['resources'] as List<dynamic>
+        : const <dynamic>[];
+    final rawVideoFile = attrs['video_file'] is Map<String, dynamic>
+        ? attrs['video_file'] as Map<String, dynamic>
+        : null;
+
     return CourseLessonModel(
       id: _toInt(json['id'] ?? attrs['id']) ?? 0,
       courseId: _toInt(attrs['course_id']) ?? 0,
@@ -103,6 +142,14 @@ class CourseLessonModel extends CourseLesson {
       durationMinutes: _toInt(attrs['duration_minutes']),
       isPublished: _toBool(attrs['is_published'], true),
       videoUrl: _toStr(attrs['video_url']),
+      videoFileId: _toInt(attrs['video_file_id']),
+      videoFileUrl: _toStr(attrs['video_file_url']) ?? _toStr(rawVideoFile?['url']),
+      videoViewsCount: _toInt(attrs['video_views_count']) ?? 0,
+      lastWatchedAt: _toDate(attrs['last_watched_at']),
+      resources: rawResources
+          .whereType<Map<String, dynamic>>()
+          .map(CourseLessonResourceFileModel.fromJson)
+          .toList(),
     );
   }
 }

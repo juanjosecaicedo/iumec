@@ -8,6 +8,7 @@ import '../../domain/usecases/get_course_certificate_usecase.dart';
 import '../../domain/usecases/get_course_detail_usecase.dart';
 import '../../domain/usecases/get_courses_usecase.dart';
 import '../../domain/usecases/get_my_course_enrollments_usecase.dart';
+import '../../domain/usecases/record_course_lesson_video_view_usecase.dart';
 
 @lazySingleton
 class CoursesProvider extends ChangeNotifier {
@@ -17,6 +18,7 @@ class CoursesProvider extends ChangeNotifier {
   final GetMyCourseEnrollmentsUseCase _getEnrollments;
   final CompleteCourseLessonUseCase _completeLesson;
   final GetCourseCertificateUseCase _getCertificate;
+  final RecordCourseLessonVideoViewUseCase _recordVideoView;
 
   CoursesProvider(
     this._getCourses,
@@ -25,6 +27,7 @@ class CoursesProvider extends ChangeNotifier {
     this._getEnrollments,
     this._completeLesson,
     this._getCertificate,
+    this._recordVideoView,
   );
 
   List<Course> _catalog = [];
@@ -225,5 +228,16 @@ class CoursesProvider extends ChangeNotifier {
       _certLoading = false;
       notifyListeners();
     }
+  }
+
+  Future<void> recordVideoView({
+    required int lessonId,
+    required int courseId,
+    required int memberId,
+  }) async {
+    try {
+      await _recordVideoView(lessonId: lessonId, memberId: memberId);
+      await loadDetail(courseId: courseId, memberId: memberId);
+    } catch (_) {}
   }
 }

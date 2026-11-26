@@ -8,6 +8,7 @@ class CourseLessonTile extends StatelessWidget {
   final bool isCompleted;
   final bool isCompleting;
   final VoidCallback onComplete;
+  final VoidCallback? onTap;
 
   const CourseLessonTile({
     super.key,
@@ -16,11 +17,19 @@ class CourseLessonTile extends StatelessWidget {
     required this.isCompleted,
     required this.isCompleting,
     required this.onComplete,
+    this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final metaParts = <String>[
+      if (lesson.durationMinutes != null) '${lesson.durationMinutes} min',
+      if (lesson.hasVideo) context.tr('Video'),
+      if (lesson.resources.isNotEmpty)
+        '${lesson.resources.length} ${context.tr('recursos')}',
+    ];
+
     return Card(
       elevation: 0,
       margin: const EdgeInsets.only(bottom: 8),
@@ -29,6 +38,7 @@ class CourseLessonTile extends StatelessWidget {
         side: BorderSide(color: cs.outlineVariant.withValues(alpha: 0.7)),
       ),
       child: ListTile(
+        onTap: isEnrolled ? onTap : null,
         leading: CircleAvatar(
           backgroundColor: isCompleted
               ? cs.primaryContainer
@@ -42,17 +52,22 @@ class CourseLessonTile extends StatelessWidget {
           lesson.name,
           style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
         ),
-        subtitle: lesson.durationMinutes != null
-            ? Text('${lesson.durationMinutes} min',
-                style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant))
+        subtitle: metaParts.isNotEmpty
+            ? Text(
+                metaParts.join(' • '),
+                style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
+              )
             : null,
         trailing: !isEnrolled
-            ? null
+            ? const Icon(Icons.lock_outline, size: 18)
             : isCompleted
-                ? Text(context.tr('Completada'),
+                ? Text(
+                    context.tr('Completada'),
                     style: const TextStyle(
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.bold))
+                      fontSize: 11.5,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  )
                 : isCompleting
                     ? const SizedBox(
                         width: 18,

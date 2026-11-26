@@ -48,6 +48,7 @@ class AutoAttendanceProvider extends ChangeNotifier with WidgetsBindingObserver 
   double? _lastDistanceMeters;
   List<Attendance> _autoRegisteredToday = [];
   StreamSubscription<Position>? _positionSub;
+  Timer? _scheduleWakeupTimer;
   final Map<int, (double, double)> _geocodedEvents = {};
 
   AutoAttendanceContext? get contextData => _contextData;
@@ -64,6 +65,7 @@ class AutoAttendanceProvider extends ChangeNotifier with WidgetsBindingObserver 
           _status == AutoAttendanceMonitorStatus.error) {
         refreshContextAndEvaluate();
       } else if (_status == AutoAttendanceMonitorStatus.monitoring) {
+        _scheduleNextWindowWakeup();
         checkCurrentLocationNow();
       }
     }
@@ -121,12 +123,32 @@ class AutoAttendanceProvider extends ChangeNotifier with WidgetsBindingObserver 
       _status = AutoAttendanceMonitorStatus.monitoring;
       notifyListeners();
 
+      _scheduleNextWindowWakeup();
       await _startPositionMonitoring();
       await checkCurrentLocationNow();
     } catch (_) {
       _status = AutoAttendanceMonitorStatus.error;
       notifyListeners();
     }
+  }
+
+  void _scheduleNextWindowWakeup() {
+    _scheduleWakeupTimer?.cancel();
+    _scheduleWakeupTimer = null;
+    final ctx = _contextData;
+    if (ctx == null || !ctx.enabled) return;
+
+    final nextStart = ctx.nextWindowStartAfter(DateTime.now());
+    if (nextStart == null) return;
+
+    final delay = nextStart.difference(DateTime.now()) + const Duration(seconds: 2);
+    if (delay.isNegative) return;
+
+    _scheduleWakeupTimer = Timer(delay, () {
+      notifyListeners();
+      checkCurrentLocationNow();
+      _scheduleNextWindowWakeup();
+    });
   }
 
   Future<void> checkCurrentLocationNow() async {
@@ -168,9 +190,10 @@ class AutoAttendanceProvider extends ChangeNotifier with WidgetsBindingObserver 
 
     _checkingPosition = true;
     try {
+      final now = DateTime.now();
       final radius = ctx.radiusMeters.toDouble();
       double? closest;
-      bool withinAny = false;
+      bool withinActiveTarget = false;
 
       if (ctx.servicesEnabled &&
           ctx.pendingServicesToday.isNotEmpty &&
@@ -183,7 +206,10 @@ class AutoAttendanceProvider extends ChangeNotifier with WidgetsBindingObserver 
           ctx.church!.longitude!,
         );
         closest = d;
-        if (d <= radius) withinAny = true;
+        final activeServices = ctx.activeServicesAt(now);
+        if (activeServices.isNotEmpty && d <= radius) {
+          withinActiveTarget = true;
+        }
       }
 
       if (ctx.eventsEnabled && ctx.pendingEventsToday.isNotEmpty) {
@@ -197,14 +223,17 @@ class AutoAttendanceProvider extends ChangeNotifier with WidgetsBindingObserver 
             coords.$2,
           );
           if (closest == null || d < closest) closest = d;
-          if (d <= radius) withinAny = true;
+          if (ev.isActiveAt(now, earlyMinutes: ctx.earlyArrivalMinutes) &&
+              d <= radius) {
+            withinActiveTarget = true;
+          }
         }
       }
 
       _lastDistanceMeters = closest;
       notifyListeners();
 
-      if (withinAny) {
+      if (withinActiveTarget) {
         final res = await _autoCheckIn(
           memberId: _activeMemberId!,
           latitude: pos.latitude,
@@ -302,6 +331,8 @@ class AutoAttendanceProvider extends ChangeNotifier with WidgetsBindingObserver 
   }
 
   Future<void> _cancelStream() async {
+    _scheduleWakeupTimer?.cancel();
+    _scheduleWakeupTimer = null;
     await _positionSub?.cancel();
     _positionSub = null;
   }
@@ -320,6 +351,7 @@ class AutoAttendanceProvider extends ChangeNotifier with WidgetsBindingObserver 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _scheduleWakeupTimer?.cancel();
     _positionSub?.cancel();
     super.dispose();
   }

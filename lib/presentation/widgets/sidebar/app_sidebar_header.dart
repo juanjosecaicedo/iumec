@@ -10,9 +10,9 @@ import '../../providers/member_session_provider.dart';
 
 /// Sidebar header displaying the IUMEC logo and current user/member identity.
 class AppSidebarHeader extends StatelessWidget {
-  final VoidCallback onClose;
+  final VoidCallback? onClose;
 
-  const AppSidebarHeader({super.key, required this.onClose});
+  const AppSidebarHeader({super.key, this.onClose});
 
   @override
   Widget build(BuildContext context) {
@@ -73,11 +73,12 @@ class AppSidebarHeader extends StatelessWidget {
               ],
             ),
           ),
-          IconButton(
-            onPressed: onClose,
-            tooltip: context.tr('Cerrar menú'),
-            icon: Icon(Icons.close, color: sidebarTheme.textSecondary),
-          ),
+          if (onClose != null)
+            IconButton(
+              onPressed: onClose,
+              tooltip: context.tr('Cerrar menú'),
+              icon: Icon(Icons.close, color: sidebarTheme.textSecondary),
+            ),
         ],
       ),
     );

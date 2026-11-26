@@ -32,6 +32,26 @@ class CourseCertificateDetail {
   });
 }
 
+class CourseLessonResourceFile {
+  final int id;
+  final String name;
+  final String originalName;
+  final String fileType;
+  final String fileExtension;
+  final int size;
+  final String url;
+
+  const CourseLessonResourceFile({
+    required this.id,
+    required this.name,
+    required this.originalName,
+    required this.fileType,
+    required this.fileExtension,
+    required this.size,
+    required this.url,
+  });
+}
+
 class CourseLesson {
   final int id;
   final int courseId;
@@ -41,6 +61,11 @@ class CourseLesson {
   final int? durationMinutes;
   final bool isPublished;
   final String? videoUrl;
+  final int? videoFileId;
+  final String? videoFileUrl;
+  final int videoViewsCount;
+  final DateTime? lastWatchedAt;
+  final List<CourseLessonResourceFile> resources;
 
   const CourseLesson({
     required this.id,
@@ -51,7 +76,24 @@ class CourseLesson {
     this.durationMinutes,
     this.isPublished = true,
     this.videoUrl,
+    this.videoFileId,
+    this.videoFileUrl,
+    this.videoViewsCount = 0,
+    this.lastWatchedAt,
+    this.resources = const [],
   });
+
+  bool get hasVideo =>
+      (videoFileUrl != null && videoFileUrl!.trim().isNotEmpty) ||
+      (videoUrl != null && videoUrl!.trim().isNotEmpty);
+
+  String? get effectiveVideoUrl =>
+      (videoFileUrl != null && videoFileUrl!.trim().isNotEmpty)
+          ? videoFileUrl
+          : videoUrl;
+
+  bool get isUploadedVideo =>
+      videoFileUrl != null && videoFileUrl!.trim().isNotEmpty;
 }
 
 class Course {

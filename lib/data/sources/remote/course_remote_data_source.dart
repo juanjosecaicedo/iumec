@@ -144,6 +144,30 @@ class CourseRemoteDataSource {
     }
   }
 
+  Future<int> recordLessonVideoView({
+    required int lessonId,
+    required int memberId,
+  }) async {
+    try {
+      final response = await _client.post(
+        Uri.parse('$_base/course-lessons/$lessonId/video-view'),
+        headers: _headers,
+        body: jsonEncode({'member_id': memberId}),
+      );
+      if (response.statusCode == 200) {
+        final body = jsonDecode(response.body) as Map<String, dynamic>;
+        final data = body['data'] as Map<String, dynamic>? ?? body;
+        final count = data['video_views_count'];
+        return count is int ? count : int.tryParse('$count') ?? 1;
+      }
+      _throwForStatus(response, 'registrar visualización del video');
+    } on Failure {
+      rethrow;
+    } catch (_) {
+      throw const NetworkFailure();
+    }
+  }
+
   Future<CourseCertificateDetailModel> getCertificate({
     required int enrollmentId,
     required int memberId,

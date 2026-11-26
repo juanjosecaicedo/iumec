@@ -179,13 +179,19 @@ class LuminaFaithDesignSystem {
     return baseColor.withValues(alpha: 0.18);
   }
 
-  // Helper to determine if we are on a desktop layout (width > 800)
+  // Helper to determine if we are on a desktop layout (width >= 840)
+  static const double compactBreakpoint = 600.0;
+  static const double expandedBreakpoint = 840.0;
+  static const double maxContentWidth = 1200.0;
+
   static double getPageMargin(BuildContext context) {
-    final width = MediaQuery.of(context).size.width;
-    if (width > 800) {
-      return marginDesktop;
-    } else if (width > 600) {
-      return spaceLg; // Tablet margin
+    final width = MediaQuery.sizeOf(context).width;
+    if (width >= 1100) {
+      return 48.0;
+    } else if (width >= expandedBreakpoint) {
+      return 32.0;
+    } else if (width >= compactBreakpoint) {
+      return spaceMd; // Tablet margin (24.0)
     } else if (width < 340) {
       return 10.0; // Extra narrow mobile
     } else {
