@@ -796,4 +796,7 @@ const Map<String, String> enTranslations = {
   'Revisa tu correo': 'Check your email',
   'Escribe el código para iniciar sesión.': 'Enter the code to sign in.',
   'Para cambiar tu correo o teléfono, contacta a un administrador.': 'To change your email or phone, contact an administrator.',
+  'Ingresa tu número de documento para inscribirte como miembro.': 'Enter your document number to register as a member.',
+  'Inicia sesión para inscribirte como miembro.': 'Sign in to register as a member.',
+  'Iniciar sesión': 'Sign in',
 };

@@ -3,14 +3,18 @@ import 'package:provider/provider.dart';
 import '../../../core/di/injection.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/public_event.dart';
+import '../../../domain/entities/public_registration_response.dart';
 import '../../providers/events_provider.dart';
+import '../../providers/member_session_provider.dart';
+import 'member_inscription_section.dart';
 import 'registration_success_dialog.dart';
 
 import '../../../core/l10n/app_strings.dart';
 class InscriptionBottomSheet extends StatefulWidget {
   final PublicEvent event;
+  final MemberSessionProvider? session;
 
-  const InscriptionBottomSheet({super.key, required this.event});
+  const InscriptionBottomSheet({super.key, required this.event, this.session});
 
   static Future<void> show(
     BuildContext context,
@@ -53,9 +57,6 @@ class _InscriptionBottomSheetState extends State<InscriptionBottomSheet> {
   bool _isMember = true;
   final _formKey = GlobalKey<FormState>();
 
-  // Member controller
-  final _memberDocCtrl = TextEditingController();
-
   // Guest controllers
   final _guestNameCtrl = TextEditingController();
   final _guestEmailCtrl = TextEditingController();
@@ -64,7 +65,6 @@ class _InscriptionBottomSheetState extends State<InscriptionBottomSheet> {
 
   @override
   void dispose() {
-    _memberDocCtrl.dispose();
     _guestNameCtrl.dispose();
     _guestEmailCtrl.dispose();
     _guestPhoneCtrl.dispose();
@@ -72,34 +72,22 @@ class _InscriptionBottomSheetState extends State<InscriptionBottomSheet> {
     super.dispose();
   }
 
-  void _onLookupMember(EventsProvider provider) async {
-    final doc = _memberDocCtrl.text.trim();
-    if (doc.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(context.tr('Por favor ingresa tu número de documento.')),
-        ),
-      );
-      return;
-    }
-    await provider.lookupMember(doc);
-  }
+  late final MemberSessionProvider _session =
+      widget.session ?? sl<MemberSessionProvider>();
 
-  Future<void> _submitMemberRegistration(EventsProvider provider) async {
-    final memberData = provider.memberLookupResult;
-    final doc = _memberDocCtrl.text.trim();
-
+  Future<void> _submitMemberRegistration(
+    EventsProvider provider,
+    int memberId,
+  ) async {
     final response = await provider.registerForEvent(
       eventId: widget.event.id,
       isMember: true,
-      documentNumber: doc,
-      memberId: memberData != null
-          ? int.tryParse(memberData['id']?.toString() ?? '0')
-          : null,
+      memberId: memberId,
     );
+    if (mounted) _showResult(provider, response);
+  }
 
-    if (!mounted) return;
-
+  void _showResult(EventsProvider provider, PublicRegistrationResponse? response) {
     if (response != null) {
       Navigator.pop(context); // Close bottom sheet
       RegistrationSuccessDialog.show(context, widget.event, response);
@@ -125,19 +113,7 @@ class _InscriptionBottomSheetState extends State<InscriptionBottomSheet> {
       documentNumber: _guestDocCtrl.text.trim(),
     );
 
-    if (!mounted) return;
-
-    if (response != null) {
-      Navigator.pop(context); // Close bottom sheet
-      RegistrationSuccessDialog.show(context, widget.event, response);
-    } else if (provider.registrationError != null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(provider.registrationError!),
-          backgroundColor: Theme.of(context).colorScheme.error,
-        ),
-      );
-    }
+    if (mounted) _showResult(provider, response);
   }
 
   @override
@@ -211,164 +187,22 @@ class _InscriptionBottomSheetState extends State<InscriptionBottomSheet> {
               ],
               selected: {_isMember},
               onSelectionChanged: (set) {
-                setState(() {
-                  _isMember = set.first;
-                  provider.clearMemberLookup();
-                });
+                setState(() => _isMember = set.first);
               },
             ),
             const SizedBox(height: 20),
 
-            // Mode 1: Member Lookup
-            if (_isMember) ...[
-              Text(
-                context.tr('Ingresa tu documento de identidad para validar tu membresía:'),
-                style: Theme.of(context).textTheme.bodySmall!,
-              ),
-              const SizedBox(height: 12),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: TextField(
-                      controller: _memberDocCtrl,
-                      keyboardType: TextInputType.number,
-                      decoration: LuminaFaithDesignSystem.fieldDecoration(
-                        label: context.tr('Número de documento'),
-                        hint: 'Ej. 1012345678',
-                        icon: Icons.badge_outlined,
-                      ),
-                      onSubmitted: (_) => _onLookupMember(provider),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  SizedBox(
-                    height: 52,
-                    child: ElevatedButton(
-                      onPressed: provider.isLookingUpMember
-                          ? null
-                          : () => _onLookupMember(provider),
-                      style: ElevatedButton.styleFrom(
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(
-                            LuminaFaithDesignSystem.radiusDefault,
-                          ),
-                        ),
-                      ),
-                      child: provider.isLookingUpMember
-                          ? const SizedBox(
-                              width: 20,
-                              height: 20,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: Colors.white,
-                              ),
-                            )
-                          : Text(context.tr('Buscar')),
-                    ),
-                  ),
-                ],
-              ),
-              if (provider.memberLookupError != null) ...[
-                const SizedBox(height: 10),
-                Container(
-                  padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.errorContainer.withValues(
-                      alpha: 0.5,
-                    ),
-                    borderRadius: BorderRadius.circular(
-                      LuminaFaithDesignSystem.radiusDefault,
-                    ),
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(
-                        Icons.error_outline,
-                        size: 18,
-                        color: Theme.of(context).colorScheme.error,
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          provider.memberLookupError!,
-                          style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                            color: Theme.of(context).colorScheme.error,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-              if (provider.memberLookupResult != null) ...[
-                const SizedBox(height: 16),
-                Container(
-                  padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.surfaceContainer,
-                    borderRadius: BorderRadius.circular(
-                      LuminaFaithDesignSystem.radiusLg,
-                    ),
-                    border: Border.all(
-                      color: Theme.of(context).colorScheme.outlineVariant,
-                    ),
-                  ),
-                  child: Row(
-                    children: [
-                      const CircleAvatar(
-                        backgroundColor: LuminaFaithDesignSystem.textPrimary,
-                        child: Icon(Icons.check, color: Colors.white),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              provider.memberLookupResult!['full_name'] ??
-                                  'Miembro Confirmado',
-                              style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            if (provider.memberLookupResult!['email'] != null)
-                              Text(
-                                provider.memberLookupResult!['email'],
-                                style: Theme.of(context).textTheme.bodySmall!,
-                              ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 20),
-                SizedBox(
-                  height: 48,
-                  child: ElevatedButton(
-                    onPressed: provider.isRegistering
-                        ? null
-                        : () => _submitMemberRegistration(provider),
-                    style: ElevatedButton.styleFrom(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(
-                          LuminaFaithDesignSystem.radiusFull,
-                        ),
-                      ),
-                    ),
-                    child: provider.isRegistering
-                        ? const CircularProgressIndicator()
-                        : Text(
-                            widget.event.isPaid
-                                ? 'Confirmar Inscripción (${widget.event.formattedPrice})'
-                                : 'Confirmar Mi Inscripción',
-                            style: const TextStyle(fontWeight: FontWeight.bold),
-                          ),
-                  ),
-                ),
-              ],
-            ]
+            // Mode 1: signed-in member
+            if (_isMember)
+              MemberInscriptionSection(
+                session: _session,
+                isRegistering: provider.isRegistering,
+                confirmLabel: widget.event.isPaid
+                    ? 'Confirmar Inscripción (${widget.event.formattedPrice})'
+                    : 'Confirmar Mi Inscripción',
+                onConfirm: (memberId) =>
+                    _submitMemberRegistration(provider, memberId),
+              )
             // Mode 2: Guest Form
             else ...[
               Form(

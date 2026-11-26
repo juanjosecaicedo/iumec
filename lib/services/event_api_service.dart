@@ -128,59 +128,6 @@ class EventApiService {
     }
   }
 
-  /// Buscar miembro por número de documento en `/api/v1/public/member/lookup`
-  Future<Map<String, dynamic>> lookupMemberByDocument(
-    String documentNumber,
-  ) async {
-    try {
-      final uri = Uri.parse(
-        '${ApiConstants.baseUrl}/api/v1/public/member/lookup',
-      ).replace(queryParameters: {'document_number': documentNumber.trim()});
-
-      final response = await _client.get(uri, headers: _headers);
-
-      if (response.statusCode == 200) {
-        final body = jsonDecode(response.body) as Map<String, dynamic>;
-        if (body['data'] != null) {
-          final data = body['data'];
-          if (data is Map<String, dynamic>) {
-            final attrs = data['attributes'] is Map
-                ? data['attributes'] as Map<String, dynamic>
-                : data;
-            return {
-              'id': data['id'] ?? attrs['id'],
-              'full_name':
-                  attrs['full_name'] ??
-                  attrs['name'] ??
-                  '${attrs['first_name'] ?? ''} ${attrs['last_name'] ?? ''}'
-                      .trim(),
-              'email': attrs['email'],
-              'document_number': attrs['document_number'] ?? documentNumber,
-              'phone': attrs['phone'] ?? attrs['mobile_phone'],
-            };
-          }
-        } else if (body['full_name'] != null || body['name'] != null) {
-          return body;
-        }
-        throw const ServerFailure('No se encontraron los datos del miembro.');
-      } else if (response.statusCode == 404) {
-        throw const ServerFailure(
-          'No se encontró ningún miembro registrado con ese documento.',
-        );
-      }
-
-      throw ServerFailure(
-        'Error ${response.statusCode} al buscar el documento.',
-      );
-    } on ServerFailure {
-      rethrow;
-    } catch (e) {
-      throw NetworkFailure(
-        'Error de conexión al consultar el documento: ${e.toString()}',
-      );
-    }
-  }
-
   /// Registrar asistencia/inscripción al evento en `/api/v1/public/events/$eventId/register`
   Future<PublicRegistrationResponse> registerForEvent(
     int eventId,
