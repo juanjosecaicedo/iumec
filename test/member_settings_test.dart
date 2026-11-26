@@ -349,18 +349,14 @@ void main() {
       find.byKey(const ValueKey('profile_first_name')),
       'Juan Carlos',
     );
-    await tester.enterText(
-      find.byKey(const ValueKey('profile_phone')),
-      '3009998888',
-    );
-
     await tester.ensureVisible(find.byKey(const ValueKey('profile_save_btn')));
     await tester.tap(find.byKey(const ValueKey('profile_save_btn')));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 200));
 
     expect(patchBody?['first_name'], 'Juan Carlos');
-    expect(patchBody?['phone'], '3009998888');
+    // Contact data is read-only, so the current value goes back unchanged.
+    expect(patchBody?['phone'], '3235121557');
     expect(provider.profile?.firstName, 'Juan Carlos');
     expect(find.byType(SnackBar), findsOneWidget);
   });

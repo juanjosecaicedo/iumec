@@ -6,18 +6,24 @@ import '../../core/services/push_notification_service.dart';
 import '../../data/models/member_profile_model.dart';
 import '../../domain/entities/member_profile.dart';
 import '../../domain/entities/member_settings.dart';
-import '../../domain/usecases/lookup_member_usecase.dart';
+import '../../core/utils/member_token_storage.dart';
+import '../../domain/repositories/member_auth_repository.dart';
 import 'member_lookup_session.dart';
 
-/// Single shared "identify yourself by document number" session, used by
-/// both the appointments and attendance tabs so identifying once carries
-/// over to the other feature instead of asking twice.
+/// Single shared member session, so signing in once (document plus the code
+/// sent by email) carries over to every member feature.
 @lazySingleton
 class MemberSessionProvider extends MemberLookupSession {
-  final LookupMemberUseCase _lookupMember;
+  final MemberAuthRepository _auth;
+  final MemberTokenStorage _tokens;
   final PushNotificationService _pushNotifications;
 
-  MemberSessionProvider(this._lookupMember, this._pushNotifications);
+  MemberSessionProvider(this._auth, this._tokens, this._pushNotifications) {
+    _tokens.rejections.listen((_) => _forgetSession());
+  }
+
+  String? _challengeId;
+  String? _codeRequestedFor;
 
   static const _profileKey = 'member_session_profile';
   static const _timestampKey = 'member_session_ts';
@@ -36,13 +42,18 @@ class MemberSessionProvider extends MemberLookupSession {
   bool get isIdentified => _profile != null;
   @override
   bool get initialized => _initialized;
+  @override
+  String? get codeRequestedFor => _codeRequestedFor;
 
   @override
   Future<void> init() async {
     if (_initialized) return;
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getString(_profileKey);
-    if (raw != null) {
+    if (raw != null && await _tokens.read() == null) {
+      // Saved by a version that trusted the document alone.
+      await _clearPrefs(prefs);
+    } else if (raw != null) {
       try {
         final map = jsonDecode(raw) as Map<String, dynamic>;
         _profile = MemberProfileModel.fromJson({'data': map});
@@ -57,41 +68,82 @@ class MemberSessionProvider extends MemberLookupSession {
   }
 
   @override
-  Future<void> lookup(String documentNumber) async {
+  Future<void> lookup(String documentNumber) => _attempt(() async {
+        _challengeId = await _auth.requestCode(documentNumber);
+        _codeRequestedFor = documentNumber;
+        _status = SessionStatus.awaitingCode;
+      });
+
+  @override
+  Future<void> verifyCode(String code) async {
+    final challengeId = _challengeId;
+    if (challengeId == null) return;
+    await _attempt(() async {
+      final signIn = await _auth.verifyCode(challengeId, code);
+      // The token goes first: registering the device already needs it.
+      await _tokens.save(signIn.token);
+      _profile = signIn.profile;
+      await _persistProfile(signIn.profile);
+      _pushNotifications.syncMemberId(signIn.profile.id);
+      _challengeId = null;
+      _codeRequestedFor = null;
+      _status = SessionStatus.identified;
+    });
+  }
+
+  @override
+  void cancelCode() {
+    _challengeId = null;
+    _codeRequestedFor = null;
+    _error = null;
+    _status = SessionStatus.idle;
+    notifyListeners();
+  }
+
+  Future<void> _attempt(Future<void> Function() step) async {
     if (_status == SessionStatus.loading) return;
     _status = SessionStatus.loading;
     _error = null;
     notifyListeners();
     try {
-      _profile = await _lookupMember(documentNumber);
-      await _persistProfile(_profile!);
-      _pushNotifications.syncMemberId(_profile!.id);
-      _status = SessionStatus.identified;
-    } on NotFoundFailure catch (f) {
-      _status = SessionStatus.error;
-      _error = f.message;
-    } on TooManyRequestsFailure catch (f) {
-      _status = SessionStatus.error;
-      _error = f.message;
-    } on NetworkFailure catch (f) {
-      _status = SessionStatus.error;
-      _error = f.message;
-    } on ServerFailure catch (f) {
-      _status = SessionStatus.error;
-      _error = f.message;
+      await step();
+    } on Failure catch (f) {
+      _fail(f.message);
     } catch (_) {
-      _status = SessionStatus.error;
-      _error = 'Error inesperado. Intenta de nuevo.';
+      _fail('Error inesperado. Intenta de nuevo.');
     } finally {
       notifyListeners();
     }
   }
 
+  void _fail(String message) {
+    _error = message;
+    _status = _challengeId != null
+        ? SessionStatus.awaitingCode
+        : SessionStatus.error;
+  }
+
   @override
   Future<void> clearSession() async {
+    // Both calls need the token, so they happen before it is forgotten.
+    if (await _tokens.read() != null) {
+      await _pushNotifications.unregisterCurrentToken();
+      try {
+        await _auth.logout();
+      } on Failure catch (_) {
+        // Offline sign-out still forgets the token on this device.
+      }
+      await _tokens.clear();
+    }
+    await _forgetSession();
+  }
+
+  Future<void> _forgetSession() async {
     final prefs = await SharedPreferences.getInstance();
     await _clearPrefs(prefs);
     _profile = null;
+    _challengeId = null;
+    _codeRequestedFor = null;
     _status = SessionStatus.idle;
     _error = null;
     _pushNotifications.syncMemberId(null);
