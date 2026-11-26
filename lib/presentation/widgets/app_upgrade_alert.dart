@@ -32,7 +32,9 @@ class _AppUpgradeAlertState extends UpgradeAlertState {
     required bool barrierDismissible,
     required UpgraderMessages messages,
   }) {
-    if (sl<InAppUpdateService>().handledByPlayStore) {
+    // Play's flexible update can be dismissed, so a required one is still shown.
+    if (sl<InAppUpdateService>().handledByPlayStore &&
+        !widget.upgrader.blocked()) {
       return;
     }
     super.showTheDialog(

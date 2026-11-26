@@ -7,6 +7,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:iumec/core/constants/api_constants.dart';
+import 'package:iumec/core/di/injection.dart';
 import 'package:iumec/core/network/app_http_client.dart';
 import 'package:iumec/core/services/push_notification_service.dart';
 import 'package:iumec/core/utils/member_token_storage.dart';
@@ -15,6 +16,7 @@ import 'package:iumec/data/sources/remote/member_auth_remote_data_source.dart';
 import 'package:iumec/presentation/providers/member_lookup_session.dart';
 import 'package:iumec/presentation/providers/member_session_provider.dart';
 import 'package:iumec/presentation/screens/document_lookup_screen.dart';
+import 'package:iumec/presentation/widgets/login/login_actions.dart';
 import 'package:iumec/presentation/widgets/member_settings/member_contact_fields.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -295,5 +297,61 @@ void main() {
     expect(readOnly('profile_email'), isTrue);
     expect(readOnly('profile_phone'), isTrue);
     expect(readOnly('profile_address'), isFalse);
+  });
+
+  group('sign-in from the main login screen', () {
+    setUp(() async {
+      await sl.reset();
+      sl.registerSingleton<MemberSessionProvider>(session);
+    });
+    tearDown(sl.reset);
+
+    Future<Future<String?>> start(WidgetTester tester) async {
+      await session.init();
+      late BuildContext screen;
+      await tester.pumpWidget(MaterialApp(
+        home: Builder(builder: (context) {
+          screen = context;
+          return const Scaffold(body: Text('inicio'));
+        }),
+      ));
+      // A second route, so a successful sign-in has a screen to close.
+      Navigator.of(screen).push(MaterialPageRoute<void>(
+        builder: (context) {
+          screen = context;
+          return const Scaffold(body: Text('login'));
+        },
+      ));
+      await tester.pumpAndSettle();
+      final result = lookupMemberLogin(screen, doc: '10000001');
+      await tester.pumpAndSettle();
+      return result;
+    }
+
+    testWidgets('asks for the code and closes the login when it is right',
+        (tester) async {
+      final result = await start(tester);
+
+      await tester.enterText(
+          find.byKey(const ValueKey('member_code_field')), '123456');
+      await tester.tap(find.byKey(const ValueKey('member_code_submit')));
+      await tester.pumpAndSettle();
+
+      expect(await result, isNull);
+      expect(session.isIdentified, isTrue);
+      expect(find.text('inicio'), findsOneWidget);
+    });
+
+    testWidgets('going back from the code abandons the attempt',
+        (tester) async {
+      final result = await start(tester);
+
+      tester.state<NavigatorState>(find.byType(Navigator)).pop();
+      await tester.pumpAndSettle();
+
+      expect(await result, isNull);
+      expect(session.codeRequestedFor, isNull);
+      expect(find.text('login'), findsOneWidget);
+    });
   });
 }

@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart'
     show debugPrint, defaultTargetPlatform, kIsWeb, TargetPlatform;
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
+import 'core/l10n/app_localization_delegates.dart';
 import 'package:provider/provider.dart';
 import 'package:video_player_media_kit/video_player_media_kit.dart';
 import 'core/di/injection.dart';
@@ -88,7 +89,7 @@ class IumecApp extends StatelessWidget {
           themeMode: settings.flutterThemeMode,
           home: AppUpgradeAlert(child: const NavigationShell()),
           supportedLocales: const [Locale('es'), Locale('en')],
-          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          localizationsDelegates: appLocalizationDelegates,
           locale: settings.resolveLocale(appConfig.config?.systemLanguage),
         ),
       ),
