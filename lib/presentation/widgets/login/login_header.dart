@@ -21,9 +21,7 @@ PreferredSizeWidget buildLoginAppBar(
 }
 
 class LoginHeader extends StatelessWidget {
-  final bool is2FaRequired;
-
-  const LoginHeader({super.key, required this.is2FaRequired});
+  const LoginHeader({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -39,16 +37,12 @@ class LoginHeader extends StatelessWidget {
             borderRadius: BorderRadius.circular(16),
           ),
           child: Center(
-            child: Icon(
-              is2FaRequired ? Icons.security_rounded : Icons.person_outline,
-              color: cs.onSurface,
-              size: 28,
-            ),
+            child: Icon(Icons.person_outline, color: cs.onSurface, size: 28),
           ),
         ),
         const SizedBox(height: 12),
         Text(
-          is2FaRequired ? 'Verificación 2FA' : 'Acceso & Perfil',
+          'Acceso & Perfil',
           style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontWeight: FontWeight.bold,
             fontSize: 22,
@@ -56,9 +50,7 @@ class LoginHeader extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         Text(
-          is2FaRequired
-              ? 'Protección de dos factores requerida'
-              : 'Selecciona tu modalidad según tu rol en la iglesia',
+          'Selecciona tu modalidad según tu rol en la iglesia',
           style: Theme.of(context).textTheme.bodySmall!.copyWith(
             color: Theme.of(context).colorScheme.onSurfaceVariant,
           ),

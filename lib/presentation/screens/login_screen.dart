@@ -1,11 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import '../../design_system.dart';
 import '../providers/auth_provider.dart';
 import '../widgets/login/login_actions.dart';
 import '../widgets/login/login_body.dart';
 import '../widgets/login/login_controllers.dart';
 import '../widgets/login/login_header.dart';
+import '../widgets/login/login_scroll_area.dart';
+import '../widgets/login/two_factor_view.dart';
 
 enum AuthMode { member, admin }
 
@@ -57,7 +58,6 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     final auth = context.watch<AuthProvider>();
-    final isWide = MediaQuery.of(context).size.width > 600;
 
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -66,17 +66,13 @@ class _LoginScreenState extends State<LoginScreen> {
         auth,
         Theme.of(context).colorScheme.onSurface,
       ),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(
-            horizontal: LuminaFaithDesignSystem.getPageMargin(context),
-            vertical: 12,
-          ),
-          child: Center(
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                maxWidth: isWide ? 420 : double.infinity,
-              ),
+      body: auth.isTwoFactorRequired
+          ? TwoFactorView(
+              auth: auth,
+              onSubmit: (code, {required isRecoveryCode}) =>
+                  submitTwoFactorLogin(context, code, isRecoveryCode),
+            )
+          : LoginScrollArea(
               child: LoginBody(
                 auth: auth,
                 ctrl: _ctrl,
@@ -90,9 +86,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 onSubmitMember: _submitMember,
               ),
             ),
-          ),
-        ),
-      ),
     );
   }
 }

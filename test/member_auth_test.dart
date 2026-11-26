@@ -83,6 +83,13 @@ class _FakeApi {
       );
 }
 
+/// The code screens are designed for a phone held upright.
+void _usePhoneScreen(WidgetTester tester) {
+  tester.view.physicalSize = const Size(390, 844);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -220,6 +227,7 @@ void main() {
 
   testWidgets('a person signs in with their document and the emailed code',
       (tester) async {
+    _usePhoneScreen(tester);
     var signedIn = false;
     await session.init();
     await tester.pumpWidget(MaterialApp(
@@ -234,18 +242,20 @@ void main() {
     await tester.enterText(find.byType(TextField), '10000001');
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('member_code_field')), findsOneWidget);
+    expect(find.byKey(const ValueKey('otp_code_field')), findsOneWidget);
 
     await tester.enterText(
-        find.byKey(const ValueKey('member_code_field')), '000000');
-    await tester.tap(find.byKey(const ValueKey('member_code_submit')));
+        find.byKey(const ValueKey('otp_code_field')), '000000');
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('otp_submit')));
     await tester.pumpAndSettle();
     expect(find.text('El código no es válido o ya venció.'), findsOneWidget);
     expect(signedIn, isFalse);
 
     await tester.enterText(
-        find.byKey(const ValueKey('member_code_field')), '123456');
-    await tester.tap(find.byKey(const ValueKey('member_code_submit')));
+        find.byKey(const ValueKey('otp_code_field')), '123456');
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('otp_submit')));
     await tester.pumpAndSettle();
     expect(signedIn, isTrue);
     expect(session.isIdentified, isTrue);
@@ -253,6 +263,7 @@ void main() {
 
   testWidgets('a new code can be asked for only after a minute',
       (tester) async {
+    _usePhoneScreen(tester);
     await session.init();
     await session.lookup('10000001');
     await tester.pumpWidget(MaterialApp(
@@ -307,6 +318,7 @@ void main() {
     tearDown(sl.reset);
 
     Future<Future<String?>> start(WidgetTester tester) async {
+      _usePhoneScreen(tester);
       await session.init();
       late BuildContext screen;
       await tester.pumpWidget(MaterialApp(
@@ -333,8 +345,9 @@ void main() {
       final result = await start(tester);
 
       await tester.enterText(
-          find.byKey(const ValueKey('member_code_field')), '123456');
-      await tester.tap(find.byKey(const ValueKey('member_code_submit')));
+          find.byKey(const ValueKey('otp_code_field')), '123456');
+      await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('otp_submit')));
       await tester.pumpAndSettle();
 
       expect(await result, isNull);

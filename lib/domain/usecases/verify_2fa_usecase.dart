@@ -10,6 +10,11 @@ class Verify2FaUseCase {
   Future<User> call({
     required String challengeToken,
     required String code,
+    bool isRecoveryCode = false,
   }) =>
-      _repository.verify2Fa(challengeToken: challengeToken, code: code);
+      _repository.verify2Fa(
+        challengeToken: challengeToken,
+        code: code,
+        isRecoveryCode: isRecoveryCode,
+      );
 }

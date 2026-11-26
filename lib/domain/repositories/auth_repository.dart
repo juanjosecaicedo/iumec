@@ -6,6 +6,7 @@ abstract class AuthRepository {
   Future<User> verify2Fa({
     required String challengeToken,
     required String code,
+    bool isRecoveryCode = false,
   });
 
   Future<User> getCurrentUser();

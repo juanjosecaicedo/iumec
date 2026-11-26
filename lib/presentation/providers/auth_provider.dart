@@ -34,13 +34,18 @@ class AuthProvider extends ChangeNotifier {
   User? _user;
   String? _errorMessage;
   String? _challengeToken;
+  String? _pendingEmail;
 
   AuthStatus get status => _status;
   User? get user => _user;
   String? get errorMessage => _errorMessage;
   String? get challengeToken => _challengeToken;
   bool get isAuthenticated => _status == AuthStatus.authenticated;
-  bool get isTwoFactorRequired => _status == AuthStatus.twoFactorRequired;
+  /// Stays true while the code is being verified.
+  bool get isTwoFactorRequired => _challengeToken != null;
+
+  /// Account waiting for its second factor.
+  String? get pendingEmail => _pendingEmail;
 
   Future<void> restoreSession() async {
     try {
@@ -55,6 +60,8 @@ class AuthProvider extends ChangeNotifier {
   Future<bool> login(String email, String password) async {
     _status = AuthStatus.authenticating;
     _errorMessage = null;
+    _challengeToken = null;
+    _pendingEmail = email;
     notifyListeners();
     try {
       _user = await _login(email: email, password: password);
@@ -82,7 +89,7 @@ class AuthProvider extends ChangeNotifier {
     return _status == AuthStatus.authenticated;
   }
 
-  Future<bool> verify2Fa(String code) async {
+  Future<bool> verify2Fa(String code, {bool isRecoveryCode = false}) async {
     if (_challengeToken == null) {
       _status = AuthStatus.error;
       _errorMessage = 'No hay un desafío 2FA activo.';
@@ -95,7 +102,11 @@ class AuthProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      _user = await _verify2Fa(challengeToken: _challengeToken!, code: code);
+      _user = await _verify2Fa(
+        challengeToken: _challengeToken!,
+        code: code,
+        isRecoveryCode: isRecoveryCode,
+      );
       _status = AuthStatus.authenticated;
       _challengeToken = null;
     } on ValidationFailure catch (f) {
@@ -119,6 +130,11 @@ class AuthProvider extends ChangeNotifier {
   void cancel2Fa() {
     _status = AuthStatus.unauthenticated;
     _challengeToken = null;
+    _errorMessage = null;
+    notifyListeners();
+  }
+
+  void clearError() {
     _errorMessage = null;
     notifyListeners();
   }

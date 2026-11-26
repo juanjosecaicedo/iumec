@@ -7,7 +7,6 @@ import 'login_controllers.dart';
 import 'login_header.dart';
 import 'login_member_card.dart';
 import 'login_mode_toggle.dart';
-import 'login_two_factor_card.dart';
 
 class LoginBody extends StatelessWidget {
   final AuthProvider auth;
@@ -38,28 +37,11 @@ class LoginBody extends StatelessWidget {
     final isAdminLoading = auth.status == AuthStatus.authenticating;
     return Column(
       children: [
-        LoginHeader(is2FaRequired: auth.isTwoFactorRequired),
+        const LoginHeader(),
         const SizedBox(height: 20),
-        if (auth.isTwoFactorRequired)
-          LoginTwoFactorCard(
-            formKey: ctrl.totpFormKey,
-            totpController: ctrl.totp,
-            auth: auth,
-            isLoading: isAdminLoading,
-            onSubmit: () => submitTwoFactorLogin(
-              context,
-              formKey: ctrl.totpFormKey,
-              totpCtrl: ctrl.totp,
-            ),
-            onCancel: () {
-              ctrl.totp.clear();
-              auth.cancel2Fa();
-            },
-          )
-        else ...[
           LoginModeToggle(mode: mode, onChanged: onModeChanged),
           const SizedBox(height: 20),
-          if (mode == AuthMode.member)
+        if (mode == AuthMode.member)
             LoginMemberCard(
               formKey: ctrl.memberFormKey,
               docController: ctrl.doc,
@@ -83,7 +65,6 @@ class LoginBody extends StatelessWidget {
                 password: ctrl.password.text,
               ),
             ),
-        ],
       ],
     );
   }

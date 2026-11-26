@@ -90,7 +90,34 @@ Registra todas las dependencias mediante anotaciones del paquete `injectable` (`
 
 ---
 
+## Versionado (obligatorio)
+
+**Todo cambio en la aplicación debe incrementar `version:` en `pubspec.yaml`** antes de dar la tarea por terminada.
+
+```yaml
+# Mayor . Menor . Parche + Build
+version: 1.23.0+53
+```
+
+El nivel se elige según los cambios realmente realizados:
+
+| Cambio | Incremento | Ejemplo desde `1.23.0+53` |
+| --- | --- | --- |
+| **Mayor**: cambios que rompen compatibilidad (API o datos locales incompatibles, funcionalidades eliminadas, rediseño o reescritura completa) | Mayor +1, Menor y Parche a 0 | `2.0.0+54` |
+| **Menor**: funcionalidad nueva compatible (pantalla, flujo o capacidad nueva, mejora notable de una existente) | Menor +1, Parche a 0 | `1.24.0+54` |
+| **Parche**: corrección de errores, ajustes visuales o de textos, traducciones, rendimiento, refactorizaciones y actualización de dependencias sin funcionalidad nueva | Parche +1 | `1.23.1+54` |
+
+- El **Build** siempre sube en 1 con cada incremento; nunca se reinicia ni se reutiliza.
+- Si en una misma entrega hay cambios de varios tipos, se aplica solo el nivel más alto.
+- **Un solo incremento por entrega** (rama/PR): compara con el `version:` de `main`. Si la rama ya lo incrementó, no vuelvas a subirlo; solo sube de nivel si los nuevos cambios lo exigen, conservando el mismo Build.
+- **No se incrementa** si solo cambian documentación, instrucciones para agentes (`CLAUDE.md`, `AGENTS.md`), pruebas o herramientas de desarrollo.
+- En el resumen final indica la versión anterior, la nueva y por qué se eligió ese nivel.
+
+---
+
 ## Lo que NO está permitido
+
+- Terminar una tarea que modifica la aplicación sin actualizar `version:` en `pubspec.yaml`.
 
 - `http.get(...)` o `Dio().get(...)` dentro de un widget o pantalla.
 - Lógica de negocio dentro de un `StatefulWidget`.

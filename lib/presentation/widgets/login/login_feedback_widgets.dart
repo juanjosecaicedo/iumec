@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../design_system.dart';
 import '../registration/open_registration_onboarding.dart';
 
 import '../../../core/l10n/app_strings.dart';
@@ -69,28 +68,4 @@ class LoginRegisterPrompt extends StatelessWidget {
       ),
     );
   }
-}
-
-InputDecoration twoFactorCodeDecoration() {
-  final border = OutlineInputBorder(
-    borderRadius: BorderRadius.circular(14),
-    borderSide: const BorderSide(color: LuminaFaithDesignSystem.divider),
-  );
-  return InputDecoration(
-    counterText: '',
-    hintText: '000000',
-    hintStyle: TextStyle(
-      fontSize: 22,
-      letterSpacing: 8,
-      color: LuminaFaithDesignSystem.textSecondary,
-      fontFamily: 'monospace',
-    ),
-    filled: true,
-    border: border,
-    enabledBorder: border,
-    focusedBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(14),
-      borderSide: const BorderSide(color: LuminaFaithDesignSystem.primary, width: 1.5),
-    ),
-  );
 }

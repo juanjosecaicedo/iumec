@@ -29,10 +29,12 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<User> verify2Fa({
     required String challengeToken,
     required String code,
+    bool isRecoveryCode = false,
   }) async {
     final result = await _remoteSource.verify2Fa(
       challengeToken: challengeToken,
       code: code,
+      isRecoveryCode: isRecoveryCode,
     );
     await _tokenStorage.saveToken(result.token);
     try {

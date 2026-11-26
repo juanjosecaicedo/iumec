@@ -63,6 +63,7 @@ class AuthRemoteDataSource {
   Future<LoginResponseModel> verify2Fa({
     required String challengeToken,
     required String code,
+    bool isRecoveryCode = false,
     String deviceName = 'mobile',
   }) async {
     try {
@@ -74,7 +75,7 @@ class AuthRemoteDataSource {
           'Authorization': 'Bearer $challengeToken',
         },
         body: jsonEncode({
-          'code': code.trim(),
+          isRecoveryCode ? 'recovery_code' : 'code': code.trim(),
           'device_name': deviceName,
         }),
       );
