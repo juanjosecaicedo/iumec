@@ -1,9 +1,9 @@
-import 'dart:async';
 import 'package:material_ui/material_ui.dart';
-import '../../design_system.dart';
 import '../providers/member_lookup_session.dart';
 import '../widgets/document_lookup/document_lookup_body.dart';
-import '../widgets/document_lookup/member_code_card.dart';
+import '../widgets/document_lookup/lookup_cooldown_mixin.dart';
+import '../widgets/document_lookup/member_code_app_bar.dart';
+import '../widgets/document_lookup/member_code_view.dart';
 
 /// Generic "identify yourself by document number" screen. Reusable across
 /// any feature that needs member identification (appointments, attendance,
@@ -28,32 +28,14 @@ class DocumentLookupScreen extends StatefulWidget {
   State<DocumentLookupScreen> createState() => _DocumentLookupScreenState();
 }
 
-class _DocumentLookupScreenState extends State<DocumentLookupScreen> {
+class _DocumentLookupScreenState extends State<DocumentLookupScreen>
+    with LookupCooldownMixin {
   final _controller = TextEditingController();
-  bool _rateLimited = false;
-  int _cooldownSeconds = 0;
-  Timer? _cooldownTimer;
 
   @override
   void dispose() {
     _controller.dispose();
-    _cooldownTimer?.cancel();
     super.dispose();
-  }
-
-  void _startCooldown() {
-    setState(() {
-      _rateLimited = true;
-      _cooldownSeconds = 60;
-    });
-    _cooldownTimer = Timer.periodic(const Duration(seconds: 1), (t) {
-      if (!mounted) return t.cancel();
-      setState(() => _cooldownSeconds--);
-      if (_cooldownSeconds <= 0) {
-        t.cancel();
-        setState(() => _rateLimited = false);
-      }
-    });
   }
 
   Future<void> _submit() async {
@@ -62,13 +44,12 @@ class _DocumentLookupScreenState extends State<DocumentLookupScreen> {
     await widget.session.lookup(doc);
     if (!mounted) return;
     final err = widget.session.error ?? '';
-    if (err.toLowerCase().contains('demasiados')) _startCooldown();
+    if (err.toLowerCase().contains('demasiados')) startCooldown();
   }
 
-  Widget? _codeStep(bool isLoading) {
-    final document = widget.session.codeRequestedFor;
-    if (document == null) return null;
-    return MemberCodeCard(
+  Widget _codeStep(String document, bool isLoading) {
+    return MemberCodeView(
+      documentNumber: document,
       isLoading: isLoading,
       error: widget.session.error,
       onSubmit: _verify,
@@ -91,20 +72,27 @@ class _DocumentLookupScreenState extends State<DocumentLookupScreen> {
       listenable: widget.session,
       builder: (context, _) {
         final isLoading = widget.session.status == SessionStatus.loading;
-        final error = widget.session.error;
+        final document = widget.session.codeRequestedFor;
+        // Tab shells already bring their own app bar around this screen.
+        final needsBackBar = document != null &&
+            !(Scaffold.maybeOf(context)?.hasAppBar ?? false);
         return Scaffold(
           backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-          body: DocumentLookupBody(
-            title: widget.title,
-            subtitle: widget.subtitle,
-            controller: _controller,
-            isLoading: isLoading,
-            rateLimited: _rateLimited,
-            cooldownSeconds: _cooldownSeconds,
-            error: error,
-            onSubmit: _submit,
-            codeStep: _codeStep(isLoading),
-          ),
+          appBar: needsBackBar
+              ? buildMemberCodeAppBar(context, widget.session.cancelCode)
+              : null,
+          body: document != null
+              ? _codeStep(document, isLoading)
+              : DocumentLookupBody(
+                  title: widget.title,
+                  subtitle: widget.subtitle,
+                  controller: _controller,
+                  isLoading: isLoading,
+                  rateLimited: rateLimited,
+                  cooldownSeconds: cooldownSeconds,
+                  error: widget.session.error,
+                  onSubmit: _submit,
+                ),
         );
       },
     );

@@ -30,6 +30,22 @@
 - Singletons Providers: `@lazySingleton`
 - Factory Providers: `@injectable`
 
+## Versioning (mandatory)
+- **Every change to the app must bump `version:` in `pubspec.yaml`** before finishing the task. Format: `MAJOR.MINOR.PATCH+BUILD` (e.g. `1.23.0+53`).
+- Pick the level from what actually changed:
+
+| Change | Bump | Example from `1.23.0+53` |
+|---|---|---|
+| **MAJOR**: breaking changes (incompatible API or local data, removed features, full redesign or rewrite) | MAJOR +1, MINOR and PATCH to 0 | `2.0.0+54` |
+| **MINOR**: new backward-compatible feature (new screen, flow or capability, notable improvement to an existing one) | MINOR +1, PATCH to 0 | `1.24.0+54` |
+| **PATCH**: bug fixes, visual or text tweaks, translations, performance, refactors and dependency updates with no new features | PATCH +1 | `1.23.1+54` |
+
+- **BUILD** always goes up by 1 with every bump and is never reset or reused.
+- If several kinds of change are delivered together, apply only the highest level.
+- **One bump per delivery** (branch/PR): compare with `version:` in `main`. If the branch already bumped it, do not bump again; only raise the level if the new changes require it, keeping the same BUILD.
+- **No bump** when only documentation, agent instructions (`CLAUDE.md`, `AGENTS.md`), tests or development tooling change.
+- State the old and new version, and why that level was chosen, in the final summary.
+
 ## Testing & Performance
 - Run test suite: `flutter test`
 - Performance benchmarks: `test/di_benchmark_test.dart`

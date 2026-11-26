@@ -25,15 +25,13 @@ Future<void> submitAdminLogin(
 }
 
 Future<void> submitTwoFactorLogin(
-  BuildContext context, {
-  required GlobalKey<FormState> formKey,
-  required TextEditingController totpCtrl,
-}) async {
-  if (!formKey.currentState!.validate()) return;
+  BuildContext context,
+  String code,
+  bool isRecoveryCode,
+) async {
   final auth = context.read<AuthProvider>();
-  final success = await auth.verify2Fa(totpCtrl.text.trim());
+  final success = await auth.verify2Fa(code, isRecoveryCode: isRecoveryCode);
   if (success && context.mounted) {
-    totpCtrl.clear();
     _showWelcome(
       context,
       '¡Autenticación 2FA exitosa! Bienvenido, ${auth.user?.name ?? 'Administrador'}.',
@@ -54,8 +52,9 @@ Future<String?> lookupMemberLogin(
       MaterialPageRoute(
         builder: (codeContext) => DocumentLookupScreen(
           session: session,
-          title: codeContext.tr('Revisa tu correo'),
-          subtitle: codeContext.tr('Escribe el código para iniciar sesión.'),
+          // Only visible if the person goes back to change the document.
+          title: codeContext.tr('Identificación por Cédula'),
+          subtitle: codeContext.tr('Ingresa tu número de documento para recibir un código.'),
           onIdentified: () => Navigator.of(codeContext).pop(),
         ),
       ),
