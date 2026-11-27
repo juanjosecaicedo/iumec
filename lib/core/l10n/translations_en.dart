@@ -799,4 +799,8 @@ const Map<String, String> enTranslations = {
   'Ingresa tu número de documento para inscribirte como miembro.': 'Enter your document number to register as a member.',
   'Inicia sesión para inscribirte como miembro.': 'Sign in to register as a member.',
   'Iniciar sesión': 'Sign in',
+  'Servicio suspendido': 'Service suspended',
+  'Reemplazado por': 'Replaced by',
+  'Evento especial': 'Special event',
+  'Horario especial': 'Special schedule',
 };

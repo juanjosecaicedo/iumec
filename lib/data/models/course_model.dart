@@ -117,6 +117,8 @@ class CourseLessonModel extends CourseLesson {
     super.videoUrl,
     super.videoFileId,
     super.videoFileUrl,
+    super.thumbnailFileId,
+    super.thumbnailUrl,
     super.videoViewsCount,
     super.lastWatchedAt,
     super.resources,
@@ -132,6 +134,9 @@ class CourseLessonModel extends CourseLesson {
     final rawVideoFile = attrs['video_file'] is Map<String, dynamic>
         ? attrs['video_file'] as Map<String, dynamic>
         : null;
+    final rawThumbFile = attrs['thumbnail_file'] is Map<String, dynamic>
+        ? attrs['thumbnail_file'] as Map<String, dynamic>
+        : null;
 
     return CourseLessonModel(
       id: _toInt(json['id'] ?? attrs['id']) ?? 0,
@@ -144,12 +149,38 @@ class CourseLessonModel extends CourseLesson {
       videoUrl: _toStr(attrs['video_url']),
       videoFileId: _toInt(attrs['video_file_id']),
       videoFileUrl: _toStr(attrs['video_file_url']) ?? _toStr(rawVideoFile?['url']),
+      thumbnailFileId: _toInt(attrs['thumbnail_file_id']),
+      thumbnailUrl: _toStr(attrs['thumbnail_url']) ?? _toStr(rawThumbFile?['url']),
       videoViewsCount: _toInt(attrs['video_views_count']) ?? 0,
       lastWatchedAt: _toDate(attrs['last_watched_at']),
       resources: rawResources
           .whereType<Map<String, dynamic>>()
           .map(CourseLessonResourceFileModel.fromJson)
           .toList(),
+    );
+  }
+}
+
+class CourseTutorModel extends CourseTutor {
+  const CourseTutorModel({
+    required super.id,
+    required super.firstName,
+    required super.lastName,
+    required super.fullName,
+  });
+
+  factory CourseTutorModel.fromJson(Map<String, dynamic> json) {
+    final attrs = json['attributes'] is Map<String, dynamic>
+        ? json['attributes'] as Map<String, dynamic>
+        : json;
+    final first = _toStr(attrs['first_name']) ?? '';
+    final last = _toStr(attrs['last_name']) ?? '';
+    final full = _toStr(attrs['full_name']) ?? '$first $last'.trim();
+    return CourseTutorModel(
+      id: _toInt(json['id'] ?? attrs['id']) ?? 0,
+      firstName: first,
+      lastName: last,
+      fullName: full,
     );
   }
 }
@@ -163,6 +194,9 @@ class CourseModel extends Course {
     required super.level,
     required super.status,
     super.isPublicToMembers,
+    super.isUnderConstruction,
+    super.thumbnailFileId,
+    super.thumbnailUrl,
     super.lessonsCount,
     super.isEnrolled,
     super.enrollmentId,
@@ -171,6 +205,7 @@ class CourseModel extends Course {
     super.completedLessonIds,
     super.certificate,
     super.lessons,
+    super.tutors,
   });
 
   factory CourseModel.fromJson(Map<String, dynamic> json) {
@@ -180,11 +215,17 @@ class CourseModel extends Course {
     final rawCert = attrs['certificate'] is Map<String, dynamic>
         ? attrs['certificate'] as Map<String, dynamic>
         : null;
+    final rawThumbFile = attrs['thumbnail_file'] is Map<String, dynamic>
+        ? attrs['thumbnail_file'] as Map<String, dynamic>
+        : null;
     final rawLessons = attrs['lessons'] is List<dynamic>
         ? attrs['lessons'] as List<dynamic>
         : const <dynamic>[];
     final rawCompleted = attrs['completed_lesson_ids'] is List<dynamic>
         ? attrs['completed_lesson_ids'] as List<dynamic>
+        : const <dynamic>[];
+    final rawTutors = attrs['tutors'] is List<dynamic>
+        ? attrs['tutors'] as List<dynamic>
         : const <dynamic>[];
 
     return CourseModel(
@@ -195,6 +236,9 @@ class CourseModel extends Course {
       level: _toStr(attrs['level']) ?? 'basic',
       status: _toStr(attrs['status']) ?? 'active',
       isPublicToMembers: _toBool(attrs['is_public_to_members'], true),
+      isUnderConstruction: _toBool(attrs['is_under_construction'], false),
+      thumbnailFileId: _toInt(attrs['thumbnail_file_id']),
+      thumbnailUrl: _toStr(attrs['thumbnail_url']) ?? _toStr(rawThumbFile?['url']),
       lessonsCount: _toInt(attrs['lessons_count']) ?? rawLessons.length,
       isEnrolled: _toBool(attrs['is_enrolled'], false),
       enrollmentId: _toInt(attrs['enrollment_id']),
@@ -207,6 +251,10 @@ class CourseModel extends Course {
       lessons: rawLessons
           .whereType<Map<String, dynamic>>()
           .map(CourseLessonModel.fromJson)
+          .toList(),
+      tutors: rawTutors
+          .whereType<Map<String, dynamic>>()
+          .map(CourseTutorModel.fromJson)
           .toList(),
     );
   }

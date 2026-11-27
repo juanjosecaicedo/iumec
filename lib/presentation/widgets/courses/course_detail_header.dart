@@ -33,18 +33,22 @@ class CourseDetailHeader extends StatelessWidget {
           children: [
             CourseLevelBadge(level: course.level),
             const SizedBox(height: 8),
-            Text(
-              course.name,
-              style: Theme.of(context)
-                  .textTheme
-                  .titleLarge
-                  ?.copyWith(fontWeight: FontWeight.bold),
-            ),
+            Text(course.name, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
             if (course.description?.isNotEmpty ?? false) ...[
               const SizedBox(height: 6),
-              Text(
-                course.description!,
-                style: TextStyle(fontSize: 13.5, color: cs.onSurfaceVariant),
+              Text(course.description!, style: TextStyle(fontSize: 13.5, color: cs.onSurfaceVariant)),
+            ],
+            if (course.tutors.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Icon(Icons.school_outlined, size: 16, color: cs.primary),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text('${context.tr('Tutores')}: ${course.tutorsLabel}',
+                        style: TextStyle(fontSize: 12.5, color: cs.onSurfaceVariant, fontWeight: FontWeight.w600)),
+                  ),
+                ],
               ),
             ],
             const SizedBox(height: 12),
@@ -52,11 +56,8 @@ class CourseDetailHeader extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(context.tr('Tu progreso'),
-                      style: const TextStyle(fontWeight: FontWeight.w600)),
-                  Text('${course.progressPercentage}%',
-                      style: const TextStyle(
-                          fontWeight: FontWeight.bold)),
+                  Text(context.tr('Tu progreso'), style: const TextStyle(fontWeight: FontWeight.w600)),
+                  Text('${course.progressPercentage}%', style: const TextStyle(fontWeight: FontWeight.bold)),
                 ],
               ),
               const SizedBox(height: 6),
@@ -65,7 +66,7 @@ class CourseDetailHeader extends StatelessWidget {
                 child: LinearProgressIndicator(
                   value: (course.progressPercentage.clamp(0, 100)) / 100,
                   minHeight: 8,
-                  color: Theme.of(context).colorScheme.primary,
+                  color: cs.primary,
                 ),
               ),
               if (course.certificate != null && onViewCertificate != null) ...[
@@ -73,7 +74,6 @@ class CourseDetailHeader extends StatelessWidget {
                 SizedBox(
                   width: double.infinity,
                   child: FilledButton.icon(
-                    style: FilledButton.styleFrom(),
                     onPressed: onViewCertificate,
                     icon: const Icon(Icons.workspace_premium_outlined),
                     label: Text(context.tr('Ver Certificado')),
@@ -84,7 +84,6 @@ class CourseDetailHeader extends StatelessWidget {
               SizedBox(
                 width: double.infinity,
                 child: FilledButton(
-                  style: FilledButton.styleFrom(),
                   onPressed: submitting ? null : onEnroll,
                   child: Text(context.tr('Inscribirme en este curso')),
                 ),

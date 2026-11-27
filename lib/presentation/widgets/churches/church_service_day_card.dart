@@ -3,6 +3,7 @@ import '../../../core/l10n/app_strings.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/church_service.dart';
 import 'church_service_timeline_item.dart';
+import 'service_exception_banner_widget.dart';
 
 class ChurchServiceDayCard extends StatelessWidget {
   final int day;
@@ -23,7 +24,10 @@ class ChurchServiceDayCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final countLabel = services.length == 1 ? context.tr('Servicio').toLowerCase() : context.tr('Cultos').toLowerCase();
+    final countLabel = services.length == 1
+        ? context.tr('Servicio').toLowerCase()
+        : context.tr('Cultos').toLowerCase();
+    final servicesWithExc = services.where((s) => s.hasUpcomingException).toList();
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
@@ -50,6 +54,13 @@ class ChurchServiceDayCard extends StatelessWidget {
               Text('${services.length} $countLabel', style: Theme.of(context).textTheme.bodySmall!.copyWith(fontSize: 12, color: cs.onSurfaceVariant)),
             ],
           ),
+          if (servicesWithExc.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            ...servicesWithExc.map((s) => ServiceExceptionBannerWidget(
+              exception: s.nextException!,
+              serviceName: services.length > 1 ? s.name : null,
+            )),
+          ],
           const SizedBox(height: 12),
           Divider(height: 1, color: cs.outlineVariant),
           const SizedBox(height: 12),

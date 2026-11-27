@@ -1,3 +1,5 @@
+import 'service_exception.dart';
+
 class ChurchService {
   final String id;
   final String name;
@@ -6,6 +8,7 @@ class ChurchService {
   final int day;
   final String? description;
   final int? expectedAttendees;
+  final List<ServiceException> upcomingExceptions;
 
   const ChurchService({
     required this.id,
@@ -15,7 +18,13 @@ class ChurchService {
     required this.day,
     this.description,
     this.expectedAttendees,
+    this.upcomingExceptions = const [],
   });
+
+  bool get hasUpcomingException => upcomingExceptions.isNotEmpty;
+
+  ServiceException? get nextException =>
+      upcomingExceptions.isNotEmpty ? upcomingExceptions.first : null;
 
   String get dayName {
     const days = {
