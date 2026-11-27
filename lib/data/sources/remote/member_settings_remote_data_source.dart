@@ -130,6 +130,7 @@ class MemberSettingsRemoteDataSource {
           'notify_whatsapp': preferences.notifyWhatsapp,
           'notify_email': preferences.notifyEmail,
           'show_birthday_in_community': preferences.showBirthdayInCommunity,
+          'show_in_challenge_ranking': preferences.showInChallengeRanking,
           'preferred_language': preferences.preferredLanguage,
         }),
       );

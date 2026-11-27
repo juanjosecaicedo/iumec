@@ -1,0 +1,86 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+import '../../../core/l10n/app_strings.dart';
+import '../../../domain/entities/daily_challenge.dart';
+import '../../providers/daily_challenge_provider.dart';
+import '../../widgets/daily_challenge/challenge_answer_summary.dart';
+import '../../widgets/daily_challenge/challenge_explanation_card.dart';
+import '../../widgets/daily_challenge/challenge_result_header.dart';
+import '../../widgets/daily_challenge/challenge_stats_row.dart';
+import 'daily_challenge_question_screen.dart';
+import 'daily_challenge_ranking_screen.dart';
+import 'daily_challenge_routes.dart';
+
+/// Right or wrong, the points earned, the explanation and what comes next.
+class DailyChallengeResultScreen extends StatelessWidget {
+  final DailyChallengeQuestion question;
+  final DailyChallengeAnswer answer;
+  final int? nextQuestionId;
+
+  const DailyChallengeResultScreen({
+    super.key,
+    required this.question,
+    required this.answer,
+    this.nextQuestionId,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final provider = context.watch<DailyChallengeProvider>();
+    final next = provider.questionById(nextQuestionId);
+    final rankingVisible = provider.today?.settings.rankingVisible ?? false;
+    final showRanking = !answer.isPractice && rankingVisible;
+
+    return Scaffold(
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        actions: [
+          IconButton(
+            tooltip: context.tr('Cerrar'),
+            icon: const Icon(Icons.close_rounded),
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+        ],
+      ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+        children: [
+          ChallengeResultHeader(answer: answer),
+          const SizedBox(height: 20),
+          ChallengeAnswerSummary(question: question, answer: answer),
+          const SizedBox(height: 14),
+          ChallengeExplanationCard(explanation: answer.explanation, reference: answer.reference),
+          if (!answer.isPractice) ...[
+            const SizedBox(height: 14),
+            ChallengeStatsRow(stats: provider.stats, showRank: rankingVisible),
+          ],
+        ],
+      ),
+      bottomNavigationBar: SafeArea(
+        minimum: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+        child: FilledButton(
+          style: FilledButton.styleFrom(
+            minimumSize: const Size.fromHeight(54),
+            textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+          ),
+          onPressed: () {
+            if (next != null) {
+              replaceDailyChallenge(context, DailyChallengeQuestionScreen(question: next));
+            } else if (showRanking) {
+              replaceDailyChallenge(context, const DailyChallengeRankingScreen());
+            } else {
+              Navigator.of(context).pop();
+            }
+          },
+          child: Text(
+            next != null
+                ? '${context.tr('Siguiente pregunta')} (${next.number}/${next.total})'
+                : showRanking
+                    ? context.tr('Ver ranking')
+                    : context.tr('Volver'),
+          ),
+        ),
+      ),
+    );
+  }
+}

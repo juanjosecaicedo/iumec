@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../domain/entities/member_settings.dart';
 import '../../providers/member_settings_provider.dart';
+import 'member_privacy_switches.dart';
 
 class MemberPreferencesTab extends StatefulWidget {
   final MemberFullProfile profile;
@@ -56,11 +57,9 @@ class _MemberPreferencesTabState extends State<MemberPreferencesTab> {
           onChanged: (v) =>
               setState(() => _prefs = _prefs.copyWith(notifyEmail: v)),
         ),
-        SwitchListTile(
-          title: Text(context.tr('Mostrar mi cumpleaños en comunidad')),
-          value: _prefs.showBirthdayInCommunity,
-          onChanged: (v) => setState(
-              () => _prefs = _prefs.copyWith(showBirthdayInCommunity: v)),
+        MemberPrivacySwitches(
+          preferences: _prefs,
+          onChanged: (p) => setState(() => _prefs = p),
         ),
         const SizedBox(height: 12),
         Text(context.tr('Idioma preferido'),
