@@ -1,0 +1,27 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+import '../../../core/di/injection.dart';
+import '../../providers/daily_challenge_extras_provider.dart';
+import '../../providers/daily_challenge_provider.dart';
+
+/// Gives a daily challenge screen access to the module's providers.
+Widget withDailyChallengeProviders(Widget child) => MultiProvider(
+      providers: [
+        ChangeNotifierProvider<DailyChallengeProvider>.value(
+          value: sl<DailyChallengeProvider>(),
+        ),
+        ChangeNotifierProvider<DailyChallengeExtrasProvider>.value(
+          value: sl<DailyChallengeExtrasProvider>(),
+        ),
+      ],
+      child: child,
+    );
+
+MaterialPageRoute<T> dailyChallengeRoute<T>(Widget screen) =>
+    MaterialPageRoute<T>(builder: (_) => withDailyChallengeProviders(screen));
+
+Future<T?> pushDailyChallenge<T>(BuildContext context, Widget screen) =>
+    Navigator.of(context).push<T>(dailyChallengeRoute<T>(screen));
+
+Future<void> replaceDailyChallenge(BuildContext context, Widget screen) =>
+    Navigator.of(context).pushReplacement(dailyChallengeRoute(screen));

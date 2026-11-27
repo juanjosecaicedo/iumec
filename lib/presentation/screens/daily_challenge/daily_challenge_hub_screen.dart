@@ -1,0 +1,63 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+import '../../../core/l10n/app_strings.dart';
+import '../../providers/daily_challenge_provider.dart';
+import '../../widgets/daily_challenge/challenge_hub_body.dart';
+import 'daily_challenge_history_screen.dart';
+import 'daily_challenge_ranking_screen.dart';
+import 'daily_challenge_routes.dart';
+
+/// Today's questions, progress, streak and points.
+class DailyChallengeHubScreen extends StatefulWidget {
+  const DailyChallengeHubScreen({super.key});
+
+  @override
+  State<DailyChallengeHubScreen> createState() => _DailyChallengeHubScreenState();
+}
+
+class _DailyChallengeHubScreenState extends State<DailyChallengeHubScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<DailyChallengeProvider>().load();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final provider = context.watch<DailyChallengeProvider>();
+    final settings = provider.today?.settings;
+    final enabled = provider.today?.enabled ?? false;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(context.tr('Reto diario')),
+        actions: [
+          if (enabled && (settings?.practiceEnabled ?? false))
+            IconButton(
+              tooltip: context.tr('Retos anteriores'),
+              icon: const Icon(Icons.history_rounded),
+              onPressed: () => pushDailyChallenge(
+                context,
+                const DailyChallengeHistoryScreen(),
+              ),
+            ),
+          if (enabled && (settings?.rankingVisible ?? false))
+            IconButton(
+              tooltip: context.tr('Ranking'),
+              icon: const Icon(Icons.emoji_events_outlined),
+              onPressed: () => pushDailyChallenge(
+                context,
+                const DailyChallengeRankingScreen(),
+              ),
+            ),
+        ],
+      ),
+      body: RefreshIndicator(
+        onRefresh: provider.load,
+        child: const ChallengeHubBody(),
+      ),
+    );
+  }
+}

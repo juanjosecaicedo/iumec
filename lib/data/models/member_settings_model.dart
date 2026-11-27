@@ -64,6 +64,7 @@ class MemberPreferencesModel extends MemberPreferences {
     super.notifyWhatsapp,
     super.notifyEmail,
     super.showBirthdayInCommunity,
+    super.showInChallengeRanking,
     super.preferredLanguage,
   });
 
@@ -77,6 +78,8 @@ class MemberPreferencesModel extends MemberPreferences {
       notifyEmail: _toBool(data['notify_email'], true),
       showBirthdayInCommunity:
           _toBool(data['show_birthday_in_community'], true),
+      showInChallengeRanking:
+          _toBool(data['show_in_challenge_ranking'], true),
       preferredLanguage: _toStr(data['preferred_language']) ?? 'es',
     );
   }
