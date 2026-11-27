@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../domain/entities/course.dart';
@@ -23,11 +24,11 @@ class CourseLessonTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final hasThumb = lesson.thumbnailUrl != null && lesson.thumbnailUrl!.isNotEmpty;
     final metaParts = <String>[
       if (lesson.durationMinutes != null) '${lesson.durationMinutes} min',
       if (lesson.hasVideo) context.tr('Video'),
-      if (lesson.resources.isNotEmpty)
-        '${lesson.resources.length} ${context.tr('recursos')}',
+      if (lesson.resources.isNotEmpty) '${lesson.resources.length} ${context.tr('recursos')}',
     ];
 
     return Card(
@@ -39,45 +40,41 @@ class CourseLessonTile extends StatelessWidget {
       ),
       child: ListTile(
         onTap: isEnrolled ? onTap : null,
-        leading: CircleAvatar(
-          backgroundColor: isCompleted
-              ? cs.primaryContainer
-              : cs.surfaceContainerHighest,
-          foregroundColor: isCompleted ? cs.primary : cs.onSurface,
-          child: isCompleted
-              ? const Icon(Icons.check, size: 18)
-              : Text('${lesson.order}'),
-        ),
-        title: Text(
-          lesson.name,
-          style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
-        ),
-        subtitle: metaParts.isNotEmpty
-            ? Text(
-                metaParts.join(' • '),
-                style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
+        leading: hasThumb
+            ? ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: SizedBox(
+                  width: 56,
+                  height: 40,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      CachedNetworkImage(imageUrl: lesson.thumbnailUrl!, fit: BoxFit.cover),
+                      if (isCompleted)
+                        Container(
+                          color: Colors.black45,
+                          child: const Icon(Icons.check_circle, color: Colors.white, size: 18),
+                        ),
+                    ],
+                  ),
+                ),
               )
+            : CircleAvatar(
+                backgroundColor: isCompleted ? cs.primaryContainer : cs.surfaceContainerHighest,
+                foregroundColor: isCompleted ? cs.primary : cs.onSurface,
+                child: isCompleted ? const Icon(Icons.check, size: 18) : Text('${lesson.order}'),
+              ),
+        title: Text(lesson.name, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
+        subtitle: metaParts.isNotEmpty
+            ? Text(metaParts.join(' • '), style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant))
             : null,
         trailing: !isEnrolled
             ? const Icon(Icons.lock_outline, size: 18)
             : isCompleted
-                ? Text(
-                    context.tr('Completada'),
-                    style: const TextStyle(
-                      fontSize: 11.5,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  )
+                ? Text(context.tr('Completada'), style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.bold))
                 : isCompleting
-                    ? const SizedBox(
-                        width: 18,
-                        height: 18,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : TextButton(
-                        onPressed: onComplete,
-                        child: Text(context.tr('Completar')),
-                      ),
+                    ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                    : TextButton(onPressed: onComplete, child: Text(context.tr('Completar'))),
       ),
     );
   }

@@ -63,6 +63,8 @@ class CourseLesson {
   final String? videoUrl;
   final int? videoFileId;
   final String? videoFileUrl;
+  final int? thumbnailFileId;
+  final String? thumbnailUrl;
   final int videoViewsCount;
   final DateTime? lastWatchedAt;
   final List<CourseLessonResourceFile> resources;
@@ -78,6 +80,8 @@ class CourseLesson {
     this.videoUrl,
     this.videoFileId,
     this.videoFileUrl,
+    this.thumbnailFileId,
+    this.thumbnailUrl,
     this.videoViewsCount = 0,
     this.lastWatchedAt,
     this.resources = const [],
@@ -96,6 +100,20 @@ class CourseLesson {
       videoFileUrl != null && videoFileUrl!.trim().isNotEmpty;
 }
 
+class CourseTutor {
+  final int id;
+  final String firstName;
+  final String lastName;
+  final String fullName;
+
+  const CourseTutor({
+    required this.id,
+    required this.firstName,
+    required this.lastName,
+    required this.fullName,
+  });
+}
+
 class Course {
   final int id;
   final int churchId;
@@ -104,6 +122,9 @@ class Course {
   final String level;
   final String status;
   final bool isPublicToMembers;
+  final bool isUnderConstruction;
+  final int? thumbnailFileId;
+  final String? thumbnailUrl;
   final int lessonsCount;
   final bool isEnrolled;
   final int? enrollmentId;
@@ -112,6 +133,7 @@ class Course {
   final List<int> completedLessonIds;
   final CourseCertificateSummary? certificate;
   final List<CourseLesson> lessons;
+  final List<CourseTutor> tutors;
 
   const Course({
     required this.id,
@@ -121,6 +143,9 @@ class Course {
     required this.level,
     required this.status,
     this.isPublicToMembers = true,
+    this.isUnderConstruction = false,
+    this.thumbnailFileId,
+    this.thumbnailUrl,
     this.lessonsCount = 0,
     this.isEnrolled = false,
     this.enrollmentId,
@@ -129,7 +154,10 @@ class Course {
     this.completedLessonIds = const [],
     this.certificate,
     this.lessons = const [],
+    this.tutors = const [],
   });
+
+  String get tutorsLabel => tutors.map((t) => t.fullName).join(', ');
 }
 
 class CourseEnrollment {

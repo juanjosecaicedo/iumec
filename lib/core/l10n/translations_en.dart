@@ -812,4 +812,8 @@ const Map<String, String> enTranslations = {
   'Después de entrar, genera códigos nuevos desde tu perfil.': 'After signing in, generate new codes from your profile.',
   'Usar la app autenticadora': 'Use the authenticator app',
   'Entrar': 'Sign in',
+  'Servicio suspendido': 'Service suspended',
+  'Reemplazado por': 'Replaced by',
+  'Evento especial': 'Special event',
+  'Horario especial': 'Special schedule',
 };
