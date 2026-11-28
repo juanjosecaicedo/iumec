@@ -6,6 +6,7 @@ import 'push_notification_service.dart';
 import '../../presentation/providers/member_session_provider.dart';
 import '../../presentation/providers/daily_verse_provider.dart';
 import '../../presentation/daily_verse/daily_verse_story_screen.dart';
+import '../../presentation/screens/daily_challenge/daily_challenge_shell_screen.dart';
 
 @lazySingleton
 class NotificationNavigationService {
@@ -44,6 +45,26 @@ class NotificationNavigationService {
         type == 'daily_verse_published' ||
         action == 'open_story') {
       await _openDailyVerseStory();
+    } else if (type == 'daily_challenge_reminder' ||
+        type == 'daily_challenge_streak') {
+      await _openDailyChallenge();
+    }
+  }
+
+  /// Push reminders open the daily challenge hub.
+  Future<void> _openDailyChallenge() async {
+    if (_isNavigating) return;
+    _isNavigating = true;
+    try {
+      for (var i = 0; i < 10; i++) {
+        if (navigatorKey.currentState != null) break;
+        await Future<void>.delayed(const Duration(milliseconds: 200));
+      }
+      await navigatorKey.currentState?.push<void>(
+        MaterialPageRoute(builder: (_) => const DailyChallengeShellScreen()),
+      );
+    } finally {
+      _isNavigating = false;
     }
   }
 

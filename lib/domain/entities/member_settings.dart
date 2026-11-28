@@ -3,6 +3,7 @@ class MemberPreferences {
   final bool notifyWhatsapp;
   final bool notifyEmail;
   final bool showBirthdayInCommunity;
+  final bool showInChallengeRanking;
   final String preferredLanguage;
 
   const MemberPreferences({
@@ -10,6 +11,7 @@ class MemberPreferences {
     this.notifyWhatsapp = true,
     this.notifyEmail = true,
     this.showBirthdayInCommunity = true,
+    this.showInChallengeRanking = true,
     this.preferredLanguage = 'es',
   });
 
@@ -18,6 +20,7 @@ class MemberPreferences {
     bool? notifyWhatsapp,
     bool? notifyEmail,
     bool? showBirthdayInCommunity,
+    bool? showInChallengeRanking,
     String? preferredLanguage,
   }) {
     return MemberPreferences(
@@ -26,6 +29,8 @@ class MemberPreferences {
       notifyEmail: notifyEmail ?? this.notifyEmail,
       showBirthdayInCommunity:
           showBirthdayInCommunity ?? this.showBirthdayInCommunity,
+      showInChallengeRanking:
+          showInChallengeRanking ?? this.showInChallengeRanking,
       preferredLanguage: preferredLanguage ?? this.preferredLanguage,
     );
   }

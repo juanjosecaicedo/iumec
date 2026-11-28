@@ -11,6 +11,28 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
 import 'package:get_it/get_it.dart' as _i174;
+import 'package:iumec/data/sources/remote/daily_challenge_remote_data_source.dart'
+    as _i3001;
+import 'package:iumec/domain/repositories/daily_challenge_repository.dart'
+    as _i3002;
+import 'package:iumec/data/repositories/daily_challenge_repository_impl.dart'
+    as _i3003;
+import 'package:iumec/domain/usecases/get_daily_challenge_today_usecase.dart'
+    as _i3004;
+import 'package:iumec/domain/usecases/get_daily_challenge_stats_usecase.dart'
+    as _i3005;
+import 'package:iumec/domain/usecases/submit_daily_challenge_answer_usecase.dart'
+    as _i3006;
+import 'package:iumec/domain/usecases/get_daily_challenge_ranking_usecase.dart'
+    as _i3007;
+import 'package:iumec/domain/usecases/get_daily_challenge_history_usecase.dart'
+    as _i3008;
+import 'package:iumec/domain/usecases/get_daily_challenge_question_usecase.dart'
+    as _i3009;
+import 'package:iumec/presentation/providers/daily_challenge_provider.dart'
+    as _i3010;
+import 'package:iumec/presentation/providers/daily_challenge_extras_provider.dart'
+    as _i3011;
 import 'package:http/http.dart' as _i519;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:iumec/core/di/register_module.dart' as _i152;
@@ -482,6 +504,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i157.ReadingPlanRemoteDataSource>(
       () => _i157.ReadingPlanRemoteDataSource(gh<_i519.Client>()),
     );
+    gh.lazySingleton<_i3001.DailyChallengeRemoteDataSource>(
+      () => _i3001.DailyChallengeRemoteDataSource(gh<_i519.Client>()),
+    );
     gh.lazySingleton<_i676.SermonRemoteDataSource>(
       () => _i676.SermonRemoteDataSource(gh<_i519.Client>()),
     );
@@ -680,6 +705,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i795.ReadingPlanRepository>(
       () => _i20.ReadingPlanRepositoryImpl(
         gh<_i157.ReadingPlanRemoteDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i3002.DailyChallengeRepository>(
+      () => _i3003.DailyChallengeRepositoryImpl(
+        gh<_i3001.DailyChallengeRemoteDataSource>(),
       ),
     );
     gh.lazySingleton<_i962.CreatePrayerRequestUseCase>(
@@ -955,6 +985,24 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i548.StartReadingPlanUseCase>(
       () => _i548.StartReadingPlanUseCase(gh<_i795.ReadingPlanRepository>()),
     );
+    gh.lazySingleton<_i3004.GetDailyChallengeTodayUseCase>(
+      () => _i3004.GetDailyChallengeTodayUseCase(gh<_i3002.DailyChallengeRepository>()),
+    );
+    gh.lazySingleton<_i3005.GetDailyChallengeStatsUseCase>(
+      () => _i3005.GetDailyChallengeStatsUseCase(gh<_i3002.DailyChallengeRepository>()),
+    );
+    gh.lazySingleton<_i3006.SubmitDailyChallengeAnswerUseCase>(
+      () => _i3006.SubmitDailyChallengeAnswerUseCase(gh<_i3002.DailyChallengeRepository>()),
+    );
+    gh.lazySingleton<_i3007.GetDailyChallengeRankingUseCase>(
+      () => _i3007.GetDailyChallengeRankingUseCase(gh<_i3002.DailyChallengeRepository>()),
+    );
+    gh.lazySingleton<_i3008.GetDailyChallengeHistoryUseCase>(
+      () => _i3008.GetDailyChallengeHistoryUseCase(gh<_i3002.DailyChallengeRepository>()),
+    );
+    gh.lazySingleton<_i3009.GetDailyChallengeQuestionUseCase>(
+      () => _i3009.GetDailyChallengeQuestionUseCase(gh<_i3002.DailyChallengeRepository>()),
+    );
     gh.lazySingleton<_i665.DigitalCardProvider>(
       () => _i665.DigitalCardProvider(gh<_i463.GetDigitalCardUseCase>()),
     );
@@ -1052,6 +1100,20 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i973.GetReadingPlanDetailUseCase>(),
         gh<_i548.StartReadingPlanUseCase>(),
         gh<_i347.CompleteReadingPlanDayUseCase>(),
+      ),
+    );
+    gh.lazySingleton<_i3010.DailyChallengeProvider>(
+      () => _i3010.DailyChallengeProvider(
+        gh<_i3004.GetDailyChallengeTodayUseCase>(),
+        gh<_i3005.GetDailyChallengeStatsUseCase>(),
+        gh<_i3006.SubmitDailyChallengeAnswerUseCase>(),
+      ),
+    );
+    gh.lazySingleton<_i3011.DailyChallengeExtrasProvider>(
+      () => _i3011.DailyChallengeExtrasProvider(
+        gh<_i3007.GetDailyChallengeRankingUseCase>(),
+        gh<_i3008.GetDailyChallengeHistoryUseCase>(),
+        gh<_i3009.GetDailyChallengeQuestionUseCase>(),
       ),
     );
     gh.factory<_i666.DailyVerseCommentsProvider>(
