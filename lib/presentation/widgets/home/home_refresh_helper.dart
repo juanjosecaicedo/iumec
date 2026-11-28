@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../../core/di/injection.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/churches_provider.dart';
+import '../../providers/daily_challenge_provider.dart';
 import '../../providers/daily_verse_provider.dart';
 import '../../providers/events_provider.dart';
 import '../../providers/member_session_provider.dart';
@@ -35,6 +36,7 @@ Future<void> loadHomeData(BuildContext context, {bool refresh = false}) async {
           ? appointments.refresh(member.id)
           : appointments.loadFirst(member.id),
     if (refresh && isAuthenticated) statsProvider.load(),
+    if (member != null) sl<DailyChallengeProvider>().load(),
   ];
 
   await Future.wait(futures);
