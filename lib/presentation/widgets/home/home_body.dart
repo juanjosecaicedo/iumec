@@ -5,7 +5,7 @@ import '../../providers/auth_provider.dart';
 import '../../providers/member_session_provider.dart';
 import 'home_admin_header_bar.dart';
 import 'home_admin_metrics_section.dart';
-import 'home_daily_verse_section.dart';
+import 'home_daily_sections.dart';
 import 'home_featured_event_section.dart';
 import 'home_featured_news_section.dart';
 import 'home_footer.dart';
@@ -60,10 +60,7 @@ class HomeBody extends StatelessWidget {
                         onOpenAppointments: () => onNavigateToTab(3),
                       ),
                     ),
-                  const Padding(
-                    padding: EdgeInsets.only(top: 14, bottom: 16),
-                    child: HomeDailyVerseSection(),
-                  ),
+                  const HomeDailySections(),
                   HomeHeroCard(onViewSchedules: () => onNavigateToTab(1)),
                   HomeAdminMetricsSection(showMetrics: showAdminMetrics),
                   if (isTwoColumn)
