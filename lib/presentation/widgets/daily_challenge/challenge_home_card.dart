@@ -3,6 +3,7 @@ import '../../../core/l10n/app_strings.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/daily_challenge_summary.dart';
 import 'challenge_labels.dart';
+import 'motion/challenge_pulse.dart';
 
 /// Home card: today's open question, or a "done" message, plus the streak.
 class ChallengeHomeCard extends StatelessWidget {
@@ -43,7 +44,7 @@ class ChallengeHomeCard extends StatelessWidget {
                       style: TextStyle(fontSize: 12, letterSpacing: 0.6, fontWeight: FontWeight.w600, color: cs.onSurfaceVariant)),
                 ),
                 if (streak > 0) ...[
-                  Icon(Icons.local_fire_department_outlined, size: 16, color: cs.primary),
+                  ChallengePulse(child: Icon(Icons.local_fire_department_outlined, size: 16, color: cs.primary)),
                   Text(' $streak', style: TextStyle(fontWeight: FontWeight.w700, color: cs.primary)),
                 ],
               ]),
