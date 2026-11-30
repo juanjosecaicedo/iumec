@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../domain/entities/daily_challenge_summary.dart';
+import 'motion/challenge_motion.dart';
 
 /// "Reto de hoy" with one bar per question: done in green, current in ink.
 class ChallengeProgressHeader extends StatelessWidget {
@@ -43,7 +44,9 @@ class ChallengeProgressHeader extends StatelessWidget {
               for (var i = 0; i < total; i++) ...[
                 if (i > 0) const SizedBox(width: 4),
                 Expanded(
-                  child: Container(
+                  child: AnimatedContainer(
+                    duration: ChallengeMotion.of(context, ChallengeMotion.normal),
+                    curve: ChallengeMotion.change,
                     height: 6,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(999),

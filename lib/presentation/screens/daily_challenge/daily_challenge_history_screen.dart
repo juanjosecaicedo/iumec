@@ -6,6 +6,7 @@ import '../../providers/daily_challenge_extras_provider.dart';
 import '../../widgets/daily_challenge/challenge_history_day_card.dart';
 import '../../widgets/daily_challenge/challenge_message_view.dart';
 import '../../widgets/daily_challenge/challenge_single_attempt_note.dart';
+import '../../widgets/daily_challenge/motion/challenge_fade_in.dart';
 import 'daily_challenge_question_screen.dart';
 import 'daily_challenge_result_screen.dart';
 import 'daily_challenge_routes.dart';
@@ -63,7 +64,7 @@ class _HistoryScreenState extends State<DailyChallengeHistoryScreen> {
             else if (days.isEmpty)
               ChallengeMessageView(icon: Icons.history_rounded, title: context.tr('Aún no hay retos anteriores'))
             else ...[
-              for (final day in days) ChallengeHistoryDayCard(day: day, onOpen: _open),
+              ...staggered([for (final day in days) ChallengeHistoryDayCard(day: day, onOpen: _open)]),
               if (provider.historyHasMore)
                 OutlinedButton(
                   onPressed: provider.historyLoading ? null : provider.loadHistory,

@@ -1,8 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../domain/entities/daily_challenge.dart';
+import 'motion/challenge_confetti.dart';
+import 'motion/challenge_count_up.dart';
+import 'motion/challenge_motion.dart';
 
-/// Big check or cross with a short message about the points earned.
+/// Big check or cross that pops in, a confetti burst when correct and the
+/// points earned counting up.
 class ChallengeResultHeader extends StatelessWidget {
   final DailyChallengeAnswer answer;
 
@@ -12,34 +16,25 @@ class ChallengeResultHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final ok = answer.isCorrect;
-    final String subtitle;
-    if (answer.isPractice) {
-      subtitle = context.tr('Práctica: esta respuesta no suma puntos.');
-    } else if (ok) {
-      subtitle = context
-          .tr('Sumaste {points} puntos.')
-          .replaceAll('{points}', '${answer.pointsAwarded}');
-    } else {
-      subtitle = context
-          .tr('Sumaste {points} puntos por participar.')
-          .replaceAll('{points}', '${answer.pointsAwarded}');
-    }
+    final subtitleStyle = TextStyle(fontSize: 15, color: cs.onSurfaceVariant);
 
     return Semantics(
       liveRegion: true,
       child: Column(
         children: [
-          Container(
-            width: 64,
-            height: 64,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: ok ? cs.primaryContainer : cs.errorContainer,
-            ),
-            child: Icon(
-              ok ? Icons.check_rounded : Icons.close_rounded,
-              size: 36,
-              color: ok ? cs.primary : cs.onErrorContainer,
+          ChallengeConfetti(
+            play: ok,
+            child: TweenAnimationBuilder<double>(
+              tween: Tween(begin: 0.4, end: 1),
+              duration: ChallengeMotion.of(context, const Duration(milliseconds: 750)),
+              curve: ok ? ChallengeMotion.pop : Curves.easeOutBack,
+              builder: (context, scale, child) => Transform.scale(scale: scale, child: child),
+              child: Container(
+                width: 72,
+                height: 72,
+                decoration: BoxDecoration(shape: BoxShape.circle, color: ok ? cs.primaryContainer : cs.errorContainer),
+                child: Icon(ok ? Icons.check_rounded : Icons.close_rounded, size: 40, color: ok ? cs.primary : cs.onErrorContainer),
+              ),
             ),
           ),
           const SizedBox(height: 12),
@@ -48,11 +43,21 @@ class ChallengeResultHeader extends StatelessWidget {
             style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 4),
-          Text(
-            subtitle,
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 15, color: cs.onSurfaceVariant),
-          ),
+          if (answer.isPractice)
+            Text(context.tr('Práctica: esta respuesta no suma puntos.'), textAlign: TextAlign.center, style: subtitleStyle)
+          else ...[
+            ChallengeCountUp(
+              value: answer.pointsAwarded,
+              prefix: '+',
+              suffix: ' pts',
+              style: TextStyle(fontSize: 34, fontWeight: FontWeight.w800, color: ok ? cs.primary : cs.onSurface),
+            ),
+            Text(
+              ok ? context.tr('¡Bien hecho!') : context.tr('Por participar. ¡Sigue aprendiendo!'),
+              textAlign: TextAlign.center,
+              style: subtitleStyle,
+            ),
+          ],
           if (answer.bonusPoints > 0) ...[
             const SizedBox(height: 8),
             Text(
