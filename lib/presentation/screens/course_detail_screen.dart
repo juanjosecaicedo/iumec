@@ -3,7 +3,8 @@ import 'package:provider/provider.dart';
 import '../../core/l10n/app_strings.dart';
 import '../providers/courses_provider.dart';
 import '../widgets/courses/course_detail_header.dart';
-import '../widgets/courses/course_lesson_tile.dart';
+import '../widgets/course_assessment/course_final_assessment_section.dart';
+import '../widgets/courses/course_lessons_section.dart';
 import '../widgets/prayer_requests/prayer_empty_error_view.dart';
 import 'course_certificate_screen.dart';
 import 'course_lesson_detail_screen.dart';
@@ -81,18 +82,16 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
                               ),
                     ),
                     const SizedBox(height: 16),
-                    Text(context.tr('Lecciones'),
-                        style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
-                    const SizedBox(height: 8),
-                    for (final l in c.lessons)
-                      CourseLessonTile(
-                        lesson: l,
-                        isEnrolled: c.isEnrolled,
-                        isCompleted: c.completedLessonIds.contains(l.id),
-                        isCompleting: p.completingLessonId == l.id,
-                        onComplete: () => p.completeLesson(lessonId: l.id, courseId: c.id, memberId: widget.memberId),
-                        onTap: () => _openLesson(p, c.id, l.id),
-                      ),
+                    CourseLessonsSection(
+                      course: c,
+                      provider: p,
+                      memberId: widget.memberId,
+                      onOpenLesson: (lessonId) => _openLesson(p, c.id, lessonId),
+                    ),
+                    CourseFinalAssessmentSection(
+                      course: c,
+                      onChanged: () => p.loadDetail(courseId: c.id, memberId: widget.memberId, silent: true),
+                    ),
                   ],
                 ),
     );

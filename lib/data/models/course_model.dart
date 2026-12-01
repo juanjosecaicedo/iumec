@@ -1,4 +1,6 @@
 import '../../domain/entities/course.dart';
+import 'course_assessment_model.dart';
+import 'json_readers.dart';
 
 int? _toInt(dynamic v) {
   if (v == null) return null;
@@ -122,6 +124,8 @@ class CourseLessonModel extends CourseLesson {
     super.videoViewsCount,
     super.lastWatchedAt,
     super.resources,
+    super.assessment,
+    super.commentsCount,
   });
 
   factory CourseLessonModel.fromJson(Map<String, dynamic> json) {
@@ -157,6 +161,8 @@ class CourseLessonModel extends CourseLesson {
           .whereType<Map<String, dynamic>>()
           .map(CourseLessonResourceFileModel.fromJson)
           .toList(),
+      assessment: AssessmentSummaryModel.maybe(attrs['assessment']),
+      commentsCount: _toInt(attrs['comments_count']) ?? 0,
     );
   }
 }
@@ -206,6 +212,8 @@ class CourseModel extends Course {
     super.certificate,
     super.lessons,
     super.tutors,
+    super.finalAssessment,
+    super.grade,
   });
 
   factory CourseModel.fromJson(Map<String, dynamic> json) {
@@ -256,6 +264,8 @@ class CourseModel extends Course {
           .whereType<Map<String, dynamic>>()
           .map(CourseTutorModel.fromJson)
           .toList(),
+      finalAssessment: AssessmentSummaryModel.maybe(attrs['final_assessment']),
+      grade: readDouble(attrs['grade']),
     );
   }
 }
