@@ -136,7 +136,16 @@ class CoursesProvider extends ChangeNotifier {
     }
   }
 
-  Future<void> loadDetail({required int courseId, required int memberId}) async {
+  /// [silent] keeps the current course on screen while it refreshes
+  /// (after an evaluation, for example) and ignores a failed refresh.
+  Future<void> loadDetail({required int courseId, required int memberId, bool silent = false}) async {
+    if (silent && _selectedCourse != null) {
+      try {
+        _selectedCourse = await _getDetail(courseId: courseId, memberId: memberId);
+        notifyListeners();
+      } catch (_) {}
+      return;
+    }
     _detailLoading = true;
     _detailError = null;
     notifyListeners();

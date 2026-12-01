@@ -1,3 +1,5 @@
+import 'course_assessment.dart';
+
 class CourseCertificateSummary {
   final int id;
   final String certificateCode;
@@ -69,6 +71,10 @@ class CourseLesson {
   final DateTime? lastWatchedAt;
   final List<CourseLessonResourceFile> resources;
 
+  /// The quiz of this lesson, when the course has one published.
+  final AssessmentSummary? assessment;
+  final int commentsCount;
+
   const CourseLesson({
     required this.id,
     required this.courseId,
@@ -85,6 +91,8 @@ class CourseLesson {
     this.videoViewsCount = 0,
     this.lastWatchedAt,
     this.resources = const [],
+    this.assessment,
+    this.commentsCount = 0,
   });
 
   bool get hasVideo =>
@@ -135,6 +143,12 @@ class Course {
   final List<CourseLesson> lessons;
   final List<CourseTutor> tutors;
 
+  /// Final exam, opened once every lesson is completed.
+  final AssessmentSummary? finalAssessment;
+
+  /// Average of the best score of each evaluation taken; null before any.
+  final double? grade;
+
   const Course({
     required this.id,
     required this.churchId,
@@ -155,6 +169,8 @@ class Course {
     this.certificate,
     this.lessons = const [],
     this.tutors = const [],
+    this.finalAssessment,
+    this.grade,
   });
 
   String get tutorsLabel => tutors.map((t) => t.fullName).join(', ');

@@ -11,6 +11,38 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
 import 'package:get_it/get_it.dart' as _i174;
+import 'package:iumec/data/sources/remote/course_assessment_remote_data_source.dart'
+    as _i4001;
+import 'package:iumec/data/sources/remote/lesson_comment_remote_data_source.dart'
+    as _i4002;
+import 'package:iumec/domain/repositories/course_assessment_repository.dart'
+    as _i4003;
+import 'package:iumec/data/repositories/course_assessment_repository_impl.dart'
+    as _i4004;
+import 'package:iumec/domain/repositories/lesson_comment_repository.dart'
+    as _i4005;
+import 'package:iumec/data/repositories/lesson_comment_repository_impl.dart'
+    as _i4006;
+import 'package:iumec/domain/usecases/start_assessment_attempt_usecase.dart'
+    as _i4007;
+import 'package:iumec/domain/usecases/submit_assessment_attempt_usecase.dart'
+    as _i4008;
+import 'package:iumec/domain/usecases/get_assessment_result_usecase.dart'
+    as _i4009;
+import 'package:iumec/domain/usecases/get_lesson_comments_usecase.dart'
+    as _i4010;
+import 'package:iumec/domain/usecases/post_lesson_comment_usecase.dart'
+    as _i4011;
+import 'package:iumec/domain/usecases/update_lesson_comment_usecase.dart'
+    as _i4012;
+import 'package:iumec/domain/usecases/delete_lesson_comment_usecase.dart'
+    as _i4013;
+import 'package:iumec/domain/usecases/resolve_lesson_comment_usecase.dart'
+    as _i4014;
+import 'package:iumec/presentation/providers/assessment_attempt_provider.dart'
+    as _i4015;
+import 'package:iumec/presentation/providers/lesson_discussion_provider.dart'
+    as _i4016;
 import 'package:iumec/data/sources/remote/daily_challenge_remote_data_source.dart'
     as _i3001;
 import 'package:iumec/domain/repositories/daily_challenge_repository.dart'
@@ -1233,6 +1265,62 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i728.LeaveSmallGroupUseCase>(),
         gh<_i422.ApproveSmallGroupMemberUseCase>(),
         gh<_i80.RecordSmallGroupSessionUseCase>(),
+      ),
+    );
+    gh.lazySingleton<_i4001.CourseAssessmentRemoteDataSource>(
+      () => _i4001.CourseAssessmentRemoteDataSource(gh<_i519.Client>()),
+    );
+    gh.lazySingleton<_i4002.LessonCommentRemoteDataSource>(
+      () => _i4002.LessonCommentRemoteDataSource(gh<_i519.Client>()),
+    );
+    gh.lazySingleton<_i4003.CourseAssessmentRepository>(
+      () => _i4004.CourseAssessmentRepositoryImpl(
+        gh<_i4001.CourseAssessmentRemoteDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i4005.LessonCommentRepository>(
+      () => _i4006.LessonCommentRepositoryImpl(
+        gh<_i4002.LessonCommentRemoteDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i4007.StartAssessmentAttemptUseCase>(
+      () => _i4007.StartAssessmentAttemptUseCase(gh<_i4003.CourseAssessmentRepository>()),
+    );
+    gh.lazySingleton<_i4008.SubmitAssessmentAttemptUseCase>(
+      () => _i4008.SubmitAssessmentAttemptUseCase(gh<_i4003.CourseAssessmentRepository>()),
+    );
+    gh.lazySingleton<_i4009.GetAssessmentResultUseCase>(
+      () => _i4009.GetAssessmentResultUseCase(gh<_i4003.CourseAssessmentRepository>()),
+    );
+    gh.lazySingleton<_i4010.GetLessonCommentsUseCase>(
+      () => _i4010.GetLessonCommentsUseCase(gh<_i4005.LessonCommentRepository>()),
+    );
+    gh.lazySingleton<_i4011.PostLessonCommentUseCase>(
+      () => _i4011.PostLessonCommentUseCase(gh<_i4005.LessonCommentRepository>()),
+    );
+    gh.lazySingleton<_i4012.UpdateLessonCommentUseCase>(
+      () => _i4012.UpdateLessonCommentUseCase(gh<_i4005.LessonCommentRepository>()),
+    );
+    gh.lazySingleton<_i4013.DeleteLessonCommentUseCase>(
+      () => _i4013.DeleteLessonCommentUseCase(gh<_i4005.LessonCommentRepository>()),
+    );
+    gh.lazySingleton<_i4014.ResolveLessonCommentUseCase>(
+      () => _i4014.ResolveLessonCommentUseCase(gh<_i4005.LessonCommentRepository>()),
+    );
+    gh.factory<_i4015.AssessmentAttemptProvider>(
+      () => _i4015.AssessmentAttemptProvider(
+        gh<_i4007.StartAssessmentAttemptUseCase>(),
+        gh<_i4008.SubmitAssessmentAttemptUseCase>(),
+        gh<_i4009.GetAssessmentResultUseCase>(),
+      ),
+    );
+    gh.factory<_i4016.LessonDiscussionProvider>(
+      () => _i4016.LessonDiscussionProvider(
+        gh<_i4010.GetLessonCommentsUseCase>(),
+        gh<_i4011.PostLessonCommentUseCase>(),
+        gh<_i4012.UpdateLessonCommentUseCase>(),
+        gh<_i4013.DeleteLessonCommentUseCase>(),
+        gh<_i4014.ResolveLessonCommentUseCase>(),
       ),
     );
     return this;
