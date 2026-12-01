@@ -9,6 +9,7 @@ import 'package:provider/provider.dart';
 import 'package:video_player_media_kit/video_player_media_kit.dart';
 import 'core/di/injection.dart';
 import 'core/services/in_app_update_service.dart';
+import 'core/services/daily_content_refresh_service.dart';
 import 'core/services/notification_navigation_service.dart';
 import 'core/services/push_notification_service.dart';
 import 'design_system.dart';
@@ -56,6 +57,7 @@ void main() async {
   setupDependencies();
   sl<PushNotificationService>().init();
   sl<NotificationNavigationService>().init();
+  sl<DailyContentRefreshService>().init();
   sl<InAppUpdateService>().checkAndUpdateIfAvailable();
   runApp(const IumecApp());
 }

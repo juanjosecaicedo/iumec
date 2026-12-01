@@ -29,6 +29,9 @@ class CourseLessonTile extends StatelessWidget {
       if (lesson.durationMinutes != null) '${lesson.durationMinutes} min',
       if (lesson.hasVideo) context.tr('Video'),
       if (lesson.resources.isNotEmpty) '${lesson.resources.length} ${context.tr('recursos')}',
+      if (lesson.assessment != null)
+        lesson.assessment!.passed ? context.tr('Evaluación aprobada') : context.tr('Con evaluación'),
+      if (lesson.commentsCount > 0) '${lesson.commentsCount} ${context.tr('comentarios')}',
     ];
 
     return Card(
