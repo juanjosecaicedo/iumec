@@ -37,6 +37,8 @@ import 'package:http/http.dart' as _i519;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:iumec/core/di/register_module.dart' as _i152;
 import 'package:iumec/core/services/in_app_update_service.dart' as _i248;
+import 'package:iumec/core/services/daily_content_refresh_service.dart'
+    as _i3012;
 import 'package:iumec/core/services/notification_navigation_service.dart'
     as _i1041;
 import 'package:iumec/core/services/push_notification_service.dart' as _i1052;
@@ -1175,6 +1177,11 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i1041.NotificationNavigationService>(
       () => _i1041.NotificationNavigationService(
+        gh<_i1052.PushNotificationService>(),
+      ),
+    );
+    gh.lazySingleton<_i3012.DailyContentRefreshService>(
+      () => _i3012.DailyContentRefreshService(
         gh<_i1052.PushNotificationService>(),
       ),
     );

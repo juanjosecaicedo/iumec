@@ -33,8 +33,16 @@ class PushNotificationService {
   final StreamController<Map<String, dynamic>> _openedNotificationController =
       StreamController<Map<String, dynamic>>.broadcast();
 
+  final StreamController<Map<String, dynamic>> _receivedController =
+      StreamController<Map<String, dynamic>>.broadcast();
+
   Stream<Map<String, dynamic>> get onNotificationOpened =>
       _openedNotificationController.stream;
+
+  /// Data of every push that arrives while the app is in the foreground, so
+  /// screens can refresh what it announces without the member reloading.
+  Stream<Map<String, dynamic>> get onMessageReceived =>
+      _receivedController.stream;
 
   Map<String, dynamic>? _pendingNotificationData;
   Map<String, dynamic>? get pendingNotificationData => _pendingNotificationData;
@@ -80,7 +88,10 @@ class PushNotificationService {
       await _subscribeToDefaultTopics();
     }
 
-    FirebaseMessaging.onMessage.listen(_showForegroundNotification);
+    FirebaseMessaging.onMessage.listen((message) {
+      if (message.data.isNotEmpty) _receivedController.add(message.data);
+      _showForegroundNotification(message);
+    });
 
     FirebaseMessaging.onMessageOpenedApp.listen((message) {
       if (message.data.isNotEmpty) {
