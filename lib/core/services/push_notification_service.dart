@@ -5,6 +5,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:injectable/injectable.dart';
+import '../../design_system.dart';
 import '../../domain/usecases/register_device_token_usecase.dart';
 import '../../domain/usecases/unregister_device_token_usecase.dart';
 
@@ -19,6 +20,9 @@ class PushNotificationService {
   );
 
   static const String dailyVerseTopic = 'daily_verses';
+  /// Monochrome silhouette in res/drawable-*: Android tints small icons, so a
+  /// full-color launcher icon would render as a plain square.
+  static const String _androidIcon = '@drawable/ic_notification';
   static const String _androidChannelId = 'iumec_general_channel';
   static const String _androidChannelName = 'Notificaciones IUMEC';
   static const String _androidChannelDescription =
@@ -124,9 +128,7 @@ class PushNotificationService {
 
   Future<void> _initLocalNotifications() async {
     try {
-      const androidSettings = AndroidInitializationSettings(
-        '@mipmap/launcher_icon',
-      );
+      const androidSettings = AndroidInitializationSettings(_androidIcon);
       const darwinSettings = DarwinInitializationSettings();
       const initSettings = InitializationSettings(
         android: androidSettings,
@@ -269,7 +271,8 @@ class PushNotificationService {
       channelDescription: _androidChannelDescription,
       importance: Importance.high,
       priority: Priority.high,
-      icon: '@mipmap/launcher_icon',
+      icon: _androidIcon,
+      color: LuminaFaithDesignSystem.primary,
     );
     const details = NotificationDetails(
       android: androidDetails,
@@ -297,7 +300,8 @@ class PushNotificationService {
         channelDescription: _androidChannelDescription,
         importance: Importance.high,
         priority: Priority.high,
-        icon: '@mipmap/launcher_icon',
+        icon: _androidIcon,
+        color: LuminaFaithDesignSystem.primary,
       );
       const details = NotificationDetails(
         android: androidDetails,
