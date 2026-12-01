@@ -66,7 +66,6 @@ class _AssessmentAttemptScreenState extends State<AssessmentAttemptScreen> {
           bottom: AssessmentProgressHeader(
             number: p.index + 1,
             total: p.questions.length,
-            answered: p.answeredCount,
             remainingSeconds: p.remainingSeconds,
           ),
         ),

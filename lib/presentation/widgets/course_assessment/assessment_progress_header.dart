@@ -2,18 +2,17 @@ import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 import 'assessment_labels.dart';
 
-/// "Question 3 of 10", a progress bar and, when timed, the countdown.
+/// "Question 3 of 10", a bar for the position in the evaluation and, when
+/// timed, the countdown.
 class AssessmentProgressHeader extends StatelessWidget implements PreferredSizeWidget {
   final int number;
   final int total;
-  final int answered;
   final int? remainingSeconds;
 
   const AssessmentProgressHeader({
     super.key,
     required this.number,
     required this.total,
-    required this.answered,
     this.remainingSeconds,
   });
 
@@ -62,7 +61,7 @@ class AssessmentProgressHeader extends StatelessWidget implements PreferredSizeW
           ClipRRect(
             borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusFull),
             child: LinearProgressIndicator(
-              value: total == 0 ? 0 : answered / total,
+              value: total == 0 ? 0 : number / total,
               minHeight: 6,
               backgroundColor: cs.surfaceContainer,
             ),

@@ -2,7 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../../domain/entities/lesson_comment.dart';
 import 'discussion_labels.dart';
 
-/// What the member is about to post: a question, a comment or a suggestion.
+/// What the member is about to post: a question, a comment or a suggestion,
+/// as a full-width segmented control above the text field.
 class CommentTypeSelector extends StatelessWidget {
   final String value;
   final ValueChanged<String> onChanged;
@@ -10,7 +11,9 @@ class CommentTypeSelector extends StatelessWidget {
   const CommentTypeSelector({super.key, required this.value, required this.onChanged});
 
   @override
-  Widget build(BuildContext context) => SegmentedButton<String>(
+  Widget build(BuildContext context) => SizedBox(
+        width: double.infinity,
+        child: SegmentedButton<String>(
         showSelectedIcon: false,
         style: const ButtonStyle(visualDensity: VisualDensity.compact),
         segments: [
@@ -23,5 +26,6 @@ class CommentTypeSelector extends StatelessWidget {
         ],
         selected: {value},
         onSelectionChanged: (s) => onChanged(s.first),
+        ),
       );
 }
