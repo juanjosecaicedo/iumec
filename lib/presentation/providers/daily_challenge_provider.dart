@@ -36,18 +36,35 @@ class DailyChallengeProvider extends ChangeNotifier with SafeNotifierMixin {
   DailyChallengeStats get stats =>
       _stats ?? _today?.stats ?? const DailyChallengeStats();
 
-  Future<void> load() async {
-    if (_loading) return;
-    _loading = true;
-    _error = null;
-    notifyListeners();
+  Future<void>? _pending;
+
+  /// [silent] refreshes in the background (push, app resume): the current
+  /// content stays on screen with no spinner, and a failure keeps it as is.
+  /// Calls made while a request runs wait for that same request.
+  Future<void> load({bool silent = false}) {
+    final pending = _pending;
+    if (pending != null) return pending;
+    final request = _fetch(showLoading: !silent || _today == null);
+    _pending = request;
+    return request.whenComplete(() => _pending = null);
+  }
+
+  Future<void> _fetch({required bool showLoading}) async {
+    if (showLoading) {
+      _loading = true;
+      _error = null;
+      notifyListeners();
+    }
     try {
-      _today = await _getToday();
-      _stats = await _getStats();
+      final today = await _getToday();
+      final stats = await _getStats();
+      _today = today;
+      _stats = stats;
+      _error = null;
     } on Failure catch (f) {
-      _error = f.message;
+      if (showLoading) _error = f.message;
     } catch (_) {
-      _error = 'Error inesperado al cargar el reto diario.';
+      if (showLoading) _error = 'Error inesperado al cargar el reto diario.';
     } finally {
       _loading = false;
       notifyListeners();

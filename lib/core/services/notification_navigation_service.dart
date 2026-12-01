@@ -82,15 +82,14 @@ class NotificationNavigationService {
       final member = memberSession.profile;
       final dailyVerseProvider = sl<DailyVerseProvider>();
 
-      if (dailyVerseProvider.today == null ||
-          dailyVerseProvider.today?.hasVerse != true) {
-        await dailyVerseProvider.loadToday(
-          churchId: member?.churchId,
-          memberId: member?.id,
-          documentNumber: member?.documentNumber,
-          forceRefresh: true,
-        );
-      }
+      // The push announces a new verse: never reopen the one kept in memory.
+      await dailyVerseProvider.loadToday(
+        churchId: member?.churchId,
+        memberId: member?.id,
+        documentNumber: member?.documentNumber,
+        forceRefresh: true,
+        silent: true,
+      );
 
       final today = dailyVerseProvider.today;
       if (today == null || !today.hasVerse) {

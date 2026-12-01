@@ -5,6 +5,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:injectable/injectable.dart';
+import '../../design_system.dart';
 import '../../domain/usecases/register_device_token_usecase.dart';
 import '../../domain/usecases/unregister_device_token_usecase.dart';
 
@@ -19,6 +20,9 @@ class PushNotificationService {
   );
 
   static const String dailyVerseTopic = 'daily_verses';
+  /// Monochrome silhouette in res/drawable-*: Android tints small icons, so a
+  /// full-color launcher icon would render as a plain square.
+  static const String _androidIcon = '@drawable/ic_notification';
   static const String _androidChannelId = 'iumec_general_channel';
   static const String _androidChannelName = 'Notificaciones IUMEC';
   static const String _androidChannelDescription =
@@ -29,8 +33,16 @@ class PushNotificationService {
   final StreamController<Map<String, dynamic>> _openedNotificationController =
       StreamController<Map<String, dynamic>>.broadcast();
 
+  final StreamController<Map<String, dynamic>> _receivedController =
+      StreamController<Map<String, dynamic>>.broadcast();
+
   Stream<Map<String, dynamic>> get onNotificationOpened =>
       _openedNotificationController.stream;
+
+  /// Data of every push that arrives while the app is in the foreground, so
+  /// screens can refresh what it announces without the member reloading.
+  Stream<Map<String, dynamic>> get onMessageReceived =>
+      _receivedController.stream;
 
   Map<String, dynamic>? _pendingNotificationData;
   Map<String, dynamic>? get pendingNotificationData => _pendingNotificationData;
@@ -76,7 +88,10 @@ class PushNotificationService {
       await _subscribeToDefaultTopics();
     }
 
-    FirebaseMessaging.onMessage.listen(_showForegroundNotification);
+    FirebaseMessaging.onMessage.listen((message) {
+      if (message.data.isNotEmpty) _receivedController.add(message.data);
+      _showForegroundNotification(message);
+    });
 
     FirebaseMessaging.onMessageOpenedApp.listen((message) {
       if (message.data.isNotEmpty) {
@@ -124,9 +139,7 @@ class PushNotificationService {
 
   Future<void> _initLocalNotifications() async {
     try {
-      const androidSettings = AndroidInitializationSettings(
-        '@mipmap/launcher_icon',
-      );
+      const androidSettings = AndroidInitializationSettings(_androidIcon);
       const darwinSettings = DarwinInitializationSettings();
       const initSettings = InitializationSettings(
         android: androidSettings,
@@ -269,7 +282,8 @@ class PushNotificationService {
       channelDescription: _androidChannelDescription,
       importance: Importance.high,
       priority: Priority.high,
-      icon: '@mipmap/launcher_icon',
+      icon: _androidIcon,
+      color: LuminaFaithDesignSystem.primary,
     );
     const details = NotificationDetails(
       android: androidDetails,
@@ -297,7 +311,8 @@ class PushNotificationService {
         channelDescription: _androidChannelDescription,
         importance: Importance.high,
         priority: Priority.high,
-        icon: '@mipmap/launcher_icon',
+        icon: _androidIcon,
+        color: LuminaFaithDesignSystem.primary,
       );
       const details = NotificationDetails(
         android: androidDetails,

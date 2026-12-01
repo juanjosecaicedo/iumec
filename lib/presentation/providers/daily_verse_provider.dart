@@ -32,6 +32,7 @@ class DailyVerseProvider extends ChangeNotifier {
   String? _error;
   String? _viewerIdentifier;
   String? _lastContextSignature;
+  Future<void>? _pending;
 
   DailyVerseMyAssignmentResponse? _myAssignment;
   bool _assignmentLoading = false;
@@ -81,20 +82,45 @@ class DailyVerseProvider extends ChangeNotifier {
     int? memberId,
     String? documentNumber,
     bool forceRefresh = false,
-  }) async {
+    bool silent = false,
+  }) {
+    // Callers that arrive while a request is running wait for it instead of
+    // returning early, so a push never opens the verse that was in memory.
+    final pending = _pending;
+    if (pending != null) return pending;
+
     final signature = '$churchId|$memberId|$documentNumber';
-    if (_loading) return;
     if (!forceRefresh &&
         _today != null &&
         _error == null &&
         _lastContextSignature == signature) {
-      return;
+      return Future<void>.value();
     }
 
     _lastContextSignature = signature;
-    _loading = true;
-    _error = null;
-    notifyListeners();
+    final request = _fetchToday(
+      churchId: churchId,
+      memberId: memberId,
+      documentNumber: documentNumber,
+      // A silent refresh (push, app resume) keeps the current verse on screen
+      // and only replaces it once the new one arrives.
+      quiet: silent && _today != null,
+    );
+    _pending = request;
+    return request.whenComplete(() => _pending = null);
+  }
+
+  Future<void> _fetchToday({
+    int? churchId,
+    int? memberId,
+    String? documentNumber,
+    required bool quiet,
+  }) async {
+    if (!quiet) {
+      _loading = true;
+      _error = null;
+      notifyListeners();
+    }
 
     try {
       _today = await _getTodayDailyVerse(
@@ -104,6 +130,7 @@ class DailyVerseProvider extends ChangeNotifier {
           documentNumber: documentNumber,
         ),
       );
+      _error = null;
       final videoUrl = _today?.verse?.videoUrl;
       if ((_today?.verse?.hasVideo ?? false) &&
           videoUrl != null &&
@@ -111,9 +138,9 @@ class DailyVerseProvider extends ChangeNotifier {
         prefetchVideo(videoUrl);
       }
     } on Failure catch (f) {
-      _error = f.message;
+      if (!quiet) _error = f.message;
     } catch (_) {
-      _error = 'No pudimos cargar el versículo del día.';
+      if (!quiet) _error = 'No pudimos cargar el versículo del día.';
     } finally {
       _loading = false;
       notifyListeners();
