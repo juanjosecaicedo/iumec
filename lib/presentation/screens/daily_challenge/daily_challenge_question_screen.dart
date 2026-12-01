@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/l10n/app_strings.dart';
@@ -7,6 +8,8 @@ import '../../widgets/daily_challenge/challenge_confirm_dialog.dart';
 import '../../widgets/daily_challenge/challenge_labels.dart';
 import '../../widgets/daily_challenge/challenge_option_button.dart';
 import '../../widgets/daily_challenge/challenge_single_attempt_note.dart';
+import '../../widgets/daily_challenge/motion/challenge_fade_in.dart';
+import '../../widgets/daily_challenge/motion/challenge_motion.dart';
 import 'daily_challenge_result_screen.dart';
 import 'daily_challenge_routes.dart';
 
@@ -38,6 +41,7 @@ class _QuestionScreenState extends State<DailyChallengeQuestionScreen> {
     final provider = context.read<DailyChallengeProvider>();
     final result = await provider.answer(question: q, optionId: option.id);
     if (!mounted) return;
+    if (result != null) result.answer.isCorrect ? HapticFeedback.mediumImpact() : HapticFeedback.lightImpact();
     if (result == null) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(provider.submitError ?? '')));
       return;
@@ -64,7 +68,7 @@ class _QuestionScreenState extends State<DailyChallengeQuestionScreen> {
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
-        children: [
+        children: staggered([
           Text(q.question ?? '', style: const TextStyle(fontSize: 24, height: 1.3, fontWeight: FontWeight.w700)),
           const SizedBox(height: 20),
           for (final option in q.options) ...[
@@ -76,16 +80,19 @@ class _QuestionScreenState extends State<DailyChallengeQuestionScreen> {
             const SizedBox(height: 12),
           ],
           ChallengeSingleAttemptNote(isPractice: widget.isPractice),
-        ],
+        ]),
       ),
       bottomNavigationBar: SafeArea(
         minimum: const EdgeInsets.fromLTRB(20, 8, 20, 16),
         child: FilledButton(
           onPressed: _selected == null || submitting ? null : _submit,
           style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56), textStyle: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
-          child: submitting
-              ? const SizedBox.square(dimension: 22, child: CircularProgressIndicator(strokeWidth: 2.5))
-              : Text(_selected == null ? context.tr('Elige una opción') : context.tr('Confirmar respuesta')),
+          child: AnimatedSwitcher(
+            duration: ChallengeMotion.of(context, ChallengeMotion.quick),
+            child: submitting
+                ? const SizedBox.square(key: ValueKey('busy'), dimension: 22, child: CircularProgressIndicator(strokeWidth: 2.5))
+                : Text(_selected == null ? context.tr('Elige una opción') : context.tr('Confirmar respuesta'), key: ValueKey(_selected == null)),
+          ),
         ),
       ),
     );

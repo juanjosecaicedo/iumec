@@ -5,6 +5,7 @@ import '../../providers/daily_challenge_extras_provider.dart';
 import '../../widgets/daily_challenge/challenge_message_view.dart';
 import '../../widgets/daily_challenge/challenge_period_selector.dart';
 import '../../widgets/daily_challenge/challenge_ranking_row.dart';
+import '../../widgets/daily_challenge/motion/challenge_fade_in.dart';
 
 /// The church's ranking for the week, month or all time.
 class DailyChallengeRankingScreen extends StatefulWidget {
@@ -64,7 +65,7 @@ class _RankingScreenState extends State<DailyChallengeRankingScreen> {
                 ChallengeRankingRow(entry: me),
                 const SizedBox(height: 8),
               ],
-              for (final entry in ranking.entries) ChallengeRankingRow(entry: entry),
+              ...staggered([for (final entry in ranking.entries) ChallengeRankingRow(entry: entry)]),
             ],
             const SizedBox(height: 16),
             Text(

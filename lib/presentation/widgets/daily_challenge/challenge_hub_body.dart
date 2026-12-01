@@ -13,6 +13,7 @@ import 'challenge_message_view.dart';
 import 'challenge_progress_header.dart';
 import 'challenge_question_tile.dart';
 import 'challenge_stats_row.dart';
+import 'motion/challenge_fade_in.dart';
 
 class ChallengeHubBody extends StatelessWidget {
   const ChallengeHubBody({super.key});
@@ -56,7 +57,7 @@ class ChallengeHubBody extends StatelessWidget {
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
-      children: [
+      children: staggered([
         Text(ChallengeLabels.date(context, today.date), style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
         const SizedBox(height: 12),
         if (today.questions.isEmpty)
@@ -82,7 +83,7 @@ class ChallengeHubBody extends StatelessWidget {
         ],
         const SizedBox(height: 4),
         ChallengeStatsRow(stats: provider.stats, showRank: today.settings.rankingVisible),
-      ],
+      ]),
     );
   }
 }

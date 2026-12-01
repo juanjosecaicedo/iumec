@@ -7,6 +7,7 @@ import '../../widgets/daily_challenge/challenge_answer_summary.dart';
 import '../../widgets/daily_challenge/challenge_explanation_card.dart';
 import '../../widgets/daily_challenge/challenge_result_header.dart';
 import '../../widgets/daily_challenge/challenge_stats_row.dart';
+import '../../widgets/daily_challenge/motion/challenge_fade_in.dart';
 import 'daily_challenge_question_screen.dart';
 import 'daily_challenge_ranking_screen.dart';
 import 'daily_challenge_routes.dart';
@@ -44,7 +45,7 @@ class DailyChallengeResultScreen extends StatelessWidget {
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
-        children: [
+        children: staggered([
           ChallengeResultHeader(answer: answer),
           const SizedBox(height: 20),
           ChallengeAnswerSummary(question: question, answer: answer),
@@ -54,7 +55,7 @@ class DailyChallengeResultScreen extends StatelessWidget {
             const SizedBox(height: 14),
             ChallengeStatsRow(stats: provider.stats, showRank: rankingVisible),
           ],
-        ],
+        ]),
       ),
       bottomNavigationBar: SafeArea(
         minimum: const EdgeInsets.fromLTRB(20, 8, 20, 16),

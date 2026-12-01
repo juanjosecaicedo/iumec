@@ -877,4 +877,6 @@ const Map<String, String> enTranslations = {
   '¿Confirmas tu respuesta?': 'Confirm your answer?',
   'Ver mis resultados': 'See my results',
   'puntos': 'points',
+  '¡Bien hecho!': 'Well done!',
+  'Por participar. ¡Sigue aprendiendo!': 'For taking part. Keep learning!',
 };
