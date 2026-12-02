@@ -4,10 +4,11 @@ import '../../../../domain/entities/worship_song.dart';
 import '../common/worship_badge.dart';
 import '../common/worship_key_chip.dart';
 import 'song_copy_button.dart';
-import 'song_row_subtitle.dart';
+import 'song_favorite_button.dart';
+import 'song_row_title.dart';
 
-/// One song of the library: title, artist or church, tempo, key and (in the
-/// shared library) the copy action.
+/// One song of the library: title, artist or church, the lyric line a search
+/// matched, key, files and the saved heart; in the shared library, copy.
 class WorshipSongRow extends StatelessWidget {
   final WorshipSong song;
   final bool shared;
@@ -16,6 +17,7 @@ class WorshipSongRow extends StatelessWidget {
   final VoidCallback onTap;
   final VoidCallback? onCopy;
   final VoidCallback? onEdit;
+  final VoidCallback? onFavorite;
 
   const WorshipSongRow({
     super.key,
@@ -26,12 +28,8 @@ class WorshipSongRow extends StatelessWidget {
     this.copying = false,
     this.onCopy,
     this.onEdit,
+    this.onFavorite,
   });
-
-  String get _subtitle => [
-    shared ? song.churchName : song.artist,
-    if (song.tempo != null) '${song.tempo} bpm',
-  ].where((e) => e != null && e.isNotEmpty).join(' · ');
 
   @override
   Widget build(BuildContext context) {
@@ -40,32 +38,27 @@ class WorshipSongRow extends StatelessWidget {
       onTap: onTap,
       child: Container(
         constraints: const BoxConstraints(minHeight: 64),
-        padding: const EdgeInsets.symmetric(vertical: 14),
+        padding: const EdgeInsets.symmetric(vertical: 12),
         decoration: BoxDecoration(
           border: Border(bottom: BorderSide(color: cs.outlineVariant)),
         ),
         child: Row(
           children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    song.title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 15,
-                    ),
-                  ),
-                  if (_subtitle.isNotEmpty)
-                    SongRowSubtitle(text: _subtitle, withDot: shared),
-                ],
-              ),
-            ),
-            const SizedBox(width: 12),
+            Expanded(child: SongRowTitle(song: song, shared: shared)),
+            const SizedBox(width: 10),
             WorshipKeyChip(song.defaultKey),
+            if (!shared && song.hasFiles)
+              Tooltip(
+                message: context.tr('Tiene archivos'),
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 6),
+                  child: Icon(
+                    Icons.attach_file,
+                    size: 18,
+                    color: cs.onSurfaceVariant,
+                  ),
+                ),
+              ),
             if (shared) ...[
               const SizedBox(width: 12),
               if (inLibrary)
@@ -76,7 +69,11 @@ class WorshipSongRow extends StatelessWidget {
                 )
               else if (onCopy != null)
                 SongCopyButton(onPressed: copying ? null : onCopy),
-            ],
+            ] else
+              SongFavoriteButton(
+                favorite: song.isFavorite,
+                onPressed: onFavorite,
+              ),
             if (onEdit != null)
               IconButton(
                 tooltip: context.tr('Editar canción'),

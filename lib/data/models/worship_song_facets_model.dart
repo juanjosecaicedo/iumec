@@ -5,6 +5,7 @@ class WorshipSongFacetsModel extends WorshipSongFacets {
   const WorshipSongFacetsModel({
     super.keys,
     super.themes,
+    super.artists,
     super.churches,
     super.tempoMin,
     super.tempoMax,
@@ -20,6 +21,7 @@ class WorshipSongFacetsModel extends WorshipSongFacets {
     return WorshipSongFacetsModel(
       keys: _strings(d['keys']),
       themes: _strings(d['themes']),
+      artists: _strings(d['artists']),
       churches: [
         if (d['churches'] is List)
           for (final c in (d['churches'] as List).whereType<Map>())

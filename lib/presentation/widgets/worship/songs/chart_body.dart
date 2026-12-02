@@ -3,6 +3,7 @@ import '../../../../core/utils/chordpro_parser.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../domain/entities/worship_song_chart.dart';
 import 'chart_line_view.dart';
+import 'chart_section_header.dart';
 import 'chart_text_style.dart';
 
 /// The chord chart: sections as headers, lines with chords over the lyrics.
@@ -12,14 +13,23 @@ class ChartBody extends StatelessWidget {
 
   const ChartBody({super.key, required this.chart, required this.controller});
 
-  Widget _item(ChartItem item, ChartTextStyle style) => switch (item) {
-    ChartSection(:final title) => Padding(
-      padding: const EdgeInsets.only(top: 20, bottom: 8),
-      child: Text(title.toUpperCase(), style: style.section),
-    ),
-    ChartBlank() => const SizedBox(height: 6),
-    ChartLine() => ChartLineView(line: item, style: style),
-  };
+  /// Headers are matched to [WorshipSongChart.sections] in order.
+  List<Widget> _children(List<ChartItem> items, ChartTextStyle style) {
+    var index = 0;
+    return [
+      for (final item in items)
+        switch (item) {
+          ChartSection(:final title) => ChartSectionHeader(
+            title: title,
+            section: chart.sectionAt(index++, title),
+            compact: chart.compactView,
+            style: style,
+          ),
+          ChartBlank() => const SizedBox(height: 6),
+          ChartLine() => ChartLineView(line: item, style: style),
+        },
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +41,7 @@ class ChartBody extends StatelessWidget {
       );
     }
     final wide = MediaQuery.sizeOf(context).width >= 600;
-    final children = [for (final i in items) _item(i, style)];
+    final children = _children(items, style);
     if (!(chart.twoColumns && wide)) {
       return ListView(
         controller: controller,

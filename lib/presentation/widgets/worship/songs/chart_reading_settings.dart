@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../providers/worship_chart_provider.dart';
+import 'chart_color_settings.dart';
 import 'chart_font_slider.dart';
 import 'chart_compact_switch.dart';
 import 'chart_setting_label.dart';
@@ -53,6 +54,7 @@ class ChartReadingSettings extends StatelessWidget {
           value: c.compactView,
           onChanged: (v) => p.setReading(compact: v),
         ),
+        ChartColorSettings(provider: p),
       ],
     );
   }

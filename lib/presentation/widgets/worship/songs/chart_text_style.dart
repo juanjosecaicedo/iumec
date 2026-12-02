@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../../../design_system.dart';
 import '../../../../domain/entities/worship_song_chart.dart';
 
 /// Fonts of a chart, from the member's size and weight preferences.
@@ -6,8 +7,9 @@ class ChartTextStyle {
   final TextStyle lyrics;
   final TextStyle chord;
   final TextStyle section;
+  final TextStyle note;
 
-  const ChartTextStyle(this.lyrics, this.chord, this.section);
+  const ChartTextStyle(this.lyrics, this.chord, this.section, this.note);
 
   static FontWeight weight(String name) => switch (name) {
     'light' => FontWeight.w300,
@@ -16,13 +18,9 @@ class ChartTextStyle {
     _ => FontWeight.w400,
   };
 
-  /// Chords are ink on light and the accent green on dark, like the mockups.
-  static Color chordColor(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    return Theme.of(context).brightness == Brightness.dark
-        ? cs.primary
-        : cs.onSurface;
-  }
+  /// The color the member picked for chords (green unless they chose another).
+  static Color chordColor(BuildContext context, [String name = 'green']) =>
+      LuminaFaithDesignSystem.chartColor(context, name);
 
   factory ChartTextStyle.of(BuildContext context, WorshipSongChart chart) {
     final cs = Theme.of(context).colorScheme;
@@ -38,7 +36,7 @@ class ChartTextStyle {
       (theme.headlineSmall ?? const TextStyle()).copyWith(
         fontSize: (size * 0.85).roundToDouble(),
         height: 1.375,
-        color: chordColor(context),
+        color: chordColor(context, chart.chordColor),
         fontWeight: weight(chart.chordsWeight),
       ),
       TextStyle(
@@ -47,6 +45,13 @@ class ChartTextStyle {
         letterSpacing: 0.72,
         fontWeight: FontWeight.w600,
         color: cs.onSurfaceVariant,
+      ),
+      TextStyle(
+        fontSize: 13,
+        height: 18 / 13,
+        fontStyle: FontStyle.italic,
+        fontWeight: FontWeight.w500,
+        color: LuminaFaithDesignSystem.chartColor(context, chart.notesColor),
       ),
     );
   }

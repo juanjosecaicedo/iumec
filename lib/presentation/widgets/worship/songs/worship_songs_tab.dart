@@ -9,6 +9,7 @@ import '../../../providers/worship_songs_provider.dart';
 import '../../../screens/worship/worship_song_chart_screen.dart';
 import '../../../screens/worship/worship_song_form_screen.dart';
 import 'shared_songs_help.dart';
+import 'song_library_title.dart';
 import 'worship_song_list.dart';
 import 'worship_songs_filters.dart';
 
@@ -62,7 +63,9 @@ class _WorshipSongsTabState extends State<WorshipSongsTab> {
       value: _provider,
       child: Scaffold(
         appBar: AppBar(
-          title: Text(context.tr('Canciones')),
+          title: Consumer<WorshipSongsProvider>(
+            builder: (_, p, _) => SongLibraryTitle(provider: p),
+          ),
           actions: [
             if (canManage)
               IconButton(

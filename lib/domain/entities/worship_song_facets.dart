@@ -10,6 +10,7 @@ class WorshipSourceChurch {
 class WorshipSongFacets {
   final List<String> keys;
   final List<String> themes;
+  final List<String> artists;
   final List<WorshipSourceChurch> churches;
   final int? tempoMin;
   final int? tempoMax;
@@ -17,6 +18,7 @@ class WorshipSongFacets {
   const WorshipSongFacets({
     this.keys = const [],
     this.themes = const [],
+    this.artists = const [],
     this.churches = const [],
     this.tempoMin,
     this.tempoMax,

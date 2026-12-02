@@ -4,14 +4,21 @@ import '../../core/errors/failures.dart';
 import '../../domain/entities/worship_song.dart';
 import '../../domain/entities/worship_song_facets.dart';
 import '../../domain/entities/worship_song_filters.dart';
+import '../../domain/entities/worship_song_folder.dart';
 import '../../domain/usecases/copy_worship_song_usecase.dart';
 import '../../domain/usecases/get_worship_song_facets_usecase.dart';
+import '../../domain/usecases/get_worship_song_folders_usecase.dart';
 import '../../domain/usecases/get_worship_song_usecase.dart';
 import '../../domain/usecases/get_worship_songs_usecase.dart';
 import '../../domain/usecases/save_worship_song_usecase.dart';
+import '../../domain/usecases/set_worship_song_favorite_usecase.dart';
 import 'safe_notifier_mixin.dart';
 
 enum SongCopyResult { copied, alreadyThere, failed }
+
+/// The three lists of the Songs tab: the church's library, the songs the member
+/// saved and the songs other churches shared.
+enum SongLibrary { own, saved, shared }
 
 /// The song library of the church ("own") and of other churches ("shared").
 @lazySingleton
@@ -21,6 +28,8 @@ class WorshipSongsProvider extends ChangeNotifier with SafeNotifierMixin {
   final CopyWorshipSongUseCase _copy;
   final SaveWorshipSongUseCase _save;
   final GetWorshipSongFacetsUseCase _getFacets;
+  final SetWorshipSongFavoriteUseCase _setFavorite;
+  final GetWorshipSongFoldersUseCase _getFolders;
 
   WorshipSongsProvider(
     this._getSongs,
@@ -28,9 +37,15 @@ class WorshipSongsProvider extends ChangeNotifier with SafeNotifierMixin {
     this._copy,
     this._save,
     this._getFacets,
+    this._setFavorite,
+    this._getFolders,
   );
 
   bool _shared = false;
+  bool _saved = false;
+  List<WorshipSongFolder> _folders = [];
+  bool _foldersLoaded = false;
+  final Set<int> _favoriting = {};
   String _search = '';
   WorshipSongFilters _filters = WorshipSongFilters.none;
   WorshipSongFacets _facets = const WorshipSongFacets();
@@ -49,6 +64,11 @@ class WorshipSongsProvider extends ChangeNotifier with SafeNotifierMixin {
   final Set<int> _inLibrary = {};
 
   bool get shared => _shared;
+  bool get saved => _saved;
+  SongLibrary get library => _shared
+      ? SongLibrary.shared
+      : (_saved ? SongLibrary.saved : SongLibrary.own);
+  List<WorshipSongFolder> get folders => _folders;
   WorshipSongFilters get filters => _filters;
   WorshipSongFacets get facets => _facets;
   bool get hasFilters => _filters.isActive;
@@ -61,8 +81,23 @@ class WorshipSongsProvider extends ChangeNotifier with SafeNotifierMixin {
   bool isCopying(int id) => _copying.contains(id);
   bool isInLibrary(int id) => _inLibrary.contains(id);
 
+  Future<void> setLibrary(SongLibrary value) {
+    if (value == library && _items.isNotEmpty) return Future.value();
+    final wasShared = _shared;
+    _saved = value == SongLibrary.saved;
+    _shared = value == SongLibrary.shared;
+    if (wasShared == _shared) return load();
+    _filters = WorshipSongFilters.none;
+    _facets = const WorshipSongFacets();
+    _facetsShared = null;
+    return load();
+  }
+
   Future<void> setShared(bool value) {
-    if (value == _shared && _items.isNotEmpty) return Future.value();
+    if (value == _shared && !_saved && _items.isNotEmpty) {
+      return Future.value();
+    }
+    _saved = false;
     _shared = value;
     _filters = WorshipSongFilters.none; // the facets differ between libraries
     _facets = const WorshipSongFacets();
@@ -75,7 +110,57 @@ class WorshipSongsProvider extends ChangeNotifier with SafeNotifierMixin {
     return load();
   }
 
-  Future<void> clearFilters() => setFilters(WorshipSongFilters.none);
+  Future<void> clearFilters() => setFilters(_filters.cleared());
+
+  /// Shows only the songs of [folder]; null shows the whole library.
+  Future<void> setFolder(WorshipSongFolder? folder) =>
+      setFilters(_filters.withFolder(folder?.id, folder?.name));
+
+  /// Folders only feed the title menu: a failure leaves the list empty.
+  Future<void> loadFolders({bool force = false}) async {
+    if (_foldersLoaded && !force) return;
+    _foldersLoaded = true;
+    try {
+      _folders = await _getFolders();
+      notifyListeners();
+    } catch (_) {
+      _foldersLoaded = false;
+    }
+  }
+
+  bool isFavoriting(int id) => _favoriting.contains(id);
+
+  /// Saves or unsaves [song] at once and rolls back if the API refuses.
+  Future<void> toggleFavorite(WorshipSong song) async {
+    if (!_favoriting.add(song.id)) return;
+    final value = !song.isFavorite;
+    final before = _items;
+    _replace(song.id, value);
+    _actionError = null;
+    notifyListeners();
+    try {
+      await _setFavorite(song.id, value);
+    } on Failure catch (f) {
+      _items = before;
+      _actionError = f.message;
+    } catch (_) {
+      _items = before;
+      _actionError = 'No se pudo guardar la canción.';
+    } finally {
+      _favoriting.remove(song.id);
+      notifyListeners();
+    }
+  }
+
+  void _replace(int id, bool favorite) {
+    _items = [
+      for (final s in _items)
+        if (s.id != id)
+          s
+        else if (favorite || !_saved)
+          s.withFavorite(favorite),
+    ];
+  }
 
   /// Facets only feed the filter sheets: a failure leaves them empty.
   Future<void> _loadFacets() async {
@@ -105,8 +190,10 @@ class WorshipSongsProvider extends ChangeNotifier with SafeNotifierMixin {
     if (!keepItems) _items = [];
     if (!silent) notifyListeners();
     try {
+      if (!_shared) loadFolders();
       final page = await _getSongs(
         shared: _shared,
+        saved: _saved,
         search: _search,
         filters: _filters,
       );
@@ -140,6 +227,7 @@ class WorshipSongsProvider extends ChangeNotifier with SafeNotifierMixin {
     try {
       final page = await _getSongs(
         shared: _shared,
+        saved: _saved,
         search: _search,
         filters: _filters,
         page: _page + 1,
@@ -197,6 +285,7 @@ class WorshipSongsProvider extends ChangeNotifier with SafeNotifierMixin {
   Future<WorshipSong> saveSong(WorshipSongDraft draft, {int? id}) async {
     final song = await _save(draft, id: id);
     _facetsShared = null;
+    loadFolders(force: true);
     await load();
     return song;
   }
@@ -206,6 +295,10 @@ class WorshipSongsProvider extends ChangeNotifier with SafeNotifierMixin {
     _facetsRequest++;
     _generation++;
     _shared = false;
+    _saved = false;
+    _folders = [];
+    _foldersLoaded = false;
+    _favoriting.clear();
     _search = '';
     _filters = WorshipSongFilters.none;
     _facets = const WorshipSongFacets();

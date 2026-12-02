@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/di/injection.dart';
-import '../../../core/l10n/app_strings.dart';
 import '../../providers/worship_songs_provider.dart';
-import '../../widgets/worship/songs/song_form_actions.dart';
+import '../../widgets/worship/songs/editor/song_form_app_bar.dart';
+import '../../widgets/worship/songs/editor/song_form_tabs.dart';
 import '../../widgets/worship/songs/song_form_controller.dart';
-import '../../widgets/worship/songs/song_form_fields.dart';
 
-/// Create ([songId] null) or edit a song. Needs the manage-songs ability.
+/// Create ([songId] null) or edit a song in three tabs: Details, Content
+/// (sections with chords) and Structure. Needs the manage-songs ability.
 class WorshipSongFormScreen extends StatefulWidget {
   final int? songId;
   final WorshipSongsProvider? provider;
@@ -19,7 +19,6 @@ class WorshipSongFormScreen extends StatefulWidget {
 class _WorshipSongFormScreenState extends State<WorshipSongFormScreen> {
   late final WorshipSongsProvider _provider =
       widget.provider ?? sl<WorshipSongsProvider>();
-  final _formKey = GlobalKey<FormState>();
   final _form = SongFormController();
   late bool _loading = widget.songId != null;
   bool _loadFailed = false;
@@ -37,11 +36,9 @@ class _WorshipSongFormScreenState extends State<WorshipSongFormScreen> {
   }
 
   Future<void> _loadSong() async {
-    setState(() {
-      _loading = true;
-      _loadFailed = false;
-      _error = null;
-    });
+    _loadFailed = false;
+    _error = null;
+    setState(() => _loading = true);
     try {
       _form.fill(await _provider.loadSong(widget.songId!));
     } catch (e) {
@@ -51,12 +48,15 @@ class _WorshipSongFormScreenState extends State<WorshipSongFormScreen> {
     if (mounted) setState(() => _loading = false);
   }
 
-  Future<void> _save() async {
-    if (!_formKey.currentState!.validate()) return;
-    setState(() {
-      _saving = true;
-      _error = null;
-    });
+  /// The title lives in Details, which may not be on screen: check it here.
+  Future<void> _save(BuildContext tabsContext) async {
+    if (_form.title.text.trim().isEmpty) {
+      DefaultTabController.of(tabsContext).animateTo(0);
+      setState(() => _error = 'Escribe el título');
+      return;
+    }
+    _error = null;
+    setState(() => _saving = true);
     try {
       await _provider.saveSong(_form.draft(), id: widget.songId);
       if (mounted) Navigator.of(context).pop();
@@ -75,26 +75,25 @@ class _WorshipSongFormScreenState extends State<WorshipSongFormScreen> {
   @override
   Widget build(BuildContext context) {
     final title = widget.songId == null ? 'Nueva canción' : 'Editar canción';
-    return Scaffold(
-      appBar: AppBar(title: Text(context.tr(title))),
-      body: _loading
-          ? const Center(child: CircularProgressIndicator())
-          : _loadFailed
-          ? SongFormLoadError(error: _error, onRetry: _loadSong)
-          : Form(
-              key: _formKey,
-              child: ListView(
-                padding: const EdgeInsets.all(16),
-                children: [
-                  SongFormFields(form: _form, onChanged: () => setState(() {})),
-                  SongFormActions(
-                    error: _error,
-                    saving: _saving,
-                    onSave: _save,
-                  ),
-                ],
-              ),
-            ),
+    return DefaultTabController(
+      length: 3,
+      child: Builder(
+        builder: (tabs) => Scaffold(
+          appBar: SongFormAppBar(
+            title: title,
+            canSave: !_loading && !_loadFailed && !_saving,
+            onSave: () => _save(tabs),
+          ),
+          body: SongFormTabs(
+            form: _form,
+            state: (loading: _loading, failed: _loadFailed, saving: _saving),
+            error: _error,
+            onRetry: _loadSong,
+            onSave: () => _save(tabs),
+            onChanged: () => setState(() {}),
+          ),
+        ),
+      ),
     );
   }
 }

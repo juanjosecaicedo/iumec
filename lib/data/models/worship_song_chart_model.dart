@@ -20,6 +20,11 @@ class WorshipSongChartModel extends WorshipSongChart {
     super.artist,
     super.autoscrollSpeed,
     super.note,
+    super.chordColor,
+    super.notesColor,
+    super.showDetails,
+    super.description,
+    super.sections,
   });
 
   /// The chart is a plain object wrapped in `data`.
@@ -47,6 +52,20 @@ class WorshipSongChartModel extends WorshipSongChart {
       autoscrollSpeed: worshipInt(d['autoscroll_speed']),
       note: worshipStr(d['note']),
       content: worshipStr(d['content']) ?? '',
+      chordColor: worshipStr(d['chord_color']) ?? 'green',
+      notesColor: worshipStr(d['notes_color']) ?? 'amber',
+      showDetails: worshipBool(d['show_details'], true),
+      description: worshipStr(d['description']),
+      sections: [
+        if (d['sections'] is List)
+          for (final s in (d['sections'] as List).whereType<Map>())
+            if (worshipStr(s['name']) != null)
+              WorshipChartSection(
+                name: worshipStr(s['name'])!,
+                repeat: worshipInt(s['repeat']) ?? 1,
+                note: worshipStr(s['note']),
+              ),
+      ],
     );
   }
 }

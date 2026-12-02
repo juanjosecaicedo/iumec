@@ -27,5 +27,8 @@ class WorshipPreferencesModel {
     'chords_weight': p.chordsWeight,
     'compact_view': p.compactView,
     'two_columns': p.twoColumns,
+    'chord_color': p.chordColor,
+    'notes_color': p.notesColor,
+    'show_details': p.showDetails,
   };
 }

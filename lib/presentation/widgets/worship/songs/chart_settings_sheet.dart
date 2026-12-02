@@ -1,12 +1,22 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import '../../../../core/di/injection.dart';
 import '../../../../core/l10n/app_strings.dart';
+import '../../../../domain/entities/worship_ability.dart';
+import '../../../providers/worship_access_provider.dart';
 import '../../../providers/worship_chart_provider.dart';
 import 'chart_capo_stepper.dart';
 import 'chart_key_selector.dart';
 import 'chart_reading_settings.dart';
 import 'chart_setting_label.dart';
 import 'chart_settings_header.dart';
+import 'chart_team_key_tile.dart';
+
+/// Song editors of the owning church may change the key for everyone.
+bool _canChangeTeamKey(WorshipChartProvider provider) =>
+    provider.isOwn &&
+    sl.isRegistered<WorshipAccessProvider>() &&
+    sl<WorshipAccessProvider>().can(WorshipAbility.manageSongs);
 
 Future<void> showChartSettingsSheet(
   BuildContext context,
@@ -21,14 +31,16 @@ Future<void> showChartSettingsSheet(
     ),
     builder: (_) => ChangeNotifierProvider.value(
       value: provider,
-      child: const ChartSettingsSheet(),
+      child: ChartSettingsSheet(canChangeTeamKey: _canChangeTeamKey(provider)),
     ),
   );
 }
 
 /// "Mi partitura": personal settings, applied (and saved) as they change.
 class ChartSettingsSheet extends StatelessWidget {
-  const ChartSettingsSheet({super.key});
+  final bool canChangeTeamKey;
+
+  const ChartSettingsSheet({super.key, this.canChangeTeamKey = false});
 
   @override
   Widget build(BuildContext context) {
@@ -66,6 +78,7 @@ class ChartSettingsSheet extends StatelessWidget {
             ChartCapoStepper(chart: c, onChanged: p.setCapo),
             const SizedBox(height: 18),
             ChartReadingSettings(provider: p),
+            if (canChangeTeamKey) ChartTeamKeyTile(provider: p),
             const SizedBox(height: 18),
             Text(
               context.tr(
