@@ -34,6 +34,11 @@ class ChartLine extends ChartItem {
 
   bool get hasChords => segments.any((s) => s.chord.isNotEmpty);
   String get plainText => segments.map((s) => s.text).join();
+
+  /// Chords with no lyrics, e.g. "([E] [G#m] [B2])": read on a single row.
+  bool get chordsOnly => hasChords && !_words.hasMatch(plainText);
+
+  static final _words = RegExp(r'[\p{L}\p{N}]', unicode: true);
 }
 
 class ChordProParser {

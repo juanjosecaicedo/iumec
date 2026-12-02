@@ -11,6 +11,14 @@ import 'fakes.dart';
 
 void main() {
   group('SongSections', () {
+    test('flags every section that repeats a name', () {
+      expect(
+        SongSections.duplicateIndexes(['Coro', 'Verso', ' coro ', '', '']),
+        [0, 2],
+      );
+      expect(SongSections.duplicateIndexes(['Intro', 'Coro']), isEmpty);
+    });
+
     const content = '[Verso 1]\n[G]Sublime [C]gracia\n\n{c: Coro}\n[C]Cuán dulce';
 
     test('splits labeled blocks and keeps their notes', () {

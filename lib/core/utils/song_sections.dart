@@ -80,4 +80,16 @@ class SongSections {
     }
     return null;
   }
+
+  /// Positions of the sections whose name (ignoring case and spaces) is used
+  /// more than once. The API rejects a song with repeated section names.
+  static List<int> duplicateIndexes(List<String> names) {
+    final keys = [for (final n in names) n.trim().toLowerCase()];
+    return [
+      for (var i = 0; i < keys.length; i++)
+        if (keys[i].isNotEmpty &&
+            keys.indexOf(keys[i]) != keys.lastIndexOf(keys[i]))
+          i,
+    ];
+  }
 }
