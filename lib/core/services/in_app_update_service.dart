@@ -6,10 +6,6 @@ import 'package:injectable/injectable.dart';
 /// is installed from Google Play and a newer version is available.
 @lazySingleton
 class InAppUpdateService {
-  bool _handledByPlayStore = false;
-
-  bool get handledByPlayStore => _handledByPlayStore;
-
   Future<bool> checkAndUpdateIfAvailable() async {
     if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) {
       return false;
@@ -22,7 +18,6 @@ class InAppUpdateService {
       }
 
       if (info.flexibleUpdateAllowed) {
-        _handledByPlayStore = true;
         final result = await InAppUpdate.startFlexibleUpdate();
         if (result == AppUpdateResult.success) {
           await InAppUpdate.completeFlexibleUpdate();
@@ -31,7 +26,6 @@ class InAppUpdateService {
       }
 
       if (info.immediateUpdateAllowed) {
-        _handledByPlayStore = true;
         await InAppUpdate.performImmediateUpdate();
         return true;
       }

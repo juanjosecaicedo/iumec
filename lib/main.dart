@@ -21,7 +21,6 @@ import 'presentation/providers/auto_attendance_provider.dart';
 import 'presentation/providers/daily_verse_provider.dart';
 import 'presentation/providers/member_session_provider.dart';
 import 'presentation/providers/volunteering_config_provider.dart';
-import 'presentation/widgets/app_upgrade_alert.dart';
 import 'presentation/widgets/navigation_shell.dart';
 
 @pragma('vm:entry-point')
@@ -89,7 +88,7 @@ class IumecApp extends StatelessWidget {
           theme: LuminaFaithDesignSystem.themeData,
           darkTheme: LuminaFaithDesignSystem.darkThemeData,
           themeMode: settings.flutterThemeMode,
-          home: AppUpgradeAlert(child: const NavigationShell()),
+          home: const NavigationShell(),
           supportedLocales: const [Locale('es'), Locale('en')],
           localizationsDelegates: appLocalizationDelegates,
           locale: settings.resolveLocale(appConfig.config?.systemLanguage),
