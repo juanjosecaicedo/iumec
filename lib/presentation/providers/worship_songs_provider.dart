@@ -7,7 +7,11 @@ import '../../domain/entities/worship_song_filters.dart';
 import '../../domain/entities/worship_song_folder.dart';
 import '../../domain/usecases/copy_worship_song_usecase.dart';
 import '../../domain/usecases/get_worship_song_facets_usecase.dart';
+import '../../domain/entities/worship_upload.dart';
+import '../../domain/usecases/delete_worship_song_folder_usecase.dart';
 import '../../domain/usecases/get_worship_song_folders_usecase.dart';
+import '../../domain/usecases/import_worship_songs_usecase.dart';
+import '../../domain/usecases/save_worship_song_folder_usecase.dart';
 import '../../domain/usecases/get_worship_song_usecase.dart';
 import '../../domain/usecases/get_worship_songs_usecase.dart';
 import '../../domain/usecases/save_worship_song_usecase.dart';
@@ -30,6 +34,9 @@ class WorshipSongsProvider extends ChangeNotifier with SafeNotifierMixin {
   final GetWorshipSongFacetsUseCase _getFacets;
   final SetWorshipSongFavoriteUseCase _setFavorite;
   final GetWorshipSongFoldersUseCase _getFolders;
+  final SaveWorshipSongFolderUseCase _saveFolder;
+  final DeleteWorshipSongFolderUseCase _deleteFolder;
+  final ImportWorshipSongsUseCase _import;
 
   WorshipSongsProvider(
     this._getSongs,
@@ -39,6 +46,9 @@ class WorshipSongsProvider extends ChangeNotifier with SafeNotifierMixin {
     this._getFacets,
     this._setFavorite,
     this._getFolders,
+    this._saveFolder,
+    this._deleteFolder,
+    this._import,
   );
 
   bool _shared = false;
@@ -126,6 +136,45 @@ class WorshipSongsProvider extends ChangeNotifier with SafeNotifierMixin {
     } catch (_) {
       _foldersLoaded = false;
     }
+  }
+
+  /// Creates a folder, or renames it when [id] is given. Returns the error
+  /// message, or null when it worked.
+  Future<String?> saveFolder(String name, {int? id}) async {
+    try {
+      final folder = await _saveFolder(name.trim(), id: id);
+      if (id != null && _filters.folderId == id) {
+        _filters = _filters.withFolder(id, folder.name);
+      }
+      await loadFolders(force: true);
+      return null;
+    } on Failure catch (f) {
+      return f.message;
+    } catch (_) {
+      return 'No se pudo guardar la carpeta.';
+    }
+  }
+
+  /// Deletes a folder; its songs stay in the library.
+  Future<String?> deleteFolder(WorshipSongFolder folder) async {
+    try {
+      await _deleteFolder(folder.id);
+      await loadFolders(force: true);
+      if (_filters.folderId == folder.id) await setFolder(null);
+      return null;
+    } on Failure catch (f) {
+      return f.message;
+    } catch (_) {
+      return 'No se pudo eliminar la carpeta.';
+    }
+  }
+
+  /// Imports songs into the folder being shown, if any, and reloads the list.
+  Future<WorshipSongImportResult> importSongs(List<WorshipUpload> files) async {
+    final result = await _import(files, folderId: _filters.folderId);
+    _facetsShared = null;
+    await Future.wait([load(), loadFolders(force: true)]);
+    return result;
   }
 
   bool isFavoriting(int id) => _favoriting.contains(id);

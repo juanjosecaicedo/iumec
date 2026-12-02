@@ -44,10 +44,15 @@ class SongStructureAvailable extends StatelessWidget {
                 runSpacing: 8,
                 children: [
                   for (final n in names)
-                    ActionChip(
-                      avatar: const Icon(Icons.add, size: 16),
-                      label: Text(n),
+                    OutlinedButton.icon(
                       onPressed: () => onAdd(n),
+                      icon: const Icon(Icons.add, size: 16),
+                      label: Text(n),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: cs.onSurface,
+                        shape: const StadiumBorder(),
+                        minimumSize: const Size(0, 40),
+                      ),
                     ),
                 ],
               ),

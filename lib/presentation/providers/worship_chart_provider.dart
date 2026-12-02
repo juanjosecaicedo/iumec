@@ -56,6 +56,8 @@ class WorshipChartProvider extends ChangeNotifier with SafeNotifierMixin {
   List<WorshipSongFile> get files => _files;
   bool get loading => _loading;
 
+  int get songId => _songId;
+
   /// False when the song belongs to another church (shared library).
   bool get isOwn => _isOwn;
   bool get saving => _saving;
@@ -222,6 +224,14 @@ class WorshipChartProvider extends ChangeNotifier with SafeNotifierMixin {
       ),
       nextKeyOverride: c.soundingKey,
     );
+  }
+
+  /// After the files screen: show what the editor uploaded or removed.
+  Future<void> reloadFiles() async {
+    try {
+      _files = await _getFiles(_songId);
+      notifyListeners();
+    } catch (_) {}
   }
 
   /// Moves the song to [key] for the whole team. The member keeps reading in

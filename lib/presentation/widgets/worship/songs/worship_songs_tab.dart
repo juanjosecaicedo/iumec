@@ -8,6 +8,7 @@ import '../../../providers/worship_access_provider.dart';
 import '../../../providers/worship_songs_provider.dart';
 import '../../../screens/worship/worship_song_chart_screen.dart';
 import '../../../screens/worship/worship_song_form_screen.dart';
+import 'library/song_add_menu.dart';
 import 'shared_songs_help.dart';
 import 'song_library_title.dart';
 import 'worship_song_list.dart';
@@ -36,9 +37,8 @@ class _WorshipSongsTabState extends State<WorshipSongsTab> {
     });
   }
 
-  void _push(Widget screen) => Navigator.of(
-    context,
-  ).push(MaterialPageRoute<void>(builder: (_) => screen));
+  void _push(Widget screen) => Navigator.of(context)
+      .push(MaterialPageRoute<void>(builder: (_) => screen));
 
   Future<void> _copy(WorshipSong song) async {
     final result = await _provider.copy(song.id);
@@ -64,14 +64,14 @@ class _WorshipSongsTabState extends State<WorshipSongsTab> {
       child: Scaffold(
         appBar: AppBar(
           title: Consumer<WorshipSongsProvider>(
-            builder: (_, p, _) => SongLibraryTitle(provider: p),
+            builder: (_, p, _) =>
+                SongLibraryTitle(provider: p, canManage: canManage),
           ),
           actions: [
             if (canManage)
-              IconButton(
-                tooltip: context.tr('Agregar canción'),
-                icon: const Icon(Icons.add),
-                onPressed: () => _push(const WorshipSongFormScreen()),
+              SongAddMenu(
+                provider: _provider,
+                onNewSong: () => _push(const WorshipSongFormScreen()),
               ),
           ],
         ),

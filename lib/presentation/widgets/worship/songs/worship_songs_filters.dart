@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../providers/worship_songs_provider.dart';
+import 'library/song_filter_button.dart';
 import 'worship_segmented.dart';
 import 'worship_song_search_field.dart';
 import 'worship_songs_filters_row.dart';
@@ -28,7 +29,15 @@ class WorshipSongsFilters extends StatelessWidget {
             },
             onChanged: (v) => provider.setLibrary(SongLibrary.values.byName(v)),
           ),
-          WorshipSongSearchField(onChanged: provider.setSearch),
+          Row(
+            spacing: 8,
+            children: [
+              Expanded(
+                child: WorshipSongSearchField(onChanged: provider.setSearch),
+              ),
+              SongFilterButton(provider: provider),
+            ],
+          ),
           Align(
             alignment: Alignment.centerLeft,
             child: WorshipSongsFiltersRow(provider: provider),

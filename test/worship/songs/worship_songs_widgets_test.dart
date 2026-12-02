@@ -32,14 +32,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Sublime gracia'), findsOneWidget);
     expect(find.text('G'), findsOneWidget);
-    expect(find.byTooltip(en('Agregar canción')), findsOneWidget);
+    expect(find.byTooltip(en('Añadir a la biblioteca')), findsOneWidget);
 
     final noAccess = await accessProvider({});
     await tester.pumpWidget(
       _app(WorshipSongsTab(provider: songsProvider(repo)), access: noAccess),
     );
     await tester.pumpAndSettle();
-    expect(find.byTooltip(en('Agregar canción')), findsNothing);
+    expect(find.byTooltip(en('Añadir a la biblioteca')), findsNothing);
   });
 
   testWidgets('shared tab shows the church and a copy button', (tester) async {
@@ -49,7 +49,7 @@ void main() {
       _app(WorshipSongsTab(provider: songsProvider(repo)), access: access),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text(en('Compartidas')));
+    await tester.tap(find.text(en('Otras iglesias')));
     await tester.pumpAndSettle();
     expect(repo.lastScope, 'shared');
     expect(find.text(en('Copiar')), findsOneWidget);
@@ -74,8 +74,14 @@ void main() {
 
     await tester.tap(find.text(en('Tono')));
     await tester.pumpAndSettle();
-    expect(find.text(en('Mi partitura')), findsOneWidget);
+    expect(find.text(en('Tono y capo')), findsOneWidget);
     expect(find.textContaining('Sounds in G'), findsOneWidget);
+    await tester.tapAt(const Offset(20, 20)); // close the sheet
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text(en('Cifrado')));
+    await tester.pumpAndSettle();
+    expect(find.text(en('Mi partitura')), findsOneWidget);
   });
 }
 
@@ -86,7 +92,7 @@ void filterWidgetTests() {
       _app(WorshipSongsTab(provider: songsProvider(repo)), access: access),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text(en('Compartidas')));
+    await tester.tap(find.text(en('Otras iglesias')));
     await tester.pumpAndSettle();
   }
 

@@ -421,6 +421,20 @@ import 'package:iumec/domain/usecases/get_worship_song_folders_usecase.dart'
     as _i9102;
 import 'package:iumec/domain/usecases/change_worship_song_key_usecase.dart'
     as _i9103;
+import 'package:iumec/domain/usecases/add_worship_song_file_usecase.dart'
+    as _i9104;
+import 'package:iumec/domain/usecases/rename_worship_song_file_usecase.dart'
+    as _i9105;
+import 'package:iumec/domain/usecases/delete_worship_song_file_usecase.dart'
+    as _i9106;
+import 'package:iumec/domain/usecases/import_worship_songs_usecase.dart'
+    as _i9107;
+import 'package:iumec/domain/usecases/save_worship_song_folder_usecase.dart'
+    as _i9108;
+import 'package:iumec/domain/usecases/delete_worship_song_folder_usecase.dart'
+    as _i9109;
+import 'package:iumec/presentation/providers/worship_song_files_provider.dart'
+    as _i9110;
 import 'package:iumec/domain/usecases/search_worship_songs_usecase.dart'
     as _i1024;
 import 'package:iumec/domain/usecases/send_worship_chat_message_usecase.dart'
@@ -1561,6 +1575,32 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i854.WorshipSongsRepository>(),
       ),
     );
+    gh.lazySingleton<_i9104.AddWorshipSongFileUseCase>(
+      () => _i9104.AddWorshipSongFileUseCase(gh<_i854.WorshipSongsRepository>()),
+    );
+    gh.lazySingleton<_i9105.RenameWorshipSongFileUseCase>(
+      () => _i9105.RenameWorshipSongFileUseCase(gh<_i854.WorshipSongsRepository>()),
+    );
+    gh.lazySingleton<_i9106.DeleteWorshipSongFileUseCase>(
+      () => _i9106.DeleteWorshipSongFileUseCase(gh<_i854.WorshipSongsRepository>()),
+    );
+    gh.lazySingleton<_i9107.ImportWorshipSongsUseCase>(
+      () => _i9107.ImportWorshipSongsUseCase(gh<_i854.WorshipSongsRepository>()),
+    );
+    gh.lazySingleton<_i9108.SaveWorshipSongFolderUseCase>(
+      () => _i9108.SaveWorshipSongFolderUseCase(gh<_i854.WorshipSongsRepository>()),
+    );
+    gh.lazySingleton<_i9109.DeleteWorshipSongFolderUseCase>(
+      () => _i9109.DeleteWorshipSongFolderUseCase(gh<_i854.WorshipSongsRepository>()),
+    );
+    gh.factory<_i9110.WorshipSongFilesProvider>(
+      () => _i9110.WorshipSongFilesProvider(
+        gh<_i972.GetWorshipSongFilesUseCase>(),
+        gh<_i9104.AddWorshipSongFileUseCase>(),
+        gh<_i9105.RenameWorshipSongFileUseCase>(),
+        gh<_i9106.DeleteWorshipSongFileUseCase>(),
+      ),
+    );
     gh.factory<_i580.PendingAttendanceProvider>(
       () => _i580.PendingAttendanceProvider(
         gh<_i333.GetPendingEventsUseCase>(),
@@ -1631,6 +1671,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i696.GetWorshipSongFacetsUseCase>(),
         gh<_i9101.SetWorshipSongFavoriteUseCase>(),
         gh<_i9102.GetWorshipSongFoldersUseCase>(),
+        gh<_i9108.SaveWorshipSongFolderUseCase>(),
+        gh<_i9109.DeleteWorshipSongFolderUseCase>(),
+        gh<_i9107.ImportWorshipSongsUseCase>(),
       ),
     );
     gh.factory<_i666.DailyVerseCommentsProvider>(

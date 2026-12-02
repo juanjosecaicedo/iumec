@@ -5,6 +5,7 @@ import '../entities/worship_song_facets.dart';
 import '../entities/worship_song_file.dart';
 import '../entities/worship_song_filters.dart';
 import '../entities/worship_song_folder.dart';
+import '../entities/worship_upload.dart';
 import '../entities/worship_song_preferences.dart';
 
 abstract class WorshipSongsRepository {
@@ -29,4 +30,22 @@ abstract class WorshipSongsRepository {
   Future<void> setFavorite(int songId, bool favorite);
   Future<List<WorshipSongFolder>> getFolders();
   Future<WorshipSong> changeKey(int songId, String key);
+
+  /// A stored file ([file]) or a link ([url] with [name]).
+  Future<WorshipSongFile> addFile(
+    int songId, {
+    WorshipUpload? file,
+    String? name,
+    String? url,
+  });
+  Future<WorshipSongFile> renameFile(int fileId, String name, {String? url});
+  Future<void> deleteFile(int fileId);
+  Future<WorshipSongImportResult> importSongs(
+    List<WorshipUpload> files, {
+    int? folderId,
+  });
+
+  /// Creates a folder, or renames it when [id] is given.
+  Future<WorshipSongFolder> saveFolder(String name, {int? id});
+  Future<void> deleteFolder(int id);
 }

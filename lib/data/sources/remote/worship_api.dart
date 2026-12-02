@@ -20,9 +20,9 @@ class WorshipApi {
   const WorshipApi(this._client);
 
   static const _root = '${ApiConstants.baseUrl}/api/v1/public/member';
+  // Content-Type is set per request: JSON, or multipart with its boundary.
   static const _headers = {
     'Accept': 'application/json',
-    'Content-Type': 'application/json',
     'X-Public-Api-Key': ApiConstants.publicApiKey,
   };
 
@@ -48,24 +48,47 @@ class WorshipApi {
   Future<Map<String, dynamic>> patch(String path, {Object? body}) =>
       _send('PATCH', path, body: body);
 
-  Future<Map<String, dynamic>> delete(String path) => _send('DELETE', path);
+  Future<Map<String, dynamic>> delete(String path, {Object? body}) =>
+      _send('DELETE', path, body: body);
+
+  /// POSTs a multipart form: [fields] as text parts and [files] as
+  /// `(field, filename, bytes)`. Used for song files and song imports.
+  Future<Map<String, dynamic>> upload(
+    String path, {
+    Map<String, String> fields = const {},
+    List<(String, String, List<int>)> files = const [],
+  }) {
+    final request = http.MultipartRequest('POST', Uri.parse('$_root/$path'))
+      ..fields.addAll(fields)
+      ..files.addAll([
+        for (final (field, name, bytes) in files)
+          http.MultipartFile.fromBytes(field, bytes, filename: name),
+      ]);
+    return _dispatch(request);
+  }
 
   Future<Map<String, dynamic>> _send(
     String method,
     String path, {
     Map<String, String>? query,
     Object? body,
-  }) async {
+  }) {
+    final request =
+        http.Request(
+            method,
+            Uri.parse('$_root/$path').replace(queryParameters: query),
+          )
+          ..headers['Content-Type'] = 'application/json';
+    if (body != null) request.body = jsonEncode(body);
+    return _dispatch(request);
+  }
+
+  Future<Map<String, dynamic>> _dispatch(http.BaseRequest request) async {
     final http.Response response;
+    request.headers
+      ..addAll(_headers)
+      ..['Accept-Language'] = _acceptLanguage();
     try {
-      final request =
-          http.Request(
-              method,
-              Uri.parse('$_root/$path').replace(queryParameters: query),
-            )
-            ..headers.addAll(_headers)
-            ..headers['Accept-Language'] = _acceptLanguage();
-      if (body != null) request.body = jsonEncode(body);
       response = await http.Response.fromStream(await _client.send(request));
     } on http.ClientException {
       throw const NetworkFailure();

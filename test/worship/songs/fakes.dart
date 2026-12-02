@@ -6,6 +6,7 @@ import 'package:iumec/domain/entities/worship_song_facets.dart';
 import 'package:iumec/domain/entities/worship_song_file.dart';
 import 'package:iumec/domain/entities/worship_song_filters.dart';
 import 'package:iumec/domain/entities/worship_song_folder.dart';
+import 'package:iumec/domain/entities/worship_upload.dart';
 import 'package:iumec/domain/entities/worship_song_preferences.dart';
 import 'package:iumec/domain/repositories/worship_access_repository.dart';
 import 'package:iumec/domain/repositories/worship_songs_repository.dart';
@@ -15,7 +16,10 @@ import 'package:iumec/domain/usecases/get_worship_access_usecase.dart';
 import 'package:iumec/domain/usecases/get_worship_song_chart_usecase.dart';
 import 'package:iumec/domain/usecases/get_worship_song_facets_usecase.dart';
 import 'package:iumec/domain/usecases/get_worship_song_files_usecase.dart';
+import 'package:iumec/domain/usecases/delete_worship_song_folder_usecase.dart';
 import 'package:iumec/domain/usecases/get_worship_song_folders_usecase.dart';
+import 'package:iumec/domain/usecases/import_worship_songs_usecase.dart';
+import 'package:iumec/domain/usecases/save_worship_song_folder_usecase.dart';
 import 'package:iumec/domain/usecases/get_worship_song_preferences_usecase.dart';
 import 'package:iumec/domain/usecases/get_worship_song_usecase.dart';
 import 'package:iumec/domain/usecases/get_worship_songs_usecase.dart';
@@ -174,6 +178,52 @@ class FakeSongsRepository implements WorshipSongsRepository {
     teamKeys.add(key);
     return sampleSong;
   }
+
+  final uploads = <String>[];
+  final savedFolders = <(String, int?)>[];
+  int? lastImportFolder;
+
+  @override
+  Future<WorshipSongFile> addFile(
+    int songId, {
+    WorshipUpload? file,
+    String? name,
+    String? url,
+  }) async {
+    uploads.add(file?.name ?? url ?? '');
+    return WorshipSongFile(
+      id: 90 + uploads.length,
+      kind: file == null ? 'link' : 'audio',
+      name: name ?? file!.name,
+      url: url,
+    );
+  }
+
+  @override
+  Future<WorshipSongFile> renameFile(int fileId, String name, {String? url}) async =>
+      WorshipSongFile(id: fileId, kind: 'document', name: name);
+
+  @override
+  Future<void> deleteFile(int fileId) async {}
+
+  @override
+  Future<WorshipSongImportResult> importSongs(
+    List<WorshipUpload> files, {
+    int? folderId,
+  }) async {
+    lastImportFolder = folderId;
+    return WorshipSongImportResult(imported: files.length - 1, invalid: [files.last.name]);
+  }
+
+  @override
+  Future<WorshipSongFolder> saveFolder(String name, {int? id}) async {
+    savedFolders.add((name, id));
+    return WorshipSongFolder(id: id ?? 4, name: name);
+  }
+
+  @override
+  Future<void> deleteFolder(int id) async =>
+      folders = folders.where((f) => f.id != id).toList();
 }
 
 WorshipSongsProvider songsProvider(FakeSongsRepository r) =>
@@ -185,6 +235,9 @@ WorshipSongsProvider songsProvider(FakeSongsRepository r) =>
       GetWorshipSongFacetsUseCase(r),
       SetWorshipSongFavoriteUseCase(r),
       GetWorshipSongFoldersUseCase(r),
+      SaveWorshipSongFolderUseCase(r),
+      DeleteWorshipSongFolderUseCase(r),
+      ImportWorshipSongsUseCase(r),
     );
 
 WorshipChartProvider chartProvider(FakeSongsRepository r) =>

@@ -1,40 +1,37 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../providers/worship_songs_provider.dart';
-import 'song_filter_option_sheet.dart';
+import 'library/song_folders_sheet.dart';
 
-/// "Canciones ▾" over the folder being shown; tapping it picks a folder.
+/// "Canciones ▾" over the folder being shown; tapping it opens the folders.
 class SongLibraryTitle extends StatelessWidget {
   final WorshipSongsProvider provider;
+  final bool canManage;
 
-  const SongLibraryTitle({super.key, required this.provider});
-
-  void _pickFolder(BuildContext context) {
-    final folders = provider.folders;
-    showSongFilterOptionSheet(
-      context,
-      title: context.tr('Carpetas'),
-      options: {
-        for (final f in folders) '${f.id}': '${f.name} · ${f.songsCount}',
-      },
-      selected: provider.filters.folderId?.toString(),
-      onSelected: (id) => provider.setFolder(
-        id == null ? null : folders.firstWhere((f) => '${f.id}' == id),
-      ),
-    );
-  }
+  const SongLibraryTitle({
+    super.key,
+    required this.provider,
+    this.canManage = false,
+  });
 
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final canPick = !provider.shared && provider.folders.isNotEmpty;
+    final canPick =
+        !provider.shared && (provider.folders.isNotEmpty || canManage);
     final folder = provider.shared ? null : provider.filters.folderName;
     return Semantics(
       button: canPick,
       label: context.tr('Cambiar carpeta'),
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
-        onTap: canPick ? () => _pickFolder(context) : null,
+        onTap: canPick
+            ? () => showSongFoldersSheet(
+                context,
+                provider,
+                canManage: canManage,
+              )
+            : null,
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 4),
           child: Column(

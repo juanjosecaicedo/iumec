@@ -86,6 +86,7 @@ class _WorshipSongFormScreenState extends State<WorshipSongFormScreen> {
           ),
           body: SongFormTabs(
             form: _form,
+            provider: _provider,
             state: (loading: _loading, failed: _loadFailed, saving: _saving),
             error: _error,
             onRetry: _loadSong,

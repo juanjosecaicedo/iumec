@@ -88,6 +88,7 @@ class WorshipSongModel extends WorshipSong {
     'description': d.description,
     'structure': [for (final p in d.structure) p.toJson()],
     'section_notes': d.sectionNotes,
+    'folder_ids': ?d.folderIds,
   };
 }
 

@@ -28,6 +28,7 @@ class AgendaChip extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 44),
           child: Center(
+            widthFactor: 1,
             child: Container(
               height: 36,
               padding: const EdgeInsets.symmetric(horizontal: 14),

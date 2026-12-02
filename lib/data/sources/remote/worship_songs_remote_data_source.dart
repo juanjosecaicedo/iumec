@@ -4,6 +4,8 @@ import '../../../domain/entities/worship_song.dart';
 import '../../../domain/entities/worship_song_preferences.dart';
 import '../../../domain/entities/worship_song_filters.dart';
 import '../../../domain/entities/worship_song_folder.dart';
+import '../../../domain/entities/worship_upload.dart';
+import '../../models/worship_json.dart';
 import '../../models/worship_preferences_model.dart';
 import '../../models/worship_song_chart_model.dart';
 import '../../models/worship_song_facets_model.dart';
@@ -101,6 +103,66 @@ class WorshipSongsRemoteDataSource {
       WorshipSongFolderModel.listFromJson(
         await _api.get('worship/song-folders'),
       );
+
+  Future<WorshipSongFileModel> addFile(
+    int songId, {
+    WorshipUpload? file,
+    String? name,
+    String? url,
+  }) async {
+    final path = 'worship/songs/$songId/files';
+    final json = file != null
+        ? await _api.upload(
+            path,
+            fields: {'name': ?name},
+            files: [('file', file.name, file.bytes)],
+          )
+        : await _api.post(path, body: {'name': name, 'url': url});
+    return WorshipSongFileModel.fromJson(json);
+  }
+
+  Future<WorshipSongFileModel> renameFile(
+    int fileId,
+    String name, {
+    String? url,
+  }) async => WorshipSongFileModel.fromJson(
+    await _api.patch(
+      'worship/song-files/$fileId',
+      body: {'name': name, 'url': ?url},
+    ),
+  );
+
+  Future<void> deleteFile(int fileId) =>
+      _api.delete('worship/song-files/$fileId');
+
+  Future<WorshipSongImportResult> importSongs(
+    List<WorshipUpload> files, {
+    int? folderId,
+  }) async {
+    final json = await _api.upload(
+      'worship/songs/import',
+      fields: {if (folderId != null) 'folder_id': '$folderId'},
+      files: [for (final f in files) ('files[]', f.name, f.bytes)],
+    );
+    final meta = json['meta'] is Map ? json['meta'] as Map : const {};
+    return WorshipSongImportResult(
+      imported: worshipInt(meta['imported']) ?? 0,
+      invalid: [
+        if (meta['invalid'] is List)
+          for (final n in meta['invalid'] as List) '$n',
+      ],
+      pdfSupported: meta['pdf_supported'] != false,
+    );
+  }
+
+  Future<WorshipSongFolder> saveFolder(String name, {int? id}) async =>
+      WorshipSongFolderModel.fromJson(
+        id == null
+            ? await _api.post('worship/song-folders', body: {'name': name})
+            : await _api.put('worship/song-folders/$id', body: {'name': name}),
+      );
+
+  Future<void> deleteFolder(int id) => _api.delete('worship/song-folders/$id');
 
   /// Moves the chords to [key] for the whole team.
   Future<WorshipSongModel> changeKey(int songId, String key) async =>
