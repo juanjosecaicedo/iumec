@@ -1,0 +1,94 @@
+import '../../core/utils/worship_date_format.dart';
+import '../../domain/entities/worship_chat_conversation.dart';
+import '../../domain/entities/worship_chat_message.dart';
+
+DateTime? _date(Object? raw) =>
+    raw is String ? DateTime.tryParse(raw)?.toLocal() : null;
+
+/// Church-local `2026-12-06 10:00:00` (or ISO) kept as the wall clock.
+DateTime? _localDate(Object? raw) {
+  if (raw is! String) return null;
+  try {
+    return parseWorshipDateTime(raw);
+  } on FormatException {
+    return null;
+  }
+}
+
+int? _int(Object? raw) => raw is num ? raw.toInt() : int.tryParse('$raw');
+
+String? _label(Object? raw) =>
+    raw is String && raw.trim().isNotEmpty ? raw : null;
+
+class WorshipChatMessageModel {
+  /// Plain chat resource (not JSON:API). System notices have no sender.
+  static WorshipChatMessage? tryFromJson(Map<String, dynamic> json) {
+    final system = json['type'] == 'system';
+    final sender = json['sender'];
+    final attachments = json['attachments'];
+    return WorshipChatMessage(
+      id: _int(json['id']) ?? 0,
+      senderType: sender is Map ? '${sender['type']}' : '',
+      senderId: sender is Map ? _int(sender['id']) : null,
+      senderName: sender is Map ? '${sender['name'] ?? ''}' : '',
+      body: (json['body'] as String?) ?? '',
+      hasAttachment: attachments is List && attachments.isNotEmpty,
+      createdAt: _date(json['created_at']) ?? DateTime.now(),
+      senderLabel: system ? null : _label(json['sender_label']),
+      isSystem: system,
+    );
+  }
+
+  static WorshipChatMessagesPage page(Map<String, dynamic> json, int perPage) {
+    final raw = json['data'];
+    final items = <WorshipChatMessage>[
+      if (raw is List)
+        for (final e in raw.whereType<Map<String, dynamic>>()) ?tryFromJson(e),
+    ];
+    final count = raw is List ? raw.length : 0;
+    return WorshipChatMessagesPage(items, hasMore: count >= perPage);
+  }
+}
+
+class WorshipChatConversationModel {
+  static WorshipChatConversation fromJson(Map<String, dynamic> json) {
+    final d = json['data'] is Map<String, dynamic>
+        ? json['data'] as Map<String, dynamic>
+        : json;
+    final latest = d['latest_message'];
+    return WorshipChatConversation(
+      id: _int(d['id']) ?? 0,
+      name: d['name'] as String?,
+      unreadCount: _int(d['unread_count']) ?? 0,
+      lastMessageAt: _date(d['last_message_at']),
+      latestMessage: latest is Map<String, dynamic>
+          ? WorshipChatMessageModel.tryFromJson(latest)
+          : null,
+      subject: _subject(d['subject']),
+    );
+  }
+
+  static WorshipChatSubject? _subject(Object? raw) {
+    if (raw is! Map<String, dynamic>) return null;
+    final meta = raw['meta'];
+    final startsAt = meta is Map ? _localDate(meta['starts_at']) : null;
+    return WorshipChatSubject(
+      type: '${raw['type']}',
+      id: _int(raw['id']) ?? 0,
+      meta: meta is Map && startsAt != null
+          ? WorshipChatSubjectMeta(
+              startsAt: startsAt,
+              peopleCount: _int(meta['people_count']) ?? 0,
+            )
+          : null,
+    );
+  }
+
+  static List<WorshipChatConversation> list(Map<String, dynamic> json) {
+    final raw = json['data'];
+    return [
+      if (raw is List)
+        for (final e in raw.whereType<Map<String, dynamic>>()) fromJson(e),
+    ];
+  }
+}

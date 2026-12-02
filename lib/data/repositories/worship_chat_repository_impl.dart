@@ -1,0 +1,34 @@
+import 'package:injectable/injectable.dart';
+import '../../domain/entities/worship_chat_conversation.dart';
+import '../../domain/entities/worship_chat_message.dart';
+import '../../domain/repositories/worship_chat_repository.dart';
+import '../sources/remote/worship_chat_remote_data_source.dart';
+
+@LazySingleton(as: WorshipChatRepository)
+class WorshipChatRepositoryImpl implements WorshipChatRepository {
+  final WorshipChatRemoteDataSource _remote;
+  const WorshipChatRepositoryImpl(this._remote);
+
+  @override
+  Future<List<WorshipChatConversation>> getConversations() =>
+      _remote.getConversations();
+
+  @override
+  Future<WorshipChatConversation> openSubject(String type, int id) =>
+      _remote.openSubject(type, id);
+
+  @override
+  Future<WorshipChatMessagesPage> getMessages(
+    int conversationId, {
+    int? beforeId,
+    int perPage = 30,
+  }) =>
+      _remote.getMessages(conversationId, beforeId: beforeId, perPage: perPage);
+
+  @override
+  Future<WorshipChatMessage> sendMessage(int conversationId, String body) =>
+      _remote.sendMessage(conversationId, body);
+
+  @override
+  Future<void> markRead(int conversationId) => _remote.markRead(conversationId);
+}

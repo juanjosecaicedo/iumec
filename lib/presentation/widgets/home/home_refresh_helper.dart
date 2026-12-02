@@ -10,6 +10,7 @@ import '../../providers/member_session_provider.dart';
 import '../../providers/my_appointments_provider.dart';
 import '../../providers/news_provider.dart';
 import '../../providers/statistics_provider.dart';
+import '../../providers/worship_next_service_provider.dart';
 
 Future<void> loadHomeData(BuildContext context, {bool refresh = false}) async {
   final churchesProvider = context.read<ChurchesProvider>();
@@ -37,6 +38,7 @@ Future<void> loadHomeData(BuildContext context, {bool refresh = false}) async {
           : appointments.loadFirst(member.id),
     if (refresh && isAuthenticated) statsProvider.load(),
     if (member != null) sl<DailyChallengeProvider>().load(),
+    if (member != null) sl<WorshipNextServiceProvider>().load(force: refresh),
   ];
 
   await Future.wait(futures);

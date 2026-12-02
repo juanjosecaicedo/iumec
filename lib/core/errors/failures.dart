@@ -37,3 +37,11 @@ class TwoFactorRequiredFailure extends Failure {
     super.message = 'Se requiere autenticación de dos factores.',
   ]);
 }
+
+/// The server refused because of a clash it can describe (HTTP 409), such as a
+/// person already busy at that time. [details] is whatever the server listed.
+class ConflictFailure extends Failure {
+  final List<Map<String, dynamic>> details;
+  final Map<String, dynamic> body;
+  const ConflictFailure(super.message, {this.details = const [], this.body = const {}});
+}

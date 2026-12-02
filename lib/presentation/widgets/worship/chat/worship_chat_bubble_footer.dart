@@ -1,0 +1,44 @@
+import 'package:material_ui/material_ui.dart';
+import '../../../../core/l10n/app_strings.dart';
+import '../../../../core/utils/worship_chat_time.dart';
+import '../../../../domain/entities/worship_chat_message.dart';
+
+class WorshipChatBubbleFooter extends StatelessWidget {
+  final WorshipChatMessage message;
+  final bool failed;
+  final VoidCallback? onRetry;
+  const WorshipChatBubbleFooter({
+    super.key,
+    required this.message,
+    required this.failed,
+    this.onRetry,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final locale = Localizations.localeOf(context).toString();
+    if (failed) {
+      return InkWell(
+        onTap: onRetry,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
+          child: Text(
+            context.tr('No se envió. Toca para reintentar'),
+            style: TextStyle(fontSize: 12, color: cs.error),
+          ),
+        ),
+      );
+    }
+    final sending = message.status == WorshipChatMessageStatus.sending;
+    return Padding(
+      padding: const EdgeInsets.only(top: 2, left: 4, right: 4),
+      child: Text(
+        sending
+            ? context.tr('Enviando…')
+            : worshipChatHour(message.createdAt, locale),
+        style: TextStyle(fontSize: 11, color: cs.onSurfaceVariant),
+      ),
+    );
+  }
+}

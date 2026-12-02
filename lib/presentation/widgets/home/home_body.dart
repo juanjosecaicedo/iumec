@@ -11,6 +11,7 @@ import 'home_featured_news_section.dart';
 import 'home_footer.dart';
 import 'home_hero_card.dart';
 import 'home_member_welcome_card.dart';
+import 'home_next_service_section.dart';
 import 'home_social_channels_card.dart';
 
 class HomeBody extends StatelessWidget {
@@ -29,8 +30,7 @@ class HomeBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final horizontalMargin = LuminaFaithDesignSystem.getPageMargin(context);
     final isAuthenticated = context.watch<AuthProvider>().isAuthenticated;
-    final hasMember = context.watch<MemberSessionProvider>().profile != null;
-
+    final memberId = context.watch<MemberSessionProvider>().profile?.id;
     return LayoutBuilder(
       builder: (context, constraints) {
         final isTwoColumn = constraints.maxWidth >= 720;
@@ -53,13 +53,15 @@ class HomeBody extends StatelessWidget {
                         onToggleMetrics: onToggleAdminMetrics,
                       ),
                     ),
-                  if (hasMember)
+                  if (memberId != null)
                     Padding(
                       padding: const EdgeInsets.only(top: 12),
                       child: HomeMemberWelcomeCard(
                         onOpenAppointments: () => onNavigateToTab(3),
                       ),
                     ),
+                  if (memberId != null)
+                    HomeNextServiceSection(key: ValueKey(memberId), memberId: memberId),
                   const HomeDailySections(),
                   HomeHeroCard(onViewSchedules: () => onNavigateToTab(1)),
                   HomeAdminMetricsSection(showMetrics: showAdminMetrics),

@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../core/di/reset_worship_providers.dart';
 import '../../core/errors/failures.dart';
 import '../../core/services/push_notification_service.dart';
 import '../../data/models/member_profile_model.dart';
@@ -80,6 +81,7 @@ class MemberSessionProvider extends MemberLookupSession {
     if (challengeId == null) return;
     await _attempt(() async {
       final signIn = await _auth.verifyCode(challengeId, code);
+      if (_profile?.id != signIn.profile.id) resetWorshipProviders();
       // The token goes first: registering the device already needs it.
       await _tokens.save(signIn.token);
       _profile = signIn.profile;
@@ -147,6 +149,7 @@ class MemberSessionProvider extends MemberLookupSession {
     _status = SessionStatus.idle;
     _error = null;
     _pushNotifications.syncMemberId(null);
+    resetWorshipProviders();
     notifyListeners();
   }
 

@@ -1,0 +1,57 @@
+/// English for the worship plan screens. Keys are the Spanish texts.
+const Map<String, String> worshipPlanEn = {
+  'Programación': 'Schedule',
+  'No se pudo cargar la programación.': 'Could not load the schedule.',
+  'No se pudo guardar el setlist.': 'Could not save the setlist.',
+  'No se pudo buscar canciones.': 'Could not search songs.',
+  'Publicada': 'Published',
+  'Publicar plan': 'Publish',
+  'Borrador': 'Draft',
+  'Setlist': 'Setlist',
+  'Chat': 'Chat',
+  'confirmados': 'confirmed',
+  'pendiente': 'pending',
+  'pendientes': 'pending',
+  'rechazó': 'declined',
+  'rechazaron': 'declined',
+  'Dirige': 'Leads',
+  'Confirmó': 'Confirmed',
+  'Rechazó': 'Declined',
+  'Aún no hay personas programadas': 'No one is scheduled yet',
+  'Cuando programen al equipo, aparecerá aquí.':
+      'Once the team is scheduled, it will show here.',
+  'Aún no hay canciones en el setlist': 'There are no songs in the setlist yet',
+  'Aquí verás el orden del servicio.':
+      'You will see the order of service here.',
+  'min en total': 'min in total',
+  'Momento': 'Moment',
+  'Canta': 'Sings',
+  'Editar setlist': 'Edit setlist',
+  'Agregar canción': 'Add song',
+  'Agregar momento': 'Add moment',
+  'Tono': 'Key',
+  'Quién canta': 'Who sings',
+  'Quitar': 'Remove',
+  'Tono para este servicio': 'Key for this service',
+  'Solo cambia este servicio; la canción en la biblioteca sigue igual.':
+      'Only this service changes; the song in the library stays the same.',
+  'Nadie en particular': 'No one in particular',
+  'Descripción (opcional)': 'Description (optional)',
+  'Minutos (opcional)': 'Minutes (optional)',
+  'Buscar canción': 'Search song',
+  'Sin resultados': 'No results',
+  'Solo puedes agregar canciones de tu iglesia.':
+      'You can only add your church\'s songs.',
+  'Otros': 'Others',
+  'Diriges tú': 'You lead',
+  'Editar momento': 'Edit moment',
+  'Quién lo lleva': 'Who takes it',
+  '¿Publicar esta programación?': 'Publish this schedule?',
+  'Las personas programadas serán notificadas.':
+      'The people scheduled will be notified.',
+  '¿Eliminar esta programación?': 'Delete this schedule?',
+  'Se borrará junto con su setlist. Esta acción no se puede deshacer.':
+      'It will be deleted along with its setlist. This cannot be undone.',
+  'El tono en verde se cambió solo para este servicio. La canción en la biblioteca sigue igual.':
+      'The green key was changed only for this service. The song in the library stays the same.',
+};

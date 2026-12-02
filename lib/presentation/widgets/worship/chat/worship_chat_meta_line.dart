@@ -1,0 +1,26 @@
+import 'package:material_ui/material_ui.dart';
+import '../../../../core/l10n/app_strings.dart';
+import '../../../../core/utils/worship_chat_time.dart';
+import '../../../../domain/entities/worship_chat_conversation.dart';
+
+/// "Dom 6 dic · 6 personas" under the title of a service chat.
+class WorshipChatMetaLine extends StatelessWidget {
+  final WorshipChatSubjectMeta meta;
+  const WorshipChatMetaLine(this.meta, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final locale = Localizations.localeOf(context).toString();
+    final n = meta.peopleCount;
+    return Text(
+      '${worshipChatMetaDay(meta.startsAt, locale)} · $n '
+      '${context.tr(n == 1 ? 'persona' : 'personas')}',
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: TextStyle(
+        fontSize: 12,
+        color: Theme.of(context).colorScheme.onSurfaceVariant,
+      ),
+    );
+  }
+}
