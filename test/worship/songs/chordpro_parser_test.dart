@@ -63,4 +63,12 @@ void main() {
       1,
     );
   });
+
+  test('a line of chords in parentheses is read as chords only', () {
+    final line = ChordProParser.parse('([E] [G#m] [B2])').single as ChartLine;
+    expect(line.chordsOnly, isTrue);
+    expect(line.segments.map((s) => s.chord), ['', 'E', 'G#m', 'B2']);
+    final lyrics = ChordProParser.parse('[G]Sublime gracia').single;
+    expect((lyrics as ChartLine).chordsOnly, isFalse);
+  });
 }

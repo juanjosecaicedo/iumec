@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../../core/l10n/app_strings.dart';
 import '../song_form_controller.dart';
 import 'song_chord_bar.dart';
-import 'song_section_card.dart';
 import 'song_section_fields.dart';
+import 'song_section_list.dart';
 
 /// One box per section; the chord bar inserts chords where the cursor is.
 class SongContentTab extends StatefulWidget {
@@ -66,13 +66,11 @@ class _SongContentTabState extends State<SongContentTab> {
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
               ),
-              for (final s in sections)
-                SongSectionCard(
-                  key: ObjectKey(s),
-                  fields: s,
-                  onFocus: () => _active = s.body,
-                  onRemove: sections.length > 1 ? () => _remove(s) : null,
-                ),
+              SongSectionList(
+                sections: sections,
+                onFocus: (s) => _active = s.body,
+                onRemove: sections.length > 1 ? _remove : null,
+              ),
               const SizedBox(height: 12),
               OutlinedButton.icon(
                 onPressed: _add,

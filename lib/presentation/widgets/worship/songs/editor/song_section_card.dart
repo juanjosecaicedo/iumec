@@ -10,11 +10,15 @@ class SongSectionCard extends StatelessWidget {
   final VoidCallback onFocus;
   final VoidCallback? onRemove;
 
+  /// Another section has the same name: outline it in red.
+  final bool duplicate;
+
   const SongSectionCard({
     super.key,
     required this.fields,
     required this.onFocus,
     this.onRemove,
+    this.duplicate = false,
   });
 
   @override
@@ -25,7 +29,9 @@ class SongSectionCard extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(12, 4, 4, 12),
       decoration: BoxDecoration(
         color: cs.surface,
-        border: Border.all(color: cs.outlineVariant),
+        border: duplicate
+            ? Border.all(color: cs.error, width: 1.5)
+            : Border.all(color: cs.outlineVariant),
         borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusLg),
       ),
       child: Column(
@@ -39,6 +45,9 @@ class SongSectionCard extends StatelessWidget {
                   style: const TextStyle(fontWeight: FontWeight.w600),
                   decoration: InputDecoration(
                     hintText: context.tr('Nombre (ej. Verso 1)'),
+                    errorText: duplicate
+                        ? context.tr('Ya hay otra sección con este nombre.')
+                        : null,
                     border: InputBorder.none,
                     counterText: '',
                   ),

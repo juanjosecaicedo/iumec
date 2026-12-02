@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/di/injection.dart';
 import '../../providers/worship_songs_provider.dart';
 import '../../widgets/worship/songs/editor/song_form_app_bar.dart';
+import '../../widgets/worship/songs/editor/song_form_check.dart';
 import '../../widgets/worship/songs/editor/song_form_tabs.dart';
 import '../../widgets/worship/songs/song_form_controller.dart';
 
@@ -48,11 +49,10 @@ class _WorshipSongFormScreenState extends State<WorshipSongFormScreen> {
     if (mounted) setState(() => _loading = false);
   }
 
-  /// The title lives in Details, which may not be on screen: check it here.
   Future<void> _save(BuildContext tabsContext) async {
-    if (_form.title.text.trim().isEmpty) {
-      DefaultTabController.of(tabsContext).animateTo(0);
-      setState(() => _error = 'Escribe el título');
+    final problem = songFormProblem(tabsContext, _form);
+    if (problem != null) {
+      setState(() => _error = problem);
       return;
     }
     _error = null;
