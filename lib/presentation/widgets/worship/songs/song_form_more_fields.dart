@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import 'song_form_controller.dart';
 
-/// Tempo, time signature, themes, ChordPro lyrics and visibility.
+/// Tempo, time signature, themes, description and visibility.
 class SongFormMoreFields extends StatelessWidget {
   final SongFormController form;
   final VoidCallback onChanged;
@@ -45,18 +45,19 @@ class SongFormMoreFields extends StatelessWidget {
           controller: form.themes,
           decoration: InputDecoration(
             labelText: context.tr('Temas'),
-            helperText: context.tr('Separados por coma'),
+            helperText: context.tr('Separados por coma, máximo 4'),
           ),
         ),
         const SizedBox(height: 12),
         TextFormField(
-          controller: form.content,
-          minLines: 8,
-          maxLines: 20,
+          controller: form.description,
+          minLines: 2,
+          maxLines: 6,
+          maxLength: 5000,
           decoration: InputDecoration(
-            labelText: context.tr('Letra con acordes'),
+            labelText: context.tr('Descripción'),
             helperText: context.tr(
-              'Acordes entre corchetes: [G]Sublime [C]gracia',
+              'La ve todo el equipo encima de la primera sección',
             ),
           ),
         ),

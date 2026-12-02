@@ -72,4 +72,55 @@ const Map<String, String> worshipSongsEn = {
   'Vista compacta': 'Compact view',
   'Ya estaba en tu biblioteca': 'It was already in your library',
   'tocas formas de': 'you play shapes of',
+  // Song editor, folders and saved songs.
+  'Biblioteca': 'Library',
+  'Guardadas': 'Saved',
+  'Otras iglesias': 'Other churches',
+  'Carpetas': 'Folders',
+  'Cambiar carpeta': 'Change folder',
+  'Todas las canciones': 'All songs',
+  'Tiene archivos': 'Has files',
+  'Quitar de guardadas': 'Remove from saved',
+  'Guardar canción': 'Save song',
+  'Toca el corazón de una canción para guardarla aquí.':
+      'Tap the heart of a song to save it here.',
+  'Color de acordes': 'Chord color',
+  'Color de notas': 'Note color',
+  'Descripción y notas': 'Description and notes',
+  'Muestra la descripción y las notas de cada sección':
+      'Shows the description and the note of each section',
+  'Verde': 'Green',
+  'Azul': 'Blue',
+  'Negro': 'Black',
+  'Ámbar': 'Amber',
+  'Morado': 'Purple',
+  'Gris': 'Gray',
+  'Tono del equipo': 'Team key',
+  'Cambia la canción para todos': 'Changes the song for everyone',
+  'Cambiar el tono para todo el equipo':
+      'Change the key for the whole team',
+  'Los acordes se transponen para todos. Los capos personales no cambian.':
+      'The chords are transposed for everyone. Personal capos do not change.',
+  'Cambiar tono': 'Change key',
+  'La ve todo el equipo encima de la primera sección':
+      'The whole team sees it above the first section',
+  'Separados por coma, máximo 4': 'Separated by commas, up to 4',
+  'Escribe la letra y pon cada acorde entre [ ] justo antes de la sílaba.':
+      'Type the lyrics and put each chord in [ ] right before its syllable.',
+  'Añadir sección': 'Add section',
+  'Nombre (ej. Verso 1)': 'Name (e.g. Verse 1)',
+  'Quitar sección': 'Remove section',
+  'Nota para el equipo (opcional)': 'Note for the team (optional)',
+  'Acordes en': 'Chords in',
+  'Arrastra para reordenar. Usa ×2 en vez de repetir la parte. Desliza para quitar.':
+      'Drag to reorder. Use ×2 instead of repeating the part. Swipe to remove.',
+  'Añade partes desde las secciones disponibles.':
+      'Add parts from the available sections.',
+  'Menos repeticiones': 'Fewer repeats',
+  'Más repeticiones': 'More repeats',
+  'Añadir parte': 'Add part',
+  'Nombra las secciones en Contenido para añadirlas.':
+      'Name the sections in Content to add them.',
+  'Detalles': 'Details',
+  'Estructura': 'Structure',
 };

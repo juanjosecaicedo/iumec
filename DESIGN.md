@@ -139,6 +139,8 @@ The interface is **monochrome** (white surfaces, black and gray text and icons),
 - **Error (#BA1A1A) + Error Fill (#FFDAD6):** Errors, cancelled states and destructive actions only.
 - **Brand Green (#4DB806):** Kept only for statistics/charts and tiny live indicators (status dots).
 
+- **Chart palette (`chartColor`)**: in a song chart the member picks the color of the chords and of the section notes among `green` (primary), `blue` (#1D4ED8), `ink` (onSurface), `amber` (#B45309), `purple` (#7C3AED) and `gray` (onSurfaceVariant). Use `LuminaFaithDesignSystem.chartColor(context, name)`; it adapts the values to dark mode. These colors only paint chord and note text, never surfaces.
+
 Dynamic colors coming from the backend (category, church, verse theme) never paint surfaces: they appear only as an 8px dot, or inside the full-screen daily-verse story.
 
 **Exception — Statistics:** `widgets/statistics/**`, `member_growth_chart.dart` and `attendance_summary_card.dart` keep their original colors and charts.

@@ -82,6 +82,9 @@ class _WorshipSongListState extends State<WorshipSongList> {
             onEdit: widget.canManage && !p.shared
                 ? () => widget.onEdit(s)
                 : null,
+            onFavorite: p.shared || p.isFavoriting(s.id)
+                ? null
+                : () => p.toggleFavorite(s),
           );
         },
       ),

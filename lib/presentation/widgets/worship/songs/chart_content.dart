@@ -5,6 +5,7 @@ import '../../prayer_requests/prayer_empty_error_view.dart';
 import 'chart_audio_player.dart';
 import 'chart_autoscroller.dart';
 import 'chart_body.dart';
+import 'chart_description_card.dart';
 import 'chart_header.dart';
 import 'chart_speed_bar.dart';
 
@@ -44,6 +45,8 @@ class ChartContent extends StatelessWidget {
     return Column(
       children: [
         ChartHeader(song: provider.song),
+        if (chart.showDetails && (chart.description ?? '').trim().isNotEmpty)
+          ChartDescriptionCard(text: chart.description!.trim()),
         if (audio.isNotEmpty) ChartAudioPlayer(file: audio.first),
         ValueListenableBuilder<bool>(
           valueListenable: scroller.running,

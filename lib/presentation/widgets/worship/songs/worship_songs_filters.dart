@@ -5,7 +5,7 @@ import 'worship_segmented.dart';
 import 'worship_song_search_field.dart';
 import 'worship_songs_filters_row.dart';
 
-/// Own / shared switch, search box and filter chips above the list.
+/// Library / saved / shared switch, search box and filter chips above the list.
 class WorshipSongsFilters extends StatelessWidget {
   final WorshipSongsProvider provider;
 
@@ -20,12 +20,13 @@ class WorshipSongsFilters extends StatelessWidget {
         children: [
           WorshipSegmented(
             height: 36,
-            selected: provider.shared ? 'shared' : 'own',
+            selected: provider.library.name,
             options: {
-              'own': context.tr('Mi biblioteca'),
-              'shared': context.tr('Compartidas'),
+              SongLibrary.own.name: context.tr('Biblioteca'),
+              SongLibrary.saved.name: context.tr('Guardadas'),
+              SongLibrary.shared.name: context.tr('Otras iglesias'),
             },
-            onChanged: (v) => provider.setShared(v == 'shared'),
+            onChanged: (v) => provider.setLibrary(SongLibrary.values.byName(v)),
           ),
           WorshipSongSearchField(onChanged: provider.setSearch),
           Align(

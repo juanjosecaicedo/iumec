@@ -415,6 +415,12 @@ import 'package:iumec/domain/usecases/save_worship_setlist_usecase.dart'
 import 'package:iumec/domain/usecases/save_worship_song_preferences_usecase.dart'
     as _i840;
 import 'package:iumec/domain/usecases/save_worship_song_usecase.dart' as _i500;
+import 'package:iumec/domain/usecases/set_worship_song_favorite_usecase.dart'
+    as _i9101;
+import 'package:iumec/domain/usecases/get_worship_song_folders_usecase.dart'
+    as _i9102;
+import 'package:iumec/domain/usecases/change_worship_song_key_usecase.dart'
+    as _i9103;
 import 'package:iumec/domain/usecases/search_worship_songs_usecase.dart'
     as _i1024;
 import 'package:iumec/domain/usecases/send_worship_chat_message_usecase.dart'
@@ -1540,6 +1546,21 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i500.SaveWorshipSongUseCase>(
       () => _i500.SaveWorshipSongUseCase(gh<_i854.WorshipSongsRepository>()),
     );
+    gh.lazySingleton<_i9101.SetWorshipSongFavoriteUseCase>(
+      () => _i9101.SetWorshipSongFavoriteUseCase(
+        gh<_i854.WorshipSongsRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i9102.GetWorshipSongFoldersUseCase>(
+      () => _i9102.GetWorshipSongFoldersUseCase(
+        gh<_i854.WorshipSongsRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i9103.ChangeWorshipSongKeyUseCase>(
+      () => _i9103.ChangeWorshipSongKeyUseCase(
+        gh<_i854.WorshipSongsRepository>(),
+      ),
+    );
     gh.factory<_i580.PendingAttendanceProvider>(
       () => _i580.PendingAttendanceProvider(
         gh<_i333.GetPendingEventsUseCase>(),
@@ -1608,6 +1629,8 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i17.CopyWorshipSongUseCase>(),
         gh<_i500.SaveWorshipSongUseCase>(),
         gh<_i696.GetWorshipSongFacetsUseCase>(),
+        gh<_i9101.SetWorshipSongFavoriteUseCase>(),
+        gh<_i9102.GetWorshipSongFoldersUseCase>(),
       ),
     );
     gh.factory<_i666.DailyVerseCommentsProvider>(
@@ -1881,6 +1904,7 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i840.SaveWorshipSongPreferencesUseCase>(),
         gh<_i113.SaveWorshipMemberPreferencesUseCase>(),
         gh<_i888.ResetWorshipSongPreferencesUseCase>(),
+        gh<_i9103.ChangeWorshipSongKeyUseCase>(),
       ),
     );
     gh.lazySingleton<_i123.WorshipSettingsProvider>(

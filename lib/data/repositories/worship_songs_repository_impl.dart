@@ -5,6 +5,7 @@ import '../../domain/entities/worship_song_chart.dart';
 import '../../domain/entities/worship_song_facets.dart';
 import '../../domain/entities/worship_song_file.dart';
 import '../../domain/entities/worship_song_filters.dart';
+import '../../domain/entities/worship_song_folder.dart';
 import '../../domain/entities/worship_song_preferences.dart';
 import '../../domain/repositories/worship_songs_repository.dart';
 import '../sources/remote/worship_songs_remote_data_source.dart';
@@ -17,12 +18,14 @@ class WorshipSongsRepositoryImpl implements WorshipSongsRepository {
   @override
   Future<WorshipSongPage> getSongs({
     required bool shared,
+    bool saved = false,
     String? search,
     WorshipSongFilters filters = WorshipSongFilters.none,
     int page = 1,
     int perPage = 20,
   }) => _source.getSongs(
     shared: shared,
+    saved: saved,
     search: search,
     filters: filters,
     page: page,
@@ -66,4 +69,15 @@ class WorshipSongsRepositoryImpl implements WorshipSongsRepository {
   @override
   Future<void> saveMemberPreferences(WorshipMemberPreferences prefs) =>
       _source.saveMemberPreferences(prefs);
+
+  @override
+  Future<void> setFavorite(int songId, bool favorite) =>
+      _source.setFavorite(songId, favorite);
+
+  @override
+  Future<List<WorshipSongFolder>> getFolders() => _source.getFolders();
+
+  @override
+  Future<WorshipSong> changeKey(int songId, String key) =>
+      _source.changeKey(songId, key);
 }

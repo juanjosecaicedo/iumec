@@ -68,6 +68,22 @@ class LuminaFaithDesignSystem {
   // Custom Gray Borders
   static const Color cardBorderColor = Color(0xFFEFEFEF);
 
+  // Chart palette: colors a member can pick for chords and section notes.
+  // Light-mode values; chartColor() adapts them to dark mode.
+  static const Color chartBlue = Color(0xFF1D4ED8);
+  static const Color chartPurple = Color(0xFF7C3AED);
+  static const Color chartAmber = Color(0xFFB45309);
+
+  /// The palette names the API stores for chords and notes.
+  static const List<String> chartPalette = [
+    'green',
+    'blue',
+    'ink',
+    'amber',
+    'purple',
+    'gray',
+  ];
+
   // Spacing (8px stepping system)
   static const double spaceBase = 4.0;
   static const double spaceXs = 8.0;
@@ -161,6 +177,20 @@ class LuminaFaithDesignSystem {
     if (lightColor == textSecondary) return const Color(0xFFA8A8A8);
     if (lightColor.computeLuminance() < 0.1) return const Color(0xFFF5F5F5);
     return Color.lerp(lightColor, Colors.white, 0.38)!;
+  }
+
+  /// The color of a chart palette name ('green', 'blue', 'ink', 'amber',
+  /// 'purple', 'gray'), readable in light and dark mode.
+  static Color chartColor(BuildContext context, String name) {
+    final cs = Theme.of(context).colorScheme;
+    return switch (name) {
+      'ink' => cs.onSurface,
+      'gray' => cs.onSurfaceVariant,
+      'blue' => adaptiveAccent(context, chartBlue),
+      'purple' => adaptiveAccent(context, chartPurple),
+      'amber' => adaptiveAccent(context, chartAmber),
+      _ => cs.primary,
+    };
   }
 
   /// Returns [lightBg] (or a soft tint) in light mode and a dark-surface

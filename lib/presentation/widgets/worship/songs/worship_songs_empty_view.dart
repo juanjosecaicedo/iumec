@@ -23,11 +23,13 @@ class WorshipSongsEmptyView extends StatelessWidget {
     return PrayerEmptyOrErrorView(
       icon: Icons.music_note_outlined,
       title: context.tr('No hay canciones'),
-      subtitle: context.tr(
-        provider.shared
-            ? 'Aún no hay canciones compartidas por otras iglesias.'
-            : 'Tu biblioteca está vacía.',
-      ),
+      subtitle: context.tr(switch (provider.library) {
+        SongLibrary.shared =>
+          'Aún no hay canciones compartidas por otras iglesias.',
+        SongLibrary.saved =>
+          'Toca el corazón de una canción para guardarla aquí.',
+        SongLibrary.own => 'Tu biblioteca está vacía.',
+      }),
     );
   }
 }
