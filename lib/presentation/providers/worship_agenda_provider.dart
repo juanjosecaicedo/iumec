@@ -53,12 +53,13 @@ class WorshipAgendaProvider extends ChangeNotifier with SafeNotifierMixin {
     if (value == WorshipAgendaFilter.past && _past == null) await load();
   }
 
-  Future<void> load() async {
+  Future<void> load({bool silent = false}) async {
+    if (silent && _loading) return;
     final request = ++_request;
     final filter = _filter;
-    _loading = true;
+    _loading = !silent;
     _error = null;
-    notifyListeners();
+    if (!silent) notifyListeners();
     try {
       final upcoming = await _getAssignments();
       if (request != _request) return;
@@ -78,7 +79,7 @@ class WorshipAgendaProvider extends ChangeNotifier with SafeNotifierMixin {
       if (request == _request) _error = 'No se pudo cargar tu agenda.';
     } finally {
       if (request == _request) {
-        _loading = false;
+        if (!silent) _loading = false;
         notifyListeners();
       }
     }

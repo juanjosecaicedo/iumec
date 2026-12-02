@@ -23,6 +23,19 @@ void main() {
     expect(p.items, isEmpty);
   });
 
+  test('silent refresh retains rows and keeps the loading state hidden', () async {
+    final repo = FakeSongsRepository();
+    final p = songsProvider(repo);
+    await p.load();
+    repo.listError = const NetworkFailure();
+
+    await p.refreshSilently();
+
+    expect(p.items, [sampleSong]);
+    expect(p.loading, isFalse);
+    expect(p.error, isNotNull);
+  });
+
   test('search is trimmed and sent to the server', () async {
     final repo = FakeSongsRepository();
     final p = songsProvider(repo);

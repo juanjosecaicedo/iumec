@@ -72,6 +72,19 @@ void main() {
     expect(agenda.error, isNotNull);
   });
 
+  test('silent refresh updates data without showing a loading state', () async {
+    await agenda.load();
+    var sawLoading = false;
+    agenda.addListener(() => sawLoading = sawLoading || agenda.loading);
+    repo.upcoming = [assignment(4)];
+
+    await agenda.load(silent: true);
+
+    expect(agenda.pending.map((a) => a.id), [4]);
+    expect(agenda.loading, isFalse);
+    expect(sawLoading, isFalse);
+  });
+
   test('decline reason joins reason and note, capped at 255', () {
     expect(
       composeDeclineReason('Viaje', 'Estaré fuera'),

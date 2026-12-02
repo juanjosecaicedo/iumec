@@ -39,9 +39,11 @@ class WorshipOrganizeProvider extends ChangeNotifier with SafeNotifierMixin {
   Future<void> load({
     required bool canSchedule,
     required bool canSettings,
+    bool silent = false,
   }) async {
+    if (silent && loading) return;
     final request = ++_request;
-    loading = true;
+    loading = !silent;
     error = null;
     if (!canSchedule) {
       pending = [];
@@ -53,7 +55,7 @@ class WorshipOrganizeProvider extends ChangeNotifier with SafeNotifierMixin {
       positionsCount = 0;
       leadingPositions = 0;
     }
-    notifyListeners();
+    if (!silent) notifyListeners();
     try {
       final today = DateTime.now();
       if (canSchedule) {
@@ -80,7 +82,7 @@ class WorshipOrganizeProvider extends ChangeNotifier with SafeNotifierMixin {
       }
     } finally {
       if (request == _request) {
-        loading = false;
+        if (!silent) loading = false;
         notifyListeners();
       }
     }

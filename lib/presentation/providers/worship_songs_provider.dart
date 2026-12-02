@@ -95,14 +95,15 @@ class WorshipSongsProvider extends ChangeNotifier with SafeNotifierMixin {
     return load();
   }
 
-  Future<void> load({bool keepItems = false}) async {
+  Future<void> load({bool keepItems = false, bool silent = false}) async {
+    if (silent && _loading) return;
     if (_facetsShared != _shared) _loadFacets();
     final request = ++_request;
-    _loading = true;
+    _loading = !silent;
     _loadingMore = false;
     _error = null;
     if (!keepItems) _items = [];
-    notifyListeners();
+    if (!silent) notifyListeners();
     try {
       final page = await _getSongs(
         shared: _shared,
@@ -119,7 +120,7 @@ class WorshipSongsProvider extends ChangeNotifier with SafeNotifierMixin {
       if (request == _request) _error = 'No se pudieron cargar las canciones.';
     } finally {
       if (request == _request) {
-        _loading = false;
+        if (!silent) _loading = false;
         notifyListeners();
       }
     }
@@ -127,6 +128,9 @@ class WorshipSongsProvider extends ChangeNotifier with SafeNotifierMixin {
 
   /// Reloads keeping the current rows on screen (pull to refresh).
   Future<void> refresh() => load(keepItems: true);
+
+  /// Refreshes from the API without showing a loading state.
+  Future<void> refreshSilently() => load(keepItems: true, silent: true);
 
   Future<void> loadMore() async {
     if (_loading || _loadingMore || !_hasMore) return;

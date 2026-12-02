@@ -47,7 +47,7 @@ class _WorshipSongListState extends State<WorshipSongList> {
   Widget build(BuildContext context) {
     final p = widget.provider;
     if (p.loading) return const Center(child: CircularProgressIndicator());
-    if (p.error != null) {
+    if (p.error != null && p.items.isEmpty) {
       return PrayerEmptyOrErrorView(
         icon: Icons.error_outline,
         title: context.tr('No se pudo cargar'),

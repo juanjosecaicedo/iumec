@@ -19,12 +19,12 @@ class WorshipChatsProvider extends ChangeNotifier with SafeNotifierMixin {
   bool get loading => _loading;
   String? get error => _error;
 
-  Future<void> load() async {
+  Future<void> load({bool silent = false}) async {
     if (_loading) return;
     final gen = _generation;
-    _loading = true;
+    _loading = !silent;
     _error = null;
-    notifyListeners();
+    if (!silent) notifyListeners();
     try {
       final items = await _getChats();
       if (gen != _generation) return;
