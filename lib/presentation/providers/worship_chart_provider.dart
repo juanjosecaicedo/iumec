@@ -6,6 +6,7 @@ import '../../domain/entities/worship_song.dart';
 import '../../domain/entities/worship_song_chart.dart';
 import '../../domain/entities/worship_song_file.dart';
 import '../../domain/entities/worship_song_preferences.dart';
+import '../../domain/usecases/change_worship_song_key_usecase.dart';
 import '../../domain/usecases/get_worship_song_chart_usecase.dart';
 import '../../domain/usecases/get_worship_song_files_usecase.dart';
 import '../../domain/usecases/get_worship_song_preferences_usecase.dart';
@@ -25,6 +26,7 @@ class WorshipChartProvider extends ChangeNotifier with SafeNotifierMixin {
   final SaveWorshipSongPreferencesUseCase _saveSongPrefs;
   final SaveWorshipMemberPreferencesUseCase _saveMemberPrefs;
   final ResetWorshipSongPreferencesUseCase _reset;
+  final ChangeWorshipSongKeyUseCase _changeKey;
 
   WorshipChartProvider(
     this._getChart,
@@ -34,9 +36,11 @@ class WorshipChartProvider extends ChangeNotifier with SafeNotifierMixin {
     this._saveSongPrefs,
     this._saveMemberPrefs,
     this._reset,
+    this._changeKey,
   );
 
   late int _songId;
+  bool _isOwn = true;
   String? _keyOverride;
   WorshipSongChart? _chart;
   WorshipSong? _song;
@@ -51,6 +55,9 @@ class WorshipChartProvider extends ChangeNotifier with SafeNotifierMixin {
   WorshipSong? get song => _song;
   List<WorshipSongFile> get files => _files;
   bool get loading => _loading;
+
+  /// False when the song belongs to another church (shared library).
+  bool get isOwn => _isOwn;
   bool get saving => _saving;
   String? get error => _error;
   String? get actionError => _actionError;
@@ -59,6 +66,7 @@ class WorshipChartProvider extends ChangeNotifier with SafeNotifierMixin {
   /// has not saved a personal key for this song.
   Future<void> load(int songId, {String? planKey, bool isOwn = true}) async {
     _songId = songId;
+    _isOwn = isOwn;
     _loading = true;
     _error = null;
     notifyListeners();
@@ -191,6 +199,9 @@ class WorshipChartProvider extends ChangeNotifier with SafeNotifierMixin {
     int? fontSize,
     bool? compact,
     bool? twoColumns,
+    String? chordColor,
+    String? notesColor,
+    bool? showDetails,
   }) {
     final c = _chart;
     if (c == null) return Future.value();
@@ -204,10 +215,24 @@ class WorshipChartProvider extends ChangeNotifier with SafeNotifierMixin {
           chordsWeight: c.chordsWeight,
           compactView: compact ?? c.compactView,
           twoColumns: twoColumns ?? c.twoColumns,
+          chordColor: chordColor ?? c.chordColor,
+          notesColor: notesColor ?? c.notesColor,
+          showDetails: showDetails ?? c.showDetails,
         ),
       ),
       nextKeyOverride: c.soundingKey,
     );
+  }
+
+  /// Moves the song to [key] for the whole team. The member keeps reading in
+  /// their own key, if they saved one.
+  Future<void> changeTeamKey(String key) {
+    final c = _chart;
+    if (c == null || key == c.defaultKey) return Future.value();
+    final personal = c.soundingKey == c.defaultKey ? null : c.soundingKey;
+    return _apply(() async {
+      _song = await _changeKey(_songId, key);
+    }, nextKeyOverride: personal);
   }
 
   Future<void> resetSong() {

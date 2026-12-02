@@ -10,12 +10,14 @@ class GetWorshipSongsUseCase {
 
   Future<WorshipSongPage> call({
     required bool shared,
+    bool saved = false,
     String? search,
     WorshipSongFilters filters = WorshipSongFilters.none,
     int page = 1,
     int perPage = 20,
   }) => _repository.getSongs(
     shared: shared,
+    saved: saved,
     search: search,
     filters: filters,
     page: page,

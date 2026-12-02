@@ -6,7 +6,8 @@ import 'song_filter_chip.dart';
 import 'song_filter_option_sheet.dart';
 import 'song_tempo_filter_chip.dart';
 
-/// Horizontally scrollable chips: key, theme, church (shared only) and tempo.
+/// Horizontally scrollable chips: key, theme, artist, church (shared only)
+/// and tempo.
 /// Each opens a bottom sheet with the values the library actually has.
 class WorshipSongsFiltersRow extends StatelessWidget {
   final WorshipSongsProvider provider;
@@ -64,6 +65,20 @@ class WorshipSongsFiltersRow extends StatelessWidget {
               facets.themes,
               f.theme,
               (v) => provider.setFilters(f.withTheme(v)),
+            ),
+          ),
+          SongFilterChip(
+            label: f.artist == null
+                ? context.tr('Artista')
+                : '${context.tr('Artista')}: ${f.artist}',
+            active: f.artist != null,
+            enabled: facets.artists.isNotEmpty || f.artist != null,
+            onTap: () => _pick(
+              context,
+              context.tr('Artista'),
+              facets.artists,
+              f.artist,
+              (v) => provider.setFilters(f.withArtist(v)),
             ),
           ),
           if (provider.shared) SongChurchFilterChip(provider: provider),

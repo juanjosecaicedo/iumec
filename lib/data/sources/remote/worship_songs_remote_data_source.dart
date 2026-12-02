@@ -3,10 +3,12 @@ import '../../../domain/entities/worship_member_preferences.dart';
 import '../../../domain/entities/worship_song.dart';
 import '../../../domain/entities/worship_song_preferences.dart';
 import '../../../domain/entities/worship_song_filters.dart';
+import '../../../domain/entities/worship_song_folder.dart';
 import '../../models/worship_preferences_model.dart';
 import '../../models/worship_song_chart_model.dart';
 import '../../models/worship_song_facets_model.dart';
 import '../../models/worship_song_file_model.dart';
+import '../../models/worship_song_folder_model.dart';
 import '../../models/worship_song_model.dart';
 import 'worship_api.dart';
 
@@ -17,6 +19,7 @@ class WorshipSongsRemoteDataSource {
 
   Future<WorshipSongPageModel> getSongs({
     required bool shared,
+    bool saved = false,
     String? search,
     WorshipSongFilters filters = WorshipSongFilters.none,
     int page = 1,
@@ -28,6 +31,7 @@ class WorshipSongsRemoteDataSource {
         'scope': shared ? 'shared' : 'own',
         'page': '$page',
         'per_page': '$perPage',
+        if (saved && !shared) 'favorites': '1',
         if (search != null && search.trim().isNotEmpty) 'search': search.trim(),
         ...filters.toQuery(shared: shared),
       },
@@ -88,4 +92,19 @@ class WorshipSongsRemoteDataSource {
     'worship/me/preferences',
     body: WorshipPreferencesModel.memberToJson(p),
   );
+
+  Future<void> setFavorite(int songId, bool favorite) => favorite
+      ? _api.put('worship/songs/$songId/favorite')
+      : _api.delete('worship/songs/$songId/favorite');
+
+  Future<List<WorshipSongFolder>> getFolders() async =>
+      WorshipSongFolderModel.listFromJson(
+        await _api.get('worship/song-folders'),
+      );
+
+  /// Moves the chords to [key] for the whole team.
+  Future<WorshipSongModel> changeKey(int songId, String key) async =>
+      WorshipSongModel.fromJson(
+        await _api.put('worship/songs/$songId/key', body: {'key': key}),
+      );
 }

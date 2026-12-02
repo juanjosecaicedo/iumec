@@ -5,14 +5,17 @@ import 'package:iumec/domain/entities/worship_song_chart.dart';
 import 'package:iumec/domain/entities/worship_song_facets.dart';
 import 'package:iumec/domain/entities/worship_song_file.dart';
 import 'package:iumec/domain/entities/worship_song_filters.dart';
+import 'package:iumec/domain/entities/worship_song_folder.dart';
 import 'package:iumec/domain/entities/worship_song_preferences.dart';
 import 'package:iumec/domain/repositories/worship_access_repository.dart';
 import 'package:iumec/domain/repositories/worship_songs_repository.dart';
+import 'package:iumec/domain/usecases/change_worship_song_key_usecase.dart';
 import 'package:iumec/domain/usecases/copy_worship_song_usecase.dart';
 import 'package:iumec/domain/usecases/get_worship_access_usecase.dart';
 import 'package:iumec/domain/usecases/get_worship_song_chart_usecase.dart';
 import 'package:iumec/domain/usecases/get_worship_song_facets_usecase.dart';
 import 'package:iumec/domain/usecases/get_worship_song_files_usecase.dart';
+import 'package:iumec/domain/usecases/get_worship_song_folders_usecase.dart';
 import 'package:iumec/domain/usecases/get_worship_song_preferences_usecase.dart';
 import 'package:iumec/domain/usecases/get_worship_song_usecase.dart';
 import 'package:iumec/domain/usecases/get_worship_songs_usecase.dart';
@@ -20,6 +23,7 @@ import 'package:iumec/domain/usecases/reset_worship_song_preferences_usecase.dar
 import 'package:iumec/domain/usecases/save_worship_member_preferences_usecase.dart';
 import 'package:iumec/domain/usecases/save_worship_song_preferences_usecase.dart';
 import 'package:iumec/domain/usecases/save_worship_song_usecase.dart';
+import 'package:iumec/domain/usecases/set_worship_song_favorite_usecase.dart';
 import 'package:iumec/presentation/providers/worship_access_provider.dart';
 import 'package:iumec/presentation/providers/worship_chart_provider.dart';
 import 'package:iumec/presentation/providers/worship_songs_provider.dart';
@@ -70,7 +74,14 @@ class FakeSongsRepository implements WorshipSongsRepository {
   WorshipSongPreferences prefs = const WorshipSongPreferences(capo: 0);
   List<WorshipSongFile> files = const [];
   String? lastScope;
+  bool lastSaved = false;
   String? lastSearch;
+  Object? favoriteError;
+  final favorites = <(int, bool)>[];
+  final teamKeys = <String>[];
+  List<WorshipSongFolder> folders = const [
+    WorshipSongFolder(id: 3, name: 'Navidad', songsCount: 2),
+  ];
   WorshipSongFilters lastFilters = WorshipSongFilters.none;
   final facetScopes = <String>[];
   WorshipSongFacets facets = const WorshipSongFacets(
@@ -84,6 +95,7 @@ class FakeSongsRepository implements WorshipSongsRepository {
   @override
   Future<WorshipSongPage> getSongs({
     required bool shared,
+    bool saved = false,
     String? search,
     WorshipSongFilters filters = WorshipSongFilters.none,
     int page = 1,
@@ -91,6 +103,7 @@ class FakeSongsRepository implements WorshipSongsRepository {
   }) async {
     if (listError != null) throw listError!;
     lastScope = shared ? 'shared' : 'own';
+    lastSaved = saved;
     lastSearch = search;
     lastFilters = filters;
     return WorshipSongPage(
@@ -146,6 +159,21 @@ class FakeSongsRepository implements WorshipSongsRepository {
   @override
   Future<void> saveMemberPreferences(WorshipMemberPreferences p) async =>
       savedMemberPrefs.add(p);
+
+  @override
+  Future<void> setFavorite(int songId, bool favorite) async {
+    if (favoriteError != null) throw favoriteError!;
+    favorites.add((songId, favorite));
+  }
+
+  @override
+  Future<List<WorshipSongFolder>> getFolders() async => folders;
+
+  @override
+  Future<WorshipSong> changeKey(int songId, String key) async {
+    teamKeys.add(key);
+    return sampleSong;
+  }
 }
 
 WorshipSongsProvider songsProvider(FakeSongsRepository r) =>
@@ -155,6 +183,8 @@ WorshipSongsProvider songsProvider(FakeSongsRepository r) =>
       CopyWorshipSongUseCase(r),
       SaveWorshipSongUseCase(r),
       GetWorshipSongFacetsUseCase(r),
+      SetWorshipSongFavoriteUseCase(r),
+      GetWorshipSongFoldersUseCase(r),
     );
 
 WorshipChartProvider chartProvider(FakeSongsRepository r) =>
@@ -166,6 +196,7 @@ WorshipChartProvider chartProvider(FakeSongsRepository r) =>
       SaveWorshipSongPreferencesUseCase(r),
       SaveWorshipMemberPreferencesUseCase(r),
       ResetWorshipSongPreferencesUseCase(r),
+      ChangeWorshipSongKeyUseCase(r),
     );
 
 class _AccessRepo implements WorshipAccessRepository {

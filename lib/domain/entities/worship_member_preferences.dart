@@ -7,6 +7,9 @@ class WorshipMemberPreferences {
   final String chordsWeight;
   final bool compactView;
   final bool twoColumns;
+  final String chordColor;
+  final String notesColor;
+  final bool showDetails;
 
   const WorshipMemberPreferences({
     required this.songView,
@@ -16,5 +19,8 @@ class WorshipMemberPreferences {
     required this.chordsWeight,
     required this.compactView,
     required this.twoColumns,
+    this.chordColor = 'green',
+    this.notesColor = 'amber',
+    this.showDetails = true,
   });
 }

@@ -4,11 +4,13 @@ import '../entities/worship_song_chart.dart';
 import '../entities/worship_song_facets.dart';
 import '../entities/worship_song_file.dart';
 import '../entities/worship_song_filters.dart';
+import '../entities/worship_song_folder.dart';
 import '../entities/worship_song_preferences.dart';
 
 abstract class WorshipSongsRepository {
   Future<WorshipSongPage> getSongs({
     required bool shared,
+    bool saved = false,
     String? search,
     WorshipSongFilters filters = WorshipSongFilters.none,
     int page = 1,
@@ -24,4 +26,7 @@ abstract class WorshipSongsRepository {
   Future<void> saveSongPreferences(int songId, WorshipSongPreferences prefs);
   Future<void> resetSongPreferences(int songId);
   Future<void> saveMemberPreferences(WorshipMemberPreferences prefs);
+  Future<void> setFavorite(int songId, bool favorite);
+  Future<List<WorshipSongFolder>> getFolders();
+  Future<WorshipSong> changeKey(int songId, String key);
 }
