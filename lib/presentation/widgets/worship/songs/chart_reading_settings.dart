@@ -3,11 +3,11 @@ import '../../../../core/l10n/app_strings.dart';
 import '../../../providers/worship_chart_provider.dart';
 import 'chart_color_settings.dart';
 import 'chart_font_slider.dart';
-import 'chart_compact_switch.dart';
 import 'chart_setting_label.dart';
 import 'worship_segmented.dart';
 
-/// Notation, view, font size and compact view: how the member reads songs.
+/// Notation, view and font size: how the member reads songs. Repeated
+/// sections are always shown in full, so there is no compact view switch.
 class ChartReadingSettings extends StatelessWidget {
   final WorshipChartProvider provider;
 
@@ -49,10 +49,6 @@ class ChartReadingSettings extends StatelessWidget {
         ChartFontSlider(
           value: c.fontSize,
           onChanged: (v) => p.setReading(fontSize: v),
-        ),
-        ChartCompactSwitch(
-          value: c.compactView,
-          onChanged: (v) => p.setReading(compact: v),
         ),
         ChartColorSettings(provider: p),
       ],

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../../../core/utils/chart_sections.dart';
 import '../../../../core/utils/chordpro_parser.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../domain/entities/worship_song_chart.dart';
@@ -17,33 +18,24 @@ class ChartBody extends StatelessWidget {
   List<Widget> _children(List<ChartItem> items, ChartTextStyle style) {
     var index = 0;
     return [
-      for (var i = 0; i < items.length; i++)
-        switch (items[i]) {
+      for (final item in items)
+        switch (item) {
           ChartSection(:final title) => ChartSectionHeader(
             title: title,
             section: chart.sectionAt(index++, title),
-            collapsed: chart.compactView && _withoutLines(items, i),
             style: style,
           ),
           ChartBlank() => const SizedBox(height: 6),
-          final ChartLine line => ChartLineView(line: line, style: style),
+          ChartLine() => ChartLineView(line: item, style: style),
         },
     ];
   }
 
-  /// A header with no lines under it: compact view kept only the label of a
-  /// section already shown above.
-  static bool _withoutLines(List<ChartItem> items, int at) {
-    for (final item in items.skip(at + 1)) {
-      if (item is ChartLine) return false;
-      if (item is ChartSection) return true;
-    }
-    return true;
-  }
-
   @override
   Widget build(BuildContext context) {
-    final items = ChordProParser.parse(chart.content);
+    final items = expandRepeatedSections(
+      ChordProParser.parse(chart.content),
+    );
     final style = ChartTextStyle.of(context, chart);
     if (items.isEmpty) {
       return Center(
