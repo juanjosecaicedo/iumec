@@ -18,6 +18,22 @@ class ChartLineView extends StatelessWidget {
         child: Text(line.plainText, style: style.lyrics),
       );
     }
+    if (line.chordsOnly) {
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 10),
+        child: Text.rich(
+          TextSpan(
+            children: [
+              for (final s in line.segments) ...[
+                if (s.chord.isNotEmpty)
+                  TextSpan(text: s.chord, style: style.chord),
+                TextSpan(text: s.text, style: style.lyrics),
+              ],
+            ],
+          ),
+        ),
+      );
+    }
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Wrap(

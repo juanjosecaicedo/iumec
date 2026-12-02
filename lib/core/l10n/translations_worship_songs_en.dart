@@ -215,4 +215,12 @@ const Map<String, String> worshipSongsEn = {
       'Show songs from',
   'canciones importadas':
       'songs imported',
+  'Ya hay otra sección con este nombre.':
+      'Another section already has this name.',
+  'Hay secciones con el mismo nombre:':
+      'Some sections share a name:',
+  'Cambia el nombre de una de ellas para poder guardar.':
+      'Rename one of them to save.',
+  'Hay secciones con el mismo nombre. Cámbialas para poder guardar.':
+      'Some sections share a name. Rename them to save.',
 };
