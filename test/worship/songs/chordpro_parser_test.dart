@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:iumec/core/utils/chart_sections.dart';
 import 'package:iumec/core/utils/chordpro_parser.dart';
 
 void main() {
@@ -70,5 +71,19 @@ void main() {
     expect(line.segments.map((s) => s.chord), ['', 'E', 'G#m', 'B2']);
     final lyrics = ChordProParser.parse('[G]Sublime gracia').single;
     expect((lyrics as ChartLine).chordsOnly, isFalse);
+  });
+
+  test('a repeated section with only its label gets its lines back', () {
+    final items = expandRepeatedSections(
+      ChordProParser.parse('[Coro]\n[G]Santo\n\n[Verso]\nHola\n\n[Coro]\n\n[Final]'),
+    );
+    final titles = items.whereType<ChartSection>().map((s) => s.title);
+    expect(titles, ['Coro', 'Verso', 'Coro', 'Final']);
+    final afterSecondCoro = items.indexWhere(
+      (i) => i is ChartSection && i.title == 'Coro',
+      1,
+    );
+    expect((items[afterSecondCoro + 1] as ChartLine).plainText, 'Santo');
+    expect(items.last, isA<ChartSection>());
   });
 }
