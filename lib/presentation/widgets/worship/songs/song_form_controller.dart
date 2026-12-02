@@ -24,6 +24,7 @@ class SongFormController {
   final description = TextEditingController();
   List<SongSectionFields> sections = [SongSectionFields()];
   List<WorshipSongPart> parts = [];
+  List<int> folderIds = [];
   String key = 'G';
   bool minor = false;
   bool shared = false;
@@ -43,6 +44,7 @@ class SongFormController {
         ? [SongSectionFields()]
         : parsed.map(SongSectionFields.new).toList();
     parts = [...s.structure];
+    folderIds = [...s.folderIds];
     minor = s.defaultKey.endsWith('m');
     key = s.defaultKey.replaceAll(RegExp(r'm$'), '');
     shared = s.isShared;
@@ -78,6 +80,7 @@ class SongFormController {
       description: _orNull(description),
       structure: parts,
       sectionNotes: SongSections.notes(texts),
+      folderIds: folderIds,
     );
   }
 

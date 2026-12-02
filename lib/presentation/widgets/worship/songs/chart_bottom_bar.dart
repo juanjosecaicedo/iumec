@@ -1,8 +1,11 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../domain/entities/worship_song_chart.dart';
+import '../../../providers/worship_chart_provider.dart';
 import 'chart_autoscroller.dart';
 import 'chart_bar_control.dart';
+import 'chart_key_capo_sheet.dart';
 
 /// Tono / Capo / Cifrado / Vista summary (tap opens the settings) and the
 /// autoscroll button.
@@ -54,7 +57,13 @@ class ChartBottomBar extends StatelessWidget {
                 label: e.key,
                 value: e.value,
                 highlighted: e.key == 'Cifrado' && chart.notation != 'american',
-                onTap: onSettings,
+                // Tono and Capo open their own sheet; the rest, "Mi partitura".
+                onTap: e.key == 'Tono' || e.key == 'Capo'
+                    ? () => showChartKeyCapoSheet(
+                        context,
+                        context.read<WorshipChartProvider>(),
+                      )
+                    : onSettings,
               ),
             const SizedBox(width: 4),
             ValueListenableBuilder<bool>(

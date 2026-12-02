@@ -6,6 +6,7 @@ import '../../domain/entities/worship_song_facets.dart';
 import '../../domain/entities/worship_song_file.dart';
 import '../../domain/entities/worship_song_filters.dart';
 import '../../domain/entities/worship_song_folder.dart';
+import '../../domain/entities/worship_upload.dart';
 import '../../domain/entities/worship_song_preferences.dart';
 import '../../domain/repositories/worship_songs_repository.dart';
 import '../sources/remote/worship_songs_remote_data_source.dart';
@@ -80,4 +81,32 @@ class WorshipSongsRepositoryImpl implements WorshipSongsRepository {
   @override
   Future<WorshipSong> changeKey(int songId, String key) =>
       _source.changeKey(songId, key);
+
+  @override
+  Future<WorshipSongFile> addFile(
+    int songId, {
+    WorshipUpload? file,
+    String? name,
+    String? url,
+  }) => _source.addFile(songId, file: file, name: name, url: url);
+
+  @override
+  Future<WorshipSongFile> renameFile(int fileId, String name, {String? url}) =>
+      _source.renameFile(fileId, name, url: url);
+
+  @override
+  Future<void> deleteFile(int fileId) => _source.deleteFile(fileId);
+
+  @override
+  Future<WorshipSongImportResult> importSongs(
+    List<WorshipUpload> files, {
+    int? folderId,
+  }) => _source.importSongs(files, folderId: folderId);
+
+  @override
+  Future<WorshipSongFolder> saveFolder(String name, {int? id}) =>
+      _source.saveFolder(name, id: id);
+
+  @override
+  Future<void> deleteFolder(int id) => _source.deleteFolder(id);
 }

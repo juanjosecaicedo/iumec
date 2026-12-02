@@ -1,22 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import '../../../../core/di/injection.dart';
 import '../../../../core/l10n/app_strings.dart';
-import '../../../../domain/entities/worship_ability.dart';
-import '../../../providers/worship_access_provider.dart';
 import '../../../providers/worship_chart_provider.dart';
-import 'chart_capo_stepper.dart';
-import 'chart_key_selector.dart';
 import 'chart_reading_settings.dart';
-import 'chart_setting_label.dart';
 import 'chart_settings_header.dart';
-import 'chart_team_key_tile.dart';
-
-/// Song editors of the owning church may change the key for everyone.
-bool _canChangeTeamKey(WorshipChartProvider provider) =>
-    provider.isOwn &&
-    sl.isRegistered<WorshipAccessProvider>() &&
-    sl<WorshipAccessProvider>().can(WorshipAbility.manageSongs);
 
 Future<void> showChartSettingsSheet(
   BuildContext context,
@@ -31,16 +18,15 @@ Future<void> showChartSettingsSheet(
     ),
     builder: (_) => ChangeNotifierProvider.value(
       value: provider,
-      child: ChartSettingsSheet(canChangeTeamKey: _canChangeTeamKey(provider)),
+      child: const ChartSettingsSheet(),
     ),
   );
 }
 
-/// "Mi partitura": personal settings, applied (and saved) as they change.
+/// "Mi partitura": personal reading settings, applied (and saved) as they
+/// change. Key and capo have their own sheet (chart_key_capo_sheet.dart).
 class ChartSettingsSheet extends StatelessWidget {
-  final bool canChangeTeamKey;
-
-  const ChartSettingsSheet({super.key, this.canChangeTeamKey = false});
+  const ChartSettingsSheet({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -61,24 +47,7 @@ class ChartSettingsSheet extends StatelessWidget {
                 style: TextStyle(color: cs.error),
               ),
             const SizedBox(height: 18),
-            ChartSettingLabel(
-              context.tr('Tono'),
-              hint: '${context.tr('Original')}: ${c.defaultKey}',
-            ),
-            ChartKeySelector(
-              defaultKey: c.defaultKey,
-              selected: c.soundingKey,
-              onSelected: p.setKey,
-            ),
-            const SizedBox(height: 18),
-            ChartSettingLabel(
-              context.tr('Capo'),
-              hint: context.tr('Independiente del tono'),
-            ),
-            ChartCapoStepper(chart: c, onChanged: p.setCapo),
-            const SizedBox(height: 18),
             ChartReadingSettings(provider: p),
-            if (canChangeTeamKey) ChartTeamKeyTile(provider: p),
             const SizedBox(height: 18),
             Text(
               context.tr(

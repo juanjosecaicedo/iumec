@@ -76,7 +76,7 @@ class _WorshipSongChartScreenState extends State<WorshipSongChartScreen> {
           appBar: ChartAppBar(
             chart: p.chart,
             files: p.files,
-            onFiles: () => showChartFilesSheet(context, p.files),
+            onFiles: () => openChartFiles(context, p),
           ),
           body: ChartContent(
             provider: p,

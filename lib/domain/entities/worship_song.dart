@@ -115,6 +115,9 @@ class WorshipSongDraft {
   final List<WorshipSongPart> structure;
   final Map<String, String> sectionNotes;
 
+  /// Folders of the church; null leaves the song's folders as they are.
+  final List<int>? folderIds;
+
   const WorshipSongDraft({
     required this.title,
     required this.defaultKey,
@@ -127,5 +130,6 @@ class WorshipSongDraft {
     this.description,
     this.structure = const [],
     this.sectionNotes = const {},
+    this.folderIds,
   });
 }

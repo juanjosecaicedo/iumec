@@ -124,4 +124,95 @@ const Map<String, String> worshipSongsEn = {
   'Detalles': 'Details',
   'Estructura': 'Structure',
   'Ninguno': 'None',
+  // Folders, advanced filter, import and song files.
+  'Agrupa canciones: Navidad, Santa Cena…':
+      'Group songs: Christmas, Communion…',
+  'Archivos':
+      'Files',
+  'Audio':
+      'Audio',
+  'Audio, PDF, documentos o imágenes':
+      'Audio, PDF, documents or images',
+  'Añadir a la biblioteca':
+      'Add to the library',
+  'Añadir archivo':
+      'Add file',
+  'Añadir enlace':
+      'Add link',
+  'ChordPro, texto o PDF; hasta 40 archivos':
+      'ChordPro, text or PDF; up to 40 files',
+  'Crear carpeta':
+      'Create folder',
+  'Documentos':
+      'Documents',
+  'El servidor todavía no lee PDF. Exporta la canción como texto.':
+      'The server cannot read PDFs yet. Export the song as text.',
+  'Eliminar carpeta':
+      'Delete folder',
+  'Enlaces':
+      'Links',
+  'Escribe letra y acordes, y arma la estructura':
+      'Write lyrics and chords, and set the structure',
+  'Escribe un nombre':
+      'Type a name',
+  'Escribe una dirección válida (https://…)':
+      'Type a valid address (https://…)',
+  'Filtro avanzado':
+      'Advanced filter',
+  'Importando canciones…':
+      'Importing songs…',
+  'Importar archivos':
+      'Import files',
+  'Imágenes':
+      'Images',
+  'Limpiar':
+      'Clear',
+  'Mi capo':
+      'My capo',
+  'Mi tono':
+      'My key',
+  'Navidad, Santa Cena…':
+      'Christmas, Communion…',
+  'No se pudieron cargar los archivos.':
+      'The files could not be loaded.',
+  'No se pudieron leer:':
+      'Could not be read:',
+  'No se pudo eliminar la carpeta.':
+      'The folder could not be deleted.',
+  'No se pudo guardar la carpeta.':
+      'The folder could not be saved.',
+  'Nombre de la carpeta':
+      'Folder name',
+  'Opciones de la carpeta':
+      'Folder options',
+  'Opciones del archivo':
+      'File options',
+  'Renombrar':
+      'Rename',
+  'Renombrar carpeta':
+      'Rename folder',
+  'Revisa las canciones importadas antes de usarlas.':
+      'Review the imported songs before using them.',
+  'Solo tu vista · sin conexión':
+      'Only your view · works offline',
+  'Sube audio, PDF, documentos o imágenes, o añade un enlace con +.':
+      'Upload audio, PDF, documents or images, or add a link with +.',
+  'Subir archivo':
+      'Upload file',
+  'Sus canciones siguen en la biblioteca.':
+      'Its songs stay in the library.',
+  'Tipo de archivo no admitido':
+      'File type not allowed',
+  'Tono y capo':
+      'Key and capo',
+  'Tu tono y tu capo se guardan por canción y no cambian lo que ve el equipo.':
+      'Your key and capo are saved per song and do not change what the team sees.',
+  'Una canción puede estar en varias carpetas. Borrar una carpeta no borra sus canciones.':
+      'A song can be in several folders. Deleting a folder never deletes its songs.',
+  'Ver canciones':
+      'Show songs',
+  'Ver canciones de':
+      'Show songs from',
+  'canciones importadas':
+      'songs imported',
 };

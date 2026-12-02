@@ -28,17 +28,20 @@ class ChartHeader extends StatelessWidget {
               Container(
                 height: 32,
                 padding: const EdgeInsets.symmetric(horizontal: 12),
-                alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: cs.surfaceContainer,
                   borderRadius: BorderRadius.circular(999),
                 ),
-                child: Text(
-                  l,
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w500,
-                    color: cs.onSurface,
+                // widthFactor 1: inside a Wrap a plain Center fills the row.
+                child: Center(
+                  widthFactor: 1,
+                  child: Text(
+                    l,
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w500,
+                      color: cs.onSurface,
+                    ),
                   ),
                 ),
               ),
