@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import 'song_form_controller.dart';
+import 'song_meter_dropdown.dart';
 
 /// Tempo, time signature, themes, description and visibility.
 class SongFormMoreFields extends StatelessWidget {
@@ -30,12 +31,9 @@ class SongFormMoreFields extends StatelessWidget {
             ),
             const SizedBox(width: 12),
             Expanded(
-              child: TextFormField(
+              child: SongMeterDropdown(
                 controller: form.meter,
-                decoration: InputDecoration(
-                  labelText: context.tr('Compás'),
-                  hintText: '4/4',
-                ),
+                onChanged: onChanged,
               ),
             ),
           ],

@@ -123,4 +123,5 @@ const Map<String, String> worshipSongsEn = {
       'Name the sections in Content to add them.',
   'Detalles': 'Details',
   'Estructura': 'Structure',
+  'Ninguno': 'None',
 };
