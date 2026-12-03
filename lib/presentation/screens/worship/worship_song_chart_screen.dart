@@ -1,12 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/di/injection.dart';
+import '../../providers/metronome_provider.dart';
 import '../../providers/worship_chart_provider.dart';
 import '../../widgets/worship/songs/chart_app_bar.dart';
-import '../../widgets/worship/songs/chart_autoscroller.dart';
-import '../../widgets/worship/songs/chart_bottom_bar.dart';
 import '../../widgets/worship/songs/chart_content.dart';
 import '../../widgets/worship/songs/chart_files_sheet.dart';
+import '../../widgets/worship/songs/chart_footer.dart';
+import '../../widgets/worship/songs/chart_playback.dart';
 import '../../widgets/worship/songs/chart_settings_sheet.dart';
 
 /// A song's chart with the member's own settings.
@@ -19,8 +20,9 @@ class WorshipSongChartScreen extends StatefulWidget {
   /// False when opened from the shared library (skips private files request).
   final bool isOwn;
 
-  /// Only for tests; the app builds one provider per screen.
+  /// Only for tests; the app builds one of each per screen.
   final WorshipChartProvider? provider;
+  final MetronomeProvider? metronome;
 
   const WorshipSongChartScreen({
     super.key,
@@ -28,6 +30,7 @@ class WorshipSongChartScreen extends StatefulWidget {
     this.planKey,
     this.isOwn = true,
     this.provider,
+    this.metronome,
   });
 
   @override
@@ -38,7 +41,7 @@ class _WorshipSongChartScreenState extends State<WorshipSongChartScreen> {
   late final WorshipChartProvider _provider =
       widget.provider ?? sl<WorshipChartProvider>();
   final _scroll = ScrollController();
-  late final ChartAutoScroller _scroller = ChartAutoScroller(_scroll);
+  late final _playback = ChartPlayback(_scroll, metronome: widget.metronome);
 
   @override
   void initState() {
@@ -54,14 +57,13 @@ class _WorshipSongChartScreenState extends State<WorshipSongChartScreen> {
       planKey: widget.planKey,
       isOwn: widget.isOwn,
     );
-    if (!mounted) return;
     final speed = _provider.chart?.autoscrollSpeed;
-    if (speed != null) _scroller.speed = speed;
+    if (mounted && speed != null) _playback.scroller.speed = speed;
   }
 
   @override
   void dispose() {
-    _scroller.dispose();
+    _playback.dispose();
     _scroll.dispose();
     if (widget.provider == null) _provider.dispose();
     super.dispose();
@@ -81,14 +83,14 @@ class _WorshipSongChartScreenState extends State<WorshipSongChartScreen> {
           body: ChartContent(
             provider: p,
             controller: _scroll,
-            scroller: _scroller,
+            scroller: _playback.scroller,
             onRetry: _load,
           ),
           bottomNavigationBar: p.chart == null
               ? null
-              : ChartBottomBar(
-                  chart: p.chart!,
-                  scroller: _scroller,
+              : ChartFooter(
+                  provider: p,
+                  playback: _playback,
                   onSettings: () => showChartSettingsSheet(context, p),
                 ),
         ),

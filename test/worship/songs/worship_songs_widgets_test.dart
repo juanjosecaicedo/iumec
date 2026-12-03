@@ -8,6 +8,7 @@ import 'package:iumec/presentation/screens/worship/worship_song_chart_screen.dar
 import 'package:iumec/presentation/widgets/worship/songs/worship_songs_tab.dart';
 import 'package:provider/provider.dart';
 import 'package:iumec/core/l10n/translations_en.dart';
+import '../../metronome/fakes.dart';
 import 'fakes.dart';
 
 /// The test locale is English, so texts are looked up in the English map.
@@ -63,10 +64,18 @@ void main() {
   ) async {
     final repo = FakeSongsRepository();
     await tester.pumpWidget(
-      _app(WorshipSongChartScreen(songId: 1, provider: chartProvider(repo))),
+      _app(
+        WorshipSongChartScreen(
+          songId: 1,
+          provider: chartProvider(repo),
+          metronome: fakeMetronome(),
+        ),
+      ),
     );
     await tester.pumpAndSettle();
     expect(find.text('Sublime gracia'), findsOneWidget);
+    // The song has a tempo, so its metronome sits above the bottom bar.
+    expect(find.text('72 BPM · 4/4'), findsOneWidget);
     expect(find.text('VERSO 1'), findsOneWidget);
     expect(find.text('Sublime '), findsOneWidget);
     expect(find.text('G'), findsWidgets);

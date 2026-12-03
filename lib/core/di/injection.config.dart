@@ -14,6 +14,17 @@ import 'package:get_it/get_it.dart' as _i174;
 import 'package:http/http.dart' as _i519;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:iumec/core/di/register_module.dart' as _i152;
+import 'package:iumec/core/metronome/metronome_engine.dart' as _i9901;
+import 'package:iumec/data/repositories/metronome_repository_impl.dart'
+    as _i9902;
+import 'package:iumec/data/sources/local/metronome_local_data_source.dart'
+    as _i9903;
+import 'package:iumec/domain/repositories/metronome_repository.dart' as _i9904;
+import 'package:iumec/domain/usecases/get_metronome_settings_usecase.dart'
+    as _i9905;
+import 'package:iumec/domain/usecases/save_metronome_settings_usecase.dart'
+    as _i9906;
+import 'package:iumec/presentation/providers/metronome_provider.dart' as _i9907;
 import 'package:iumec/core/services/daily_content_refresh_service.dart'
     as _i116;
 import 'package:iumec/core/services/in_app_update_service.dart' as _i248;
@@ -656,6 +667,29 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i341.AppSettingsRepository>(
       () => _i334.AppSettingsRepositoryImpl(
         gh<_i727.AppSettingsLocalDataSource>(),
+      ),
+    );
+    gh.factory<_i9901.MetronomeEngine>(() => _i9901.MetronomeEngine());
+    gh.lazySingleton<_i9903.MetronomeLocalDataSource>(
+      () => const _i9903.MetronomeLocalDataSource(),
+    );
+    gh.lazySingleton<_i9904.MetronomeRepository>(
+      () => _i9902.MetronomeRepositoryImpl(
+        gh<_i9903.MetronomeLocalDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i9905.GetMetronomeSettingsUseCase>(
+      () => _i9905.GetMetronomeSettingsUseCase(gh<_i9904.MetronomeRepository>()),
+    );
+    gh.lazySingleton<_i9906.SaveMetronomeSettingsUseCase>(
+      () =>
+          _i9906.SaveMetronomeSettingsUseCase(gh<_i9904.MetronomeRepository>()),
+    );
+    gh.factory<_i9907.MetronomeProvider>(
+      () => _i9907.MetronomeProvider(
+        gh<_i9905.GetMetronomeSettingsUseCase>(),
+        gh<_i9906.SaveMetronomeSettingsUseCase>(),
+        gh<_i9901.MetronomeEngine>(),
       ),
     );
     gh.lazySingleton<_i519.Client>(
