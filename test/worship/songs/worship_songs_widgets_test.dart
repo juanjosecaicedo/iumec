@@ -76,7 +76,10 @@ void main() {
     expect(find.text('Sublime gracia'), findsOneWidget);
     // The song has a tempo, so its metronome sits above the bottom bar.
     expect(find.text('72 BPM · 4/4'), findsOneWidget);
-    expect(find.text('VERSO 1'), findsOneWidget);
+    // Each section sits in a card, its name in a pill on the border; the
+    // structure bar repeats its abbreviation.
+    expect(find.text('Verso 1'), findsOneWidget);
+    expect(find.text('V1'), findsNWidgets(2));
     expect(find.text('Sublime '), findsOneWidget);
     expect(find.text('G'), findsWidgets);
     expect(find.text(en('Tono')), findsOneWidget);
