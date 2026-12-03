@@ -82,8 +82,7 @@ class _WorshipSongChartScreenState extends State<WorshipSongChartScreen> {
           ),
           body: ChartContent(
             provider: p,
-            controller: _playback.scroll,
-            scroller: _playback.scroller,
+            playback: _playback,
             onRetry: _load,
           ),
           bottomNavigationBar: p.chart == null
