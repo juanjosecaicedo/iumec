@@ -8,7 +8,7 @@ import '../../../providers/worship_access_provider.dart';
 import '../../../providers/worship_songs_provider.dart';
 import '../../../screens/worship/worship_song_chart_screen.dart';
 import '../../../screens/worship/worship_song_form_screen.dart';
-import 'library/song_add_menu.dart';
+import 'library/songs_tab_actions.dart';
 import 'shared_songs_help.dart';
 import 'song_library_title.dart';
 import 'worship_song_list.dart';
@@ -68,11 +68,11 @@ class _WorshipSongsTabState extends State<WorshipSongsTab> {
                 SongLibraryTitle(provider: p, canManage: canManage),
           ),
           actions: [
-            if (canManage)
-              SongAddMenu(
-                provider: _provider,
-                onNewSong: () => _push(const WorshipSongFormScreen()),
-              ),
+            SongsTabActions(
+              provider: _provider,
+              canManage: canManage,
+              onPush: _push,
+            ),
           ],
         ),
         body: Consumer<WorshipSongsProvider>(

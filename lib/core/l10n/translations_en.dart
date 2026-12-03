@@ -1,3 +1,4 @@
+import 'translations_metronome_en.dart';
 import 'translations_worship_agenda_en.dart';
 import 'translations_worship_chat_en.dart';
 import 'translations_worship_en.dart';
@@ -14,6 +15,7 @@ const Map<String, String> enTranslations = {
   ...worshipSongsEn,
   ...worshipOrganizeEn,
   ...worshipTemplatesEn,
+  ...metronomeEn,
   '+Palabra +Fe +Acción': '+Word +Faith +Action',
   'Abrir Enlace de Reunión (Zoom / Teams)': 'Open Meeting Link (Zoom / Teams)',
   'Acceso para visualizar estadísticas de miembros, reportes de crecimiento y configuración.':
