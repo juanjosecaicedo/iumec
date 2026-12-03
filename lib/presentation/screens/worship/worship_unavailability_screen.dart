@@ -5,6 +5,7 @@ import '../../providers/worship_unavailability_provider.dart';
 import '../../widgets/prayer_requests/prayer_empty_error_view.dart';
 import '../../widgets/worship/agenda/add_unavailability_flow.dart';
 import '../../widgets/worship/agenda/unavailability_content.dart';
+import '../../widgets/worship/common/worship_responsive.dart';
 
 /// "Fechas no disponibles": calendar and list of the dates I cannot serve.
 class WorshipUnavailabilityScreen extends StatefulWidget {
@@ -28,7 +29,7 @@ class _State extends State<WorshipUnavailabilityScreen> {
   Widget build(BuildContext context) {
     final p = context.watch<WorshipUnavailabilityProvider>();
     final failed = p.error != null && p.items.isEmpty;
-    return Scaffold(
+    return WorshipScaffold(
       appBar: AppBar(title: Text(context.tr('Fechas no disponibles'))),
       body: p.loading && p.items.isEmpty
           ? const Center(child: CircularProgressIndicator())

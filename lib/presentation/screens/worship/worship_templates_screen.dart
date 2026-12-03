@@ -5,6 +5,7 @@ import '../../../domain/entities/worship_ability.dart';
 import '../../../domain/entities/worship_template.dart';
 import '../../providers/worship_access_provider.dart';
 import '../../providers/worship_templates_provider.dart';
+import '../../widgets/worship/common/worship_responsive.dart';
 import '../../widgets/worship/organize/worship_organize_body.dart';
 import '../../widgets/worship/templates/worship_template_tile.dart';
 import '../../widgets/worship/templates/worship_template_use_flow.dart';
@@ -38,7 +39,7 @@ class _State extends State<WorshipTemplatesScreen> {
     final access = context.watch<WorshipAccessProvider>();
     final manage = access.can(WorshipAbility.manageSettings);
     final schedule = access.can(WorshipAbility.schedule);
-    return Scaffold(
+    return WorshipScaffold(
       appBar: AppBar(
         title: Text(context.tr('Plantillas')),
         actions: [

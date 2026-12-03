@@ -4,6 +4,7 @@ import '../../../domain/entities/worship_chat_conversation.dart';
 import '../../providers/worship_conversation_provider.dart';
 import '../../widgets/worship/chat/worship_chat_meta_line.dart';
 import '../../widgets/worship/chat/worship_conversation_view.dart';
+import '../../widgets/worship/common/worship_responsive.dart';
 import 'worship_plan_detail_screen.dart';
 
 class WorshipChatScreen extends StatelessWidget {
@@ -28,7 +29,8 @@ class WorshipChatScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final subject = this.subject;
     final meta = subject?.meta;
-    return Scaffold(
+    return WorshipScaffold(
+      maxWidth: WorshipWidths.reading,
       appBar: AppBar(
         elevation: 0,
         scrolledUnderElevation: 0,

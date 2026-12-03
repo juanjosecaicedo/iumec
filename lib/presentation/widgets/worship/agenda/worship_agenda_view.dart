@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../providers/worship_agenda_provider.dart';
 import '../../prayer_requests/prayer_empty_error_view.dart';
+import '../common/worship_responsive.dart';
 import 'agenda_bell_button.dart';
 import 'agenda_list.dart';
 import 'open_unavailability_button.dart';
@@ -43,7 +44,7 @@ class _WorshipAgendaViewState extends State<WorshipAgendaView> {
     } else {
       body = const AgendaList();
     }
-    return Scaffold(
+    return WorshipScaffold(
       appBar: AppBar(
         title: Text(context.tr('Alabanza')),
         actions: const [OpenUnavailabilityButton(), AgendaBellButton()],

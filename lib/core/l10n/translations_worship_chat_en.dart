@@ -25,4 +25,5 @@ const Map<String, String> worshipChatEn = {
   'Dirección del ministerio': 'Leadership',
   'Música': 'Music',
   'Programa': 'Scheduler',
+  'Elige un chat para verlo aquí': 'Pick a chat to see it here',
 };

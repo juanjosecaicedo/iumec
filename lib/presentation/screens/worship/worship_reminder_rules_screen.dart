@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../domain/entities/worship_reminder_rule.dart';
 import '../../providers/worship_reminder_rules_provider.dart';
+import '../../widgets/worship/common/worship_responsive.dart';
 import '../../widgets/worship/organize/worship_confirm_dialog.dart';
 import '../../widgets/worship/organize/worship_organize_body.dart';
 import '../../widgets/worship/templates/worship_reminder_rule_sheet.dart';
@@ -52,7 +53,7 @@ class _State extends State<WorshipReminderRulesScreen> {
   @override
   Widget build(BuildContext context) {
     final p = context.watch<WorshipReminderRulesProvider>();
-    return Scaffold(
+    return WorshipScaffold(
       appBar: AppBar(title: Text(context.tr('Recordatorios'))),
       body: WorshipOrganizeBody(
         loading: p.loading,

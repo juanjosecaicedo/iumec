@@ -14,6 +14,9 @@ class WorshipSongRow extends StatelessWidget {
   final bool shared;
   final bool inLibrary;
   final bool copying;
+
+  /// Open beside the list on wide screens.
+  final bool selected;
   final VoidCallback onTap;
   final VoidCallback? onCopy;
   final VoidCallback? onEdit;
@@ -26,6 +29,7 @@ class WorshipSongRow extends StatelessWidget {
     required this.onTap,
     this.inLibrary = false,
     this.copying = false,
+    this.selected = false,
     this.onCopy,
     this.onEdit,
     this.onFavorite,
@@ -40,6 +44,7 @@ class WorshipSongRow extends StatelessWidget {
         constraints: const BoxConstraints(minHeight: 64),
         padding: const EdgeInsets.symmetric(vertical: 12),
         decoration: BoxDecoration(
+          color: selected ? cs.surfaceContainerHigh : null,
           border: Border(bottom: BorderSide(color: cs.outlineVariant)),
         ),
         child: Row(

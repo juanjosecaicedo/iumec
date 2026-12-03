@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../providers/worship_plan_provider.dart';
 import '../../prayer_requests/prayer_empty_error_view.dart';
+import '../common/worship_responsive.dart';
 import 'plan_detail_content.dart';
 
 /// Loading, error and loaded states of the plan detail.
@@ -17,7 +18,7 @@ class PlanDetailView extends StatelessWidget {
     if (plan != null && plan.id == planId) {
       return PlanDetailContent(plan: plan);
     }
-    return Scaffold(
+    return WorshipScaffold(
       appBar: AppBar(title: Text(context.tr('Programación'))),
       body: provider.error != null
           ? PrayerEmptyOrErrorView(

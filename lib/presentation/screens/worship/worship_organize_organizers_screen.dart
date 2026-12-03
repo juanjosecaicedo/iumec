@@ -4,6 +4,7 @@ import '../../../core/l10n/app_strings.dart';
 import '../../../domain/entities/worship_organizer.dart';
 import '../../providers/worship_organizers_provider.dart';
 import '../../providers/worship_settings_provider.dart';
+import '../../widgets/worship/common/worship_responsive.dart';
 import '../../widgets/worship/organize/worship_add_bar.dart';
 import '../../widgets/worship/organize/worship_confirm_dialog.dart';
 import '../../widgets/worship/organize/worship_member_picker_sheet.dart';
@@ -60,7 +61,7 @@ class _State extends State<WorshipOrganizeOrganizersScreen> {
   @override
   Widget build(BuildContext context) {
     final p = context.watch<WorshipOrganizersProvider>();
-    return Scaffold(
+    return WorshipScaffold(
       appBar: AppBar(title: Text(context.tr('Organizadores'))),
       body: WorshipOrganizeBody(
         loading: p.loading,

@@ -2,10 +2,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../providers/worship_scheduling_provider.dart';
+import '../../widgets/worship/common/worship_responsive.dart';
+import '../../widgets/worship/organize/worship_confirm_dialog.dart';
 import '../../widgets/worship/organize/worship_organize_body.dart';
 import '../../widgets/worship/organize/worship_plan_row.dart';
 import '../../widgets/worship/organize/worship_schedule_nav.dart';
-import '../../widgets/worship/organize/worship_confirm_dialog.dart';
 
 /// Plans the scheduler can edit, and a way to start one from what is pending.
 class WorshipOrganizeSchedulingScreen extends StatefulWidget {
@@ -38,7 +39,7 @@ class _State extends State<WorshipOrganizeSchedulingScreen> {
   @override
   Widget build(BuildContext context) {
     final p = context.watch<WorshipSchedulingProvider>();
-    return Scaffold(
+    return WorshipScaffold(
       appBar: AppBar(title: Text(context.tr('Servicios y eventos'))),
       body: WorshipOrganizeBody(
         loading: p.loading,

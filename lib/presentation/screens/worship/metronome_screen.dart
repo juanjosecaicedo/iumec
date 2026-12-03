@@ -5,8 +5,10 @@ import '../../../core/services/screen_awake.dart';
 import '../../providers/metronome_provider.dart';
 import '../../widgets/metronome/metronome_beat_bars.dart';
 import '../../widgets/metronome/metronome_controls.dart';
+import '../../widgets/metronome/metronome_layout.dart';
 import '../../widgets/metronome/metronome_sound_menu.dart';
 import '../../widgets/metronome/metronome_tempo_control.dart';
+import '../../widgets/worship/common/worship_responsive.dart';
 
 /// A metronome like the stand-alone apps: beats with emphasis, tempo, time
 /// signature and subdivisions, tap tempo and a practice timer. Its settings are
@@ -48,16 +50,15 @@ class _MetronomeScreenState extends State<MetronomeScreen> {
           actions: [MetronomeSoundMenu(provider: _p)],
         ),
         body: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-            child: Column(
-              children: [
-                Expanded(child: MetronomeBeatBars(provider: _p)),
-                const SizedBox(height: 24),
-                MetronomeTempoControl(provider: _p),
-                const SizedBox(height: 16),
-                MetronomeControls(provider: _p),
-              ],
+          child: WorshipResponsiveBody(
+            maxWidth: 1000,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+              child: MetronomeLayout(
+                beats: MetronomeBeatBars(provider: _p),
+                tempo: MetronomeTempoControl(provider: _p),
+                controls: MetronomeControls(provider: _p),
+              ),
             ),
           ),
         ),
