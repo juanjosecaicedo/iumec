@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../../core/di/injection.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../providers/worship_song_files_provider.dart';
+import '../../widgets/worship/common/worship_responsive.dart';
 import '../../widgets/worship/songs/files/song_file_add_button.dart';
 import '../../widgets/worship/songs/files/song_files_list.dart';
 
@@ -41,7 +42,7 @@ class _WorshipSongFilesScreenState extends State<WorshipSongFilesScreen> {
     return ChangeNotifierProvider.value(
       value: _provider,
       child: Consumer<WorshipSongFilesProvider>(
-        builder: (context, p, _) => Scaffold(
+        builder: (context, p, _) => WorshipScaffold(
           appBar: AppBar(
             title: ListTile(
               contentPadding: EdgeInsets.zero,

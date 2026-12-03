@@ -4,6 +4,7 @@ import '../../../core/di/injection.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../providers/member_session_provider.dart';
 import '../../providers/worship_access_provider.dart';
+import '../../widgets/worship/common/worship_responsive.dart';
 import '../document_lookup_screen.dart';
 import 'worship_home_screen.dart';
 
@@ -28,10 +29,11 @@ class _WorshipShellScreenState extends State<WorshipShellScreen> {
   Widget build(BuildContext context) {
     final session = context.watch<MemberSessionProvider>();
     if (!session.initialized) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+      return const WorshipScaffold(body: Center(child: CircularProgressIndicator()));
     }
     if (!session.isIdentified) {
-      return Scaffold(
+      return WorshipScaffold(
+        maxWidth: WorshipWidths.form,
         appBar: AppBar(title: Text(context.tr('Alabanza'))),
         body: DocumentLookupScreen(
           session: session,

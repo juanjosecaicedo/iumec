@@ -9,6 +9,7 @@ import 'worship_songs_empty_view.dart';
 class WorshipSongList extends StatefulWidget {
   final WorshipSongsProvider provider;
   final bool canManage;
+  final int? selectedId;
   final ValueChanged<WorshipSong> onOpen;
   final ValueChanged<WorshipSong> onCopy;
   final ValueChanged<WorshipSong> onEdit;
@@ -17,6 +18,7 @@ class WorshipSongList extends StatefulWidget {
     super.key,
     required this.provider,
     required this.canManage,
+    this.selectedId,
     required this.onOpen,
     required this.onCopy,
     required this.onEdit,
@@ -77,6 +79,7 @@ class _WorshipSongListState extends State<WorshipSongList> {
             shared: p.shared,
             inLibrary: p.isInLibrary(s.id),
             copying: p.isCopying(s.id),
+            selected: s.id == widget.selectedId,
             onTap: () => widget.onOpen(s),
             onCopy: widget.canManage ? () => widget.onCopy(s) : null,
             onEdit: widget.canManage && !p.shared

@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../../core/di/injection.dart';
 import '../../providers/metronome_provider.dart';
 import '../../providers/worship_chart_provider.dart';
+import '../../widgets/worship/common/worship_responsive.dart';
 import '../../widgets/worship/songs/chart_app_bar.dart';
 import '../../widgets/worship/songs/chart_content.dart';
 import '../../widgets/worship/songs/chart_files_sheet.dart';
@@ -40,8 +41,7 @@ class WorshipSongChartScreen extends StatefulWidget {
 class _WorshipSongChartScreenState extends State<WorshipSongChartScreen> {
   late final WorshipChartProvider _provider =
       widget.provider ?? sl<WorshipChartProvider>();
-  final _scroll = ScrollController();
-  late final _playback = ChartPlayback(_scroll, metronome: widget.metronome);
+  late final _playback = ChartPlayback(metronome: widget.metronome);
 
   @override
   void initState() {
@@ -64,7 +64,6 @@ class _WorshipSongChartScreenState extends State<WorshipSongChartScreen> {
   @override
   void dispose() {
     _playback.dispose();
-    _scroll.dispose();
     if (widget.provider == null) _provider.dispose();
     super.dispose();
   }
@@ -74,7 +73,8 @@ class _WorshipSongChartScreenState extends State<WorshipSongChartScreen> {
     return ChangeNotifierProvider.value(
       value: _provider,
       child: Consumer<WorshipChartProvider>(
-        builder: (context, p, _) => Scaffold(
+        builder: (context, p, _) => WorshipScaffold(
+          maxWidth: WorshipWidths.reading,
           appBar: ChartAppBar(
             chart: p.chart,
             files: p.files,
@@ -82,7 +82,7 @@ class _WorshipSongChartScreenState extends State<WorshipSongChartScreen> {
           ),
           body: ChartContent(
             provider: p,
-            controller: _scroll,
+            controller: _playback.scroll,
             scroller: _playback.scroller,
             onRetry: _load,
           ),

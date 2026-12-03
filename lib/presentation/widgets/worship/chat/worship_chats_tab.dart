@@ -1,12 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:provider/provider.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../domain/entities/worship_chat_conversation.dart';
 import '../../../providers/worship_chats_provider.dart';
 import '../../../screens/worship/worship_chat_screen.dart';
-import '../../prayer_requests/prayer_empty_error_view.dart';
-import 'worship_chat_tile.dart';
+import '../common/worship_master_detail.dart';
+import 'worship_chat_list.dart';
 
 class WorshipChatsTab extends StatefulWidget {
   final WorshipChatsProvider? provider;
@@ -19,6 +18,7 @@ class WorshipChatsTab extends StatefulWidget {
 class _WorshipChatsTabState extends State<WorshipChatsTab> {
   late final WorshipChatsProvider _provider =
       widget.provider ?? sl<WorshipChatsProvider>();
+  WorshipChatConversation? _selected;
 
   @override
   void initState() {
@@ -28,71 +28,52 @@ class _WorshipChatsTabState extends State<WorshipChatsTab> {
     });
   }
 
-  Future<void> _open(WorshipChatConversation chat) async {
+  /// On wide screens the chat opens beside the list; on phones, on top of it.
+  Future<void> _open(WorshipChatConversation chat, {required bool beside}) async {
+    if (beside) {
+      setState(() => _selected = chat);
+      _provider.load(); // its unread count is cleared
+      return;
+    }
     await Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => WorshipChatScreen(
-          conversationId: chat.id,
-          title: chat.name,
-          subject: chat.subject,
-        ),
-      ),
+      MaterialPageRoute(builder: (_) => _chatScreen(chat)),
     );
     if (mounted) _provider.load();
   }
 
+  Widget _chatScreen(WorshipChatConversation chat) => WorshipChatScreen(
+    conversationId: chat.id,
+    title: chat.name,
+    subject: chat.subject,
+  );
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        title: Text(context.tr('Chats')),
-      ),
-      body: ChangeNotifierProvider.value(
-        value: _provider,
-        child: Consumer<WorshipChatsProvider>(
-          builder: (context, p, _) {
-            if (p.loading && p.items.isEmpty) {
-              return const Center(child: CircularProgressIndicator());
-            }
-            if (p.error != null && p.items.isEmpty) {
-              return PrayerEmptyOrErrorView(
-                icon: Icons.error_outline,
-                title: context.tr('No se pudieron cargar los chats'),
-                subtitle: context.tr(p.error!),
-                actionLabel: 'Reintentar',
-                onAction: p.load,
-              );
-            }
-            return RefreshIndicator(
-              onRefresh: p.load,
-              child: p.items.isEmpty
-                  ? ListView(
-                      children: [
-                        SizedBox(
-                          height: 420,
-                          child: PrayerEmptyOrErrorView(
-                            icon: Icons.chat_bubble_outline,
-                            title: context.tr('Aún no tienes chats'),
-                            subtitle: context.tr(
-                              'Se crean al abrir una programación',
-                            ),
-                          ),
-                        ),
-                      ],
-                    )
-                  : ListView.builder(
-                      itemCount: p.items.length,
-                      itemBuilder: (_, i) => WorshipChatTile(
-                        chat: p.items[i],
-                        onTap: () => _open(p.items[i]),
-                      ),
-                    ),
-            );
-          },
-        ),
-      ),
+    return LayoutBuilder(
+      builder: (context, c) {
+        final beside = WorshipMasterDetail.fits(c.maxWidth);
+        final list = Scaffold(
+          appBar: AppBar(
+            elevation: 0,
+            scrolledUnderElevation: 0,
+            title: Text(context.tr('Chats')),
+          ),
+          body: WorshipChatList(
+            provider: _provider,
+            selectedId: beside ? _selected?.id : null,
+            onOpen: (chat) => _open(chat, beside: beside),
+          ),
+        );
+        if (!beside) return list;
+        final selected = _selected;
+        return WorshipMasterDetail(
+          master: list,
+          detail: selected == null ? null : _chatScreen(selected),
+          detailKey: ValueKey(selected?.id),
+          emptyIcon: Icons.chat_bubble_outline,
+          emptyText: 'Elige un chat para verlo aquí',
+        );
+      },
     );
   }
 }

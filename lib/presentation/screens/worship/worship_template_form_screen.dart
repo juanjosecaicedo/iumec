@@ -3,8 +3,9 @@ import 'package:provider/provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../domain/entities/worship_template.dart';
 import '../../providers/worship_template_form_provider.dart';
-import '../../widgets/worship/organize/worship_confirm_dialog.dart';
+import '../../widgets/worship/common/worship_responsive.dart';
 import '../../widgets/worship/common/worship_section_label.dart';
+import '../../widgets/worship/organize/worship_confirm_dialog.dart';
 import '../../widgets/worship/templates/worship_template_basics.dart';
 import '../../widgets/worship/templates/worship_template_moments_editor.dart';
 import '../../widgets/worship/templates/worship_template_slots_editor.dart';
@@ -55,7 +56,8 @@ class _State extends State<WorshipTemplateFormScreen> {
   Widget build(BuildContext context) {
     final p = context.watch<WorshipTemplateFormProvider>();
     final isNew = widget.template == null;
-    return Scaffold(
+    return WorshipScaffold(
+      maxWidth: WorshipWidths.form,
       appBar: AppBar(
         title: Text(context.tr(isNew ? 'Nueva plantilla' : 'Editar plantilla')),
       ),

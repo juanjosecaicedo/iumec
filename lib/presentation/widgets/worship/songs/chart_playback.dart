@@ -4,16 +4,20 @@ import '../../../../core/services/screen_awake.dart';
 import '../../../providers/metronome_provider.dart';
 import 'chart_autoscroller.dart';
 
-/// What plays on a song's chart: the autoscroll and the song's metronome. While
-/// either one runs, the screen stays on.
+/// What plays on a song's chart: its scroll (and autoscroll) and the song's
+/// metronome. While either one runs, the screen stays on.
 class ChartPlayback {
+  final ScrollController scroll;
   final ChartAutoScroller scroller;
   final MetronomeProvider metronome;
   final bool _ownsMetronome;
   late final ScreenAwake _awake;
 
   /// [metronome] is for tests; the app builds one per chart.
-  ChartPlayback(ScrollController scroll, {MetronomeProvider? metronome})
+  factory ChartPlayback({MetronomeProvider? metronome}) =>
+      ChartPlayback._(ScrollController(), metronome);
+
+  ChartPlayback._(this.scroll, MetronomeProvider? metronome)
     : scroller = ChartAutoScroller(scroll),
       metronome = metronome ?? sl<MetronomeProvider>(),
       _ownsMetronome = metronome == null {
@@ -23,6 +27,7 @@ class ChartPlayback {
   void dispose() {
     _awake.dispose();
     scroller.dispose();
+    scroll.dispose();
     if (_ownsMetronome) metronome.dispose();
   }
 }

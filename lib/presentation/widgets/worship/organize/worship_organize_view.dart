@@ -5,6 +5,7 @@ import '../../../../domain/entities/worship_ability.dart';
 import '../../../providers/worship_access_provider.dart';
 import '../../../providers/worship_organize_provider.dart';
 import '../common/worship_badge.dart';
+import '../common/worship_responsive.dart';
 import 'worship_organize_nav.dart';
 import 'worship_organize_section.dart';
 import 'worship_organize_sections.dart';
@@ -50,7 +51,7 @@ class _WorshipOrganizeViewState extends State<WorshipOrganizeView> {
     final data = context.watch<WorshipOrganizeProvider>();
     final role = worshipPrimaryRole(access);
     final cs = Theme.of(context).colorScheme;
-    return Scaffold(
+    return WorshipScaffold(
       appBar: AppBar(
         title: Text(context.tr('Organizar')),
         actions: [

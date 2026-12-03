@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../domain/entities/worship_position.dart';
 import '../../providers/worship_settings_provider.dart';
+import '../../widgets/worship/common/worship_responsive.dart';
 import '../../widgets/worship/organize/worship_confirm_dialog.dart';
 import '../../widgets/worship/organize/worship_organize_body.dart';
 import '../../widgets/worship/organize/worship_position_form_sheet.dart';
@@ -59,7 +60,7 @@ class _State extends State<WorshipOrganizePositionsScreen> {
   @override
   Widget build(BuildContext context) {
     final p = context.watch<WorshipSettingsProvider>();
-    return Scaffold(
+    return WorshipScaffold(
       appBar: AppBar(title: Text(context.tr('Posiciones'))),
       body: WorshipOrganizeBody(
         loading: p.loading,
@@ -72,14 +73,12 @@ class _State extends State<WorshipOrganizePositionsScreen> {
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.symmetric(horizontal: 16),
-          children: [
-            ...worshipPositionRows(
-              context,
-              p.positions,
-              onEdit: _edit,
-              onDelete: _delete,
-            ),
-          ],
+          children: worshipPositionRows(
+            context,
+            p.positions,
+            onEdit: _edit,
+            onDelete: _delete,
+          ),
         ),
       ),
       bottomNavigationBar: SafeArea(

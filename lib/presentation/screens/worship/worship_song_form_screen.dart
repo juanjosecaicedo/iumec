@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/di/injection.dart';
 import '../../providers/worship_songs_provider.dart';
+import '../../widgets/worship/common/worship_responsive.dart';
 import '../../widgets/worship/songs/editor/song_form_app_bar.dart';
 import '../../widgets/worship/songs/editor/song_form_check.dart';
 import '../../widgets/worship/songs/editor/song_form_tabs.dart';
@@ -51,11 +52,8 @@ class _WorshipSongFormScreenState extends State<WorshipSongFormScreen> {
 
   Future<void> _save(BuildContext tabsContext) async {
     final problem = songFormProblem(tabsContext, _form);
-    if (problem != null) {
-      setState(() => _error = problem);
-      return;
-    }
-    _error = null;
+    setState(() => _error = problem);
+    if (problem != null) return;
     setState(() => _saving = true);
     try {
       await _provider.saveSong(_form.draft(), id: widget.songId);
@@ -78,7 +76,8 @@ class _WorshipSongFormScreenState extends State<WorshipSongFormScreen> {
     return DefaultTabController(
       length: 3,
       child: Builder(
-        builder: (tabs) => Scaffold(
+        builder: (tabs) => WorshipScaffold(
+          maxWidth: WorshipWidths.form,
           appBar: SongFormAppBar(
             title: title,
             canSave: !_loading && !_loadFailed && !_saving,

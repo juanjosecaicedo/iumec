@@ -3,6 +3,7 @@ import '../../../../core/l10n/app_strings.dart';
 import '../../../../domain/entities/worship_plan_detail.dart';
 import '../chat/plan_chat_tab.dart';
 import '../common/worship_badge.dart';
+import '../common/worship_responsive.dart';
 import 'plan_header.dart';
 import 'plan_menu_button.dart';
 import 'plan_respond_bar.dart';
@@ -19,7 +20,7 @@ class PlanDetailContent extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     return DefaultTabController(
       length: 3,
-      child: Scaffold(
+      child: WorshipScaffold(
         appBar: AppBar(
           title: Text(plan.title, maxLines: 1, overflow: TextOverflow.ellipsis),
           actions: [

@@ -3,7 +3,8 @@ import 'package:provider/provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../providers/worship_access_provider.dart';
 import '../../widgets/prayer_requests/prayer_empty_error_view.dart';
-import '../../widgets/worship/worship_bottom_nav.dart';
+import '../../widgets/worship/common/worship_responsive.dart';
+import '../../widgets/worship/worship_home_layout.dart';
 import '../../widgets/worship/worship_silent_refresh.dart';
 import '../../widgets/worship/worship_tabs.dart';
 
@@ -44,7 +45,7 @@ class _WorshipHomeScreenState extends State<WorshipHomeScreen> {
   Widget build(BuildContext context) {
     final p = context.watch<WorshipAccessProvider>();
     if (p.access == null) {
-      return Scaffold(
+      return WorshipScaffold(
         appBar: AppBar(title: Text(context.tr('Alabanza'))),
         body: p.error != null
             ? PrayerEmptyOrErrorView(
@@ -58,7 +59,7 @@ class _WorshipHomeScreenState extends State<WorshipHomeScreen> {
       );
     }
     if (!p.access!.hasAccess) {
-      return Scaffold(
+      return WorshipScaffold(
         appBar: AppBar(title: Text(context.tr('Alabanza'))),
         body: PrayerEmptyOrErrorView(
           icon: Icons.music_off_outlined,
@@ -71,24 +72,14 @@ class _WorshipHomeScreenState extends State<WorshipHomeScreen> {
     }
     final tabs = buildWorshipTabs(isOrganizer: p.isOrganizer);
     final index = _index.clamp(0, tabs.length - 1);
-    return Scaffold(
-      body: IndexedStack(
-        index: index,
-        children: [
-          for (var i = 0; i < tabs.length; i++)
-            _visited.contains(i)
-                ? tabs[i].builder(context)
-                : const SizedBox.shrink(),
-        ],
-      ),
-      bottomNavigationBar: WorshipBottomNav(
-        tabs: tabs,
-        currentIndex: index,
-        onTap: (i) => setState(() {
-          _index = i;
-          _visited.add(i);
-        }),
-      ),
+    return WorshipHomeLayout(
+      tabs: tabs,
+      index: index,
+      visited: _visited,
+      onTap: (i) => setState(() {
+        _index = i;
+        _visited.add(i);
+      }),
     );
   }
 }

@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../providers/worship_schedule_editor_provider.dart';
 import '../../widgets/worship/common/worship_badge.dart';
+import '../../widgets/worship/common/worship_responsive.dart';
 import '../../widgets/worship/organize/worship_organize_body.dart';
 import '../../widgets/worship/organize/worship_publish_bar.dart';
 import '../../widgets/worship/organize/worship_schedule_slots.dart';
@@ -15,7 +16,7 @@ class WorshipOrganizeScheduleScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final editor = context.watch<WorshipScheduleEditorProvider>();
     final plan = editor.plan;
-    return Scaffold(
+    return WorshipScaffold(
       appBar: AppBar(
         leading: IconButton(
           tooltip: context.tr('Cerrar'),

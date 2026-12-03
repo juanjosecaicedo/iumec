@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../providers/worship_setlist_editor_provider.dart';
+import '../../widgets/worship/common/worship_responsive.dart';
 import '../../widgets/worship/plan/add_moment_sheet.dart';
 import '../../widgets/worship/plan/setlist_edit_footer.dart';
 import '../../widgets/worship/plan/setlist_edit_row.dart';
@@ -47,7 +48,7 @@ class _EditScreenState extends State<WorshipSetlistEditScreen> {
   Widget build(BuildContext context) => ChangeNotifierProvider.value(
     value: editor,
     child: Consumer<WorshipSetlistEditorProvider>(
-      builder: (context, e, _) => Scaffold(
+      builder: (context, e, _) => WorshipScaffold(
         appBar: AppBar(
           title: Text(context.tr('Editar setlist')),
           actions: [

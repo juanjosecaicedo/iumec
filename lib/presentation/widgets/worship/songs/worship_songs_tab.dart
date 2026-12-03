@@ -8,11 +8,8 @@ import '../../../providers/worship_access_provider.dart';
 import '../../../providers/worship_songs_provider.dart';
 import '../../../screens/worship/worship_song_chart_screen.dart';
 import '../../../screens/worship/worship_song_form_screen.dart';
-import 'library/songs_tab_actions.dart';
-import 'shared_songs_help.dart';
-import 'song_library_title.dart';
-import 'worship_song_list.dart';
-import 'worship_songs_filters.dart';
+import '../common/worship_master_detail.dart';
+import 'worship_songs_library.dart';
 
 /// "Canciones" tab: own library and the library shared by other churches.
 class WorshipSongsTab extends StatefulWidget {
@@ -28,6 +25,7 @@ class WorshipSongsTab extends StatefulWidget {
 class _WorshipSongsTabState extends State<WorshipSongsTab> {
   late final WorshipSongsProvider _provider =
       widget.provider ?? sl<WorshipSongsProvider>();
+  WorshipSong? _selected;
 
   @override
   void initState() {
@@ -59,42 +57,34 @@ class _WorshipSongsTabState extends State<WorshipSongsTab> {
     final canManage = context.watch<WorshipAccessProvider>().can(
       WorshipAbility.manageSongs,
     );
-    return ChangeNotifierProvider.value(
-      value: _provider,
-      child: Scaffold(
-        appBar: AppBar(
-          title: Consumer<WorshipSongsProvider>(
-            builder: (_, p, _) =>
-                SongLibraryTitle(provider: p, canManage: canManage),
-          ),
-          actions: [
-            SongsTabActions(
-              provider: _provider,
-              canManage: canManage,
-              onPush: _push,
-            ),
-          ],
-        ),
-        body: Consumer<WorshipSongsProvider>(
-          builder: (context, p, _) => Column(
-            children: [
-              WorshipSongsFilters(provider: p),
-              if (p.shared) const SharedSongsHelp(),
-              Expanded(
-                child: WorshipSongList(
-                  provider: p,
-                  canManage: canManage,
-                  onOpen: (s) => _push(
-                    WorshipSongChartScreen(songId: s.id, isOwn: !p.shared),
-                  ),
-                  onCopy: _copy,
-                  onEdit: (s) => _push(WorshipSongFormScreen(songId: s.id)),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
+    return LayoutBuilder(
+      builder: (context, c) {
+        final beside = WorshipMasterDetail.fits(c.maxWidth);
+        final selected = beside ? _selected : null;
+        final library = WorshipSongsLibrary(
+          provider: _provider,
+          canManage: canManage,
+          selectedId: selected?.id,
+          // On wide screens the chart opens beside the list.
+          onOpen: (s) => beside
+              ? setState(() => _selected = s)
+              : _push(_chart(s)),
+          onCopy: _copy,
+          onEdit: (s) => _push(WorshipSongFormScreen(songId: s.id)),
+          onPush: _push,
+        );
+        if (!beside) return library;
+        return WorshipMasterDetail(
+          master: library,
+          detail: selected == null ? null : _chart(selected),
+          detailKey: ValueKey(selected?.id),
+          emptyIcon: Icons.queue_music_outlined,
+          emptyText: 'Elige una canción para ver su partitura',
+        );
+      },
     );
   }
+
+  Widget _chart(WorshipSong s) =>
+      WorshipSongChartScreen(songId: s.id, isOwn: !_provider.shared);
 }

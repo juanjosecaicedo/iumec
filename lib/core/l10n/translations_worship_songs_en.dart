@@ -223,4 +223,5 @@ const Map<String, String> worshipSongsEn = {
       'Rename one of them to save.',
   'Hay secciones con el mismo nombre. Cámbialas para poder guardar.':
       'Some sections share a name. Rename them to save.',
+  'Elige una canción para ver su partitura': 'Pick a song to see its chart',
 };
