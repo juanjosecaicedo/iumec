@@ -188,9 +188,10 @@ void main() {
       // Step 6: toggles reveal their date fields
       expect(find.text('Tu caminar con Dios'), findsOneWidget);
       await tapVisible(tester, find.text('He tomado una decisión por Cristo'));
-      expect(find.text('Fecha de la decisión'), findsOneWidget);
+      // The label reads "Fecha de la decisión (opcional)": match the field.
+      expect(find.byKey(const ValueKey('field_decision_date')), findsOneWidget);
       await tapVisible(tester, find.text('He sido bautizado/a en agua'));
-      expect(find.text('Fecha de bautismo'), findsOneWidget);
+      expect(find.byKey(const ValueKey('field_baptism_date')), findsOneWidget);
 
       // Back returns to the previous step keeping the selection
       await tester.tap(find.byTooltip('Atrás'));
