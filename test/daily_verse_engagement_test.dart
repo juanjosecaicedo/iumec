@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:iumec/core/l10n/app_localization_delegates.dart';
 import 'package:iumec/core/errors/failures.dart';
 import 'package:iumec/core/utils/daily_verse_formatters.dart';
 import 'package:iumec/core/utils/summary_markup.dart';
@@ -179,7 +180,10 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        // Spanish for real: without its supported locales the app falls back to English.
         locale: const Locale('es'),
+        supportedLocales: const [Locale('es'), Locale('en')],
+        localizationsDelegates: appLocalizationDelegates,
         home: const DailyVerseStoryScreen(today: today),
       ),
     );

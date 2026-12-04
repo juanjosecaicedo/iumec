@@ -316,9 +316,9 @@ void main() {
       await tester.tap(find.byTooltip('More options'));
       await tester.pumpAndSettle();
       expect(find.text('Schedule people'), findsOneWidget);
-      expect(find.text('Post'), findsOneWidget);
+      expect(find.text('Publish'), findsOneWidget);
       expect(find.text('Delete'), findsOneWidget);
-      await tester.tap(find.text('Post'));
+      await tester.tap(find.text('Publish'));
       await tester.pumpAndSettle();
       expect(find.text('Publish this schedule?'), findsOneWidget);
       await tester.tap(find.text('Cancel'));
@@ -326,12 +326,12 @@ void main() {
       expect(_lastRepo.calls, isEmpty);
       await tester.tap(find.byTooltip('More options'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Post'));
+      await tester.tap(find.text('Publish'));
       await tester.pumpAndSettle();
       await tester.tap(
         find.descendant(
           of: find.byType(AlertDialog),
-          matching: find.text('Post'),
+          matching: find.text('Publish'),
         ),
       );
       await tester.pumpAndSettle();
@@ -344,7 +344,7 @@ void main() {
       await _pumpDetail(tester, canSchedule: true);
       await tester.tap(find.byTooltip('More options'));
       await tester.pumpAndSettle();
-      expect(find.text('Post'), findsNothing);
+      expect(find.text('Publish'), findsNothing);
       await tester.tap(find.text('Delete'));
       await tester.pumpAndSettle();
       expect(find.text('Delete this schedule?'), findsOneWidget);

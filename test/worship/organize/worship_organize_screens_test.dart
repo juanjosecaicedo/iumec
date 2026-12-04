@@ -48,7 +48,7 @@ void main() {
     expect(find.byType(WorshipTemplatesRow), findsOneWidget);
     expect(find.byType(WorshipRemindersRow), findsNothing);
     expect(
-      find.textContaining('services not scheduled or with empty spots'),
+      find.textContaining('not scheduled yet. The nearest is'),
       findsOneWidget,
     );
     expect(find.text('PROGRAMACIÓN'), findsNothing);
