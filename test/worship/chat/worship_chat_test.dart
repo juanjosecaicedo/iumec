@@ -16,6 +16,7 @@ import 'package:iumec/presentation/screens/worship/worship_chat_screen.dart';
 import 'package:provider/provider.dart';
 import 'package:iumec/presentation/providers/worship_chats_provider.dart';
 import 'package:iumec/presentation/providers/worship_conversation_provider.dart';
+import 'package:iumec/presentation/widgets/worship/chat/worship_chat_day_separator.dart';
 import 'package:iumec/presentation/widgets/worship/chat/plan_chat_tab.dart';
 import 'package:iumec/presentation/widgets/worship/chat/worship_chats_tab.dart';
 
@@ -301,7 +302,8 @@ void main() {
     await tester.pump();
     expect(find.text('Conversation'), findsOneWidget);
     expect(find.text('m1'), findsOneWidget);
-    expect(find.text('Today'), findsOneWidget);
+    // One day separator: the fixtures' messages are from the same day.
+    expect(find.byType(WorshipChatDaySeparator), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'hola');
     await tester.tap(find.byTooltip('Send'));
     await tester.pump();
@@ -357,7 +359,8 @@ void main() {
       expect(find.text('Culto dominical'), findsOneWidget);
       expect(find.textContaining('6 people'), findsOneWidget);
       expect(find.byTooltip('View the schedule'), findsOneWidget);
-      expect(find.text('Programa'), findsOneWidget);
+      // The sender's tag "Programa", translated.
+      expect(find.text('Scheduler'), findsOneWidget);
       expect(find.text('Lucía Pardo rechazó Coros'), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
       p.dispose();

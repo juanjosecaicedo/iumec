@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:iumec/core/l10n/app_localization_delegates.dart';
 import 'package:iumec/core/di/injection.dart';
 import 'package:iumec/core/errors/failures.dart';
 import 'package:iumec/data/models/system_statistics_model.dart';
@@ -671,6 +672,9 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          locale: const Locale('es'),
+          supportedLocales: const [Locale('es'), Locale('en')],
+          localizationsDelegates: appLocalizationDelegates,
           home: Scaffold(
             body: SingleChildScrollView(
               padding: const EdgeInsets.all(16),
@@ -776,6 +780,9 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          locale: const Locale('es'),
+          supportedLocales: const [Locale('es'), Locale('en')],
+          localizationsDelegates: appLocalizationDelegates,
           home: Scaffold(
             body: SingleChildScrollView(
               padding: const EdgeInsets.all(12),

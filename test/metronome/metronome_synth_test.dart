@@ -21,7 +21,8 @@ void main() {
   });
 
   test('a silent beat makes no sound and subdivisions fall between beats', () {
-    final s = MetronomeSettings.defaults().copyWith(subdivision: 2).toggleAccent(1).toggleAccent(1).toggleAccent(1);
+    // Beat 2 starts normal: one tap makes it soft, the next silent.
+    final s = MetronomeSettings.defaults().copyWith(subdivision: 2).toggleAccent(1).toggleAccent(1);
     expect(s.accents[1], BeatAccent.mute);
     final loop = MetronomeSynth.render(s, sampleRate: rate);
     expect(soundsAt(loop, 4000), isFalse);

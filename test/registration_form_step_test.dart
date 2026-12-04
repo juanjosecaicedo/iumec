@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:iumec/core/di/injection.dart';
 import 'package:iumec/core/errors/failures.dart';
+import 'package:iumec/core/l10n/app_localization_delegates.dart';
 import 'package:iumec/data/sources/remote/member_remote_data_source.dart';
 import 'package:iumec/domain/entities/church.dart';
 import 'package:iumec/domain/entities/church_page.dart';
@@ -81,9 +82,21 @@ void main() {
 
   Future<void> pickToday(WidgetTester tester, String fieldKey) async {
     await tapVisible(tester, find.byKey(ValueKey(fieldKey)));
-    await tester.tap(find.text('OK'));
+    // The picker's confirm label in the app's language ("Aceptar").
+    final ok = MaterialLocalizations.of(
+      tester.element(find.byType(DatePickerDialog)),
+    ).okButtonLabel;
+    await tester.tap(find.text(ok));
     await tester.pumpAndSettle();
   }
+
+  /// The app as members see it by default: in Spanish, with its delegates.
+  Widget spanishApp(Widget home) => MaterialApp(
+    locale: const Locale('es'),
+    supportedLocales: const [Locale('es'), Locale('en')],
+    localizationsDelegates: appLocalizationDelegates,
+    home: home,
+  );
 
   /// Fills steps 1–5 (name → church) with valid data.
   Future<void> completeFirstSteps(
@@ -113,8 +126,8 @@ void main() {
     'Registration onboarding validates every step before advancing',
     (WidgetTester tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: ChangeNotifierProvider(
+        spanishApp(
+          ChangeNotifierProvider(
             create: (_) => sl<RegistrationProvider>(),
             child: const RegistrationScreen(),
           ),
@@ -194,8 +207,8 @@ void main() {
     final testProvider = RegistrationProvider(RegisterMemberUseCase(fakeRepo));
 
     await tester.pumpWidget(
-      MaterialApp(
-        home: ChangeNotifierProvider<RegistrationProvider>.value(
+      spanishApp(
+        ChangeNotifierProvider<RegistrationProvider>.value(
           value: testProvider,
           child: const RegistrationScreen(),
         ),
