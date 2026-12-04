@@ -1,0 +1,207 @@
+# Every push to main: tests, then
+#  - web (PWA): builds it, publishes the image ghcr.io/<owner>/iumec-web and asks
+#    Coolify to deploy it;
+#  - Android: builds a signed APK and AAB (when the signing secrets exist);
+#  - a GitHub release vX.Y.Z+N with the APK and the web build.
+# Setup (secrets, variables, Coolify): deploy/README.md.
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: release-main
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  packages: write
+
+env:
+  # Server the app talks to. Empty: the production defaults in api_constants.dart.
+  API_BASE_URL: ${{ vars.API_BASE_URL }}
+  PUBLIC_API_KEY: ${{ vars.PUBLIC_API_KEY }}
+
+jobs:
+  test:
+    uses: ./.github/workflows/ci.yml
+
+  version:
+    name: Versión
+    runs-on: ubuntu-latest
+    outputs:
+      full: ${{ steps.v.outputs.full }}
+      name: ${{ steps.v.outputs.name }}
+      build: ${{ steps.v.outputs.build }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        run: |
+          full=$(grep -m1 '^version:' pubspec.yaml | awk '{print $2}')
+          echo "full=$full" >> "$GITHUB_OUTPUT"
+          echo "name=${full%%+*}" >> "$GITHUB_OUTPUT"
+          echo "build=${full##*+}" >> "$GITHUB_OUTPUT"
+          echo "Versión $full" >> "$GITHUB_STEP_SUMMARY"
+
+  web:
+    name: Web (PWA) → Coolify
+    needs: [test, version]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      IMAGE: ghcr.io/${{ github.repository_owner }}/iumec-web
+      COOLIFY_WEBHOOK: ${{ secrets.COOLIFY_WEBHOOK }}
+      COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ vars.FLUTTER_VERSION }}
+          cache: true
+
+      - run: flutter pub get
+
+      - name: Compilar la web
+        run: |
+          defines=()
+          [ -n "$API_BASE_URL" ] && defines+=("--dart-define=API_BASE_URL=$API_BASE_URL")
+          [ -n "$PUBLIC_API_KEY" ] && defines+=("--dart-define=PUBLIC_API_KEY=$PUBLIC_API_KEY")
+          # The engine files are served by the app itself (not Google's CDN), so the
+          # installed PWA also opens offline.
+          flutter build web --release --no-web-resources-cdn --base-href / "${defines[@]}"
+
+      - name: Comprimir la web para la release
+        run: |
+          cd build/web && zip -qr "$GITHUB_WORKSPACE/iumec-web-${{ needs.version.outputs.full }}.zip" .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web
+          path: iumec-web-*.zip
+          retention-days: 30
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publicar la imagen
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/web/Dockerfile
+          push: true
+          tags: |
+            ${{ env.IMAGE }}:latest
+            ${{ env.IMAGE }}:${{ needs.version.outputs.name }}-${{ needs.version.outputs.build }}
+            ${{ env.IMAGE }}:sha-${{ github.sha }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.version=${{ needs.version.outputs.full }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Desplegar en Coolify
+        if: env.COOLIFY_WEBHOOK != ''
+        run: |
+          curl --fail-with-body -sS -X GET "$COOLIFY_WEBHOOK" -H "Authorization: Bearer $COOLIFY_TOKEN"
+
+      - name: Coolify sin configurar
+        if: env.COOLIFY_WEBHOOK == ''
+        run: |
+          echo "::warning::Falta el secreto COOLIFY_WEBHOOK; la imagen se publicó pero no se desplegó (ver deploy/README.md)."
+
+  android:
+    name: Android (APK y AAB)
+    needs: [test, version]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Firma
+        id: signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::warning::Faltan los secretos de firma de Android; no se compila el APK (ver deploy/README.md)."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > android/app/upload-keystore.jks
+          {
+            echo "storePassword=$KEYSTORE_PASSWORD"
+            echo "keyPassword=$KEY_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "storeFile=upload-keystore.jks"
+          } > android/key.properties
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
+      - if: steps.signing.outputs.ready == 'true'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - if: steps.signing.outputs.ready == 'true'
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ vars.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Compilar APK y AAB
+        if: steps.signing.outputs.ready == 'true'
+        run: |
+          defines=()
+          [ -n "$API_BASE_URL" ] && defines+=("--dart-define=API_BASE_URL=$API_BASE_URL")
+          [ -n "$PUBLIC_API_KEY" ] && defines+=("--dart-define=PUBLIC_API_KEY=$PUBLIC_API_KEY")
+          flutter pub get
+          flutter build apk --release "${defines[@]}"
+          flutter build appbundle --release "${defines[@]}"
+          v=${{ needs.version.outputs.full }}
+          mkdir -p dist
+          cp build/app/outputs/flutter-apk/app-release.apk "dist/iumec-$v.apk"
+          cp build/app/outputs/bundle/release/app-release.aab "dist/iumec-$v.aab"
+
+      - if: steps.signing.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: dist/*
+          retention-days: 30
+
+  release:
+    name: Release en GitHub
+    needs: [version, web, android]
+    # Also when Android was skipped for lack of signing secrets.
+    if: ${{ !cancelled() && needs.web.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ needs.version.outputs.full }}
+          target_commitish: ${{ github.sha }}
+          name: IUMEC ${{ needs.version.outputs.full }}
+          generate_release_notes: true
+          make_latest: true
+          fail_on_unmatched_files: false
+          files: |
+            artifacts/*.apk
+            artifacts/*.zip

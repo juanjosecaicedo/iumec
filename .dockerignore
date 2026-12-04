@@ -1,0 +1,4 @@
+# Only the built web app and its nginx config go into the image.
+*
+!build/web/**
+!deploy/web/**
