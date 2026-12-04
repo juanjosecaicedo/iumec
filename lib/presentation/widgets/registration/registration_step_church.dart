@@ -24,7 +24,9 @@ class RegistrationStepChurch extends StatelessWidget {
       validator: (v) => v == null ? context.tr('Selecciona tu iglesia') : null,
       builder: (state) => RegistrationLabeled(
         label: context.tr('Iglesia local'),
-        errorText: state.errorText,
+        // Once a church is picked the step is valid: a message left from an
+        // earlier "Continuar" (e.g. when coming back to this step) is not shown.
+        errorText: state.value == null ? state.errorText : null,
         child: RegistrationChurchPicker(
           selectedId: state.value,
           onSelected: (church) {
