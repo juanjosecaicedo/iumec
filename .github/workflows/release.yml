@@ -111,7 +111,8 @@ jobs:
       - name: Desplegar en Coolify
         if: env.COOLIFY_WEBHOOK != ''
         run: |
-          curl --fail-with-body -sS -X GET "$COOLIFY_WEBHOOK" -H "Authorization: Bearer $COOLIFY_TOKEN"
+          # Coolify 4.x only accepts POST on the deploy webhook (GET returns 405).
+          curl --fail-with-body -sS -X POST "$COOLIFY_WEBHOOK" -H "Authorization: Bearer $COOLIFY_TOKEN"
 
       - name: Coolify sin configurar
         if: env.COOLIFY_WEBHOOK == ''
