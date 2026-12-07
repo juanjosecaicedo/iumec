@@ -3,6 +3,7 @@ import '../../../../core/l10n/app_strings.dart';
 import '../../../../domain/entities/daily_challenge_progress.dart';
 import '../motion/challenge_confetti.dart';
 import '../motion/challenge_motion.dart';
+import 'challenge_medal_icon.dart';
 
 /// The big icon, headline and reward of one celebration.
 class ChallengeCelebrationView extends StatelessWidget {
@@ -16,7 +17,7 @@ class ChallengeCelebrationView extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final level = _roman[((event.level ?? 1) - 1).clamp(0, 4)];
-    final (IconData icon, String kicker, String title, String body, String? reward) = switch (event.type) {
+    final (IconData? icon, String kicker, String title, String body, String? reward) = switch (event.type) {
       ChallengeEvent.milestone => (
           Icons.local_fire_department_rounded,
           context.tr('Hito de racha'),
@@ -25,7 +26,7 @@ class ChallengeCelebrationView extends StatelessWidget {
           null,
         ),
       ChallengeEvent.badgeEarned => (
-          Icons.military_tech_rounded,
+          null,
           context.tr('Nueva insignia'),
           '${event.name ?? ''} $level',
           context.tr('Sigue respondiendo para subir de nivel.'),
@@ -66,7 +67,10 @@ class ChallengeCelebrationView extends StatelessWidget {
                 color: calm ? cs.surfaceContainer : cs.primaryContainer,
                 border: calm ? Border.all(color: cs.outline, width: 2) : null,
               ),
-              child: Icon(icon, size: 68, color: calm ? cs.onSurface : cs.primary),
+              alignment: Alignment.center,
+              child: icon == null
+                  ? ChallengeMedalIcon(size: 68, color: cs.primary)
+                  : Icon(icon, size: 68, color: calm ? cs.onSurface : cs.primary),
             ),
           ),
         ),

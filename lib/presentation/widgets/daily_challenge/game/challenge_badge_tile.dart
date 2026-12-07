@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../../domain/entities/daily_challenge_league.dart';
 import 'challenge_game_card.dart';
+import 'challenge_medal_icon.dart';
 
 /// A badge with its level and the progress to the next one.
 class ChallengeBadgeTile extends StatelessWidget {
@@ -29,17 +30,21 @@ class ChallengeBadgeTile extends StatelessWidget {
                 Container(
                   width: 52,
                   height: 52,
+                  alignment: Alignment.center,
                   decoration: BoxDecoration(
                     color: earned ? cs.primaryContainer : cs.surfaceContainer,
                     borderRadius: BorderRadius.circular(16),
                   ),
-                  child: Icon(Icons.military_tech_rounded, size: 28, color: earned ? cs.primary : cs.onSurfaceVariant),
+                  child: ChallengeMedalIcon(size: 26, color: earned ? cs.primary : cs.onSurfaceVariant),
                 ),
                 Positioned(
                   right: 0,
                   bottom: 0,
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    constraints: const BoxConstraints(minWidth: 22),
+                    height: 22,
+                    alignment: Alignment.center,
+                    padding: const EdgeInsets.symmetric(horizontal: 5),
                     decoration: BoxDecoration(
                       color: earned ? cs.primary : cs.outlineVariant,
                       borderRadius: BorderRadius.circular(99),
@@ -47,7 +52,7 @@ class ChallengeBadgeTile extends StatelessWidget {
                     ),
                     child: Text(
                       earned ? _roman[(badge.level - 1).clamp(0, 4)] : '—',
-                      style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: earned ? cs.onPrimary : cs.onSurface),
+                      style: TextStyle(fontSize: 11, height: 1, fontWeight: FontWeight.w800, color: earned ? cs.onPrimary : cs.onSurface),
                     ),
                   ),
                 ),
