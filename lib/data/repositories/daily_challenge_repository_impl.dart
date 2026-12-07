@@ -1,5 +1,8 @@
 import 'package:injectable/injectable.dart';
 import '../../domain/entities/daily_challenge.dart';
+import '../../domain/entities/daily_challenge_groups.dart';
+import '../../domain/entities/daily_challenge_league.dart';
+import '../../domain/entities/daily_challenge_progress.dart';
 import '../../domain/entities/daily_challenge_ranking.dart';
 import '../../domain/entities/daily_challenge_summary.dart';
 import '../../domain/repositories/daily_challenge_repository.dart';
@@ -34,4 +37,22 @@ class DailyChallengeRepositoryImpl implements DailyChallengeRepository {
   @override
   Future<DailyChallengeHistoryPage> getHistory({int page = 1}) =>
       _remote.getHistory(page: page);
+
+  @override
+  Future<ChallengeProgress> getProgress() => _remote.getProgress();
+
+  @override
+  Future<ChallengeStreakInfo> getStreak({String? month}) => _remote.getStreak(month: month);
+
+  @override
+  Future<ChallengeMissions> getMissions() => _remote.getMissions();
+
+  @override
+  Future<ChallengeLeague> getLeague() => _remote.getLeague();
+
+  @override
+  Future<List<ChallengeBadge>> getBadges() => _remote.getBadges();
+
+  @override
+  Future<List<ChallengeGroupCompetition>> getGroups() => _remote.getGroups();
 }

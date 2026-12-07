@@ -13,6 +13,7 @@ import 'challenge_message_view.dart';
 import 'challenge_progress_header.dart';
 import 'challenge_question_tile.dart';
 import 'challenge_stats_row.dart';
+import 'game/challenge_game_sections.dart';
 import 'motion/challenge_fade_in.dart';
 
 class ChallengeHubBody extends StatelessWidget {
@@ -83,6 +84,8 @@ class ChallengeHubBody extends StatelessWidget {
         ],
         const SizedBox(height: 4),
         ChallengeStatsRow(stats: provider.stats, showRank: today.settings.rankingVisible),
+        const SizedBox(height: 12),
+        const ChallengeGameSections(),
       ]),
     );
   }

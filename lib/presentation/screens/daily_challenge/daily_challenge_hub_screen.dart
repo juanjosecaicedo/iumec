@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/l10n/app_strings.dart';
+import '../../providers/daily_challenge_game_provider.dart';
 import '../../providers/daily_challenge_provider.dart';
 import '../../widgets/daily_challenge/challenge_hub_body.dart';
+import '../../widgets/daily_challenge/game/challenge_hub_welcome.dart';
 import 'daily_challenge_history_screen.dart';
 import 'daily_challenge_ranking_screen.dart';
 import 'daily_challenge_routes.dart';
@@ -21,6 +23,7 @@ class _DailyChallengeHubScreenState extends State<DailyChallengeHubScreen> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<DailyChallengeProvider>().load();
+      context.read<DailyChallengeGameProvider>().load();
     });
   }
 
@@ -54,9 +57,14 @@ class _DailyChallengeHubScreenState extends State<DailyChallengeHubScreen> {
             ),
         ],
       ),
-      body: RefreshIndicator(
-        onRefresh: provider.load,
-        child: const ChallengeHubBody(),
+      body: Stack(
+        children: [
+          RefreshIndicator(
+            onRefresh: () => Future.wait([provider.load(), context.read<DailyChallengeGameProvider>().load()]),
+            child: const ChallengeHubBody(),
+          ),
+          if (enabled) const ChallengeHubWelcome(),
+        ],
       ),
     );
   }

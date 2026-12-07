@@ -1,3 +1,4 @@
+import 'translations_daily_challenge_game_en.dart';
 import 'translations_metronome_en.dart';
 import 'translations_worship_agenda_en.dart';
 import 'translations_worship_chat_en.dart';
@@ -8,6 +9,7 @@ import 'translations_worship_songs_en.dart';
 import 'translations_worship_templates_en.dart';
 
 const Map<String, String> enTranslations = {
+  ...dailyChallengeGameEn,
   ...worshipEn,
   ...worshipAgendaEn,
   ...worshipPlanEn,

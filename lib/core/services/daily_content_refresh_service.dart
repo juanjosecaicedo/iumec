@@ -3,6 +3,7 @@ import 'package:injectable/injectable.dart';
 import 'package:material_ui/material_ui.dart';
 import '../di/injection.dart';
 import 'push_notification_service.dart';
+import '../../presentation/providers/daily_challenge_game_provider.dart';
 import '../../presentation/providers/daily_challenge_provider.dart';
 import '../../presentation/providers/daily_verse_provider.dart';
 import '../../presentation/providers/member_session_provider.dart';
@@ -78,6 +79,9 @@ class DailyContentRefreshService {
   Future<void> refreshChallenge() async {
     _lastRefresh = DateTime.now();
     if (sl<MemberSessionProvider>().profile == null) return;
-    await sl<DailyChallengeProvider>().load(silent: true);
+    await Future.wait([
+      sl<DailyChallengeProvider>().load(silent: true),
+      sl<DailyChallengeGameProvider>().load(silent: true),
+    ]);
   }
 }

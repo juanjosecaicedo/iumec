@@ -3,7 +3,13 @@ import 'package:http/http.dart' as http;
 import 'package:injectable/injectable.dart';
 import '../../../core/constants/api_constants.dart';
 import '../../../core/errors/failures.dart';
+import '../../../domain/entities/daily_challenge_groups.dart';
+import '../../../domain/entities/daily_challenge_league.dart';
+import '../../../domain/entities/daily_challenge_progress.dart';
+import '../../models/daily_challenge_groups_model.dart';
+import '../../models/daily_challenge_league_model.dart';
 import '../../models/daily_challenge_model.dart';
+import '../../models/daily_challenge_progress_model.dart';
 
 /// Daily challenge endpoints. The member token is attached by [AppHttpClient].
 @lazySingleton
@@ -51,6 +57,41 @@ class DailyChallengeRemoteDataSource {
       await _get(uri, 'cargar los retos anteriores'),
     );
   }
+
+  Future<ChallengeProgress> getProgress() async {
+    final body = await _get(Uri.parse('$_base/progress'), 'cargar tu progreso');
+    return ChallengeGroupsModel.progress(_data(body));
+  }
+
+  /// [month] as 'YYYY-MM'; the current month when null.
+  Future<ChallengeStreakInfo> getStreak({String? month}) async {
+    final uri = Uri.parse('$_base/streak')
+        .replace(queryParameters: month == null ? null : {'month': month});
+    return ChallengeStreakModel.fromJson(_data(await _get(uri, 'cargar tu racha')));
+  }
+
+  Future<ChallengeMissions> getMissions() async {
+    final body = await _get(Uri.parse('$_base/missions'), 'cargar tus misiones');
+    return ChallengeMissionsModel.fromJson(_data(body));
+  }
+
+  Future<ChallengeLeague> getLeague() async {
+    final body = await _get(Uri.parse('$_base/league'), 'cargar tu liga');
+    return ChallengeLeagueModel.fromJson(_data(body));
+  }
+
+  Future<List<ChallengeBadge>> getBadges() async {
+    final body = await _get(Uri.parse('$_base/badges'), 'cargar tus insignias');
+    return _items(body).map(ChallengeBadgeModel.fromJson).toList();
+  }
+
+  Future<List<ChallengeGroupCompetition>> getGroups() async {
+    final body = await _get(Uri.parse('$_base/groups'), 'cargar el reto de células');
+    return _items(body).map(ChallengeGroupsModel.competition).toList();
+  }
+
+  List<Map<String, dynamic>> _items(Map<String, dynamic> body) =>
+      body['data'] is List ? (body['data'] as List).whereType<Map<String, dynamic>>().toList() : const [];
 
   Future<DailyChallengeAnswerResultModel> submitAnswer({
     required int questionId,

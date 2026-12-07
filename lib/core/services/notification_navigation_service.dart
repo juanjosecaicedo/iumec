@@ -45,8 +45,8 @@ class NotificationNavigationService {
         type == 'daily_verse_published' ||
         action == 'open_story') {
       await _openDailyVerseStory();
-    } else if (type == 'daily_challenge_reminder' ||
-        type == 'daily_challenge_streak') {
+    } else if (type != null && type.startsWith('daily_challenge')) {
+      // Reminders, streak, freezes, league results and cell competitions.
       await _openDailyChallenge();
     }
   }

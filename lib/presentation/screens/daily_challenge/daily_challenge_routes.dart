@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/di/injection.dart';
 import '../../providers/daily_challenge_extras_provider.dart';
+import '../../providers/daily_challenge_game_details_provider.dart';
+import '../../providers/daily_challenge_game_provider.dart';
 import '../../providers/daily_challenge_provider.dart';
 
 /// Gives a daily challenge screen access to the module's providers.
@@ -12,6 +14,12 @@ Widget withDailyChallengeProviders(Widget child) => MultiProvider(
         ),
         ChangeNotifierProvider<DailyChallengeExtrasProvider>.value(
           value: sl<DailyChallengeExtrasProvider>(),
+        ),
+        ChangeNotifierProvider<DailyChallengeGameProvider>.value(
+          value: sl<DailyChallengeGameProvider>(),
+        ),
+        ChangeNotifierProvider<DailyChallengeGameDetailsProvider>.value(
+          value: sl<DailyChallengeGameDetailsProvider>(),
         ),
       ],
       child: child,

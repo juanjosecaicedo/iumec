@@ -1,4 +1,7 @@
 import '../entities/daily_challenge.dart';
+import '../entities/daily_challenge_groups.dart';
+import '../entities/daily_challenge_league.dart';
+import '../entities/daily_challenge_progress.dart';
 import '../entities/daily_challenge_ranking.dart';
 import '../entities/daily_challenge_summary.dart';
 
@@ -18,4 +21,18 @@ abstract class DailyChallengeRepository {
   Future<DailyChallengeRanking> getRanking({String period = 'month'});
 
   Future<DailyChallengeHistoryPage> getHistory({int page = 1});
+
+  /// Streak, missions, league, cell and badges for the hub.
+  Future<ChallengeProgress> getProgress();
+
+  /// The streak calendar of [month] ('YYYY-MM'), this month when null.
+  Future<ChallengeStreakInfo> getStreak({String? month});
+
+  Future<ChallengeMissions> getMissions();
+
+  Future<ChallengeLeague> getLeague();
+
+  Future<List<ChallengeBadge>> getBadges();
+
+  Future<List<ChallengeGroupCompetition>> getGroups();
 }

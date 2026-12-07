@@ -2,11 +2,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../domain/entities/daily_challenge.dart';
+import '../../../domain/entities/daily_challenge_progress.dart';
 import '../../providers/daily_challenge_provider.dart';
 import '../../widgets/daily_challenge/challenge_answer_summary.dart';
 import '../../widgets/daily_challenge/challenge_explanation_card.dart';
 import '../../widgets/daily_challenge/challenge_result_header.dart';
 import '../../widgets/daily_challenge/challenge_stats_row.dart';
+import '../../widgets/daily_challenge/game/challenge_celebration_trigger.dart';
+import '../../widgets/daily_challenge/game/challenge_rewards_list.dart';
 import '../../widgets/daily_challenge/motion/challenge_fade_in.dart';
 import 'daily_challenge_question_screen.dart';
 import 'daily_challenge_ranking_screen.dart';
@@ -17,12 +20,14 @@ class DailyChallengeResultScreen extends StatelessWidget {
   final DailyChallengeQuestion question;
   final DailyChallengeAnswer answer;
   final int? nextQuestionId;
+  final List<ChallengeEvent> events;
 
   const DailyChallengeResultScreen({
     super.key,
     required this.question,
     required this.answer,
     this.nextQuestionId,
+    this.events = const [],
   });
 
   @override
@@ -47,6 +52,7 @@ class DailyChallengeResultScreen extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
         children: staggered([
           ChallengeResultHeader(answer: answer),
+          ChallengeCelebrationTrigger(events: events),
           const SizedBox(height: 20),
           ChallengeAnswerSummary(question: question, answer: answer),
           const SizedBox(height: 14),
@@ -54,6 +60,8 @@ class DailyChallengeResultScreen extends StatelessWidget {
           if (!answer.isPractice) ...[
             const SizedBox(height: 14),
             ChallengeStatsRow(stats: provider.stats, showRank: rankingVisible),
+            const SizedBox(height: 14),
+            ChallengeRewardsList(events: events),
           ],
         ]),
       ),
