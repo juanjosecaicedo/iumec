@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../domain/entities/daily_challenge_progress.dart';
 import 'challenge_game_card.dart';
+import 'challenge_glyph.dart';
 
 /// The daily chest: opens with extra points once every mission of the day is done.
 class ChallengeChestCard extends StatelessWidget {
@@ -25,7 +26,8 @@ class ChallengeChestCard extends StatelessWidget {
               color: opened ? cs.primaryContainer : cs.surfaceContainer,
               borderRadius: BorderRadius.circular(16),
             ),
-            child: Icon(opened ? Icons.lock_open_rounded : Icons.redeem_outlined, color: opened ? cs.primary : cs.onSurface, size: 28),
+            alignment: Alignment.center,
+            child: ChallengeGlyph(ChallengeGlyphKind.gift, size: 28, color: opened ? cs.primary : cs.onSurface),
           ),
           const SizedBox(width: 14),
           Expanded(
