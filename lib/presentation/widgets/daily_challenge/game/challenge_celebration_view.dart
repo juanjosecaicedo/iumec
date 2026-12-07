@@ -3,7 +3,7 @@ import '../../../../core/l10n/app_strings.dart';
 import '../../../../domain/entities/daily_challenge_progress.dart';
 import '../motion/challenge_confetti.dart';
 import '../motion/challenge_motion.dart';
-import 'challenge_medal_icon.dart';
+import 'challenge_glyph.dart';
 
 /// The big icon, headline and reward of one celebration.
 class ChallengeCelebrationView extends StatelessWidget {
@@ -17,30 +17,30 @@ class ChallengeCelebrationView extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final level = _roman[((event.level ?? 1) - 1).clamp(0, 4)];
-    final (IconData? icon, String kicker, String title, String body, String? reward) = switch (event.type) {
+    final (ChallengeGlyphKind glyph, String kicker, String title, String body, String? reward) = switch (event.type) {
       ChallengeEvent.milestone => (
-          Icons.local_fire_department_rounded,
+          ChallengeGlyphKind.flame,
           context.tr('Hito de racha'),
           context.tr('¡{n} días seguidos!').replaceAll('{n}', '${event.days}'),
           context.tr('Tu constancia buscando la Palabra cada día da fruto.'),
           null,
         ),
       ChallengeEvent.badgeEarned => (
-          null,
+          ChallengeGlyphKind.medal,
           context.tr('Nueva insignia'),
           '${event.name ?? ''} $level',
           context.tr('Sigue respondiendo para subir de nivel.'),
           null,
         ),
       ChallengeEvent.freezeUsed => (
-          Icons.shield_rounded,
+          ChallengeGlyphKind.shield,
           context.tr('Protector usado'),
           context.tr('Tu racha sigue viva'),
           context.tr('Un día quedó sin responder, pero un protector cuidó tu racha.'),
           context.tr('Te quedan {n}').replaceAll('{n}', '${event.freezes ?? 0}'),
         ),
       _ => (
-          Icons.redeem_rounded,
+          ChallengeGlyphKind.gift,
           context.tr('Misiones completadas'),
           context.tr('¡Cofre abierto!'),
           context.tr('Completaste todas las misiones de hoy.'),
@@ -68,9 +68,7 @@ class ChallengeCelebrationView extends StatelessWidget {
                 border: calm ? Border.all(color: cs.outline, width: 2) : null,
               ),
               alignment: Alignment.center,
-              child: icon == null
-                  ? ChallengeMedalIcon(size: 68, color: cs.primary)
-                  : Icon(icon, size: 68, color: calm ? cs.onSurface : cs.primary),
+              child: ChallengeGlyph(glyph, size: 68, color: calm ? cs.onSurface : cs.primary),
             ),
           ),
         ),

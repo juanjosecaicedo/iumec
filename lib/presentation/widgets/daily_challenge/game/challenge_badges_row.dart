@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../domain/entities/daily_challenge_league.dart';
 import 'challenge_game_card.dart';
-import 'challenge_medal_icon.dart';
+import 'challenge_glyph.dart';
 
 /// Badges earned and the one closest to its next level.
 class ChallengeBadgesRow extends StatelessWidget {
@@ -30,7 +30,7 @@ class ChallengeBadgesRow extends StatelessWidget {
           CircleAvatar(
             radius: 20,
             backgroundColor: cs.surfaceContainer,
-            child: ChallengeMedalIcon(size: 22, color: cs.onSurface),
+            child: ChallengeGlyph(ChallengeGlyphKind.medal, size: 22, color: cs.onSurface),
           ),
           const SizedBox(width: 12),
           Expanded(

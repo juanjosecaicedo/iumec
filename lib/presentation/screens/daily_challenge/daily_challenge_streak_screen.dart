@@ -4,6 +4,7 @@ import '../../../core/l10n/app_strings.dart';
 import '../../providers/daily_challenge_game_details_provider.dart';
 import '../../widgets/daily_challenge/game/challenge_async_body.dart';
 import '../../widgets/daily_challenge/game/challenge_freezes_card.dart';
+import '../../widgets/daily_challenge/game/challenge_glyph.dart';
 import '../../widgets/daily_challenge/game/challenge_milestone_list.dart';
 import '../../widgets/daily_challenge/game/challenge_month_calendar.dart';
 
@@ -39,17 +40,21 @@ class _StreakScreenState extends State<DailyChallengeStreakScreen> {
             child: CircleAvatar(
               radius: 44,
               backgroundColor: streak.current > 0 ? cs.primaryContainer : cs.surfaceContainer,
-              child: Icon(Icons.local_fire_department_rounded, size: 44, color: streak.current > 0 ? cs.primary : cs.onSurfaceVariant),
+              child: ChallengeGlyph(
+                ChallengeGlyphKind.flame,
+                size: 44,
+                color: streak.current > 0 ? cs.primary : cs.onSurfaceVariant,
+              ),
             ),
           ),
           const SizedBox(height: 8),
           Text(
             context.tr('{n} días').replaceAll('{n}', '${streak.current}'),
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 36, fontWeight: FontWeight.w800),
+            style: const TextStyle(fontSize: 40, height: 1.15, fontWeight: FontWeight.w800),
           ),
           Text(
-            '${context.tr('Mejor racha')}: ${streak.best}',
+            context.tr('Tu mejor racha: {n} días').replaceAll('{n}', '${streak.best}'),
             textAlign: TextAlign.center,
             style: TextStyle(color: cs.onSurfaceVariant),
           ),

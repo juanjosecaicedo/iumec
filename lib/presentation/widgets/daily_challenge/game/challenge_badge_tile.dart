@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../../domain/entities/daily_challenge_league.dart';
 import 'challenge_game_card.dart';
-import 'challenge_medal_icon.dart';
+import 'challenge_glyph.dart';
 
 /// A badge with its level and the progress to the next one.
 class ChallengeBadgeTile extends StatelessWidget {
@@ -35,7 +35,7 @@ class ChallengeBadgeTile extends StatelessWidget {
                     color: earned ? cs.primaryContainer : cs.surfaceContainer,
                     borderRadius: BorderRadius.circular(16),
                   ),
-                  child: ChallengeMedalIcon(size: 26, color: earned ? cs.primary : cs.onSurfaceVariant),
+                  child: ChallengeGlyph(ChallengeGlyphKind.medal, size: 26, color: earned ? cs.primary : cs.onSurfaceVariant),
                 ),
                 Positioned(
                   right: 0,
