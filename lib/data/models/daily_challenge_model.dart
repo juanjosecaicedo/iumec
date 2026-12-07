@@ -1,6 +1,7 @@
 import '../../domain/entities/daily_challenge.dart';
 import '../../domain/entities/daily_challenge_ranking.dart';
 import '../../domain/entities/daily_challenge_summary.dart';
+import 'daily_challenge_progress_model.dart';
 
 int? _toInt(dynamic v) {
   if (v == null) return null;
@@ -106,6 +107,7 @@ class DailyChallengeStatsModel extends DailyChallengeStats {
     super.bestStreak,
     super.monthRank,
     super.monthRankedMembers,
+    super.streakFreezes,
   });
 
   factory DailyChallengeStatsModel.fromJson(Map<String, dynamic> json) =>
@@ -117,6 +119,7 @@ class DailyChallengeStatsModel extends DailyChallengeStats {
         bestStreak: _toInt(json['best_streak']) ?? 0,
         monthRank: _toInt(json['month_rank']),
         monthRankedMembers: _toInt(json['month_ranked_members']),
+        streakFreezes: _toInt(json['streak_freezes']) ?? 0,
       );
 }
 
@@ -153,6 +156,7 @@ class DailyChallengeAnswerResultModel extends DailyChallengeAnswerResult {
     required super.stats,
     super.nextQuestionId,
     super.remainingToday,
+    super.events,
   });
 
   factory DailyChallengeAnswerResultModel.fromJson(Map<String, dynamic> json) =>
@@ -161,6 +165,7 @@ class DailyChallengeAnswerResultModel extends DailyChallengeAnswerResult {
         stats: DailyChallengeStatsModel.fromJson(_map(json['stats'])),
         nextQuestionId: _toInt(json['next_question_id']),
         remainingToday: _toInt(json['remaining_today']) ?? 0,
+        events: ChallengeEventModel.list(json['events']),
       );
 }
 

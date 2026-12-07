@@ -1,4 +1,5 @@
 import 'daily_challenge.dart';
+import 'daily_challenge_progress.dart';
 
 class DailyChallengeStats {
   final int totalPoints;
@@ -8,6 +9,7 @@ class DailyChallengeStats {
   final int bestStreak;
   final int? monthRank;
   final int? monthRankedMembers;
+  final int streakFreezes;
 
   const DailyChallengeStats({
     this.totalPoints = 0,
@@ -17,6 +19,7 @@ class DailyChallengeStats {
     this.bestStreak = 0,
     this.monthRank,
     this.monthRankedMembers,
+    this.streakFreezes = 0,
   });
 }
 
@@ -70,10 +73,14 @@ class DailyChallengeAnswerResult {
   final int? nextQuestionId;
   final int remainingToday;
 
+  /// What the answer set off, for the celebrations.
+  final List<ChallengeEvent> events;
+
   const DailyChallengeAnswerResult({
     required this.answer,
     required this.stats,
     this.nextQuestionId,
     this.remainingToday = 0,
+    this.events = const [],
   });
 }

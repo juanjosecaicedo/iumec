@@ -310,6 +310,22 @@ import 'package:iumec/domain/usecases/get_daily_challenge_stats_usecase.dart'
     as _i416;
 import 'package:iumec/domain/usecases/get_daily_challenge_today_usecase.dart'
     as _i216;
+import 'package:iumec/domain/usecases/get_daily_challenge_badges_usecase.dart'
+    as _i4001;
+import 'package:iumec/domain/usecases/get_daily_challenge_groups_usecase.dart'
+    as _i4002;
+import 'package:iumec/domain/usecases/get_daily_challenge_league_usecase.dart'
+    as _i4003;
+import 'package:iumec/domain/usecases/get_daily_challenge_missions_usecase.dart'
+    as _i4004;
+import 'package:iumec/domain/usecases/get_daily_challenge_progress_usecase.dart'
+    as _i4005;
+import 'package:iumec/domain/usecases/get_daily_challenge_streak_usecase.dart'
+    as _i4006;
+import 'package:iumec/presentation/providers/daily_challenge_game_details_provider.dart'
+    as _i4007;
+import 'package:iumec/presentation/providers/daily_challenge_game_provider.dart'
+    as _i4008;
 import 'package:iumec/domain/usecases/get_daily_verse_comments_usecase.dart'
     as _i476;
 import 'package:iumec/domain/usecases/get_daily_verse_engagement_usecase.dart'
@@ -1197,6 +1213,38 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i216.GetDailyChallengeTodayUseCase>(),
         gh<_i416.GetDailyChallengeStatsUseCase>(),
         gh<_i320.SubmitDailyChallengeAnswerUseCase>(),
+      ),
+    );
+    gh.lazySingleton<_i4001.GetDailyChallengeBadgesUseCase>(
+      () => _i4001.GetDailyChallengeBadgesUseCase(gh<_i383.DailyChallengeRepository>()),
+    );
+    gh.lazySingleton<_i4002.GetDailyChallengeGroupsUseCase>(
+      () => _i4002.GetDailyChallengeGroupsUseCase(gh<_i383.DailyChallengeRepository>()),
+    );
+    gh.lazySingleton<_i4003.GetDailyChallengeLeagueUseCase>(
+      () => _i4003.GetDailyChallengeLeagueUseCase(gh<_i383.DailyChallengeRepository>()),
+    );
+    gh.lazySingleton<_i4004.GetDailyChallengeMissionsUseCase>(
+      () => _i4004.GetDailyChallengeMissionsUseCase(gh<_i383.DailyChallengeRepository>()),
+    );
+    gh.lazySingleton<_i4005.GetDailyChallengeProgressUseCase>(
+      () => _i4005.GetDailyChallengeProgressUseCase(gh<_i383.DailyChallengeRepository>()),
+    );
+    gh.lazySingleton<_i4006.GetDailyChallengeStreakUseCase>(
+      () => _i4006.GetDailyChallengeStreakUseCase(gh<_i383.DailyChallengeRepository>()),
+    );
+    gh.lazySingleton<_i4008.DailyChallengeGameProvider>(
+      () => _i4008.DailyChallengeGameProvider(
+        gh<_i4005.GetDailyChallengeProgressUseCase>(),
+      ),
+    );
+    gh.lazySingleton<_i4007.DailyChallengeGameDetailsProvider>(
+      () => _i4007.DailyChallengeGameDetailsProvider(
+        gh<_i4006.GetDailyChallengeStreakUseCase>(),
+        gh<_i4004.GetDailyChallengeMissionsUseCase>(),
+        gh<_i4003.GetDailyChallengeLeagueUseCase>(),
+        gh<_i4001.GetDailyChallengeBadgesUseCase>(),
+        gh<_i4002.GetDailyChallengeGroupsUseCase>(),
       ),
     );
     gh.lazySingleton<_i891.DailyChallengeExtrasProvider>(

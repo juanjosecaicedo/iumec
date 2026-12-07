@@ -1,0 +1,47 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+import '../../../providers/daily_challenge_game_provider.dart';
+import '../../../screens/daily_challenge/daily_challenge_badges_screen.dart';
+import '../../../screens/daily_challenge/daily_challenge_groups_screen.dart';
+import '../../../screens/daily_challenge/daily_challenge_league_screen.dart';
+import '../../../screens/daily_challenge/daily_challenge_missions_screen.dart';
+import '../../../screens/daily_challenge/daily_challenge_routes.dart';
+import '../../../screens/daily_challenge/daily_challenge_streak_screen.dart';
+import 'challenge_badges_row.dart';
+import 'challenge_league_group_tiles.dart';
+import 'challenge_missions_card.dart';
+import 'challenge_streak_card.dart';
+
+/// The game around today's questions: streak, missions, league, cell and badges.
+/// Each part appears only when the church has it turned on.
+class ChallengeGameSections extends StatelessWidget {
+  const ChallengeGameSections({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final progress = context.watch<DailyChallengeGameProvider>().progress;
+    if (progress == null) return const SizedBox.shrink();
+    void open(Widget screen) => pushDailyChallenge(context, screen);
+
+    final parts = <Widget>[
+      ChallengeStreakCard(streak: progress.streak, onTap: () => open(const DailyChallengeStreakScreen())),
+      if (progress.missions.enabled && progress.missions.daily.isNotEmpty)
+        ChallengeMissionsCard(missions: progress.missions, onTap: () => open(const DailyChallengeMissionsScreen())),
+      ChallengeLeagueGroupTiles(
+        league: progress.league,
+        group: progress.group,
+        onLeague: () => open(const DailyChallengeLeagueScreen()),
+        onGroup: () => open(const DailyChallengeGroupsScreen()),
+      ),
+      if (progress.badges.enabled)
+        ChallengeBadgesRow(badges: progress.badges, onTap: () => open(const DailyChallengeBadgesScreen())),
+    ];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final part in parts) ...[part, const SizedBox(height: 12)],
+      ],
+    );
+  }
+}

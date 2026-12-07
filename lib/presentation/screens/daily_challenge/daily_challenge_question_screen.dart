@@ -48,7 +48,7 @@ class _QuestionScreenState extends State<DailyChallengeQuestionScreen> {
     }
     replaceDailyChallenge(
       context,
-      DailyChallengeResultScreen(question: q, answer: result.answer, nextQuestionId: result.nextQuestionId),
+      DailyChallengeResultScreen(question: q, answer: result.answer, nextQuestionId: result.nextQuestionId, events: result.events),
     );
   }
 
