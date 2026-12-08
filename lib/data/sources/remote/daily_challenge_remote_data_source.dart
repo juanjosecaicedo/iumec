@@ -93,15 +93,18 @@ class DailyChallengeRemoteDataSource {
   List<Map<String, dynamic>> _items(Map<String, dynamic> body) =>
       body['data'] is List ? (body['data'] as List).whereType<Map<String, dynamic>>().toList() : const [];
 
+  /// [optionId] answers a multiple-choice question; [words] (one per blank,
+  /// in reading order) answers a passage.
   Future<DailyChallengeAnswerResultModel> submitAnswer({
     required int questionId,
-    required int optionId,
+    int? optionId,
+    List<String>? words,
   }) async {
     try {
       final response = await _client.post(
         Uri.parse('$_base/$questionId/answer'),
         headers: _headers,
-        body: jsonEncode({'option_id': optionId}),
+        body: jsonEncode(optionId != null ? {'option_id': optionId} : {'words': words ?? const <String>[]}),
       );
       if (response.statusCode == 201 || response.statusCode == 200) {
         return DailyChallengeAnswerResultModel.fromJson(

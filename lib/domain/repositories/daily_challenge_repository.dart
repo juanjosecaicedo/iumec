@@ -13,9 +13,12 @@ abstract class DailyChallengeRepository {
   /// Totals, streak and, when the ranking is shown, this month's place.
   Future<DailyChallengeStats> getMyStats();
 
+  /// [optionId] answers a multiple-choice question; [words] (one per blank,
+  /// in reading order) answers a passage.
   Future<DailyChallengeAnswerResult> submitAnswer({
     required int questionId,
-    required int optionId,
+    int? optionId,
+    List<String>? words,
   });
 
   Future<DailyChallengeRanking> getRanking({String period = 'month'});

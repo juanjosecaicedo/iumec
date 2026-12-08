@@ -3,7 +3,7 @@ import 'package:provider/provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../domain/entities/daily_challenge.dart';
 import '../../providers/daily_challenge_provider.dart';
-import '../../screens/daily_challenge/daily_challenge_question_screen.dart';
+import '../../screens/daily_challenge/daily_challenge_play.dart';
 import '../../screens/daily_challenge/daily_challenge_result_screen.dart';
 import '../../screens/daily_challenge/daily_challenge_routes.dart';
 import 'challenge_completed_banner.dart';
@@ -24,7 +24,7 @@ class ChallengeHubBody extends StatelessWidget {
     pushDailyChallenge(
       context,
       answer == null
-          ? DailyChallengeQuestionScreen(question: question)
+          ? dailyChallengePlayScreen(question)
           : DailyChallengeResultScreen(question: question, answer: answer),
     );
   }

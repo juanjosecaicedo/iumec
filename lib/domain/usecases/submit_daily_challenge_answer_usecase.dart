@@ -9,7 +9,8 @@ class SubmitDailyChallengeAnswerUseCase {
 
   Future<DailyChallengeAnswerResult> call({
     required int questionId,
-    required int optionId,
+    int? optionId,
+    List<String>? words,
   }) =>
-      _repository.submitAnswer(questionId: questionId, optionId: optionId);
+      _repository.submitAnswer(questionId: questionId, optionId: optionId, words: words);
 }

@@ -26,9 +26,10 @@ class DailyChallengeRepositoryImpl implements DailyChallengeRepository {
   @override
   Future<DailyChallengeAnswerResult> submitAnswer({
     required int questionId,
-    required int optionId,
+    int? optionId,
+    List<String>? words,
   }) =>
-      _remote.submitAnswer(questionId: questionId, optionId: optionId);
+      _remote.submitAnswer(questionId: questionId, optionId: optionId, words: words);
 
   @override
   Future<DailyChallengeRanking> getRanking({String period = 'month'}) =>

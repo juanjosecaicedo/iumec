@@ -3,7 +3,7 @@ import 'package:provider/provider.dart';
 import '../../../core/di/injection.dart';
 import '../../providers/daily_challenge_provider.dart';
 import '../../providers/member_session_provider.dart';
-import '../../screens/daily_challenge/daily_challenge_question_screen.dart';
+import '../../screens/daily_challenge/daily_challenge_play.dart';
 import '../../screens/daily_challenge/daily_challenge_routes.dart';
 import '../../screens/daily_challenge/daily_challenge_shell_screen.dart';
 import '../daily_challenge/challenge_home_card.dart';
@@ -58,7 +58,7 @@ class _HomeDailyChallengeSectionState extends State<HomeDailyChallengeSection> {
                 onAnswer: () {
                   final current = today.current;
                   if (current != null) {
-                    pushDailyChallenge(context, DailyChallengeQuestionScreen(question: current));
+                    pushDailyChallenge(context, dailyChallengePlayScreen(current));
                   }
                 },
               ),

@@ -75,7 +75,8 @@ class DailyChallengeProvider extends ChangeNotifier with SafeNotifierMixin {
   /// (the reason is left in [submitError]).
   Future<DailyChallengeAnswerResult?> answer({
     required DailyChallengeQuestion question,
-    required int optionId,
+    int? optionId,
+    List<String>? words,
   }) async {
     if (_submitting) return null;
     _submitting = true;
@@ -85,6 +86,7 @@ class DailyChallengeProvider extends ChangeNotifier with SafeNotifierMixin {
       final result = await _submitAnswer(
         questionId: question.id,
         optionId: optionId,
+        words: words,
       );
       _lastResult = result;
       if (!result.answer.isPractice) {
