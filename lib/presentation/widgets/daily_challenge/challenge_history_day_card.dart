@@ -31,7 +31,7 @@ class ChallengeHistoryDayCard extends StatelessWidget {
           ),
           for (final question in day.questions) ...[
             const SizedBox(height: 10),
-            Text(question.question ?? '', style: const TextStyle(fontSize: 15, height: 1.35, fontWeight: FontWeight.w600)),
+            Text(question.title, style: const TextStyle(fontSize: 15, height: 1.35, fontWeight: FontWeight.w600)),
             const SizedBox(height: 6),
             _QuestionStatus(question: question, onOpen: () => onOpen(question)),
           ],

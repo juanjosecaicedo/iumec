@@ -7,7 +7,7 @@ import '../../widgets/daily_challenge/challenge_history_day_card.dart';
 import '../../widgets/daily_challenge/challenge_message_view.dart';
 import '../../widgets/daily_challenge/challenge_single_attempt_note.dart';
 import '../../widgets/daily_challenge/motion/challenge_fade_in.dart';
-import 'daily_challenge_question_screen.dart';
+import 'daily_challenge_play.dart';
 import 'daily_challenge_result_screen.dart';
 import 'daily_challenge_routes.dart';
 
@@ -35,7 +35,7 @@ class _HistoryScreenState extends State<DailyChallengeHistoryScreen> {
       await pushDailyChallenge(context, DailyChallengeResultScreen(question: question, answer: answer));
       return;
     }
-    await pushDailyChallenge(context, DailyChallengeQuestionScreen(question: question, isPractice: true));
+    await pushDailyChallenge(context, dailyChallengePlayScreen(question, isPractice: true));
     await extras.refreshQuestion(question.id);
   }
 

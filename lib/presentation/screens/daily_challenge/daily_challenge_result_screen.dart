@@ -11,7 +11,8 @@ import '../../widgets/daily_challenge/challenge_stats_row.dart';
 import '../../widgets/daily_challenge/game/challenge_celebration_trigger.dart';
 import '../../widgets/daily_challenge/game/challenge_rewards_list.dart';
 import '../../widgets/daily_challenge/motion/challenge_fade_in.dart';
-import 'daily_challenge_question_screen.dart';
+import '../../widgets/daily_challenge/passage/challenge_passage_result.dart';
+import 'daily_challenge_play.dart';
 import 'daily_challenge_ranking_screen.dart';
 import 'daily_challenge_routes.dart';
 
@@ -54,7 +55,10 @@ class DailyChallengeResultScreen extends StatelessWidget {
           ChallengeResultHeader(answer: answer),
           ChallengeCelebrationTrigger(events: events),
           const SizedBox(height: 20),
-          ChallengeAnswerSummary(question: question, answer: answer),
+          if (answer.passage != null)
+            ChallengePassageResult(answer: answer.passage!, source: question.passage?.source ?? answer.reference)
+          else
+            ChallengeAnswerSummary(question: question, answer: answer),
           const SizedBox(height: 14),
           ChallengeExplanationCard(explanation: answer.explanation, reference: answer.reference),
           if (!answer.isPractice) ...[
@@ -74,7 +78,7 @@ class DailyChallengeResultScreen extends StatelessWidget {
           ),
           onPressed: () {
             if (next != null) {
-              replaceDailyChallenge(context, DailyChallengeQuestionScreen(question: next));
+              replaceDailyChallenge(context, dailyChallengePlayScreen(next));
             } else if (showRanking) {
               replaceDailyChallenge(context, const DailyChallengeRankingScreen());
             } else {

@@ -1,3 +1,5 @@
+import 'daily_challenge_passage.dart';
+
 /// States a question of the day can be in, from the member's point of view.
 enum DailyChallengeQuestionState { answered, current, locked }
 
@@ -24,6 +26,9 @@ class DailyChallengeAnswer {
   final String? explanation;
   final String? reference;
 
+  /// The words given and the right ones, for a passage.
+  final DailyChallengePassageAnswer? passage;
+
   const DailyChallengeAnswer({
     required this.selectedOptionId,
     this.correctOptionId,
@@ -33,6 +38,7 @@ class DailyChallengeAnswer {
     this.bonusPoints = 0,
     this.explanation,
     this.reference,
+    this.passage,
   });
 }
 
@@ -43,7 +49,15 @@ class DailyChallengeQuestion {
   final int total;
   final DailyChallengeQuestionState state;
   final String difficulty;
+
+  /// What a right answer earns; for a passage, the most it can earn.
   final int points;
+
+  /// 'choice' (four options) or 'passage' (complete the hidden words).
+  final String type;
+
+  /// The passage to complete; null for multiple choice and while locked.
+  final DailyChallengePassage? passage;
 
   /// Null while the question is locked.
   final String? question;
@@ -58,11 +72,21 @@ class DailyChallengeQuestion {
     required this.state,
     required this.difficulty,
     required this.points,
+    this.type = 'choice',
+    this.passage,
     this.question,
     this.options = const [],
     this.answer,
   });
 
+  bool get isPassage => type == 'passage';
+
+  /// What lists show: the question, plus the reference of a passage.
+  String get title {
+    final reference = passage?.reference;
+    if (!isPassage || reference == null || reference.isEmpty) return question ?? '';
+    return '${question ?? ''} · $reference';
+  }
   bool get isAnswered => state == DailyChallengeQuestionState.answered;
   bool get isCurrent => state == DailyChallengeQuestionState.current;
   bool get isLocked => state == DailyChallengeQuestionState.locked;

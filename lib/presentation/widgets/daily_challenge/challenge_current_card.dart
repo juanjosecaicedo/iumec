@@ -56,7 +56,7 @@ class ChallengeCurrentCard extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            question.question ?? '',
+            question.title,
             style: const TextStyle(fontSize: 19, height: 1.35, fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 16),

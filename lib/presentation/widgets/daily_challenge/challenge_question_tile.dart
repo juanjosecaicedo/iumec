@@ -55,7 +55,7 @@ class ChallengeQuestionTile extends StatelessWidget {
                     Text(
                       locked
                           ? context.tr('Se desbloquea al responder la anterior')
-                          : (question.question ?? ''),
+                          : question.title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(

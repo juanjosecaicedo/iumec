@@ -1,6 +1,7 @@
 import '../../domain/entities/daily_challenge.dart';
 import '../../domain/entities/daily_challenge_ranking.dart';
 import '../../domain/entities/daily_challenge_summary.dart';
+import 'daily_challenge_passage_model.dart';
 import 'daily_challenge_progress_model.dart';
 
 int? _toInt(dynamic v) {
@@ -43,6 +44,7 @@ class DailyChallengeAnswerModel extends DailyChallengeAnswer {
     super.bonusPoints,
     super.explanation,
     super.reference,
+    super.passage,
   });
 
   factory DailyChallengeAnswerModel.fromJson(Map<String, dynamic> json) =>
@@ -55,6 +57,7 @@ class DailyChallengeAnswerModel extends DailyChallengeAnswer {
         bonusPoints: _toInt(json['bonus_points']) ?? 0,
         explanation: _toStr(json['explanation']),
         reference: _toStr(json['reference']),
+        passage: DailyChallengePassageModel.answer(json['passage']),
       );
 }
 
@@ -67,6 +70,8 @@ class DailyChallengeQuestionModel extends DailyChallengeQuestion {
     required super.state,
     required super.difficulty,
     required super.points,
+    super.type,
+    super.passage,
     super.question,
     super.options,
     super.answer,
@@ -82,6 +87,8 @@ class DailyChallengeQuestionModel extends DailyChallengeQuestion {
       state: _state(json['state']),
       difficulty: _toStr(json['difficulty']) ?? 'easy',
       points: _toInt(json['points']) ?? 0,
+      type: _toStr(json['type']) ?? 'choice',
+      passage: DailyChallengePassageModel.passage(json['passage']),
       question: _toStr(json['question']),
       options: _list(json['options'])
           .map((o) => _map(o))
