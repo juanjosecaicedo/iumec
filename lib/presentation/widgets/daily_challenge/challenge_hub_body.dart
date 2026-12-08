@@ -61,6 +61,11 @@ class ChallengeHubBody extends StatelessWidget {
       children: staggered([
         Text(ChallengeLabels.date(context, today.date), style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
         const SizedBox(height: 12),
+        // The game first (streak, missions, league, cell, badges), then the
+        // points, and today's questions at the end.
+        const ChallengeGameSections(),
+        ChallengeStatsRow(stats: provider.stats, showRank: today.settings.rankingVisible),
+        const SizedBox(height: 16),
         if (today.questions.isEmpty)
           ChallengeMessageView(
             icon: Icons.wb_sunny_outlined,
@@ -82,10 +87,6 @@ class ChallengeHubBody extends StatelessWidget {
             const SizedBox(height: 12),
           ],
         ],
-        const SizedBox(height: 4),
-        ChallengeStatsRow(stats: provider.stats, showRank: today.settings.rankingVisible),
-        const SizedBox(height: 12),
-        const ChallengeGameSections(),
       ]),
     );
   }
