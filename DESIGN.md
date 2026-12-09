@@ -143,6 +143,8 @@ The interface is **monochrome** (white surfaces, black and gray text and icons),
 
 Dynamic colors coming from the backend (category, church, verse theme) never paint surfaces: they appear only as an 8px dot, or inside the full-screen daily-verse story.
 
+- **Ranking places (`rankTone`)**: in the daily challenge ranking the first four places get their own color: 1 green (primary), 2 blue (#1D4ED8), 3 amber (#B45309), 4 purple (#7C3AED). The color fills the round rank badge (white number), borders the row (50% alpha) and tints its background (7% alpha; 16% in dark mode). From the fifth place on the row is neutral (`outlineVariant` border, `surface`). The first place shows a gold trophy (`trophyGold` #F2B705 with `trophyGoldInk` #A87800 outline), painted, not from the icon font.
+
 **Exception — Statistics:** `widgets/statistics/**`, `member_growth_chart.dart` and `attendance_summary_card.dart` keep their original colors and charts.
 
 Light and dark modes share the same concept. Dark: background #000000, cards #121212, border #262626, text #F5F5F5 / #A8A8A8, active #72DF39 over a 16% tint (#122409).

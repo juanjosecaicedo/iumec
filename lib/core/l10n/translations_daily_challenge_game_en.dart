@@ -97,4 +97,8 @@ const Map<String, String> dailyChallengeGameEn = {
   '¡Subiste a la Liga {name}!': 'You moved up to the {name} League!',
   '¡{n} días seguidos!': '{n} days in a row!',
   'Último uso: {date}': 'Last used: {date}',
+  'Primer lugar': 'First place',
+  '¡Vas en el primer lugar!': "You're in first place!",
+  'Sigue sumando para subir de puesto.': 'Keep adding points to move up.',
+  'A {p} pts del puesto #{r}': '{p} pts behind #{r}',
 };

@@ -6,8 +6,10 @@ import '../../widgets/daily_challenge/challenge_message_view.dart';
 import '../../widgets/daily_challenge/challenge_period_selector.dart';
 import '../../widgets/daily_challenge/challenge_ranking_row.dart';
 import '../../widgets/daily_challenge/motion/challenge_fade_in.dart';
+import '../../widgets/daily_challenge/ranking/challenge_my_rank_card.dart';
 
-/// The church's ranking for the week, month or all time.
+/// The church's ranking for the week, month or all time, with the member's
+/// own place on top.
 class DailyChallengeRankingScreen extends StatefulWidget {
   const DailyChallengeRankingScreen({super.key});
 
@@ -29,8 +31,7 @@ class _RankingScreenState extends State<DailyChallengeRankingScreen> {
     final provider = context.watch<DailyChallengeExtrasProvider>();
     final ranking = provider.ranking;
     final cs = Theme.of(context).colorScheme;
-    final me = ranking?.me;
-    final meListed = ranking?.entries.any((e) => e.isMe) ?? false;
+    final me = ranking?.me ?? ranking?.entries.where((e) => e.isMe).firstOrNull;
 
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('Ranking'))),
@@ -61,10 +62,7 @@ class _RankingScreenState extends State<DailyChallengeRankingScreen> {
                 message: context.tr('Responde el reto de hoy y aparece en el ranking.'),
               )
             else ...[
-              if (me != null && !meListed) ...[
-                ChallengeRankingRow(entry: me),
-                const SizedBox(height: 8),
-              ],
+              if (me != null) ChallengeMyRankCard(me: me, entries: ranking.entries),
               ...staggered([for (final entry in ranking.entries) ChallengeRankingRow(entry: entry)]),
             ],
             const SizedBox(height: 16),

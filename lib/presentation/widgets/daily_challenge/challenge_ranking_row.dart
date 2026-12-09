@@ -1,8 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
+import '../../../design_system.dart';
 import '../../../domain/entities/daily_challenge_ranking.dart';
+import 'ranking/challenge_rank_badge.dart';
+import 'ranking/challenge_trophy.dart';
 
-/// One member in the ranking. The member's own row is highlighted.
+/// One member in the ranking: the place in a colored badge and a card with the
+/// name, streak and points, tinted for the first four places. The first one
+/// gets a trophy.
 class ChallengeRankingRow extends StatelessWidget {
   final DailyChallengeRankingEntry entry;
 
@@ -17,57 +22,53 @@ class ChallengeRankingRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final tone = LuminaFaithDesignSystem.rankTone(context, entry.rank);
     final name = entry.isMe ? '${entry.displayName} (${context.tr('tú')})' : entry.displayName;
 
-    return Container(
-      constraints: const BoxConstraints(minHeight: 60),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
-        color: entry.isMe ? cs.primaryContainer : null,
-        border: Border(bottom: BorderSide(color: cs.outlineVariant)),
-      ),
-      child: Row(
-        children: [
-          SizedBox(
-            width: 32,
-            child: Text(
-              '${entry.rank}',
-              style: TextStyle(
-                fontSize: 15,
-                fontWeight: FontWeight.w800,
-                color: entry.rank <= 3 ? cs.onSurface : cs.onSurfaceVariant,
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Row(children: [
+        ChallengeRankBadge(rank: entry.rank),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 56),
+            padding: const EdgeInsets.fromLTRB(10, 8, 14, 8),
+            decoration: BoxDecoration(
+              color: tone?.soft ?? cs.surface,
+              borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusMd),
+              border: Border.all(color: tone?.line ?? cs.outlineVariant, width: tone == null ? 1 : 1.5),
+            ),
+            child: Row(children: [
+              CircleAvatar(
+                radius: 18,
+                backgroundColor: tone == null ? cs.surfaceContainer : cs.surface,
+                foregroundColor: tone?.ink ?? cs.onSurfaceVariant,
+                child: Text(_initials, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
               ),
-            ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Row(children: [
+                    Flexible(
+                      child: Text(name, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700), overflow: TextOverflow.ellipsis),
+                    ),
+                    if (entry.rank == 1) ...[const SizedBox(width: 6), const ChallengeTrophy()],
+                  ]),
+                  Text(
+                    '${context.tr('Racha')} ${entry.currentStreak} ${context.tr('días')}',
+                    style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
+                  ),
+                ]),
+              ),
+              Text(
+                '${entry.points}',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: tone?.ink ?? cs.onSurface),
+              ),
+            ]),
           ),
-          CircleAvatar(
-            radius: 18,
-            backgroundColor: cs.surfaceContainer,
-            foregroundColor: cs.onSurfaceVariant,
-            child: Text(_initials, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(name, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
-                Text(
-                  '${context.tr('Racha')} ${entry.currentStreak} ${context.tr('días')}',
-                  style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
-                ),
-              ],
-            ),
-          ),
-          Text(
-            '${entry.points}',
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w800,
-              color: entry.isMe ? cs.primary : cs.onSurface,
-            ),
-          ),
-        ],
-      ),
+        ),
+      ]),
     );
   }
 }

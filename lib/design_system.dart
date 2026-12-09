@@ -74,6 +74,10 @@ class LuminaFaithDesignSystem {
   static const Color chartPurple = Color(0xFF7C3AED);
   static const Color chartAmber = Color(0xFFB45309);
 
+  // Trophy of the first place in the daily challenge ranking.
+  static const Color trophyGold = Color(0xFFF2B705);
+  static const Color trophyGoldInk = Color(0xFFA87800);
+
   /// The palette names the API stores for chords and notes.
   static const List<String> chartPalette = [
     'green',
@@ -191,6 +195,29 @@ class LuminaFaithDesignSystem {
       'amber' => adaptiveAccent(context, chartAmber),
       _ => cs.primary,
     };
+  }
+
+  /// Colors of the first four places in the daily challenge ranking: green,
+  /// blue, amber and purple. `ink` fills the rank badge, `line` borders the
+  /// row and `soft` is its background. Null from the fifth place on.
+  static ({Color ink, Color line, Color soft})? rankTone(
+    BuildContext context,
+    int rank,
+  ) {
+    final base = switch (rank) {
+      1 => Theme.of(context).colorScheme.primary,
+      2 => adaptiveAccent(context, chartBlue),
+      3 => adaptiveAccent(context, chartAmber),
+      4 => adaptiveAccent(context, chartPurple),
+      _ => null,
+    };
+    if (base == null) return null;
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return (
+      ink: base,
+      line: base.withValues(alpha: dark ? 0.6 : 0.5),
+      soft: base.withValues(alpha: dark ? 0.16 : 0.07),
+    );
   }
 
   /// Returns [lightBg] (or a soft tint) in light mode and a dark-surface
