@@ -332,6 +332,16 @@ import 'package:iumec/domain/usecases/daily_challenge_competition_usecases.dart'
     as _i4013;
 import 'package:iumec/presentation/providers/daily_challenge_competition_provider.dart'
     as _i4014;
+import 'package:iumec/data/sources/remote/friend_challenge_remote_data_source.dart'
+    as _i4020;
+import 'package:iumec/data/repositories/friend_challenge_repository_impl.dart'
+    as _i4021;
+import 'package:iumec/domain/repositories/friend_challenge_repository.dart'
+    as _i4022;
+import 'package:iumec/domain/usecases/friend_challenge_usecases.dart'
+    as _i4023;
+import 'package:iumec/presentation/providers/friend_challenge_provider.dart'
+    as _i4024;
 import 'package:iumec/presentation/providers/daily_challenge_game_details_provider.dart'
     as _i4007;
 import 'package:iumec/presentation/providers/daily_challenge_game_provider.dart'
@@ -1274,6 +1284,30 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i4013.ApplyToChallengeCompetitionUseCase>(),
         gh<_i4013.VoteInChallengeCompetitionUseCase>(),
         gh<_i4013.ChallengeCompetitionRoundUseCase>(),
+      ),
+    );
+    gh.lazySingleton<_i4020.FriendChallengeRemoteDataSource>(
+      () => _i4020.FriendChallengeRemoteDataSource(gh<_i519.Client>()),
+    );
+    gh.lazySingleton<_i4022.FriendChallengeRepository>(
+      () => _i4021.FriendChallengeRepositoryImpl(
+        gh<_i4020.FriendChallengeRemoteDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i4023.GetFriendChallengesUseCase>(
+      () => _i4023.GetFriendChallengesUseCase(gh<_i4022.FriendChallengeRepository>()),
+    );
+    gh.lazySingleton<_i4023.ManageFriendChallengeUseCase>(
+      () => _i4023.ManageFriendChallengeUseCase(gh<_i4022.FriendChallengeRepository>()),
+    );
+    gh.lazySingleton<_i4023.FriendChallengeSocialUseCase>(
+      () => _i4023.FriendChallengeSocialUseCase(gh<_i4022.FriendChallengeRepository>()),
+    );
+    gh.lazySingleton<_i4024.FriendChallengeProvider>(
+      () => _i4024.FriendChallengeProvider(
+        gh<_i4023.GetFriendChallengesUseCase>(),
+        gh<_i4023.ManageFriendChallengeUseCase>(),
+        gh<_i4023.FriendChallengeSocialUseCase>(),
       ),
     );
     gh.lazySingleton<_i4007.DailyChallengeGameDetailsProvider>(

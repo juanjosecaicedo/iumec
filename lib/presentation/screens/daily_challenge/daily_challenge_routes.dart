@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/di/injection.dart';
 import '../../providers/daily_challenge_competition_provider.dart';
+import '../../providers/friend_challenge_provider.dart';
 import '../../providers/daily_challenge_extras_provider.dart';
 import '../../providers/daily_challenge_game_details_provider.dart';
 import '../../providers/daily_challenge_game_provider.dart';
@@ -24,6 +25,9 @@ Widget withDailyChallengeProviders(Widget child) => MultiProvider(
         ),
         ChangeNotifierProvider<DailyChallengeCompetitionProvider>.value(
           value: sl<DailyChallengeCompetitionProvider>(),
+        ),
+        ChangeNotifierProvider<FriendChallengeProvider>.value(
+          value: sl<FriendChallengeProvider>(),
         ),
       ],
       child: child,

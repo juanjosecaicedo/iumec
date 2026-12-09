@@ -9,6 +9,7 @@ import '../../presentation/daily_verse/daily_verse_story_screen.dart';
 import '../../presentation/screens/daily_challenge/competition/daily_challenge_competition_screen.dart';
 import '../../presentation/screens/daily_challenge/daily_challenge_routes.dart';
 import '../../presentation/screens/daily_challenge/daily_challenge_shell_screen.dart';
+import '../../presentation/screens/daily_challenge/friends/friends_challenge_screen.dart';
 
 @lazySingleton
 class NotificationNavigationService {
@@ -48,14 +49,18 @@ class NotificationNavigationService {
         action == 'open_story') {
       await _openDailyVerseStory();
     } else if (type != null && type.startsWith('daily_challenge')) {
-      // Reminders, streak, freezes, league results and competitions; a
-      // competition notice opens that competition over the hub.
-      await _openDailyChallenge(competitionId: int.tryParse('${data['competition_id'] ?? ''}'));
+      // Reminders, streak, freezes, league results, competitions and friend
+      // challenges; a competition or friend challenge opens over the hub.
+      await _openDailyChallenge(
+        competitionId: int.tryParse('${data['competition_id'] ?? ''}'),
+        friendChallengeId: int.tryParse('${data['friend_challenge_id'] ?? ''}'),
+      );
     }
   }
 
-  /// Push reminders open the daily challenge hub (and the competition, if any).
-  Future<void> _openDailyChallenge({int? competitionId}) async {
+  /// Push reminders open the daily challenge hub (and the competition or
+  /// friend challenge, if any).
+  Future<void> _openDailyChallenge({int? competitionId, int? friendChallengeId}) async {
     if (_isNavigating) return;
     _isNavigating = true;
     try {
@@ -69,6 +74,8 @@ class NotificationNavigationService {
       );
       if (competitionId != null) {
         await navigator?.push<void>(dailyChallengeRoute(DailyChallengeCompetitionScreen(competitionId: competitionId)));
+      } else if (friendChallengeId != null) {
+        await navigator?.push<void>(dailyChallengeRoute(FriendsChallengeScreen(challengeId: friendChallengeId)));
       }
       await hub;
     } finally {

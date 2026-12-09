@@ -8,13 +8,16 @@ import '../../../screens/daily_challenge/daily_challenge_league_screen.dart';
 import '../../../screens/daily_challenge/daily_challenge_missions_screen.dart';
 import '../../../screens/daily_challenge/daily_challenge_routes.dart';
 import '../../../screens/daily_challenge/daily_challenge_streak_screen.dart';
+import '../../../screens/daily_challenge/friends/friends_challenge_screen.dart';
+import '../../../screens/daily_challenge/friends/friends_home_screen.dart';
 import '../competition/competition_hub_card.dart';
+import '../friends/friends_hub_card.dart';
 import 'challenge_badges_row.dart';
 import 'challenge_league_group_tiles.dart';
 import 'challenge_missions_card.dart';
 import 'challenge_streak_card.dart';
 
-/// The game around today's questions: streak, competition, missions, league, cell and badges.
+/// The game around today's questions: streak, competition, friend challenges, missions, league, cell and badges.
 /// Each part appears only when the church has it turned on.
 class ChallengeGameSections extends StatelessWidget {
   const ChallengeGameSections({super.key});
@@ -31,6 +34,13 @@ class ChallengeGameSections extends StatelessWidget {
         CompetitionHubCard(
           competition: progress.competition!,
           onTap: () => open(DailyChallengeCompetitionScreen(competitionId: progress.competition!.id)),
+        ),
+      if (progress.friends != null)
+        FriendsHubCard(
+          progress: progress.friends!,
+          onOpen: () => progress.friends!.featuredIsInvitation && progress.friends!.featured != null
+              ? open(FriendsChallengeScreen(challengeId: progress.friends!.featured!.id))
+              : open(const FriendsHomeScreen()),
         ),
       if (progress.missions.enabled && progress.missions.daily.isNotEmpty)
         ChallengeMissionsCard(missions: progress.missions, onTap: () => open(const DailyChallengeMissionsScreen())),

@@ -1,6 +1,7 @@
 import 'daily_challenge_league.dart';
 import 'daily_challenge_progress.dart';
 import 'daily_challenge_competition.dart';
+import 'friend_challenge.dart';
 
 class ChallengeGroupStanding {
   final int rank;
@@ -96,6 +97,9 @@ class ChallengeProgress {
   /// The competition that needs the member most (running, voting, applications…).
   final ChallengeCompetition? competition;
 
+  /// Friend challenges: invitations and ongoing ones; null when turned off.
+  final FriendsProgress? friends;
+
   const ChallengeProgress({
     this.streak = const ChallengeStreakInfo(),
     this.missions = const ChallengeMissions(),
@@ -103,5 +107,6 @@ class ChallengeProgress {
     this.group,
     this.badges = const ChallengeBadgesSummary(),
     this.competition,
+    this.friends,
   });
 }

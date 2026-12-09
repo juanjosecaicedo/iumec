@@ -74,6 +74,19 @@ class LuminaFaithDesignSystem {
   static const Color chartPurple = Color(0xFF7C3AED);
   static const Color chartAmber = Color(0xFFB45309);
 
+  // Covers members pick for their friend challenges (user-chosen, like verse
+  // themes): a solid tint behind a white icon, in light and dark mode.
+  static const Map<String, Color> friendCovers = {
+    'flame': Color(0xFF1F4D2B),
+    'star': Color(0xFF1D3F73),
+    'bible': Color(0xFF7A3B0C),
+    'crown': Color(0xFF4B2A7A),
+    'mountain': Color(0xFF0F5560),
+    'leaf': Color(0xFF3D3D3D),
+  };
+
+  static Color friendCover(String cover) => friendCovers[cover] ?? friendCovers['star']!;
+
   // Trophy of the first place in the daily challenge ranking.
   static const Color trophyGold = Color(0xFFF2B705);
   static const Color trophyGoldInk = Color(0xFFA87800);
