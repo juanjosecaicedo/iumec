@@ -7,6 +7,7 @@ import '../../../widgets/daily_challenge/friends/friend_cover_picker.dart';
 import '../../../widgets/daily_challenge/friends/friend_create_choices.dart';
 import '../../../widgets/daily_challenge/friends/friend_create_team_section.dart';
 import '../../../widgets/daily_challenge/friends/friend_dates_field.dart';
+import '../../../widgets/daily_challenge/friends/friend_length_validator.dart';
 import '../../../widgets/daily_challenge/friends/friend_step_header.dart';
 import '../daily_challenge_routes.dart';
 import 'friends_invite_screen.dart';
@@ -31,6 +32,11 @@ class _FriendsCreateScreenState extends State<FriendsCreateScreen> {
   late DateTime _start = DateUtils.dateOnly(DateTime.now()).add(const Duration(days: 1));
   late DateTime _end = _start.add(const Duration(days: 13));
 
+  void _setDates(DateTime start, DateTime end) => setState(() {
+        _start = start;
+        _end = end;
+      });
+
   @override
   void dispose() {
     _name.dispose();
@@ -54,10 +60,6 @@ class _FriendsCreateScreenState extends State<FriendsCreateScreen> {
   @override
   Widget build(BuildContext context) {
     final rules = context.watch<FriendChallengeProvider>().list.value?.rules ?? const FriendRules();
-    String? required(String? v, int min, int max) {
-      final n = (v ?? '').trim().length;
-      return n < min || n > max ? context.tr('Escribe de {min} a {max} caracteres').replaceAll('{min}', '$min').replaceAll('{max}', '$max') : null;
-    }
 
     Widget label(String text) => Padding(
           padding: const EdgeInsets.only(top: 20, bottom: 10),
@@ -71,21 +73,18 @@ class _FriendsCreateScreenState extends State<FriendsCreateScreen> {
         child: ListView(padding: const EdgeInsets.fromLTRB(20, 8, 20, 28), children: [
           label('Nombre del reto'),
           TextFormField(
-            controller: _name, maxLength: 60, validator: (v) => required(v, 3, 60),
+            controller: _name, maxLength: 60, validator: (v) => friendLengthError(context, v, 3, 60),
             decoration: InputDecoration(hintText: context.tr('Ej.: Duelo de Adviento'), border: const OutlineInputBorder()),
           ),
           label('Portada'),
           FriendCoverPicker(value: _cover, onChanged: (c) => setState(() => _cover = c)),
-          FriendCreateChoices(
-            isTeams: _teams, network: _network, networkAllowed: rules.network,
-            onTeams: (v) => setState(() => _teams = v), onNetwork: (v) => setState(() => _network = v),
-          ),
+          FriendCreateChoices(isTeams: _teams, network: _network, networkAllowed: rules.network,
+              onTeams: (v) => setState(() => _teams = v), onNetwork: (v) => setState(() => _network = v)),
           label('Duración'),
-          FriendDatesField(start: _start, end: _end, minDays: rules.minDays, maxDays: rules.maxDays,
-              onChanged: (s, e) => setState(() => (_start, _end) = (s, e))),
+          FriendDatesField(start: _start, end: _end, minDays: rules.minDays, maxDays: rules.maxDays, onChanged: _setDates),
           FriendCreateTeamSection(
             isTeams: _teams, teamName: _team, size: _size, maxSize: rules.teamMax, players: _max, maxPlayers: rules.soloMax, bonus: rules.bonus,
-            onSize: (v) => setState(() => _size = v), onPlayers: (v) => setState(() => _max = v), validator: (v) => required(v, 2, 40),
+            onSize: (v) => setState(() => _size = v), onPlayers: (v) => setState(() => _max = v), validator: (v) => friendLengthError(context, v, 2, 40),
           ),
           const SizedBox(height: 24),
           FilledButton(

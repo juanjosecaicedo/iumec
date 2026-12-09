@@ -43,9 +43,16 @@ class _FriendInviteSearchState extends State<FriendInviteSearch> {
   void _onChanged(String q) {
     _debounce?.cancel();
     _debounce = Timer(const Duration(milliseconds: 350), () async {
-      setState(() => (_q, _searching) = (q, true));
+      setState(() {
+        _q = q;
+        _searching = true;
+      });
       final found = await context.read<FriendChallengeProvider>().search(q, network: widget.network);
-      if (mounted && q == _q) setState(() => (_results, _searching) = (found, false));
+      if (!mounted || q != _q) return;
+      setState(() {
+        _results = found;
+        _searching = false;
+      });
     });
   }
 
