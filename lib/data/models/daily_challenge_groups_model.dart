@@ -1,4 +1,5 @@
 import '../../domain/entities/daily_challenge_groups.dart';
+import 'daily_challenge_competition_model.dart';
 import 'daily_challenge_json.dart';
 import 'daily_challenge_league_model.dart';
 import 'daily_challenge_progress_model.dart';
@@ -56,5 +57,8 @@ class ChallengeGroupsModel {
         league: ChallengeLeagueModel.fromJson(jMap(j['league'])),
         group: summary(j['group']),
         badges: ChallengeBadgeModel.summary(jMap(j['badges'])),
+        competition: j['competition'] is Map<String, dynamic>
+            ? ChallengeCompetitionModel.summary(j['competition'] as Map<String, dynamic>)
+            : null,
       );
 }

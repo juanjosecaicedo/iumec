@@ -322,6 +322,16 @@ import 'package:iumec/domain/usecases/get_daily_challenge_progress_usecase.dart'
     as _i4005;
 import 'package:iumec/domain/usecases/get_daily_challenge_streak_usecase.dart'
     as _i4006;
+import 'package:iumec/data/sources/remote/daily_challenge_competition_remote_data_source.dart'
+    as _i4010;
+import 'package:iumec/data/repositories/daily_challenge_competition_repository_impl.dart'
+    as _i4011;
+import 'package:iumec/domain/repositories/daily_challenge_competition_repository.dart'
+    as _i4012;
+import 'package:iumec/domain/usecases/daily_challenge_competition_usecases.dart'
+    as _i4013;
+import 'package:iumec/presentation/providers/daily_challenge_competition_provider.dart'
+    as _i4014;
 import 'package:iumec/presentation/providers/daily_challenge_game_details_provider.dart'
     as _i4007;
 import 'package:iumec/presentation/providers/daily_challenge_game_provider.dart'
@@ -1236,6 +1246,34 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i4008.DailyChallengeGameProvider>(
       () => _i4008.DailyChallengeGameProvider(
         gh<_i4005.GetDailyChallengeProgressUseCase>(),
+      ),
+    );
+    gh.lazySingleton<_i4010.DailyChallengeCompetitionRemoteDataSource>(
+      () => _i4010.DailyChallengeCompetitionRemoteDataSource(gh<_i519.Client>()),
+    );
+    gh.lazySingleton<_i4012.DailyChallengeCompetitionRepository>(
+      () => _i4011.DailyChallengeCompetitionRepositoryImpl(
+        gh<_i4010.DailyChallengeCompetitionRemoteDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i4013.GetChallengeCompetitionUseCase>(
+      () => _i4013.GetChallengeCompetitionUseCase(gh<_i4012.DailyChallengeCompetitionRepository>()),
+    );
+    gh.lazySingleton<_i4013.ApplyToChallengeCompetitionUseCase>(
+      () => _i4013.ApplyToChallengeCompetitionUseCase(gh<_i4012.DailyChallengeCompetitionRepository>()),
+    );
+    gh.lazySingleton<_i4013.VoteInChallengeCompetitionUseCase>(
+      () => _i4013.VoteInChallengeCompetitionUseCase(gh<_i4012.DailyChallengeCompetitionRepository>()),
+    );
+    gh.lazySingleton<_i4013.ChallengeCompetitionRoundUseCase>(
+      () => _i4013.ChallengeCompetitionRoundUseCase(gh<_i4012.DailyChallengeCompetitionRepository>()),
+    );
+    gh.lazySingleton<_i4014.DailyChallengeCompetitionProvider>(
+      () => _i4014.DailyChallengeCompetitionProvider(
+        gh<_i4013.GetChallengeCompetitionUseCase>(),
+        gh<_i4013.ApplyToChallengeCompetitionUseCase>(),
+        gh<_i4013.VoteInChallengeCompetitionUseCase>(),
+        gh<_i4013.ChallengeCompetitionRoundUseCase>(),
       ),
     );
     gh.lazySingleton<_i4007.DailyChallengeGameDetailsProvider>(
