@@ -57,7 +57,9 @@ void main() async {
   sl<PushNotificationService>().init();
   sl<NotificationNavigationService>().init();
   sl<DailyContentRefreshService>().init();
-  sl<InAppUpdateService>().checkAndUpdateIfAvailable();
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    sl<InAppUpdateService>().start();
+  });
   runApp(const IumecApp());
 }
 
