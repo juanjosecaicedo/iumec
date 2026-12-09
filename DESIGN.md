@@ -145,6 +145,8 @@ Dynamic colors coming from the backend (category, church, verse theme) never pai
 
 - **Ranking places (`rankTone`)**: in the daily challenge ranking the first four places get their own color: 1 green (primary), 2 blue (#1D4ED8), 3 amber (#B45309), 4 purple (#7C3AED). The color fills the round rank badge (white number), borders the row (50% alpha) and tints its background (7% alpha; 16% in dark mode). From the fifth place on the row is neutral (`outlineVariant` border, `surface`). The first place shows a gold trophy (`trophyGold` #F2B705 with `trophyGoldInk` #A87800 outline), painted, not from the icon font.
 
+- **Friend challenge covers (`friendCover`)**: members pick one of six covers for a friend challenge (flame #1F4D2B, star #1D3F73, bible #7A3B0C, crown #4B2A7A, mountain #0F5560, leaf #3D3D3D). Like the verse themes they are user-chosen: they paint the cover block (with a white, painted icon) and nothing else. Teams in friend challenges use the ranking colors (`rankTone`) by place.
+
 **Exception — Statistics:** `widgets/statistics/**`, `member_growth_chart.dart` and `attendance_summary_card.dart` keep their original colors and charts.
 
 Light and dark modes share the same concept. Dark: background #000000, cards #121212, border #262626, text #F5F5F5 / #A8A8A8, active #72DF39 over a 16% tint (#122409).
