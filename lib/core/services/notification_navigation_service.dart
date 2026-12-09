@@ -6,6 +6,8 @@ import 'push_notification_service.dart';
 import '../../presentation/providers/member_session_provider.dart';
 import '../../presentation/providers/daily_verse_provider.dart';
 import '../../presentation/daily_verse/daily_verse_story_screen.dart';
+import '../../presentation/screens/daily_challenge/competition/daily_challenge_competition_screen.dart';
+import '../../presentation/screens/daily_challenge/daily_challenge_routes.dart';
 import '../../presentation/screens/daily_challenge/daily_challenge_shell_screen.dart';
 
 @lazySingleton
@@ -46,13 +48,14 @@ class NotificationNavigationService {
         action == 'open_story') {
       await _openDailyVerseStory();
     } else if (type != null && type.startsWith('daily_challenge')) {
-      // Reminders, streak, freezes, league results and cell competitions.
-      await _openDailyChallenge();
+      // Reminders, streak, freezes, league results and competitions; a
+      // competition notice opens that competition over the hub.
+      await _openDailyChallenge(competitionId: int.tryParse('${data['competition_id'] ?? ''}'));
     }
   }
 
-  /// Push reminders open the daily challenge hub.
-  Future<void> _openDailyChallenge() async {
+  /// Push reminders open the daily challenge hub (and the competition, if any).
+  Future<void> _openDailyChallenge({int? competitionId}) async {
     if (_isNavigating) return;
     _isNavigating = true;
     try {
@@ -60,9 +63,14 @@ class NotificationNavigationService {
         if (navigatorKey.currentState != null) break;
         await Future<void>.delayed(const Duration(milliseconds: 200));
       }
-      await navigatorKey.currentState?.push<void>(
+      final navigator = navigatorKey.currentState;
+      final hub = navigator?.push<void>(
         MaterialPageRoute(builder: (_) => const DailyChallengeShellScreen()),
       );
+      if (competitionId != null) {
+        await navigator?.push<void>(dailyChallengeRoute(DailyChallengeCompetitionScreen(competitionId: competitionId)));
+      }
+      await hub;
     } finally {
       _isNavigating = false;
     }
