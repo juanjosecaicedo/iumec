@@ -18,7 +18,7 @@ publish_to: "none" # Remove this line if you wish to publish to pub.dev
 # of the product and file versions while build-number is used as the build suffix.
 
 # Mayor . Menor . Parche + Build
-version: 1.36.0+82
+version: 1.36.1+83
 
 environment:
   sdk: ^3.12.1
@@ -73,7 +73,7 @@ dependencies:
   geolocator: ^14.1.2
   flutter_secure_storage: ^11.2.0
 dependency_overrides:
-  html: ^0.15.8
+  html: 0.15.6
   dbus: ^0.8.1
 
 dev_dependencies:
