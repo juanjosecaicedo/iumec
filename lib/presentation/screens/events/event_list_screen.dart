@@ -146,50 +146,59 @@ class _EventListScreenState extends State<EventListScreen> {
                   // Error State
                   else if (provider.status == EventsStatus.error)
                     SliverFillRemaining(
+                      hasScrollBody: false,
                       child: Center(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              Icons.error_outline,
-                              size: 48,
-                              color: Theme.of(context).colorScheme.error,
-                            ),
-                            const SizedBox(height: 12),
-                            Text(
-                              provider.errorMessage ??
-                                  'Error al cargar los eventos.',
-                              style: Theme.of(context).textTheme.bodyMedium!,
-                              textAlign: TextAlign.center,
-                            ),
-                            const SizedBox(height: 16),
-                            ElevatedButton(
-                              onPressed: () =>
-                                  provider.loadEvents(forceRefresh: true),
-                              child: Text(context.tr('Reintentar')),
-                            ),
-                          ],
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(horizontal: margin),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.error_outline,
+                                size: 48,
+                                color: Theme.of(context).colorScheme.error,
+                              ),
+                              const SizedBox(height: 12),
+                              Text(
+                                provider.errorMessage ??
+                                    context.tr('Error al cargar los eventos.'),
+                                style: Theme.of(context).textTheme.bodyMedium!,
+                                textAlign: TextAlign.center,
+                              ),
+                              const SizedBox(height: 16),
+                              ElevatedButton(
+                                onPressed: () =>
+                                    provider.loadEvents(forceRefresh: true),
+                                child: Text(context.tr('Reintentar')),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     )
                   // Empty State
                   else if (provider.events.isEmpty)
                     SliverFillRemaining(
+                      hasScrollBody: false,
                       child: Center(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              Icons.event_busy,
-                              size: 48,
-                              color: Theme.of(context).colorScheme.onSurfaceVariant,
-                            ),
-                            const SizedBox(height: 12),
-                            Text(
-                              context.tr('No hay eventos disponibles en este momento.'),
-                              style: Theme.of(context).textTheme.bodyLarge!,
-                            ),
-                          ],
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(horizontal: margin),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.event_busy,
+                                size: 48,
+                                color: Theme.of(context).colorScheme.onSurfaceVariant,
+                              ),
+                              const SizedBox(height: 12),
+                              Text(
+                                context.tr('No hay eventos disponibles en este momento.'),
+                                style: Theme.of(context).textTheme.bodyLarge!,
+                                textAlign: TextAlign.center,
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     )
