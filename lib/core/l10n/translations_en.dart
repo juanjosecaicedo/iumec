@@ -55,7 +55,8 @@ const Map<String, String> enTranslations = {
   'Buscar': 'Search',
   'Buscar evento': 'Search event',
   'Buscar noticias...': 'Search news...',
-  'Buscar por ciudad, barrio o nombre...': 'Search by city, neighborhood, or name...',
+  'Buscar por ciudad, barrio o nombre...':
+      'Search by city, neighborhood, or name...',
   'CULTOS Y REUNIONES:': 'SERVICES & MEETINGS:',
   'Cambiar documento': 'Change document',
   'Cambiar identificación': 'Change ID',
@@ -72,7 +73,8 @@ const Map<String, String> enTranslations = {
   'Cita cancelada exitosamente.': 'Appointment cancelled successfully.',
   'Cita creada exitosamente.': 'Appointment created successfully.',
   'Citas': 'Appointments',
-  'Completa los datos para agendar tu cita': 'Fill in the details to schedule your appointment',
+  'Completa los datos para agendar tu cita':
+      'Fill in the details to schedule your appointment',
   'Compromisos Espirituales': 'Spiritual Commitments',
   'Consejería': 'Counseling',
   'Consultar mi Perfil': 'View my Profile',
@@ -104,14 +106,16 @@ const Map<String, String> enTranslations = {
       'Choose whether to record an event or a service.',
   'Encuentra tu lugar de crecimiento espiritual, comunión fraternal y servicio en nuestras sedes.':
       'Find your place of spiritual growth, fellowship, and service in our churches.',
-  'Encuentra una casa de oración cerca de ti': 'Find a house of prayer near you',
+  'Encuentra una casa de oración cerca de ti':
+      'Find a house of prayer near you',
   'Enlace': 'Link',
   'Enlace de reunión': 'Meeting link',
   'Enlace de reunión virtual': 'Virtual meeting link',
   'Entendido': 'Got it',
   'Entérate de anuncios oficiales, testimonios y proyectos.':
       'Stay updated with official announcements, testimonies, and projects.',
-  'Esta oportunidad requiere aprobación.': 'This opportunity requires approval.',
+  'Esta oportunidad requiere aprobación.':
+      'This opportunity requires approval.',
   'Estado': 'Status',
   'Estado civil *': 'Marital status *',
   'Estado del miembro *': 'Member status *',
@@ -150,7 +154,8 @@ const Map<String, String> enTranslations = {
   'Horarios de Servicios': 'Service Schedules',
   'Identificación por Cédula': 'ID Verification',
   'Identifícate con tu Cédula': 'Sign in with your ID',
-  'Iglesia Unión Misionera Evangélica Colombia': 'Iglesia Unión Misionera Evangélica Colombia',
+  'Iglesia Unión Misionera Evangélica Colombia':
+      'Iglesia Unión Misionera Evangélica Colombia',
   'Inactivo': 'Inactive',
   'Información general': 'General information',
   'Ingresa tu documento de identidad para validar tu membresía:':
@@ -196,14 +201,18 @@ const Map<String, String> enTranslations = {
   'Mis vinculaciones': 'My enrollments',
   'Motivo de ausencia': 'Absence reason',
   'Motivo de rechazo': 'Rejection reason',
-  'No hay eventos disponibles en este momento.': 'No events available at this time.',
-  'No hay eventos programados en esta sede.': 'No scheduled events at this church.',
-  'No hay eventos programados para este día.': 'No events scheduled for this day.',
+  'No hay eventos disponibles en este momento.':
+      'No events available at this time.',
+  'No hay eventos programados en esta sede.':
+      'No scheduled events at this church.',
+  'No hay eventos programados para este día.':
+      'No events scheduled for this day.',
   'No hay noticias disponibles': 'No news available',
   'No hay oportunidades disponibles': 'No opportunities available',
   'No necesitas contraseña. Ingresa tu número de documento para consultar tus citas, asistencias y voluntariado.':
       'No password needed. Enter your document number to check your appointments, attendance, and volunteering.',
-  'No se encontraron publicaciones en esta sección.': 'No posts found in this section.',
+  'No se encontraron publicaciones en esta sección.':
+      'No posts found in this section.',
   'No se pudo cargar la imagen': 'Could not load image',
   'No tienes inscripciones activas': 'You have no active registrations',
   'No, mantener': 'No, keep',
@@ -231,8 +240,10 @@ const Map<String, String> enTranslations = {
   'Panel Administrativo': 'Admin Dashboard',
   'Pasaporte': 'Passport',
   'Planeación Anual': 'Annual Planning',
-  'Por favor ingresa tu número de documento.': 'Please enter your document number.',
-  'Por favor selecciona tu iglesia o sede IUMEC.': 'Please select your IUMEC church.',
+  'Por favor ingresa tu número de documento.':
+      'Please enter your document number.',
+  'Por favor selecciona tu iglesia o sede IUMEC.':
+      'Please select your IUMEC church.',
   'Postulaciones': 'Applications',
   'Precio Total': 'Total Price',
   'Presencial': 'In-person',
@@ -269,14 +280,17 @@ const Map<String, String> enTranslations = {
   'Sesión de Miembro': 'Member Session',
   'Sin asistencias a cultos registradas en este período.':
       'No service attendances recorded in this period.',
-  'Sin cupo: quedarás en lista de espera.': 'No spots left: you will be waitlisted.',
-  'Sin datos disponibles para este período.': 'No data available for this period.',
+  'Sin cupo: quedarás en lista de espera.':
+      'No spots left: you will be waitlisted.',
+  'Sin datos disponibles para este período.':
+      'No data available for this period.',
   'Sin donaciones registradas en campañas durante el mes actual.':
       'No campaign donations recorded during the current month.',
   'Sin eventos públicos por ahora. Conoce los cultos semanales.':
       'No public events for now. Explore our weekly services.',
   'Sin eventos registrados en el año.': 'No events recorded this year.',
-  'Sin registros financieros para este año.': 'No financial records for this year.',
+  'Sin registros financieros para este año.':
+      'No financial records for this year.',
   'Sin versículo programado para hoy.': 'No verse scheduled for today.',
   'Solicita tu primera cita usando el botón +':
       'Request your first appointment using the + button',
@@ -296,7 +310,8 @@ const Map<String, String> enTranslations = {
   'Tipo': 'Type',
   'Tipo de asistencia': 'Attendance type',
   'Tipo de documento *': 'Document type *',
-  'Toca cualquier mes para ver el balance neto': 'Tap any month to view net balance',
+  'Toca cualquier mes para ver el balance neto':
+      'Tap any month to view net balance',
   'Total Recaudado': 'Total Raised',
   'Trasladado': 'Transferred',
   'Ubicación': 'Location',
@@ -319,7 +334,8 @@ const Map<String, String> enTranslations = {
   'Voluntariado': 'Volunteering',
   'Voluntarios': 'Volunteers',
   'Vuelve a revisar más tarde.': 'Check back later.',
-  'Ya estás vinculado a esta oportunidad: ': 'You are already enrolled in this opportunity: ',
+  'Ya estás vinculado a esta oportunidad: ':
+      'You are already enrolled in this opportunity: ',
   '¡Inscripción Exitosa!': 'Registration Successful!',
   '¡QR guardado en tu galería de fotos con éxito!':
       'QR saved to your photo gallery successfully!',
@@ -680,8 +696,10 @@ const Map<String, String> enTranslations = {
   'Miembro IUMEC': 'IUMEC Member',
   // Registration onboarding
   'Acompañamiento pastoral': 'Pastoral care',
-  'Al continuar aceptas el tratamiento de tus datos por IUMEC.': 'By continuing you accept that IUMEC processes your data.',
-  'Así sabremos dónde podrías servir. Puedes saltar este paso.': 'This helps us know where you could serve. You can skip this step.',
+  'Al continuar aceptas el tratamiento de tus datos por IUMEC.':
+      'By continuing you accept that IUMEC processes your data.',
+  'Así sabremos dónde podrías servir. Puedes saltar este paso.':
+      'This helps us know where you could serve. You can skip this step.',
   'Bautismo': 'Baptism',
   'Buscar sede o ciudad': 'Search church or city',
   'CASI LISTO': 'ALMOST DONE',
@@ -695,32 +713,42 @@ const Map<String, String> enTranslations = {
   'Cuéntanos sobre ti': 'Tell us about yourself',
   'DATOS PERSONALES': 'PERSONAL DETAILS',
   'Ej. 1112345678': 'E.g. 1112345678',
-  'Ej. Juan José': 'E.g. John',
+  'Ej. John': 'E.g. John',
   'Ej. Pérez Gómez': 'E.g. Smith',
-  'Ej.: Música · Niños · Logística · Medios · Intercesión': 'E.g.: Music · Kids · Logistics · Media · Intercession',
+  'Ej.: Música · Niños · Logística · Medios · Intercesión':
+      'E.g.: Music · Kids · Logistics · Media · Intercession',
   'El correo es requerido': 'Email is required',
   'El teléfono es requerido': 'Phone is required',
   'Elige tu sede': 'Choose your church',
-  'En unos minutos quedarás registrado como miembro. Te pediremos solo lo necesario.': 'In a few minutes you\'ll be registered as a member. We\'ll only ask for what\'s needed.',
-  'Entérate de cultos, retiros y actividades.': 'Hear about services, retreats and activities.',
-  'Error inesperado al cargar las iglesias': 'Unexpected error loading churches',
+  'En unos minutos quedarás registrado como miembro. Te pediremos solo lo necesario.':
+      'In a few minutes you\'ll be registered as a member. We\'ll only ask for what\'s needed.',
+  'Entérate de cultos, retiros y actividades.':
+      'Hear about services, retreats and activities.',
+  'Error inesperado al cargar las iglesias':
+      'Unexpected error loading churches',
   'Error inesperado. Intenta de nuevo.': 'Unexpected error. Please try again.',
   'Es la iglesia local donde te congregas.': 'The local church you attend.',
-  'Escríbelo tal como aparece en tu documento.': 'Write it exactly as it appears on your ID.',
+  'Escríbelo tal como aparece en tu documento.':
+      'Write it exactly as it appears on your ID.',
   'Estado del miembro': 'Member status',
   'Habilidades y dones': 'Skills and gifts',
   'He tomado una decisión por Cristo': 'I have made a decision for Christ',
   'Iglesia local': 'Local church',
   'Invitaciones a eventos': 'Event invitations',
   'Ir al inicio': 'Go to home',
-  'La usamos para que no se duplique tu registro.': 'We use it to avoid duplicate registrations.',
-  'No encontramos sedes con ese nombre.': 'We couldn\'t find churches with that name.',
-  'No hay respuestas incorrectas: queremos acompañarte desde donde estás.': 'There are no wrong answers: we want to walk with you from where you are.',
-  'Nos ayuda a invitarte a los grupos adecuados.': 'It helps us invite you to the right groups.',
+  'La usamos para que no se duplique tu registro.':
+      'We use it to avoid duplicate registrations.',
+  'No encontramos sedes con ese nombre.':
+      'We couldn\'t find churches with that name.',
+  'No hay respuestas incorrectas: queremos acompañarte desde donde estás.':
+      'There are no wrong answers: we want to walk with you from where you are.',
+  'Nos ayuda a invitarte a los grupos adecuados.':
+      'It helps us invite you to the right groups.',
   'Notas o peticiones': 'Notes or prayer requests',
   'Paso': 'Step',
   'Profesión de fe': 'Profession of faith',
-  'Quedarás vinculado a tu iglesia local.': 'You\'ll be linked to your local church.',
+  'Quedarás vinculado a tu iglesia local.':
+      'You\'ll be linked to your local church.',
   'Requerido': 'Required',
   'Salir del registro': 'Exit registration',
   'Selecciona el tipo de documento': 'Select the document type',
@@ -730,30 +758,37 @@ const Map<String, String> enTranslations = {
   'TU CAMINAR DE FE': 'YOUR FAITH JOURNEY',
   'TU IGLESIA': 'YOUR CHURCH',
   'Te damos la bienvenida a la familia IUMEC': 'Welcome to the IUMEC family',
-  'Te escribiremos solo para temas de tu iglesia.': 'We\'ll only contact you about your church.',
+  'Te escribiremos solo para temas de tu iglesia.':
+      'We\'ll only contact you about your church.',
   'Teléfono / WhatsApp': 'Phone / WhatsApp',
   'Teléfono inválido': 'Invalid phone',
   'Tipo de documento': 'Document type',
-  'Toma unos 3 minutos · Tus datos están protegidos': 'Takes about 3 minutes · Your data is protected',
+  'Toma unos 3 minutos · Tus datos están protegidos':
+      'Takes about 3 minutes · Your data is protected',
   'Tu caminar con Dios': 'Your walk with God',
   'Tu identificación': 'Your ID',
   'Tu sede': 'Your church',
   'Tus dones y talentos': 'Your gifts and talents',
-  'Tus pastores podrán conocerte y acompañarte.': 'Your pastors will be able to know and support you.',
+  'Tus pastores podrán conocerte y acompañarte.':
+      'Your pastors will be able to know and support you.',
   'Ver más sedes': 'See more churches',
   'de': 'of',
   'opcional': 'optional',
-  'quedó listo. Un pastor de tu sede se pondrá en contacto contigo.': 'is ready. A pastor from your church will get in touch with you.',
+  'quedó listo. Un pastor de tu sede se pondrá en contacto contigo.':
+      'is ready. A pastor from your church will get in touch with you.',
   'tu registro en': 'your registration at',
   'tucorreo@ejemplo.com': 'you@example.com',
   '¡Ya eres parte de la familia!': 'You\'re now part of the family!',
-  '¿Algo que quieras contarnos o por lo que oremos?': 'Anything you want to tell us or for us to pray for?',
+  '¿Algo que quieras contarnos o por lo que oremos?':
+      'Anything you want to tell us or for us to pray for?',
   '¿Cómo te contactamos?': 'How can we contact you?',
   '¿Cómo te llamas?': 'What\'s your name?',
   '¿Desde cuándo te congregas?': 'Since when do you attend?',
   // Daily verse: reactions, comments, summary and my publications
-  '**negrita**  _cursiva_  - lista  > cita': '**bold**  _italic_  - list  > quote',
-  'Aún no tienes versículos en esta lista.': 'You don\'t have verses in this list yet.',
+  '**negrita**  _cursiva_  - lista  > cita':
+      '**bold**  _italic_  - list  > quote',
+  'Aún no tienes versículos en esta lista.':
+      'You don\'t have verses in this list yet.',
   'Comentarios': 'Comments',
   'Con resumen': 'With summary',
   'Eliminar': 'Delete',
@@ -762,11 +797,16 @@ const Map<String, String> enTranslations = {
   'Escribe un comentario…': 'Write a comment…',
   'Gracias por sembrar la Palabra': 'Thank you for sowing the Word',
   'Identificarme': 'Identify me',
-  'Identifícate como miembro para reaccionar.': 'Identify yourself as a member to react.',
-  'Identifícate con tu documento para participar.': 'Identify yourself with your document to take part.',
-  'Ingresa tu número de documento para comentar y reaccionar.': 'Enter your document number to comment and react.',
-  'Ingresa tu número de documento para ver tus versículos publicados.': 'Enter your document number to see your published verses.',
-  'Las estadísticas aparecen al publicarse.': 'Statistics appear once published.',
+  'Identifícate como miembro para reaccionar.':
+      'Identify yourself as a member to react.',
+  'Identifícate con tu documento para participar.':
+      'Identify yourself with your document to take part.',
+  'Ingresa tu número de documento para comentar y reaccionar.':
+      'Enter your document number to comment and react.',
+  'Ingresa tu número de documento para ver tus versículos publicados.':
+      'Enter your document number to see your published verses.',
+  'Las estadísticas aparecen al publicarse.':
+      'Statistics appear once published.',
   'Mi versículo': 'My verse',
   'Mis publicaciones': 'My publications',
   'Mis publicaciones y estadísticas': 'My publications and statistics',
@@ -777,12 +817,15 @@ const Map<String, String> enTranslations = {
   'Reacciones': 'Reactions',
   'Recorrido de historias': 'Story journey',
   'Resumen': 'Summary',
-  'Se publicará como “Anónimo” si no escribes tu nombre.': 'It will be posted as “Anonymous” if you don\'t write your name.',
-  'Si escribes un resumen, aparecerá como una tercera historia después del video.': 'If you write a summary, it will appear as a third story after the video.',
+  'Se publicará como “Anónimo” si no escribes tu nombre.':
+      'It will be posted as “Anonymous” if you don\'t write your name.',
+  'Si escribes un resumen, aparecerá como una tercera historia después del video.':
+      'If you write a summary, it will appear as a third story after the video.',
   'Solo miembros pueden comentar.': 'Only members can comment.',
   'Sé el primero en comentar.': 'Be the first to comment.',
   'TU IMPACTO': 'YOUR IMPACT',
-  'Tu comentario dejará de mostrarse en el versículo.': 'Your comment will no longer be shown on the verse.',
+  'Tu comentario dejará de mostrarse en el versículo.':
+      'Your comment will no longer be shown on the verse.',
   'Tu nombre (opcional)': 'Your name (optional)',
   'Tu reflexión': 'Your reflection',
   'Tú': 'You',
@@ -807,35 +850,46 @@ const Map<String, String> enTranslations = {
   'Publicados': 'Published',
   'Personas alcanzadas': 'People reached',
   'Mis versículos': 'My verses',
-  'Mantén presionado para pausar · Toca para leer la reflexión': 'Hold to pause · Tap to read the reflection',
+  'Mantén presionado para pausar · Toca para leer la reflexión':
+      'Hold to pause · Tap to read the reflection',
   'Copiar enlace': 'Copy link',
   '¡Enlace del video copiado!': 'Video link copied!',
   'Código': 'Code',
   'Verificar': 'Verify',
   'Reenviar código': 'Resend code',
   'Revisa tu correo': 'Check your email',
-  'Para cambiar tu correo o teléfono, contacta a un administrador.': 'To change your email or phone, contact an administrator.',
-  'Ingresa tu número de documento para inscribirte como miembro.': 'Enter your document number to register as a member.',
-  'Inicia sesión para inscribirte como miembro.': 'Sign in to register as a member.',
+  'Para cambiar tu correo o teléfono, contacta a un administrador.':
+      'To change your email or phone, contact an administrator.',
+  'Ingresa tu número de documento para inscribirte como miembro.':
+      'Enter your document number to register as a member.',
+  'Inicia sesión para inscribirte como miembro.':
+      'Sign in to register as a member.',
   'Iniciar sesión': 'Sign in',
   'Cambiar': 'Change',
   'Documento': 'Document',
   'Verificando...': 'Verifying...',
   'Reenviar en': 'Resend in',
   'Vence en 10 min': 'Expires in 10 min',
-  'Si el documento tiene un correo registrado, te enviamos un código de 6 dígitos.': 'If the document has a registered email, we sent you a 6-digit code.',
+  'Si el documento tiene un correo registrado, te enviamos un código de 6 dígitos.':
+      'If the document has a registered email, we sent you a 6-digit code.',
   '¿No te llegó?': "Didn't get it?",
-  'Revisa spam o promociones. El correo viene de IUMEC.': 'Check spam or promotions. The email comes from IUMEC.',
-  'Ingresa tu número de documento para recibir un código.': 'Enter your document number to receive a code.',
+  'Revisa spam o promociones. El correo viene de IUMEC.':
+      'Check spam or promotions. The email comes from IUMEC.',
+  'Ingresa tu número de documento para recibir un código.':
+      'Enter your document number to receive a code.',
   'Verificación en dos pasos': 'Two-step verification',
-  'Abre tu app autenticadora y escribe el código de 6 dígitos que aparece para IUMEC.': 'Open your authenticator app and enter the 6-digit code shown for IUMEC.',
+  'Abre tu app autenticadora y escribe el código de 6 dígitos que aparece para IUMEC.':
+      'Open your authenticator app and enter the 6-digit code shown for IUMEC.',
   'El código cambia cada 30 s': 'The code changes every 30 s',
   'Código de recuperación': 'Recovery code',
   '¿Sin acceso a tu app?': 'No access to your app?',
-  'Usa uno de los códigos de recuperación que guardaste al activar la verificación.': 'Use one of the recovery codes you saved when you turned on verification.',
+  'Usa uno de los códigos de recuperación que guardaste al activar la verificación.':
+      'Use one of the recovery codes you saved when you turned on verification.',
   'Usar un código de recuperación': 'Use a recovery code',
-  'Escribe uno de los códigos que guardaste. Cada código solo funciona una vez.': 'Enter one of the codes you saved. Each code works only once.',
-  'Después de entrar, genera códigos nuevos desde tu perfil.': 'After signing in, generate new codes from your profile.',
+  'Escribe uno de los códigos que guardaste. Cada código solo funciona una vez.':
+      'Enter one of the codes you saved. Each code works only once.',
+  'Después de entrar, genera códigos nuevos desde tu perfil.':
+      'After signing in, generate new codes from your profile.',
   'Usar la app autenticadora': 'Use the authenticator app',
   'Entrar': 'Sign in',
   'Servicio suspendido': 'Service suspended',
@@ -844,21 +898,25 @@ const Map<String, String> enTranslations = {
   'Horario especial': 'Special schedule',
   // Daily challenge
   'Acertaste': 'Correct',
-  'Aparecer en el ranking del reto diario': 'Show me in the daily challenge ranking',
+  'Aparecer en el ranking del reto diario':
+      'Show me in the daily challenge ranking',
   'Aún no hay puntos en este período': 'No points in this period yet',
   'Aún no hay retos anteriores': 'No previous challenges yet',
   'Cargar más': 'Load more',
   'Casi lo logras': 'Almost there',
   'Confirmar respuesta': 'Confirm answer',
   'Difícil': 'Hard',
-  'El reto diario no está disponible en tu iglesia.': 'The daily challenge is not available in your church.',
+  'El reto diario no está disponible en tu iglesia.':
+      'The daily challenge is not available in your church.',
   'Elige una opción': 'Choose an option',
-  'Es práctica: no suma puntos ni racha.': 'This is practice: it earns no points or streak.',
+  'Es práctica: no suma puntos ni racha.':
+      'This is practice: it earns no points or streak.',
   'Fallaste': 'Missed',
   'Fácil': 'Easy',
   'Histórico': 'All time',
   'Hoy no hay preguntas': 'No questions today',
-  'Ingresa tu número de documento para responder el reto diario y sumar puntos.': 'Enter your document number to answer the daily challenge and earn points.',
+  'Ingresa tu número de documento para responder el reto diario y sumar puntos.':
+      'Enter your document number to answer the daily challenge and earn points.',
   'Medio': 'Medium',
   'Mejor racha': 'Best streak',
   'Mes': 'Month',
@@ -871,35 +929,46 @@ const Map<String, String> enTranslations = {
   'Práctica': 'Practice',
   'Práctica · Acertaste': 'Practice · Correct',
   'Práctica · Fallaste': 'Practice · Missed',
-  'Práctica: esta respuesta no suma puntos.': 'Practice: this answer earns no points.',
+  'Práctica: esta respuesta no suma puntos.':
+      'Practice: this answer earns no points.',
   'Puesto #{rank} de {total} este mes': 'Rank #{rank} of {total} this month',
   'Ranking': 'Ranking',
-  'Responde el reto de hoy y aparece en el ranking.': 'Answer today\'s challenge to appear in the ranking.',
+  'Responde el reto de hoy y aparece en el ranking.':
+      'Answer today\'s challenge to appear in the ranking.',
   'Responder ahora': 'Answer now',
   'Respuesta correcta': 'Correct answer',
   'Reto de hoy': 'Today\'s challenge',
   'Reto diario': 'Daily challenge',
   'Retos anteriores': 'Previous challenges',
-  'Se desbloquea al responder la anterior': 'Unlocks after answering the previous one',
+  'Se desbloquea al responder la anterior':
+      'Unlocks after answering the previous one',
   'Semana': 'Week',
   'Siguiente pregunta': 'Next question',
-  'Solo aparece tu nombre y la inicial del apellido. Puedes ocultarte desde Mi Perfil.': 'Only your first name and last initial are shown. You can hide yourself from My Profile.',
-  'Solo se muestra tu nombre y la inicial del apellido.': 'Only your first name and last initial are shown.',
-  'Solo tienes un intento para esta pregunta.': 'You have only one attempt for this question.',
-  'Sumaste {points} puntos por participar.': 'You earned {points} points for taking part.',
+  'Solo aparece tu nombre y la inicial del apellido. Puedes ocultarte desde Mi Perfil.':
+      'Only your first name and last initial are shown. You can hide yourself from My Profile.',
+  'Solo se muestra tu nombre y la inicial del apellido.':
+      'Only your first name and last initial are shown.',
+  'Solo tienes un intento para esta pregunta.':
+      'You have only one attempt for this question.',
+  'Sumaste {points} puntos por participar.':
+      'You earned {points} points for taking part.',
   'Sumaste {points} puntos.': 'You earned {points} points.',
   'Sí, enviar': 'Yes, send',
-  'Tienes un solo intento. Tómate tu tiempo, no hay límite.': 'You have one attempt. Take your time, there is no time limit.',
+  'Tienes un solo intento. Tómate tu tiempo, no hay límite.':
+      'You have one attempt. Take your time, there is no time limit.',
   'Tu respuesta': 'Your answer',
   'Ver ranking': 'See ranking',
   'Volver': 'Back',
-  'Vuelve mañana para un nuevo reto.': 'Come back tomorrow for a new challenge.',
+  'Vuelve mañana para un nuevo reto.':
+      'Come back tomorrow for a new challenge.',
   'aciertos': 'correct',
   'tú': 'you',
   '{done} de {total} completadas': '{done} of {total} done',
-  '¡Completaste el reto de hoy! Vuelve mañana.': 'You finished today\'s challenge! Come back tomorrow.',
+  '¡Completaste el reto de hoy! Vuelve mañana.':
+      'You finished today\'s challenge! Come back tomorrow.',
   '¡Correcto!': 'Correct!',
-  '¡Incluye {bonus} puntos de bonus por tu racha!': 'Includes {bonus} bonus points for your streak!',
+  '¡Incluye {bonus} puntos de bonus por tu racha!':
+      'Includes {bonus} bonus points for your streak!',
   '¿Confirmas tu respuesta?': 'Confirm your answer?',
   'Ver mis resultados': 'See my results',
   'puntos': 'points',
@@ -914,12 +983,15 @@ const Map<String, String> enTranslations = {
   'Cancelar respuesta': 'Cancel reply',
   'Comentario': 'Comment',
   'Comparte lo que aprendiste…': 'Share what you learned…',
-  'Completa la lección para desbloquear la evaluación.': 'Complete the lesson to unlock the evaluation.',
-  'Completa todas las lecciones para presentar la evaluación final.': 'Complete every lesson to take the final evaluation.',
+  'Completa la lección para desbloquear la evaluación.':
+      'Complete the lesson to unlock the evaluation.',
+  'Completa todas las lecciones para presentar la evaluación final.':
+      'Complete every lesson to take the final evaluation.',
   'Con evaluación': 'With evaluation',
   'Contenido': 'Content',
   'Continuar evaluación': 'Continue evaluation',
-  'Después de enviarla no podrás cambiar tus respuestas.': 'Once sent, you can\'t change your answers.',
+  'Después de enviarla no podrás cambiar tus respuestas.':
+      'Once sent, you can\'t change your answers.',
   'Editar comentario': 'Edit comment',
   'Enviar evaluación': 'Send evaluation',
   'Equipo': 'Team',
@@ -931,11 +1003,15 @@ const Map<String, String> enTranslations = {
   'Evaluación final': 'Final evaluation',
   'Fijado': 'Pinned',
   'Guardar': 'Save',
-  'Haz la primera pregunta o comparte lo que aprendiste.': 'Ask the first question or share what you learned.',
+  'Haz la primera pregunta o comparte lo que aprendiste.':
+      'Ask the first question or share what you learned.',
   'Intentar de nuevo': 'Try again',
-  'La evaluación aún no tiene preguntas.': 'The evaluation has no questions yet.',
-  'Las respuestas correctas no se muestran en esta evaluación.': 'Correct answers are not shown for this evaluation.',
-  'Las respuestas que marcaste se perderán. Si la evaluación tiene tiempo, el reloj sigue corriendo.': 'The answers you marked will be lost. If the evaluation is timed, the clock keeps running.',
+  'La evaluación aún no tiene preguntas.':
+      'The evaluation has no questions yet.',
+  'Las respuestas correctas no se muestran en esta evaluación.':
+      'Correct answers are not shown for this evaluation.',
+  'Las respuestas que marcaste se perderán. Si la evaluación tiene tiempo, el reloj sigue corriendo.':
+      'The answers you marked will be lost. If the evaluation is timed, the clock keeps running.',
   'Lección': 'Lesson',
   'Lección Completada': 'Lesson Completed',
   'Marcar como Completada': 'Mark as Completed',
@@ -952,19 +1028,23 @@ const Map<String, String> enTranslations = {
   'Presentar evaluación': 'Take evaluation',
   'Publicar': 'Post',
   'Reabrir pregunta': 'Reopen question',
-  'Repasa la lección y vuelve a intentarlo.': 'Review the lesson and try again.',
+  'Repasa la lección y vuelve a intentarlo.':
+      'Review the lesson and try again.',
   'Responder': 'Reply',
   'Respondiendo a {name}': 'Replying to {name}',
-  'Respondiste {n} de {total} preguntas.': 'You answered {n} of {total} questions.',
+  'Respondiste {n} de {total} preguntas.':
+      'You answered {n} of {total} questions.',
   'Respuesta aceptada': 'Accepted answer',
   'Resuelta': 'Resolved',
   'Revisar y enviar': 'Review and send',
-  'Se eliminará junto con sus respuestas.': 'It will be deleted along with its replies.',
+  'Se eliminará junto con sus respuestas.':
+      'It will be deleted along with its replies.',
   'Seguir respondiendo': 'Keep answering',
   'Seguir revisando': 'Keep reviewing',
   'Siguiente': 'Next',
   'Sin contenido descriptivo.': 'No written content.',
-  'Sin responder (cuentan como incorrectas):': 'Unanswered (they count as incorrect):',
+  'Sin responder (cuentan como incorrectas):':
+      'Unanswered (they count as incorrect):',
   'Sugerencia': 'Suggestion',
   'Sugerencias': 'Suggestions',
   'Sé el primero en preguntar o comentar.': 'Be the first to ask or comment.',
@@ -972,10 +1052,12 @@ const Map<String, String> enTranslations = {
   'Te quedan {n} intentos': '{n} attempts left',
   'Tienes un intento en curso.': 'You have an attempt in progress.',
   'Todo': 'All',
-  'Tu nota quedó registrada en el curso.': 'Your grade was saved to the course.',
+  'Tu nota quedó registrada en el curso.':
+      'Your grade was saved to the course.',
   'Tu promedio: {p}%': 'Your average: {p}%',
   'Tutor': 'Tutor',
-  'Usaste todos tus intentos. Habla con tu tutor si necesitas otro.': 'You used all your attempts. Talk to your tutor if you need another one.',
+  'Usaste todos tus intentos. Habla con tu tutor si necesitas otro.':
+      'You used all your attempts. Talk to your tutor if you need another one.',
   'Ver mi último resultado': 'See my last result',
   'Ver mis respuestas': 'See my answers',
   'Ver {n} respuestas anteriores': 'See {n} earlier replies',
@@ -990,12 +1072,14 @@ const Map<String, String> enTranslations = {
   '{n} pregunta': '{n} question',
   '{n} preguntas': '{n} questions',
   '{n} preguntas sin resolver': '{n} unresolved questions',
-  '{n} publicaciones · pregunta tus dudas al tutor': '{n} posts · ask your tutor anything',
+  '{n} publicaciones · pregunta tus dudas al tutor':
+      '{n} posts · ask your tutor anything',
   '¡Aprobaste!': 'You passed!',
   '¡Todas correctas!': 'All correct!',
   '¿Eliminar comentario?': 'Delete comment?',
   '¿Enviar evaluación?': 'Send evaluation?',
-  '¿Qué duda tienes sobre esta lección?': 'What would you like to ask about this lesson?',
+  '¿Qué duda tienes sobre esta lección?':
+      'What would you like to ask about this lesson?',
   '¿Qué mejorarías de esta lección?': 'What would you improve in this lesson?',
   '¿Salir de la evaluación?': 'Leave the evaluation?',
 };

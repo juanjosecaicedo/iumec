@@ -20,7 +20,7 @@ class RegistrationStepName extends StatelessWidget {
           fieldKey: const ValueKey('field_first_name'),
           label: context.tr('Nombres'),
           controller: ctrl.firstName,
-          hint: context.tr('Ej. Juan José'),
+          hint: context.tr('Ej. John'),
           icon: Icons.person_outline,
           capitalization: TextCapitalization.words,
           validator: validateRequiredField,
