@@ -182,6 +182,7 @@ class DailyChallengeRankingModel extends DailyChallengeRanking {
     required super.entries,
     super.me,
     super.churchName,
+    super.isNetwork,
   });
 
   static DailyChallengeRankingEntry _entry(Map<String, dynamic> json) =>
@@ -192,6 +193,7 @@ class DailyChallengeRankingModel extends DailyChallengeRanking {
         correctCount: _toInt(json['correct_count']) ?? 0,
         currentStreak: _toInt(json['current_streak']) ?? 0,
         isMe: _toBool(json['is_me']),
+        churchName: _toStr(json['church_name']),
       );
 
   factory DailyChallengeRankingModel.fromJson(Map<String, dynamic> json) {
@@ -202,6 +204,7 @@ class DailyChallengeRankingModel extends DailyChallengeRanking {
       entries: _list(json['data']).map((e) => _entry(_map(e))).toList(),
       me: me is Map<String, dynamic> ? _entry(me) : null,
       churchName: _toStr(meta['church_name']),
+      isNetwork: _toStr(meta['scope']) == 'network',
     );
   }
 }

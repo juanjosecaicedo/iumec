@@ -8,8 +8,8 @@ import '../../widgets/daily_challenge/challenge_ranking_row.dart';
 import '../../widgets/daily_challenge/motion/challenge_fade_in.dart';
 import '../../widgets/daily_challenge/ranking/challenge_my_rank_card.dart';
 
-/// The church's ranking for the week, month or all time, with the member's
-/// own place on top.
+/// The ranking of the church, or of the whole network when the church plays in
+/// it, for the week, month or all time, with the member's own place on top.
 class DailyChallengeRankingScreen extends StatefulWidget {
   const DailyChallengeRankingScreen({super.key});
 
@@ -40,10 +40,10 @@ class _RankingScreenState extends State<DailyChallengeRankingScreen> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
           children: [
-            if (ranking?.churchName != null)
+            if (ranking != null && (ranking.isNetwork || ranking.churchName != null))
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
-                child: Text(ranking!.churchName!, style: TextStyle(color: cs.onSurfaceVariant)),
+                child: Text(ranking.isNetwork ? context.tr('Toda la red') : ranking.churchName!, style: TextStyle(color: cs.onSurfaceVariant)),
               ),
             ChallengePeriodSelector(value: provider.period, onChanged: provider.loadRanking),
             const SizedBox(height: 12),
