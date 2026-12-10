@@ -8,6 +8,9 @@ class DailyChallengeRankingEntry {
   final int currentStreak;
   final bool isMe;
 
+  /// Only in the ranking of the whole network.
+  final String? churchName;
+
   const DailyChallengeRankingEntry({
     required this.rank,
     required this.displayName,
@@ -15,6 +18,7 @@ class DailyChallengeRankingEntry {
     this.correctCount = 0,
     this.currentStreak = 0,
     this.isMe = false,
+    this.churchName,
   });
 }
 
@@ -25,11 +29,15 @@ class DailyChallengeRanking {
   final DailyChallengeRankingEntry? me;
   final String? churchName;
 
+  /// Members of every church in the network, not only the member's church.
+  final bool isNetwork;
+
   const DailyChallengeRanking({
     required this.period,
     required this.entries,
     this.me,
     this.churchName,
+    this.isNetwork = false,
   });
 }
 

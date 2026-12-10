@@ -6,8 +6,8 @@ import 'ranking/challenge_rank_badge.dart';
 import 'ranking/challenge_trophy.dart';
 
 /// One member in the ranking: the place in a colored badge and a card with the
-/// name, streak and points, tinted for the first four places. The first one
-/// gets a trophy.
+/// name, streak (and church, in the network ranking) and points, tinted for the
+/// first four places. The first one gets a trophy.
 class ChallengeRankingRow extends StatelessWidget {
   final DailyChallengeRankingEntry entry;
 
@@ -56,8 +56,12 @@ class ChallengeRankingRow extends StatelessWidget {
                     if (entry.rank == 1) ...[const SizedBox(width: 6), const ChallengeTrophy()],
                   ]),
                   Text(
-                    '${context.tr('Racha')} ${entry.currentStreak} ${context.tr('días')}',
+                    [
+                      '${context.tr('Racha')} ${entry.currentStreak} ${context.tr('días')}',
+                      if (entry.churchName != null) entry.churchName!,
+                    ].join(' · '),
                     style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ]),
               ),
