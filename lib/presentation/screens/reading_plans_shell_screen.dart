@@ -31,14 +31,11 @@ class _ReadingPlansShellScreenState extends State<ReadingPlansShellScreen> {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     if (!session.isIdentified) {
-      return Scaffold(
-        appBar: AppBar(title: Text(context.tr('Lectura Bíblica'))),
-        body: DocumentLookupScreen(
-          session: session,
-          title: context.tr('Lectura Bíblica'),
-          subtitle: context.tr(
-            'Ingresa tu número de documento para seguir planes de lectura y devocionales.',
-          ),
+      return DocumentLookupScreen(
+        session: session,
+        title: context.tr('Lectura Bíblica'),
+        subtitle: context.tr(
+          'Ingresa tu número de documento para seguir planes de lectura y devocionales.',
         ),
       );
     }

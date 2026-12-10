@@ -31,14 +31,11 @@ class _PastoralVisitsShellScreenState extends State<PastoralVisitsShellScreen> {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     if (!session.isIdentified) {
-      return Scaffold(
-        appBar: AppBar(title: Text(context.tr('Visitas Pastorales'))),
-        body: DocumentLookupScreen(
-          session: session,
-          title: context.tr('Visitas Pastorales'),
-          subtitle: context.tr(
-            'Ingresa tu número de documento para solicitar o ver tus visitas pastorales.',
-          ),
+      return DocumentLookupScreen(
+        session: session,
+        title: context.tr('Visitas Pastorales'),
+        subtitle: context.tr(
+          'Ingresa tu número de documento para solicitar o ver tus visitas pastorales.',
         ),
       );
     }

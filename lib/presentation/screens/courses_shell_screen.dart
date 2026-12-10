@@ -30,14 +30,11 @@ class _CoursesShellScreenState extends State<CoursesShellScreen> {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     if (!session.isIdentified) {
-      return Scaffold(
-        appBar: AppBar(title: Text(context.tr('Escuela Bíblica'))),
-        body: DocumentLookupScreen(
-          session: session,
-          title: context.tr('Escuela Bíblica'),
-          subtitle: context.tr(
-            'Ingresa tu número de documento para ver los cursos y tu progreso.',
-          ),
+      return DocumentLookupScreen(
+        session: session,
+        title: context.tr('Escuela Bíblica'),
+        subtitle: context.tr(
+          'Ingresa tu número de documento para ver los cursos y tu progreso.',
         ),
       );
     }

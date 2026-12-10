@@ -6,6 +6,7 @@ import '../../providers/member_session_provider.dart';
 import '../../screens/daily_challenge/daily_challenge_play.dart';
 import '../../screens/daily_challenge/daily_challenge_routes.dart';
 import '../../screens/daily_challenge/daily_challenge_shell_screen.dart';
+import '../navigation_tab_indices.dart';
 import '../daily_challenge/challenge_home_card.dart';
 import '../daily_challenge/motion/challenge_fade_in.dart';
 
@@ -52,8 +53,10 @@ class _HomeDailyChallengeSectionState extends State<HomeDailyChallengeSection> {
             child: ChallengeFadeIn(
               child: ChallengeHomeCard(
                 today: today,
-                onOpen: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(builder: (_) => const DailyChallengeShellScreen()),
+                onOpen: () => NavigationShellScope.openOrPush(
+                  context,
+                  tabIndex: NavigationTabIndex.dailyChallenge,
+                  fallback: (_) => const DailyChallengeShellScreen(),
                 ),
                 onAnswer: () {
                   final current = today.current;

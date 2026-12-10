@@ -31,14 +31,11 @@ class _MemberSettingsShellScreenState extends State<MemberSettingsShellScreen> {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     if (!session.isIdentified) {
-      return Scaffold(
-        appBar: AppBar(title: Text(context.tr('Mi Perfil'))),
-        body: DocumentLookupScreen(
-          session: session,
-          title: context.tr('Mi Perfil'),
-          subtitle: context.tr(
-            'Ingresa tu número de documento para editar tu perfil, preferencias y familia.',
-          ),
+      return DocumentLookupScreen(
+        session: session,
+        title: context.tr('Mi Perfil'),
+        subtitle: context.tr(
+          'Ingresa tu número de documento para editar tu perfil, preferencias y familia.',
         ),
       );
     }

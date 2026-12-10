@@ -33,14 +33,11 @@ class _PrayerRequestsShellScreenState extends State<PrayerRequestsShellScreen> {
     }
 
     if (!session.isIdentified) {
-      return Scaffold(
-        appBar: AppBar(title: Text(context.tr('Muro de Oración'))),
-        body: DocumentLookupScreen(
-          session: session,
-          title: context.tr('Muro de Oración'),
-          subtitle: context.tr(
-            'Ingresa tu número de documento para ver y compartir peticiones de oración.',
-          ),
+      return DocumentLookupScreen(
+        session: session,
+        title: context.tr('Muro de Oración'),
+        subtitle: context.tr(
+          'Ingresa tu número de documento para ver y compartir peticiones de oración.',
         ),
       );
     }

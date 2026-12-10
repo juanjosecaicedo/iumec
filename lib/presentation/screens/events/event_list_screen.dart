@@ -48,17 +48,10 @@ class _EventListScreenState extends State<EventListScreen> {
           backgroundColor: Theme.of(context).colorScheme.surfaceContainerLowest,
           elevation: 0,
           scrolledUnderElevation: 0,
-          leading: IconButton(
-            icon: Icon(
-              Icons.arrow_back,
-              color: Theme.of(context).colorScheme.onSurface,
-            ),
-            onPressed: () => Navigator.pop(context),
-          ),
           title: Text(
             widget.churchName != null
-                ? 'Eventos ${widget.churchName}'
-                : 'Eventos e Inscripciones',
+                ? '${context.tr('Eventos')} ${widget.churchName}'
+                : context.tr('Eventos e Inscripciones'),
             style: Theme.of(context).textTheme.headlineSmall!.copyWith(
               fontWeight: FontWeight.bold,
               fontSize: 18,

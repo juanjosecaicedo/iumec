@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/theme/app_sidebar_theme.dart';
-import '../../screens/app_settings_screen.dart';
+import '../navigation_tab_indices.dart';
 import 'app_sidebar_content.dart';
 import 'app_sidebar_item_config.dart';
 
@@ -15,15 +15,8 @@ class AppDockedSidebar extends StatelessWidget {
     required this.onNavigateToTab,
   });
 
-  void _handleSelectItem(BuildContext context, AppSidebarItemConfig item) {
-    if (item.tabIndex != null) {
-      onNavigateToTab(item.tabIndex!);
-    } else if (item.screenBuilder != null) {
-      Navigator.of(context).push(
-        MaterialPageRoute(builder: item.screenBuilder!),
-      );
-    }
-  }
+  void _handleSelectItem(AppSidebarItemConfig item) =>
+      onNavigateToTab(item.tabIndex);
 
   @override
   Widget build(BuildContext context) {
@@ -42,10 +35,8 @@ class AppDockedSidebar extends StatelessWidget {
           child: AppSidebarContent(
             currentTabIndex: currentTabIndex,
             showHomeItem: true,
-            onSelectItem: (item) => _handleSelectItem(context, item),
-            onOpenSettings: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const AppSettingsScreen()),
-            ),
+            onSelectItem: _handleSelectItem,
+            onOpenSettings: () => onNavigateToTab(NavigationTabIndex.settings),
           ),
         ),
       ),

@@ -112,4 +112,22 @@ void main() {
     expect(find.text('ACCIONES RÁPIDAS'), findsNothing);
     expect(find.text('Sedes'), findsOneWidget);
   });
+
+  testWidgets('Selecting Eventos or Configuración navigates via tab index instead of pushing a route',
+      (tester) async {
+    int? selectedIndex;
+    var closed = false;
+    await tester.pumpWidget(_buildHarness(
+      isOpen: true,
+      onClose: () => closed = true,
+      onNavigateToTab: (idx) => selectedIndex = idx,
+    ));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Eventos'));
+    await tester.pump();
+    expect(closed, isTrue);
+    expect(selectedIndex, isNotNull);
+    expect(find.byIcon(Icons.arrow_back), findsNothing);
+  });
 }

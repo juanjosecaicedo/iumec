@@ -6,17 +6,15 @@ class AppSidebarItemConfig {
   final String labelKey;
   final IconData icon;
   final Color color;
-  final int? tabIndex;
-  final WidgetBuilder? screenBuilder;
+  final int tabIndex;
 
   const AppSidebarItemConfig({
     required this.id,
     required this.labelKey,
     required this.icon,
     required this.color,
-    this.tabIndex,
-    this.screenBuilder,
-  }) : assert(tabIndex != null || screenBuilder != null);
+    required this.tabIndex,
+  });
 
   /// Resolves an accessible icon color for light or dark surfaces.
   Color resolveIconColor(Brightness brightness) {

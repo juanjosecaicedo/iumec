@@ -30,14 +30,11 @@ class _TestimoniesShellScreenState extends State<TestimoniesShellScreen> {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     if (!session.isIdentified) {
-      return Scaffold(
-        appBar: AppBar(title: Text(context.tr('Testimonios'))),
-        body: DocumentLookupScreen(
-          session: session,
-          title: context.tr('Testimonios'),
-          subtitle: context.tr(
-            'Ingresa tu número de documento para leer y compartir testimonios.',
-          ),
+      return DocumentLookupScreen(
+        session: session,
+        title: context.tr('Testimonios'),
+        subtitle: context.tr(
+          'Ingresa tu número de documento para leer y compartir testimonios.',
         ),
       );
     }

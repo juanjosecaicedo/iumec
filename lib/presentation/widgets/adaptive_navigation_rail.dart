@@ -13,8 +13,8 @@ class AdaptiveNavigationRail extends StatelessWidget {
     required this.onTap,
   });
 
-  int get _selectedIndex =>
-      (currentIndex >= 0 && currentIndex <= 4) ? currentIndex : 0;
+  int? get _selectedIndex =>
+      (currentIndex >= 0 && currentIndex <= 4) ? currentIndex : null;
 
   @override
   Widget build(BuildContext context) {

@@ -30,14 +30,11 @@ class _SmallGroupsShellScreenState extends State<SmallGroupsShellScreen> {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     if (!session.isIdentified) {
-      return Scaffold(
-        appBar: AppBar(title: Text(context.tr('Células'))),
-        body: DocumentLookupScreen(
-          session: session,
-          title: context.tr('Células'),
-          subtitle: context.tr(
-            'Ingresa tu número de documento para explorar y unirte a una célula.',
-          ),
+      return DocumentLookupScreen(
+        session: session,
+        title: context.tr('Células'),
+        subtitle: context.tr(
+          'Ingresa tu número de documento para explorar y unirte a una célula.',
         ),
       );
     }

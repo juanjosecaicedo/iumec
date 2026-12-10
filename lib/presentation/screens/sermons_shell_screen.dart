@@ -30,14 +30,11 @@ class _SermonsShellScreenState extends State<SermonsShellScreen> {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     if (!session.isIdentified) {
-      return Scaffold(
-        appBar: AppBar(title: Text(context.tr('Prédicas'))),
-        body: DocumentLookupScreen(
-          session: session,
-          title: context.tr('Prédicas'),
-          subtitle: context.tr(
-            'Ingresa tu número de documento para ver las prédicas y series de tu iglesia.',
-          ),
+      return DocumentLookupScreen(
+        session: session,
+        title: context.tr('Prédicas'),
+        subtitle: context.tr(
+          'Ingresa tu número de documento para ver las prédicas y series de tu iglesia.',
         ),
       );
     }

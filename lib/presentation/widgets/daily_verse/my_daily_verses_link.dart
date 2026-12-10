@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../screens/my_daily_verses/my_daily_verses_shell_screen.dart';
+import '../navigation_tab_indices.dart';
 
 /// Shortcut under the daily verse card to the member's own publications.
 class MyDailyVersesLink extends StatelessWidget {
@@ -12,8 +13,10 @@ class MyDailyVersesLink extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     return InkWell(
       borderRadius: BorderRadius.circular(14),
-      onTap: () => Navigator.of(context, rootNavigator: true).push(
-        MaterialPageRoute<void>(builder: (_) => const MyDailyVersesShellScreen()),
+      onTap: () => NavigationShellScope.openOrPush(
+        context,
+        tabIndex: NavigationTabIndex.myDailyVerses,
+        fallback: (_) => const MyDailyVersesShellScreen(),
       ),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),

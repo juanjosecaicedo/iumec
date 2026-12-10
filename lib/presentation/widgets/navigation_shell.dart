@@ -8,13 +8,12 @@ import '../../presentation/providers/volunteering_config_provider.dart';
 import 'adaptive_navigation_rail.dart';
 import 'bottom_nav_bar.dart';
 import 'navigation_app_bar.dart';
+import 'navigation_sidebar_screens.dart';
+import 'navigation_tab_indices.dart';
 import 'navigation_tabs.dart';
 import 'registration/open_registration_onboarding.dart';
 import 'sidebar/app_docked_sidebar.dart';
 import 'sidebar/app_sidebar.dart';
-
-const _registrationTabIndex = 2;
-const _volunteeringTabIndex = 5;
 
 class NavigationShell extends StatefulWidget {
   const NavigationShell({super.key});
@@ -23,7 +22,7 @@ class NavigationShell extends StatefulWidget {
 }
 
 class _NavigationShellState extends State<NavigationShell> {
-  int _currentIndex = 0;
+  int _currentIndex = NavigationTabIndex.home;
   bool _isSidebarOpen = false;
   final FocusNode _menuButtonFocusNode = FocusNode();
 
@@ -34,62 +33,48 @@ class _NavigationShellState extends State<NavigationShell> {
   }
 
   void _onTabChanged(int index) {
-    if (index == _registrationTabIndex) {
+    if (index == NavigationTabIndex.registration) {
       openRegistrationOnboarding(context);
       return;
     }
     setState(() => _currentIndex = index);
-    if (index == _volunteeringTabIndex) {
+    if (index == NavigationTabIndex.volunteering) {
       sl<VolunteeringConfigProvider>().ensureLoaded();
     }
   }
-
-  Widget _buildTabStack(List<Widget> tabs) => Stack(
-    children: tabs.asMap().entries.map((entry) {
-      final isActive = entry.key == _currentIndex;
-      return Positioned.fill(
-        child: IgnorePointer(
-          ignoring: !isActive,
-          child: AnimatedOpacity(
-            opacity: isActive ? 1.0 : 0.0,
-            duration: const Duration(milliseconds: 220),
-            curve: Curves.easeInOut,
-            child: entry.value,
-          ),
-        ),
-      );
-    }).toList(),
-  );
 
   @override
   Widget build(BuildContext context) {
     final isAuthenticated = context.watch<AuthProvider>().isAuthenticated;
     final tabs = buildNavigationTabs(isAuthenticated: isAuthenticated, onTabChanged: _onTabChanged);
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final width = constraints.maxWidth;
-        final isExpanded = width >= LuminaFaithDesignSystem.expandedBreakpoint;
-        final isMedium = !isExpanded && width >= LuminaFaithDesignSystem.compactBreakpoint;
-        return ChangeNotifierProvider.value(
-          value: sl<ChurchesProvider>(),
-          child: Stack(
-            children: [
-              Scaffold(
-                appBar: NavigationAppBar(menuFocusNode: _menuButtonFocusNode, showMenuButton: !isExpanded, onOpenMenu: () => setState(() => _isSidebarOpen = true)),
-                body: Row(
-                  children: [
-                    if (isExpanded) AppDockedSidebar(currentTabIndex: _currentIndex, onNavigateToTab: _onTabChanged),
-                    if (isMedium) AdaptiveNavigationRail(currentIndex: _currentIndex, onTap: _onTabChanged),
-                    Expanded(child: _buildTabStack(tabs)),
-                  ],
+    return NavigationShellScope(
+      onNavigateToTab: _onTabChanged,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final width = constraints.maxWidth;
+          final isExpanded = width >= LuminaFaithDesignSystem.expandedBreakpoint;
+          final isMedium = !isExpanded && width >= LuminaFaithDesignSystem.compactBreakpoint;
+          return ChangeNotifierProvider.value(
+            value: sl<ChurchesProvider>(),
+            child: Stack(
+              children: [
+                Scaffold(
+                  appBar: NavigationAppBar(menuFocusNode: _menuButtonFocusNode, showMenuButton: !isExpanded, onOpenMenu: () => setState(() => _isSidebarOpen = true)),
+                  body: Row(
+                    children: [
+                      if (isExpanded) AppDockedSidebar(currentTabIndex: _currentIndex, onNavigateToTab: _onTabChanged),
+                      if (isMedium) AdaptiveNavigationRail(currentIndex: _currentIndex, onTap: _onTabChanged),
+                      Expanded(child: NavigationTabStack(coreTabs: tabs, currentIndex: _currentIndex)),
+                    ],
+                  ),
+                  bottomNavigationBar: (!isMedium && !isExpanded) ? BottomNavBar(currentIndex: _currentIndex, onTap: _onTabChanged) : null,
                 ),
-                bottomNavigationBar: (!isMedium && !isExpanded) ? BottomNavBar(currentIndex: _currentIndex, onTap: _onTabChanged) : null,
-              ),
-              if (!isExpanded) AppSidebar(isOpen: _isSidebarOpen, currentTabIndex: _currentIndex, returnFocusNode: _menuButtonFocusNode, onClose: () => setState(() => _isSidebarOpen = false), onNavigateToTab: _onTabChanged),
-            ],
-          ),
-        );
-      },
+                if (!isExpanded) AppSidebar(isOpen: _isSidebarOpen, currentTabIndex: _currentIndex, returnFocusNode: _menuButtonFocusNode, onClose: () => setState(() => _isSidebarOpen = false), onNavigateToTab: _onTabChanged),
+              ],
+            ),
+          );
+        },
+      ),
     );
   }
 }

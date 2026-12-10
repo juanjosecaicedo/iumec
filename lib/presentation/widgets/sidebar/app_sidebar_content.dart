@@ -4,6 +4,7 @@ import '../../../core/constants/app_constants.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/theme/app_sidebar_theme.dart';
 import '../../providers/volunteering_config_provider.dart';
+import '../navigation_tab_indices.dart';
 import 'app_sidebar_header.dart';
 import 'app_sidebar_item_config.dart';
 import 'app_sidebar_item_tile.dart';
@@ -59,7 +60,7 @@ class AppSidebarContent extends StatelessWidget {
                   label: context.tr(item.labelKey),
                   icon: item.icon,
                   iconColor: item.resolveIconColor(brightness),
-                  isActive: item.tabIndex != null && item.tabIndex == currentTabIndex,
+                  isActive: item.tabIndex == currentTabIndex,
                   onTap: () => onSelectItem(item),
                 ),
               Padding(
@@ -70,7 +71,7 @@ class AppSidebarContent extends StatelessWidget {
                 label: strings.settingsTitle,
                 icon: Icons.settings_outlined,
                 iconColor: sidebarTheme.textSecondary,
-                isActive: false,
+                isActive: currentTabIndex == NavigationTabIndex.settings,
                 onTap: onOpenSettings,
               ),
             ],

@@ -91,6 +91,27 @@ void main() {
       expect(find.byType(AdaptiveNavigationRail), findsNothing);
       expect(find.byType(BottomNavBar), findsNothing);
       expect(find.byIcon(Icons.menu), findsNothing);
+
+      await tester.tap(find.text('Eventos'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.text('Eventos e Inscripciones'), findsOneWidget);
+      expect(find.byType(AppDockedSidebar), findsOneWidget);
+      expect(find.byIcon(Icons.arrow_back), findsNothing);
+
+      await tester.scrollUntilVisible(
+        find.text('Configuración'),
+        200,
+        scrollable: find.descendant(
+          of: find.byType(AppDockedSidebar),
+          matching: find.byType(Scrollable),
+        ),
+      );
+      await tester.tap(find.text('Configuración'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.byType(AppDockedSidebar), findsOneWidget);
+      expect(find.byIcon(Icons.arrow_back), findsNothing);
       await tester.pump(const Duration(seconds: 16));
     },
   );

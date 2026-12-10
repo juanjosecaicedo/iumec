@@ -119,6 +119,7 @@ const Map<String, String> enTranslations = {
       'This event does not require prior registration.',
   'Evento': 'Event',
   'Eventos': 'Events',
+  'Eventos e Inscripciones': 'Events & Registrations',
   'Eventos Destacados': 'Featured Events',
   'Eventos del Mes': 'Events of the Month',
   'Eventos programados para esta iglesia': 'Scheduled events for this church',

@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../../design_system.dart';
 import '../../providers/events_provider.dart';
 import '../../screens/events/event_list_screen.dart';
+import '../navigation_tab_indices.dart';
 import 'home_featured_event_card.dart';
 import 'home_featured_event_empty_card.dart';
 import 'home_section_header.dart';
@@ -48,9 +49,10 @@ class HomeFeaturedEventSection extends StatelessWidget {
       children: [
         HomeSectionHeader(
           title: context.tr('Próximos Eventos'),
-          onAction: () => Navigator.push(
+          onAction: () => NavigationShellScope.openOrPush(
             context,
-            MaterialPageRoute(builder: (_) => const EventListScreen()),
+            tabIndex: NavigationTabIndex.events,
+            fallback: (_) => const EventListScreen(),
           ),
         ),
         content,

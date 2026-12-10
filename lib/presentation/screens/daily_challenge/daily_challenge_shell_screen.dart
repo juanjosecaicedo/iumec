@@ -31,14 +31,11 @@ class _DailyChallengeShellScreenState extends State<DailyChallengeShellScreen> {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     if (!session.isIdentified) {
-      return Scaffold(
-        appBar: AppBar(title: Text(context.tr('Reto diario'))),
-        body: DocumentLookupScreen(
-          session: session,
-          title: context.tr('Reto diario'),
-          subtitle: context.tr(
-            'Ingresa tu número de documento para responder el reto diario y sumar puntos.',
-          ),
+      return DocumentLookupScreen(
+        session: session,
+        title: context.tr('Reto diario'),
+        subtitle: context.tr(
+          'Ingresa tu número de documento para responder el reto diario y sumar puntos.',
         ),
       );
     }

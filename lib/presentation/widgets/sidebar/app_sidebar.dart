@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
-import '../../screens/app_settings_screen.dart';
+import '../navigation_tab_indices.dart';
 import 'app_sidebar_item_config.dart';
 import 'app_sidebar_panel.dart';
 
@@ -58,11 +58,7 @@ class _AppSidebarState extends State<AppSidebar>
 
   void _handleSelectItem(AppSidebarItemConfig item) {
     widget.onClose();
-    if (item.tabIndex != null) {
-      widget.onNavigateToTab(item.tabIndex!);
-    } else if (item.screenBuilder != null) {
-      Navigator.of(context).push(MaterialPageRoute(builder: item.screenBuilder!));
-    }
+    widget.onNavigateToTab(item.tabIndex);
   }
 
   @override
@@ -88,7 +84,7 @@ class _AppSidebarState extends State<AppSidebar>
               onSelectItem: _handleSelectItem,
               onOpenSettings: () {
                 widget.onClose();
-                Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AppSettingsScreen()));
+                widget.onNavigateToTab(NavigationTabIndex.settings);
               },
             ),
           ),

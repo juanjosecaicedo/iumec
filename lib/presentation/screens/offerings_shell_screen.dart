@@ -30,14 +30,11 @@ class _OfferingsShellScreenState extends State<OfferingsShellScreen> {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     if (!session.isIdentified) {
-      return Scaffold(
-        appBar: AppBar(title: Text(context.tr('Diezmos y Ofrendas'))),
-        body: DocumentLookupScreen(
-          session: session,
-          title: context.tr('Diezmos y Ofrendas'),
-          subtitle: context.tr(
-            'Ingresa tu número de documento para diezmar, ofrendar o solicitar tu certificado.',
-          ),
+      return DocumentLookupScreen(
+        session: session,
+        title: context.tr('Diezmos y Ofrendas'),
+        subtitle: context.tr(
+          'Ingresa tu número de documento para diezmar, ofrendar o solicitar tu certificado.',
         ),
       );
     }

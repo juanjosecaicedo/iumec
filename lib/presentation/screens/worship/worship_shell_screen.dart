@@ -34,7 +34,6 @@ class _WorshipShellScreenState extends State<WorshipShellScreen> {
     if (!session.isIdentified) {
       return WorshipScaffold(
         maxWidth: WorshipWidths.form,
-        appBar: AppBar(title: Text(context.tr('Alabanza'))),
         body: DocumentLookupScreen(
           session: session,
           title: context.tr('Alabanza'),

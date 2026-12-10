@@ -30,14 +30,11 @@ class _DigitalCardShellScreenState extends State<DigitalCardShellScreen> {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     if (!session.isIdentified) {
-      return Scaffold(
-        appBar: AppBar(title: Text(context.tr('Carnet Digital'))),
-        body: DocumentLookupScreen(
-          session: session,
-          title: context.tr('Carnet Digital'),
-          subtitle: context.tr(
-            'Ingresa tu número de documento para ver tu carnet digital con QR.',
-          ),
+      return DocumentLookupScreen(
+        session: session,
+        title: context.tr('Carnet Digital'),
+        subtitle: context.tr(
+          'Ingresa tu número de documento para ver tu carnet digital con QR.',
         ),
       );
     }

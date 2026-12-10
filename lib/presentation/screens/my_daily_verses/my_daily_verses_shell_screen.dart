@@ -33,13 +33,10 @@ class _MyDailyVersesShellScreenState extends State<MyDailyVersesShellScreen> {
     }
     final profile = session.profile;
     if (profile == null) {
-      return Scaffold(
-        appBar: AppBar(title: Text(title)),
-        body: DocumentLookupScreen(
-          session: session,
-          title: title,
-          subtitle: context.tr('Ingresa tu número de documento para ver tus versículos publicados.'),
-        ),
+      return DocumentLookupScreen(
+        session: session,
+        title: title,
+        subtitle: context.tr('Ingresa tu número de documento para ver tus versículos publicados.'),
       );
     }
     return ChangeNotifierProvider(

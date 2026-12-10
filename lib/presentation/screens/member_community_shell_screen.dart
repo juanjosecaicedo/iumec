@@ -32,14 +32,11 @@ class _MemberCommunityShellScreenState
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     if (!session.isIdentified) {
-      return Scaffold(
-        appBar: AppBar(title: Text(context.tr('Mi Comunidad'))),
-        body: DocumentLookupScreen(
-          session: session,
-          title: context.tr('Mi Comunidad'),
-          subtitle: context.tr(
-            'Ingresa tu número de documento para ver tu perfil espiritual y cumpleaños.',
-          ),
+      return DocumentLookupScreen(
+        session: session,
+        title: context.tr('Mi Comunidad'),
+        subtitle: context.tr(
+          'Ingresa tu número de documento para ver tu perfil espiritual y cumpleaños.',
         ),
       );
     }
