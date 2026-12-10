@@ -21,4 +21,9 @@ class ChallengeMotion {
 
   static Duration of(BuildContext context, Duration duration) =>
       reduced(context) ? Duration.zero : duration;
+
+  /// Where a step of a choreography is (0 → 1) when the whole animation is at
+  /// [t]: the step runs from [begin] to [end] of the timeline, with [curve].
+  static double phase(double t, double begin, double end, [Curve curve = Curves.linear]) =>
+      curve.transform(((t - begin) / (end - begin)).clamp(0.0, 1.0));
 }

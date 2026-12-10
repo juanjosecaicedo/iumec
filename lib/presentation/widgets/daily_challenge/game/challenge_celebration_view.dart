@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../domain/entities/daily_challenge_progress.dart';
+import '../motion/challenge_burst.dart';
 import '../motion/challenge_confetti.dart';
 import '../motion/challenge_motion.dart';
 import 'challenge_glyph.dart';
@@ -59,16 +60,21 @@ class ChallengeCelebrationView extends StatelessWidget {
             duration: ChallengeMotion.of(context, const Duration(milliseconds: 800)),
             curve: ChallengeMotion.pop,
             builder: (context, scale, child) => Transform.scale(scale: scale, child: child),
-            child: Container(
-              width: 140,
-              height: 140,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: calm ? cs.surfaceContainer : cs.primaryContainer,
-                border: calm ? Border.all(color: cs.outline, width: 2) : null,
+            child: ChallengeBurst(
+              play: !calm,
+              delay: const Duration(milliseconds: 260),
+              rays: 12,
+              child: Container(
+                width: 140,
+                height: 140,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: calm ? cs.surfaceContainer : cs.primaryContainer,
+                  border: calm ? Border.all(color: cs.outline, width: 2) : null,
+                ),
+                alignment: Alignment.center,
+                child: ChallengeGlyph(glyph, size: 68, color: calm ? cs.onSurface : cs.primary),
               ),
-              alignment: Alignment.center,
-              child: ChallengeGlyph(glyph, size: 68, color: calm ? cs.onSurface : cs.primary),
             ),
           ),
         ),
