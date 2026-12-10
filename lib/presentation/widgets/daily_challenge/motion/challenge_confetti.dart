@@ -8,7 +8,10 @@ class ChallengeConfetti extends StatefulWidget {
   final Widget child;
   final bool play;
 
-  const ChallengeConfetti({super.key, required this.child, this.play = true});
+  /// Lets the icon underneath land first.
+  final Duration delay;
+
+  const ChallengeConfetti({super.key, required this.child, this.play = true, this.delay = const Duration(milliseconds: 180)});
 
   @override
   State<ChallengeConfetti> createState() => _ChallengeConfettiState();
@@ -30,8 +33,7 @@ class _ChallengeConfettiState extends State<ChallengeConfetti>
     _started = true;
     final cs = Theme.of(context).colorScheme;
     _pieces = ConfettiPiece.burst([cs.primary, cs.primaryContainer, cs.onSurface, cs.outline]);
-    // Let the result icon pop first.
-    Future<void>.delayed(const Duration(milliseconds: 180), () {
+    Future<void>.delayed(widget.delay, () {
       if (mounted) _controller.forward();
     });
   }

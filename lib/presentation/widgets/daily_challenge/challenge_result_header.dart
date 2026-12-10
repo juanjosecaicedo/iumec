@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../domain/entities/daily_challenge.dart';
+import 'motion/challenge_answer_icon.dart';
 import 'motion/challenge_confetti.dart';
 import 'motion/challenge_count_up.dart';
-import 'motion/challenge_motion.dart';
 
-/// Big check or cross that pops in, a confetti burst when correct and the
-/// points earned counting up.
+/// The verdict animated (a check that draws itself and bursts, or a cross that
+/// shakes), confetti when correct and the points earned counting up.
 class ChallengeResultHeader extends StatelessWidget {
   final DailyChallengeAnswer answer;
 
@@ -24,18 +24,8 @@ class ChallengeResultHeader extends StatelessWidget {
         children: [
           ChallengeConfetti(
             play: ok,
-            child: TweenAnimationBuilder<double>(
-              tween: Tween(begin: 0.4, end: 1),
-              duration: ChallengeMotion.of(context, const Duration(milliseconds: 750)),
-              curve: ok ? ChallengeMotion.pop : Curves.easeOutBack,
-              builder: (context, scale, child) => Transform.scale(scale: scale, child: child),
-              child: Container(
-                width: 72,
-                height: 72,
-                decoration: BoxDecoration(shape: BoxShape.circle, color: ok ? cs.primaryContainer : cs.errorContainer),
-                child: Icon(ok ? Icons.check_rounded : Icons.close_rounded, size: 40, color: ok ? cs.primary : cs.onErrorContainer),
-              ),
-            ),
+            delay: const Duration(milliseconds: 520),
+            child: ChallengeAnswerIcon(correct: ok),
           ),
           const SizedBox(height: 12),
           Text(

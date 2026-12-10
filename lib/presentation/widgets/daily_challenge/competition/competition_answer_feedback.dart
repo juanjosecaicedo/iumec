@@ -2,9 +2,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../domain/entities/daily_challenge.dart';
 import '../challenge_explanation_card.dart';
+import '../motion/challenge_answer_icon.dart';
 import '../passage/challenge_passage_result.dart';
 
-/// Right or wrong, the points it adds and the explanation, then "Siguiente".
+/// Right or wrong (animated), the points it adds and the explanation, then "Siguiente".
 class CompetitionAnswerFeedback extends StatelessWidget {
   final DailyChallengeQuestion question;
   final bool last;
@@ -21,15 +22,23 @@ class CompetitionAnswerFeedback extends StatelessWidget {
     return Column(children: [
       Expanded(
         child: ListView(padding: const EdgeInsets.fromLTRB(20, 24, 20, 24), children: [
-          Text(
-            a.isCorrect ? context.tr('¡Correcto!') : context.tr('No era esa'),
-            style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800, color: a.isCorrect ? cs.primary : cs.onSurface),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            context.tr('+{n} para tu grupo').replaceAll('{n}', '${a.pointsAwarded}'),
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: cs.onSurfaceVariant),
-          ),
+          Row(children: [
+            // Keyed by question so it plays again on each answer of the round.
+            ChallengeAnswerIcon(key: ValueKey(question.id), correct: a.isCorrect, size: 56),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(
+                  a.isCorrect ? context.tr('¡Correcto!') : context.tr('No era esa'),
+                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800, color: a.isCorrect ? cs.primary : cs.onSurface),
+                ),
+                Text(
+                  context.tr('+{n} para tu grupo').replaceAll('{n}', '${a.pointsAwarded}'),
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: cs.onSurfaceVariant),
+                ),
+              ]),
+            ),
+          ]),
           const SizedBox(height: 18),
           if (a.passage != null)
             ChallengePassageResult(answer: a.passage!, source: question.passage?.source)

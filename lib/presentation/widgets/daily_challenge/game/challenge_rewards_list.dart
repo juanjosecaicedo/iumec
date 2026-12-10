@@ -3,8 +3,10 @@ import '../../../../core/l10n/app_strings.dart';
 import '../../../../domain/entities/daily_challenge_progress.dart';
 import 'challenge_game_card.dart';
 import 'challenge_glyph.dart';
+import 'challenge_reward_line.dart';
 
-/// What else the answer earned: missions done, the chest, streak bonus, freezes.
+/// What else the answer earned: missions done, the chest, streak bonus, freezes,
+/// each one stamped in turn.
 class ChallengeRewardsList extends StatelessWidget {
   final List<ChallengeEvent> events;
 
@@ -12,7 +14,6 @@ class ChallengeRewardsList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
     final lines = [
       for (final e in events)
         if (_line(context, e) case final line?) line,
@@ -24,15 +25,13 @@ class ChallengeRewardsList extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(context.tr('También ganaste'), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
-          for (final (ChallengeGlyphKind icon, String text, String? value) in lines)
-            Padding(
-              padding: const EdgeInsets.only(top: 10),
-              child: Row(children: [
-                ChallengeGlyph(icon, size: 20, color: cs.primary),
-                const SizedBox(width: 10),
-                Expanded(child: Text(text, style: const TextStyle(fontSize: 14))),
-                if (value != null) Text(value, style: TextStyle(fontWeight: FontWeight.w700, color: cs.primary)),
-              ]),
+          for (final (i, (ChallengeGlyphKind icon, String text, String? value)) in lines.indexed)
+            ChallengeRewardLine(
+              glyph: icon,
+              text: text,
+              value: value,
+              // After the verdict has landed, one reward after another.
+              delay: Duration(milliseconds: 1100 + i * 320),
             ),
         ],
       ),
