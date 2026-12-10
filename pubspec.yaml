@@ -73,8 +73,8 @@ dependencies:
   geolocator: ^14.1.2
   flutter_secure_storage: ^11.2.0
 dependency_overrides:
-  html: 0.15.6
-  dbus: ^0.8.0
+  html: ^0.15.8
+  dbus: ^0.8.1
 
 dev_dependencies:
   flutter_test:
