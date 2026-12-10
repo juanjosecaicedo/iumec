@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import '../../design_system.dart';
 
 /// Shared hero header (white, monochrome) used at the top of full-page forms
 /// (login, registration, ...) to give them a consistent brand identity.

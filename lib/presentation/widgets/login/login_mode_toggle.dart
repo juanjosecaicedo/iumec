@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../design_system.dart';
 import '../../screens/login_screen.dart';
 
 import '../../../core/l10n/app_strings.dart';

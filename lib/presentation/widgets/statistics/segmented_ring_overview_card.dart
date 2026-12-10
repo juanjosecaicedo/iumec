@@ -1,6 +1,5 @@
 import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
-import '../../../design_system.dart';
 import 'statistics_formatters.dart';
 
 class RingOverviewItem {

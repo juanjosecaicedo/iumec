@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../design_system.dart';
 import '../../../domain/entities/attendance.dart';
 import '../../providers/pending_attendance_provider.dart';
 import 'pending_attendance_error_view.dart';
