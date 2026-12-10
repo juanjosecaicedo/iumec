@@ -7,6 +7,7 @@ class AppConfig {
   final String? tiktokUrl;
   final String? youtubeUrl;
   final String? systemLanguage;
+  final bool membershipRequireBaptism;
 
   const AppConfig({
     this.appName,
@@ -17,5 +18,6 @@ class AppConfig {
     this.tiktokUrl,
     this.youtubeUrl,
     this.systemLanguage,
+    this.membershipRequireBaptism = false,
   });
 }

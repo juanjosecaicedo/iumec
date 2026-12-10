@@ -16,6 +16,7 @@ void main() {
         'instagram_url': 'https://instagram.com/iumec',
         'tiktok_url': 'https://tiktok.com/@iumec',
         'youtube_url': 'https://youtube.com/@iumec',
+        'membership_require_baptism': true,
         'volunteering_enabled': true,
         'volunteering_enforce_capacity': false,
         'volunteering_allow_waitlist': true,
@@ -45,6 +46,7 @@ void main() {
       expect(config.instagramUrl, 'https://instagram.com/iumec');
       expect(config.tiktokUrl, 'https://tiktok.com/@iumec');
       expect(config.youtubeUrl, 'https://youtube.com/@iumec');
+      expect(config.membershipRequireBaptism, isTrue);
     });
 
     test('VolunteeringConfigRemoteDataSource parses flat key-value data', () async {

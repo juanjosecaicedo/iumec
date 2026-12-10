@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../design_system.dart';
 
 import '../../../core/l10n/app_strings.dart';
 class ChurchesErrorState extends StatelessWidget {

@@ -75,7 +75,6 @@ class _CourseLessonVideoSectionState extends State<CourseLessonVideoSection> {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
     final thumb = widget.lesson.thumbnailUrl;
     if (_controller != null) {
       final ratio = _initialized && _controller!.value.aspectRatio > 0 ? _controller!.value.aspectRatio : 16 / 9;
@@ -107,7 +106,6 @@ class _CourseLessonVideoSectionState extends State<CourseLessonVideoSection> {
     return SizedBox(
       width: double.infinity,
       child: FilledButton.icon(
-        style: FilledButton.styleFrom(backgroundColor: cs.primary),
         onPressed: () {
           if (!_recordedView) {
             _recordedView = true;

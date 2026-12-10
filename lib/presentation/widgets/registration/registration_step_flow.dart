@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../../../core/l10n/app_strings.dart';
+import '../../providers/app_config_provider.dart';
 import '../../providers/registration_provider.dart';
 import 'registration_bottom_cta.dart';
 import 'registration_form_controller.dart';
@@ -33,13 +35,17 @@ class RegistrationStepFlow extends StatelessWidget {
     required this.onChanged,
   });
 
-  Widget _body(int step) => switch (step) {
+  Widget _body(int step, bool requireBaptism) => switch (step) {
     0 => RegistrationStepName(ctrl: ctrl),
     1 => RegistrationStepIdentity(ctrl: ctrl, onChanged: onChanged),
     2 => RegistrationStepAbout(ctrl: ctrl, onChanged: onChanged),
     3 => RegistrationStepContact(ctrl: ctrl, onChanged: onChanged),
     4 => RegistrationStepChurch(ctrl: ctrl, onChanged: onChanged),
-    5 => RegistrationStepFaith(ctrl: ctrl, onChanged: onChanged),
+    5 => RegistrationStepFaith(
+      ctrl: ctrl,
+      onChanged: onChanged,
+      requireBaptism: requireBaptism,
+    ),
     _ => RegistrationStepGifts(ctrl: ctrl, onChanged: onChanged),
   };
 
@@ -48,6 +54,9 @@ class RegistrationStepFlow extends StatelessWidget {
     final step = ctrl.currentStep;
     final isLast = step == registrationStepCount - 1;
     final hasError = provider.status == RegistrationStatus.error;
+    final requireBaptism =
+        context.watch<AppConfigProvider>().config?.membershipRequireBaptism ??
+        false;
 
     return RegistrationStepScaffold(
       step: step,
@@ -71,7 +80,7 @@ class RegistrationStepFlow extends StatelessWidget {
             : null,
         onPressed: onNext,
       ),
-      child: _body(step),
+      child: _body(step, requireBaptism),
     );
   }
 }

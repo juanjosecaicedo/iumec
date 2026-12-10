@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/di/injection.dart';
 import '../../../core/utils/home_formatters.dart';
-import '../../../design_system.dart';
 import '../../../domain/entities/news.dart';
 import '../../providers/news_detail_provider.dart';
 import '../../screens/news/news_detail_screen.dart';

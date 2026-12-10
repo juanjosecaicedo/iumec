@@ -8,12 +8,15 @@ import 'package:iumec/core/di/injection.dart';
 import 'package:iumec/core/errors/failures.dart';
 import 'package:iumec/core/l10n/app_localization_delegates.dart';
 import 'package:iumec/data/sources/remote/member_remote_data_source.dart';
+import 'package:iumec/domain/entities/app_config.dart';
 import 'package:iumec/domain/entities/church.dart';
 import 'package:iumec/domain/entities/church_page.dart';
 import 'package:iumec/domain/entities/register_member_params.dart';
 import 'package:iumec/domain/repositories/member_repository.dart';
 import 'package:iumec/domain/usecases/get_churches_paged_usecase.dart';
+import 'package:iumec/domain/usecases/get_app_config_usecase.dart';
 import 'package:iumec/domain/usecases/register_member_usecase.dart';
+import 'package:iumec/presentation/providers/app_config_provider.dart';
 import 'package:iumec/presentation/providers/registration_provider.dart';
 import 'package:iumec/presentation/screens/registration_screen.dart';
 import 'package:provider/provider.dart';
@@ -44,6 +47,15 @@ class _FakeGetChurchesPagedUseCase implements GetChurchesPagedUseCase {
       total: 1,
     );
   }
+}
+
+class _FakeGetAppConfigUseCase implements GetAppConfigUseCase {
+  final AppConfig config;
+
+  _FakeGetAppConfigUseCase(this.config);
+
+  @override
+  Future<AppConfig> call() async => config;
 }
 
 void main() {
@@ -91,12 +103,20 @@ void main() {
   }
 
   /// The app as members see it by default: in Spanish, with its delegates.
-  Widget spanishApp(Widget home) => MaterialApp(
-    locale: const Locale('es'),
-    supportedLocales: const [Locale('es'), Locale('en')],
-    localizationsDelegates: appLocalizationDelegates,
-    home: home,
-  );
+  Widget spanishApp(Widget home, {bool requireBaptism = false}) =>
+      ChangeNotifierProvider(
+        create: (_) => AppConfigProvider(
+          _FakeGetAppConfigUseCase(
+            AppConfig(membershipRequireBaptism: requireBaptism),
+          ),
+        )..load(),
+        child: MaterialApp(
+          locale: const Locale('es'),
+          supportedLocales: const [Locale('es'), Locale('en')],
+          localizationsDelegates: appLocalizationDelegates,
+          home: home,
+        ),
+      );
 
   /// Fills steps 1–5 (name → church) with valid data.
   Future<void> completeFirstSteps(
@@ -200,6 +220,31 @@ void main() {
       expect(find.text('Selecciona tu iglesia'), findsNothing);
     },
   );
+
+  testWidgets('Baptism is required only when membership setting enables it', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      spanishApp(
+        ChangeNotifierProvider(
+          create: (_) => sl<RegistrationProvider>(),
+          child: const RegistrationScreen(),
+        ),
+        requireBaptism: true,
+      ),
+    );
+    await tester.pumpAndSettle();
+    await completeFirstSteps(tester);
+
+    expect(find.text('Bautismo · Requerido'), findsOneWidget);
+    await tapNext(tester);
+    expect(find.text('Requerido'), findsOneWidget);
+    expect(find.text('Tu caminar con Dios'), findsOneWidget);
+
+    await tapVisible(tester, find.byKey(const ValueKey('toggle_baptized')));
+    await tapNext(tester);
+    expect(find.text('Tus dones y talentos'), findsOneWidget);
+  });
 
   testWidgets('Onboarding submits selected status, marital status and skills', (
     WidgetTester tester,

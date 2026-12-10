@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import '../../design_system.dart';
 import '../providers/attendance_detail_provider.dart';
 import '../widgets/attendance_detail/attendance_detail_content.dart';
 import '../widgets/attendance_detail/attendance_detail_error_view.dart';

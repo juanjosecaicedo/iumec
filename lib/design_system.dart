@@ -555,14 +555,10 @@ class LuminaFaithDesignSystem {
         padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 8.0),
         labelPadding: EdgeInsets.zero,
         shape: const StadiumBorder(),
-        labelStyle: WidgetStateTextStyle.resolveWith(
-          (s) => GoogleFonts.inter(
-            fontSize: 13.0,
-            fontWeight: s.contains(WidgetState.selected)
-                ? FontWeight.w600
-                : FontWeight.w500,
-            color: s.contains(WidgetState.selected) ? active : ink,
-          ),
+        labelStyle: GoogleFonts.inter(
+          fontSize: 13.0,
+          fontWeight: FontWeight.w500,
+          color: ink,
         ),
         secondaryLabelStyle: GoogleFonts.inter(
           fontSize: 13.0,

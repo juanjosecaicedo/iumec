@@ -10,11 +10,13 @@ import 'registration_status_selector.dart';
 class RegistrationStepFaith extends StatelessWidget {
   final RegistrationFormController ctrl;
   final VoidCallback onChanged;
+  final bool requireBaptism;
 
   const RegistrationStepFaith({
     super.key,
     required this.ctrl,
     required this.onChanged,
+    required this.requireBaptism,
   });
 
   @override
@@ -22,7 +24,11 @@ class RegistrationStepFaith extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        RegistrationFaithMilestones(ctrl: ctrl, onChanged: onChanged),
+        RegistrationFaithMilestones(
+          ctrl: ctrl,
+          onChanged: onChanged,
+          requireBaptism: requireBaptism,
+        ),
         const SizedBox(height: 20),
         RegistrationDateInput(
           fieldKey: const ValueKey('field_membership_date'),

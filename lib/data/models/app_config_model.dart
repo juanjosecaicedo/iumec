@@ -10,6 +10,7 @@ class AppConfigModel extends AppConfig {
     super.tiktokUrl,
     super.youtubeUrl,
     super.systemLanguage,
+    super.membershipRequireBaptism,
   });
 
   factory AppConfigModel.fromJson(Map<String, dynamic> json) {
@@ -22,6 +23,8 @@ class AppConfigModel extends AppConfig {
       tiktokUrl: json['tiktok_url'] as String?,
       youtubeUrl: json['youtube_url'] as String?,
       systemLanguage: json['system_language'] as String?,
+      membershipRequireBaptism:
+          json['membership_require_baptism'] as bool? ?? false,
     );
   }
 
@@ -35,6 +38,7 @@ class AppConfigModel extends AppConfig {
       'tiktok_url': tiktokUrl,
       'youtube_url': youtubeUrl,
       'system_language': systemLanguage,
+      'membership_require_baptism': membershipRequireBaptism,
     };
   }
 }

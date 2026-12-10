@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import '../../design_system.dart';
 import '../../domain/entities/appointment.dart';
 import '../providers/appointment_detail_provider.dart';
 import '../widgets/appointment_detail/appointment_detail_content.dart';

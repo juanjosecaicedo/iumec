@@ -42,9 +42,9 @@ class CourseCard extends StatelessWidget {
                         const SizedBox(width: 6),
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                          decoration: BoxDecoration(color: Colors.amber.withValues(alpha: 0.18), borderRadius: BorderRadius.circular(10)),
+                          decoration: BoxDecoration(color: cs.surfaceContainer, borderRadius: BorderRadius.circular(10)),
                           child: Text(context.tr('En construcción'),
-                              style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w600, color: Colors.amber)),
+                              style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w600, color: cs.onSurfaceVariant)),
                         ),
                       ],
                       const Spacer(),

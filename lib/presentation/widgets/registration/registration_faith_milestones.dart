@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n/app_strings.dart';
+import 'registration_baptism_field.dart';
 import 'registration_date_input.dart';
 import 'registration_faith_toggle.dart';
 import 'registration_form_controller.dart';
@@ -10,11 +11,13 @@ import 'registration_form_controller.dart';
 class RegistrationFaithMilestones extends StatelessWidget {
   final RegistrationFormController ctrl;
   final VoidCallback onChanged;
+  final bool requireBaptism;
 
   const RegistrationFaithMilestones({
     super.key,
     required this.ctrl,
     required this.onChanged,
+    required this.requireBaptism,
   });
 
   @override
@@ -51,20 +54,10 @@ class RegistrationFaithMilestones extends StatelessWidget {
           ),
         ],
         const SizedBox(height: 10),
-        RegistrationFaithToggle(
-          key: const ValueKey('toggle_baptized'),
-          icon: Icons.water_drop_outlined,
-          title: context.tr('He sido bautizado/a en agua'),
-          subtitle: context.tr('Bautismo'),
-          value: ctrl.baptized,
-          onChanged: (v) {
-            ctrl.baptized = v;
-            if (!v) {
-              ctrl.baptismDate = null;
-              ctrl.baptismDateCtrl.clear();
-            }
-            onChanged();
-          },
+        RegistrationBaptismField(
+          ctrl: ctrl,
+          isRequired: requireBaptism,
+          onChanged: onChanged,
         ),
         if (ctrl.baptized) ...[
           const SizedBox(height: 12),

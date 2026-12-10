@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/utils/home_formatters.dart';
-import '../../../design_system.dart';
 import '../../../domain/entities/public_event.dart';
 import '../../providers/events_provider.dart';
 import '../../screens/events/event_detail_screen.dart';
