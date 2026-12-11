@@ -2,13 +2,15 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../providers/daily_challenge_game_details_provider.dart';
+import '../../widgets/daily_challenge/adaptive/challenge_breakpoints.dart';
 import '../../widgets/daily_challenge/game/challenge_async_body.dart';
 import '../../widgets/daily_challenge/game/challenge_freezes_card.dart';
-import '../../widgets/daily_challenge/game/challenge_glyph.dart';
 import '../../widgets/daily_challenge/game/challenge_milestone_list.dart';
 import '../../widgets/daily_challenge/game/challenge_month_calendar.dart';
+import '../../widgets/daily_challenge/game/challenge_streak_hero.dart';
 
-/// The member's streak: days in a row, the month calendar, freezes and milestones.
+/// The member's streak: days in a row, the month calendar, freezes and
+/// milestones; in two columns on tablets and computers.
 class DailyChallengeStreakScreen extends StatefulWidget {
   const DailyChallengeStreakScreen({super.key});
 
@@ -28,49 +30,48 @@ class _StreakScreenState extends State<DailyChallengeStreakScreen> {
   @override
   Widget build(BuildContext context) {
     final details = context.watch<DailyChallengeGameDetailsProvider>();
-    final cs = Theme.of(context).colorScheme;
 
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('Tu racha'))),
       body: ChallengeAsyncBody(
         data: details.streak,
         onRefresh: details.loadStreak,
-        builder: (streak) => [
-          Center(
-            child: CircleAvatar(
-              radius: 44,
-              backgroundColor: streak.current > 0 ? cs.primaryContainer : cs.surfaceContainer,
-              child: ChallengeGlyph(
-                ChallengeGlyphKind.flame,
-                size: 44,
-                color: streak.current > 0 ? cs.primary : cs.onSurfaceVariant,
-              ),
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            context.tr('{n} días').replaceAll('{n}', '${streak.current}'),
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 40, height: 1.15, fontWeight: FontWeight.w800),
-          ),
-          Text(
-            context.tr('Tu mejor racha: {n} días').replaceAll('{n}', '${streak.best}'),
-            textAlign: TextAlign.center,
-            style: TextStyle(color: cs.onSurfaceVariant),
-          ),
-          const SizedBox(height: 16),
-          ChallengeMonthCalendar(
+        maxWidth: ChallengeBreakpoints.split,
+        builder: (streak) {
+          final hero = ChallengeStreakHero(streak: streak);
+          final calendar = ChallengeMonthCalendar(
             month: details.month,
             days: streak.days,
             onMonthChanged: (month) => details.loadStreak(month: month),
-          ),
-          if (streak.freezesEnabled) ...[
-            const SizedBox(height: 12),
-            ChallengeFreezesCard(streak: streak),
-          ],
-          const SizedBox(height: 16),
-          ChallengeMilestoneList(milestones: streak.milestones, current: streak.current),
-        ],
+          );
+          final freezes = streak.freezesEnabled ? ChallengeFreezesCard(streak: streak) : null;
+          final milestones = ChallengeMilestoneList(milestones: streak.milestones, current: streak.current);
+
+          return [
+            LayoutBuilder(builder: (context, constraints) {
+              // Tablets and computers: the streak and its month on the left,
+              // freezes and milestones beside them.
+              if (ChallengeBreakpoints.isWide(constraints.maxWidth)) {
+                return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Expanded(child: Column(children: [hero, const SizedBox(height: 16), calendar])),
+                  const SizedBox(width: 24),
+                  Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                    if (freezes != null) ...[freezes, const SizedBox(height: 16)],
+                    milestones,
+                  ])),
+                ]);
+              }
+              return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                hero,
+                const SizedBox(height: 16),
+                calendar,
+                if (freezes != null) ...[const SizedBox(height: 12), freezes],
+                const SizedBox(height: 16),
+                milestones,
+              ]);
+            }),
+          ];
+        },
       ),
     );
   }
