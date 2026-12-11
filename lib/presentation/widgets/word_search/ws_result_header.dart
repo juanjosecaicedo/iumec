@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../domain/entities/word_search_play.dart';
-import 'ws_stars.dart';
+import 'ws_stars_reveal.dart';
 
 /// Stars earned and what they mean.
 class WsResultHeader extends StatelessWidget {
@@ -20,7 +20,7 @@ class WsResultHeader extends StatelessWidget {
     };
     return Column(
       children: [
-        WsStars(earned: result.stars, size: 48),
+        WsStarsReveal(earned: result.stars),
         const SizedBox(height: 8),
         Text(
           context.tr('¡Nivel {n} completado!').replaceAll('{n}', '${puzzle.number}'),
