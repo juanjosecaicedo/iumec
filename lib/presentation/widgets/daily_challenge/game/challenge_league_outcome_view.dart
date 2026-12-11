@@ -37,7 +37,13 @@ class ChallengeLeagueOutcomeView extends StatelessWidget {
       children: [
         Text(range.toUpperCase(), textAlign: TextAlign.center, style: TextStyle(fontSize: 13, letterSpacing: 1, fontWeight: FontWeight.w700, color: cs.onSurfaceVariant)),
         const SizedBox(height: 24),
-        ChallengeLeagueClimb(from: outcome.fromDivision, to: outcome.toDivision, result: outcome.result),
+        ChallengeLeagueClimb(
+          from: outcome.fromDivision,
+          to: outcome.toDivision,
+          fromLevel: outcome.fromLevel,
+          toLevel: outcome.toLevel,
+          result: outcome.result,
+        ),
         const SizedBox(height: 24),
         Text(fill(title), textAlign: TextAlign.center, style: const TextStyle(fontSize: 28, height: 1.2, fontWeight: FontWeight.w800)),
         const SizedBox(height: 8),

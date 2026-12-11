@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../../domain/entities/daily_challenge_league.dart';
+import '../league/challenge_league_emblem.dart';
 import 'challenge_game_card.dart';
 import 'challenge_glyph.dart';
 
@@ -35,7 +36,10 @@ class ChallengeBadgeTile extends StatelessWidget {
                     color: earned ? cs.primaryContainer : cs.surfaceContainer,
                     borderRadius: BorderRadius.circular(16),
                   ),
-                  child: ChallengeGlyph(ChallengeGlyphKind.medal, size: 26, color: earned ? cs.primary : cs.onSurfaceVariant),
+                  // «Ascenso» shows the emblem of the highest division reached (level I is division 2).
+                  child: badge.badge == 'league' && earned
+                      ? ChallengeLeagueEmblem(level: badge.level + 1, size: 40)
+                      : ChallengeGlyph(ChallengeGlyphKind.medal, size: 26, color: earned ? cs.primary : cs.onSurfaceVariant),
                 ),
                 Positioned(
                   right: 0,

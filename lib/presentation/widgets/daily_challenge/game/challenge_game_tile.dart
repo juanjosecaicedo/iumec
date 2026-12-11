@@ -11,6 +11,9 @@ class ChallengeGameTile extends StatelessWidget {
   final String? hint;
   final VoidCallback onTap;
 
+  /// A picture in the top corner (the league's emblem).
+  final Widget? trailing;
+
   const ChallengeGameTile({
     super.key,
     required this.label,
@@ -20,6 +23,7 @@ class ChallengeGameTile extends StatelessWidget {
     this.tagActive = false,
     this.hint,
     required this.onTap,
+    this.trailing,
   });
 
   @override
@@ -32,8 +36,13 @@ class ChallengeGameTile extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label, maxLines: 1, overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: cs.onSurfaceVariant)),
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Expanded(
+              child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: cs.onSurfaceVariant)),
+            ),
+            ?trailing,
+          ]),
           const SizedBox(height: 4),
           Text.rich(
             TextSpan(children: [

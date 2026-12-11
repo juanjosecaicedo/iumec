@@ -11,6 +11,8 @@ class ChallengeLeagueModel {
       result: jStr(j['result']) ?? 'stayed',
       fromDivision: jStr(j['from_division']) ?? '',
       toDivision: jStr(j['to_division']) ?? '',
+      fromLevel: jInt(j['from_level']),
+      toLevel: jInt(j['to_level']),
       position: jInt(j['position']),
       membersCount: jInt(j['members_count']) ?? 0,
       points: jInt(j['points']) ?? 0,

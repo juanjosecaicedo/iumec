@@ -87,6 +87,21 @@ class LuminaFaithDesignSystem {
 
   static Color friendCover(String cover) => friendCovers[cover] ?? friendCovers['star']!;
 
+  // League emblems, one per division (1 Semilla … 6 Corona): stroke and fill.
+  // Like the statistics charts, they keep their own palette (see DESIGN.md).
+  static const List<({Color ink, Color soft})> leagueTones = [
+    (ink: Color(0xFF8A5A2B), soft: Color(0xFFF6EFE6)),
+    (ink: Color(0xFF3F8F1F), soft: Color(0xFFEEF7E8)),
+    (ink: Color(0xFFA8740C), soft: Color(0xFFFBF4E2)),
+    (ink: Color(0xFF5F7A1E), soft: Color(0xFFF1F4E4)),
+    (ink: Color(0xFF1F5C3A), soft: Color(0xFFE6F1EA)),
+    (ink: Color(0xFF6D3FC4), soft: Color(0xFFF4EFFD)),
+  ];
+  static const Color leagueGold = Color(0xFFC99A1A);
+
+  /// The tone of division [level] (1–6, clamped).
+  static ({Color ink, Color soft}) leagueTone(int level) => leagueTones[(level - 1).clamp(0, leagueTones.length - 1)];
+
   // Trophy of the first place in the daily challenge ranking.
   static const Color trophyGold = Color(0xFFF2B705);
   static const Color trophyGoldInk = Color(0xFFA87800);
