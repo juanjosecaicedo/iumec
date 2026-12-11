@@ -2,7 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../domain/entities/word_search_map.dart';
 
-/// A world the member cannot enter yet, and the stars it asks for.
+/// A world the member cannot enter yet: its name and the stars it asks for.
+/// Shown above the last level of the world before it, where the path leads.
 class WsLockedNote extends StatelessWidget {
   final WordSearchWorldSummary world;
 
@@ -11,8 +12,13 @@ class WsLockedNote extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final title = context.tr('Mundo {n} · {title}').replaceAll('{n}', '${world.order}').replaceAll('{title}', world.title);
+    final needs = context
+        .tr('Necesitas {req} ★ para entrar · te faltan {n}')
+        .replaceAll('{req}', '${world.starsRequired}')
+        .replaceAll('{n}', '${world.starsMissing}');
     return Container(
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: cs.outline),
@@ -22,12 +28,12 @@ class WsLockedNote extends StatelessWidget {
           Icon(Icons.lock_outline_rounded, color: cs.onSurfaceVariant),
           const SizedBox(width: 12),
           Expanded(
-            child: Text(
-              context
-                  .tr('Necesitas {req} ★ para entrar · te faltan {n}. Repite niveles para ganar más estrellas.')
-                  .replaceAll('{req}', '${world.starsRequired}')
-                  .replaceAll('{n}', '${world.starsMissing}'),
-              style: const TextStyle(fontSize: 14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+                Text(needs, style: TextStyle(fontSize: 13, color: cs.onSurfaceVariant)),
+              ],
             ),
           ),
         ],

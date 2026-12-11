@@ -29,7 +29,17 @@ class WsWorldCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(label, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, letterSpacing: 0.5, color: cs.onSurfaceVariant)),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(label, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, letterSpacing: 0.5, color: cs.onSurfaceVariant)),
+                    ),
+                    Text(
+                      context.tr('{done} de {total}').replaceAll('{done}', '${world.completedCount}').replaceAll('{total}', '${world.levelsCount}'),
+                      style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
+                    ),
+                  ],
+                ),
                 const SizedBox(height: 4),
                 Text(world.title, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 10),
@@ -41,15 +51,6 @@ class WsWorldCard extends StatelessWidget {
                     color: cs.primary,
                     backgroundColor: cs.surfaceContainer,
                   ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  context
-                      .tr('{done} de {total} · {stars} ★')
-                      .replaceAll('{done}', '${world.completedCount}')
-                      .replaceAll('{total}', '${world.levelsCount}')
-                      .replaceAll('{stars}', '${world.stars}'),
-                  style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
                 ),
               ],
             ),

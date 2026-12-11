@@ -2,16 +2,23 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../domain/entities/word_search_map.dart';
 
-/// The main button of the map: continue with the next level, or what is missing.
+/// The main button of the map (continue with the next level, or what is
+/// missing) and the member's totals under it.
 class WsContinueButton extends StatelessWidget {
-  final WordSearchLevelRef? next;
+  final WordSearchMap map;
   final VoidCallback onPressed;
 
-  const WsContinueButton({super.key, required this.next, required this.onPressed});
+  const WsContinueButton({super.key, required this.map, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
-    final level = next;
+    final level = map.next;
+    final cs = Theme.of(context).colorScheme;
+    final totals = [
+      if (map.stats.currentNumber != null) context.tr('Nivel {n}').replaceAll('{n}', '${map.stats.currentNumber}'),
+      context.tr('{n} ★ de {max}').replaceAll('{n}', '${map.stats.totalStars}').replaceAll('{max}', '${map.stats.possibleStars}'),
+      context.tr('{n} mundos').replaceAll('{n}', '${map.worlds.length}'),
+    ];
     final label = level == null
         ? context.tr('Pronto habrá más niveles')
         : level.playable
@@ -21,12 +28,19 @@ class WsContinueButton extends StatelessWidget {
       top: false,
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-        decoration: BoxDecoration(border: Border(top: BorderSide(color: Theme.of(context).colorScheme.outlineVariant))),
-        child: FilledButton.icon(
-          onPressed: level != null && level.playable ? onPressed : null,
-          icon: const Icon(Icons.play_arrow_rounded),
-          label: Text(label),
-          style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
+        decoration: BoxDecoration(border: Border(top: BorderSide(color: cs.outlineVariant))),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            FilledButton.icon(
+              onPressed: level != null && level.playable ? onPressed : null,
+              icon: const Icon(Icons.play_arrow_rounded),
+              label: Text(label),
+              style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
+            ),
+            const SizedBox(height: 8),
+            Text(totals.join('   ·   '), style: TextStyle(fontSize: 13, color: cs.onSurfaceVariant)),
+          ],
         ),
       ),
     );

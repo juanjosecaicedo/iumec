@@ -32,7 +32,26 @@ class WsHiddenReveal extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 8),
-          Text(hidden.message.toUpperCase(), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, letterSpacing: 1)),
+          Wrap(
+            spacing: 10,
+            runSpacing: 6,
+            children: [
+              for (final word in hidden.message.toUpperCase().split(RegExp(r'\s+')).where((w) => w.isNotEmpty))
+                Wrap(
+                  spacing: 3,
+                  children: [
+                    for (final letter in word.split(''))
+                      Container(
+                        width: 22,
+                        height: 28,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(color: cs.surface, borderRadius: BorderRadius.circular(6)),
+                        child: Text(letter, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+                      ),
+                  ],
+                ),
+            ],
+          ),
           if (hidden.reference != null) ...[
             const SizedBox(height: 4),
             Text(hidden.reference!, style: TextStyle(fontSize: 13, color: cs.onSurfaceVariant)),
