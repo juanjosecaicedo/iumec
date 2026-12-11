@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../domain/entities/daily_challenge_groups.dart';
 import '../../../../domain/entities/daily_challenge_league.dart';
+import '../league/challenge_league_emblem.dart';
 import 'challenge_game_tile.dart';
 
 /// The member's league place and cell competition, side by side.
@@ -42,8 +43,9 @@ class ChallengeLeagueGroupTiles extends StatelessWidget {
 
   Widget _league(BuildContext context) {
     final name = context.tr('Liga {name}').replaceAll('{name}', league.divisionName);
+    final emblem = ChallengeLeagueEmblem(level: league.division, size: 36, state: LeagueEmblemState.current);
     if (!league.joined || league.rank == null) {
-      return ChallengeGameTile(label: name, value: '—', hint: context.tr('Responde hoy para entrar a tu liga'), onTap: onLeague);
+      return ChallengeGameTile(label: name, value: '—', hint: context.tr('Responde hoy para entrar a tu liga'), onTap: onLeague, trailing: emblem);
     }
     return ChallengeGameTile(
       label: name,
@@ -56,6 +58,7 @@ class ChallengeLeagueGroupTiles extends StatelessWidget {
       },
       tagActive: league.zone == 'promote',
       onTap: onLeague,
+      trailing: emblem,
     );
   }
 

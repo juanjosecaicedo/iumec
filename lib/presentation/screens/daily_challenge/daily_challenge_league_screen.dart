@@ -5,6 +5,7 @@ import '../../providers/daily_challenge_game_details_provider.dart';
 import '../../widgets/daily_challenge/game/challenge_async_body.dart';
 import '../../widgets/daily_challenge/game/challenge_division_ladder.dart';
 import '../../widgets/daily_challenge/game/challenge_league_table.dart';
+import '../../widgets/daily_challenge/league/challenge_league_header.dart';
 import 'daily_challenge_league_result_screen.dart';
 import 'daily_challenge_routes.dart';
 
@@ -48,16 +49,7 @@ class _LeagueScreenState extends State<DailyChallengeLeagueScreen> {
         builder: (league) => [
           ChallengeDivisionLadder(divisions: league.divisions, current: league.division),
           const SizedBox(height: 18),
-          Text(
-            context.tr('Liga {name}').replaceAll('{name}', league.divisionName),
-            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
-          ),
-          Text(
-            league.joined
-                ? context.tr('Los {n} primeros suben de división. La liga cierra el domingo a la medianoche.').replaceAll('{n}', '${league.promote}')
-                : context.tr('Responde el reto de hoy para entrar a tu liga de esta semana.'),
-            style: TextStyle(fontSize: 14, color: cs.onSurfaceVariant),
-          ),
+          ChallengeLeagueHeader(league: league),
           const SizedBox(height: 16),
           if (league.joined) ChallengeLeagueTable(league: league),
           const SizedBox(height: 16),

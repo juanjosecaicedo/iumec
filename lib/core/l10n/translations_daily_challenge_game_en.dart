@@ -109,4 +109,7 @@ const Map<String, String> dailyChallengeGameEn = {
   '¡Llevo {n} días seguidos en el reto diario de {app}!': "I'm on a {n}-day streak in the {app} daily challenge!",
   '¡Gané la insignia «{badge}» en el reto diario de {app}!': 'I earned the «{badge}» badge in the {app} daily challenge!',
   '¡Completé todas las misiones de hoy en el reto diario de {app}!': "I completed all of today's missions in the {app} daily challenge!",
+  // League emblems.
+  'División {n} de {total}': 'Division {n} of {total}',
+  'Suben los primeros {n} a {name}': 'The top {n} move up to {name}',
 };

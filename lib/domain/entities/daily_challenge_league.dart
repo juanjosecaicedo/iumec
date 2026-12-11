@@ -27,6 +27,10 @@ class ChallengeLeagueOutcome {
   final String result;
   final String fromDivision;
   final String toDivision;
+
+  /// Positions of both divisions (1–6), for their emblems; null from older servers.
+  final int? fromLevel;
+  final int? toLevel;
   final int? position;
   final int membersCount;
   final int points;
@@ -38,6 +42,8 @@ class ChallengeLeagueOutcome {
     required this.result,
     required this.fromDivision,
     required this.toDivision,
+    this.fromLevel,
+    this.toLevel,
     this.position,
     this.membersCount = 0,
     this.points = 0,

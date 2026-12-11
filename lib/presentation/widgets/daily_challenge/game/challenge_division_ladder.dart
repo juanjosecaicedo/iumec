@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+import '../league/challenge_league_emblem.dart';
 
-/// The six divisions, lowest first, with the member's one highlighted.
+/// The six divisions, lowest first, each with its emblem; the member's one
+/// framed, the ones still ahead in grey.
 class ChallengeDivisionLadder extends StatelessWidget {
   final List<String> divisions;
   final int current;
@@ -17,44 +19,29 @@ class ChallengeDivisionLadder extends StatelessWidget {
           Expanded(
             child: Semantics(
               selected: i + 1 == current,
-              child: Column(
-                children: [
-                  Container(
-                    width: 40,
-                    height: 40,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12),
-                      color: i + 1 == current
-                          ? cs.primaryContainer
-                          : i + 1 < current
-                              ? cs.surfaceContainer
-                              : null,
-                      border: Border.all(
-                        color: i + 1 == current ? cs.primary : cs.outlineVariant,
-                        width: i + 1 == current ? 2 : 1,
-                      ),
-                    ),
-                    child: Text(
-                      '${i + 1}',
+              child: Container(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                decoration: BoxDecoration(
+                  color: i + 1 == current ? cs.primaryContainer : null,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: i + 1 == current ? cs.primary : Colors.transparent, width: 2),
+                ),
+                child: Column(
+                  children: [
+                    ChallengeLeagueEmblem(level: i + 1, state: ChallengeLeagueEmblem.stateFor(i + 1, current), name: name),
+                    const SizedBox(height: 4),
+                    Text(
+                      name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontWeight: FontWeight.w800,
+                        fontSize: 11,
+                        fontWeight: i + 1 == current ? FontWeight.w800 : FontWeight.w600,
                         color: i + 1 == current ? cs.primary : (i + 1 < current ? cs.onSurface : cs.onSurfaceVariant),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w600,
-                      color: i + 1 == current ? cs.primary : cs.onSurfaceVariant,
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),

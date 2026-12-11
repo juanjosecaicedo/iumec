@@ -15,9 +15,11 @@ import 'challenge_league_badge.dart';
 class ChallengeLeagueClimb extends StatefulWidget {
   final String from;
   final String to;
+  final int? fromLevel;
+  final int? toLevel;
   final String result;
 
-  const ChallengeLeagueClimb({super.key, required this.from, required this.to, required this.result});
+  const ChallengeLeagueClimb({super.key, required this.from, required this.to, this.fromLevel, this.toLevel, required this.result});
 
   @override
   State<ChallengeLeagueClimb> createState() => _ChallengeLeagueClimbState();
@@ -68,7 +70,7 @@ class _ChallengeLeagueClimbState extends State<ChallengeLeagueClimb> with Single
           final squash = _up ? math.sin(_at(0.32, 0.4) * math.pi) * 0.08 : 0.0;
 
           return Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            Opacity(opacity: from, child: ChallengeLeagueBadge(name: widget.from)),
+            Opacity(opacity: from, child: ChallengeLeagueBadge(name: widget.from, level: widget.fromLevel)),
             Opacity(
               opacity: arrow,
               child: Transform.translate(
@@ -83,7 +85,7 @@ class _ChallengeLeagueClimbState extends State<ChallengeLeagueClimb> with Single
                 opacity: _at(0.22, 0.3).clamp(0.0, 1.0),
                 child: Transform.translate(
                   offset: Offset(0, rise * (1 - land)),
-                  child: Transform.scale(scaleX: 1 + squash, scaleY: 1 - squash, child: ChallengeLeagueBadge(name: widget.to, target: true, up: _up)),
+                  child: Transform.scale(scaleX: 1 + squash, scaleY: 1 - squash, child: ChallengeLeagueBadge(name: widget.to, level: widget.toLevel, target: true, up: _up)),
                 ),
               ),
             ),

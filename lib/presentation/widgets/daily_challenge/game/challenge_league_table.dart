@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../domain/entities/daily_challenge_league.dart';
+import '../league/challenge_league_emblem.dart';
 
 /// The league group's table with the promotion and demotion lines.
 class ChallengeLeagueTable extends StatelessWidget {
@@ -22,20 +23,32 @@ class ChallengeLeagueTable extends StatelessWidget {
       children.add(_row(context, row));
       final nextZone = i + 1 < rows.length ? rows[i + 1].zone : null;
       if (row.zone == 'promote' && nextZone != 'promote' && i + 1 < rows.length) {
-        children.add(_line(context, context.tr('Suben los primeros {n}').replaceAll('{n}', '${league.promote}'), cs.primary));
+        final up = league.division < league.divisions.length ? league.division + 1 : null;
+        children.add(_line(
+          context,
+          up == null
+              ? context.tr('Suben los primeros {n}').replaceAll('{n}', '${league.promote}')
+              : context.tr('Suben los primeros {n} a {name}').replaceAll('{n}', '${league.promote}').replaceAll('{name}', league.divisions[up - 1]),
+          cs.primary,
+          emblem: up,
+        ));
       }
     }
 
     return Column(children: children);
   }
 
-  Widget _line(BuildContext context, String label, Color color) => Padding(
+  Widget _line(BuildContext context, String label, Color color, {int? emblem}) => Padding(
         padding: const EdgeInsets.symmetric(vertical: 8),
         child: Row(children: [
           Expanded(child: Divider(color: color)),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8),
-            child: Text(label, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: color)),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              Text(label, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: color)),
+              // The emblem of the division the first places move up to.
+              if (emblem != null) ...[const SizedBox(width: 6), ChallengeLeagueEmblem(level: emblem, size: 20)],
+            ]),
           ),
           Expanded(child: Divider(color: color)),
         ]),
