@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../domain/entities/word_search_play.dart';
+import '../../widgets/daily_challenge/adaptive/challenge_split_layout.dart';
 import '../../widgets/word_search/ws_hidden_reveal.dart';
 import '../../widgets/word_search/ws_result_actions.dart';
 import '../../widgets/word_search/ws_result_header.dart';
@@ -26,29 +27,24 @@ class WordSearchResultScreen extends StatelessWidget {
             : context.tr('Te faltan {n} ★ para el siguiente mundo').replaceAll('{n}', '${next.starsMissing}');
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('Sopa bíblica'))),
+      // Phone: one list with the buttons fixed below. Tablet landscape and
+      // computer: stars and message on the left, verses and buttons on the right.
       body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
-                children: [
-                  WsResultHeader(puzzle: puzzle, result: result),
-                  const SizedBox(height: 20),
-                  WsResultStats(result: result),
-                  if (result.hidden != null) ...[const SizedBox(height: 16), WsHiddenReveal(hidden: result.hidden!)],
-                  const SizedBox(height: 20),
-                  WsResultVerses(verses: result.verses),
-                ],
-              ),
-            ),
-            WsResultActions(
-              nextLabel: nextLabel,
-              onNext: next != null && next.playable ? () => openWordSearchLevel(context, next.id, replace: true) : null,
-              onReplay: () => openWordSearchLevel(context, puzzle.id, replace: true),
-              onMap: () => Navigator.of(context).pop(),
-            ),
+        child: ChallengeSplitLayout(
+          primary: [
+            WsResultHeader(puzzle: puzzle, result: result),
+            const SizedBox(height: 20),
+            WsResultStats(result: result),
+            if (result.hidden != null) ...[const SizedBox(height: 16), WsHiddenReveal(hidden: result.hidden!)],
+            const SizedBox(height: 20),
           ],
+          secondary: [WsResultVerses(verses: result.verses)],
+          action: WsResultActions(
+            nextLabel: nextLabel,
+            onNext: next != null && next.playable ? () => openWordSearchLevel(context, next.id, replace: true) : null,
+            onReplay: () => openWordSearchLevel(context, puzzle.id, replace: true),
+            onMap: () => Navigator.of(context).pop(),
+          ),
         ),
       ),
     );

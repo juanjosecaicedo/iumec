@@ -36,16 +36,20 @@ class WsGameBoard extends StatelessWidget {
             dimension: maxSide,
             child: game.paused
                 ? WsPausedCard(onResume: game.togglePause)
-                : WsCard(
-                    padding: const EdgeInsets.all(6),
-                    child: WsGrid(
-                      puzzle: puzzle,
-                      found: game.foundCells,
-                      zone: zone,
-                      hintCells: {for (final h in hints) ...h.cells},
-                      dimFound: game.needsHiddenMessage,
-                      onSelect: game.allFound ? null : game.select,
-                      onDrag: game.showSelection,
+                : MouseRegion(
+                    // On a computer the grid is played with the mouse: a precise cursor over the letters.
+                    cursor: SystemMouseCursors.precise,
+                    child: WsCard(
+                      padding: const EdgeInsets.all(6),
+                      child: WsGrid(
+                        puzzle: puzzle,
+                        found: game.foundCells,
+                        zone: zone,
+                        hintCells: {for (final h in hints) ...h.cells},
+                        dimFound: game.needsHiddenMessage,
+                        onSelect: game.allFound ? null : game.select,
+                        onDrag: game.showSelection,
+                      ),
                     ),
                   ),
           ),

@@ -13,9 +13,7 @@ class WsResultActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final label = nextLabel;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-      child: Column(
+    return Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           if (label != null) ...[
@@ -46,7 +44,6 @@ class WsResultActions extends StatelessWidget {
             ],
           ),
         ],
-      ),
     );
   }
 }
