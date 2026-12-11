@@ -10,8 +10,7 @@ class WsPausedCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AspectRatio(
-      aspectRatio: 1,
+    return SizedBox.expand(
       child: WsCard(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
