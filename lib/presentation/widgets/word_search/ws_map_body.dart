@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../domain/entities/word_search_map.dart';
@@ -20,6 +21,7 @@ class WsMapBody extends StatefulWidget {
 }
 
 class _WsMapBodyState extends State<WsMapBody> {
+  static const double _maxWidth = 640;
   final _nextKey = GlobalKey();
   String? _scrolledTo;
 
@@ -45,8 +47,10 @@ class _WsMapBodyState extends State<WsMapBody> {
     final locked = world?.state == WordSearchWorldState.locked;
     _scrollToNext('${world?.id}-${levels.length}-${map.next?.id}');
 
+    // On tablets and computers the map is a centred column; the whole width still scrolls.
+    final side = math.max(16.0, (MediaQuery.sizeOf(context).width - _maxWidth) / 2);
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+      padding: EdgeInsets.fromLTRB(side, 8, side, 24),
       children: [
         if (world != null)
           WsWorldCard(

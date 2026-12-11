@@ -26,21 +26,28 @@ class WsContinueButton extends StatelessWidget {
             : context.tr('Te faltan {n} ★ para el siguiente mundo').replaceAll('{n}', '${level.starsMissing}');
     return SafeArea(
       top: false,
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-        decoration: BoxDecoration(border: Border(top: BorderSide(color: cs.outlineVariant))),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            FilledButton.icon(
-              onPressed: level != null && level.playable ? onPressed : null,
-              icon: const Icon(Icons.play_arrow_rounded),
-              label: Text(label),
-              style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
+      // Centred and at most 640 wide on tablets and computers; heightFactor keeps it as short as its content.
+      child: Align(
+        heightFactor: 1,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 640),
+          child: Container(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+            decoration: BoxDecoration(border: Border(top: BorderSide(color: cs.outlineVariant))),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                FilledButton.icon(
+                  onPressed: level != null && level.playable ? onPressed : null,
+                  icon: const Icon(Icons.play_arrow_rounded),
+                  label: Text(label),
+                  style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
+                ),
+                const SizedBox(height: 8),
+                Text(totals.join('   ·   '), style: TextStyle(fontSize: 13, color: cs.onSurfaceVariant)),
+              ],
             ),
-            const SizedBox(height: 8),
-            Text(totals.join('   ·   '), style: TextStyle(fontSize: 13, color: cs.onSurfaceVariant)),
-          ],
+          ),
         ),
       ),
     );

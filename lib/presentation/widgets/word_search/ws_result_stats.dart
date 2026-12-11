@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../domain/entities/word_search_play.dart';
+import '../daily_challenge/motion/challenge_count_up.dart';
 import 'ws_card.dart';
 import 'ws_clock_text.dart';
 
@@ -12,10 +13,12 @@ class WsResultStats extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final items = [
-      (formatWsDuration(Duration(milliseconds: result.durationMs)), context.tr('Tiempo')),
-      ('${result.hintsUsed}', context.tr('Pistas')),
-      ('+${result.points}', context.tr('Puntos')),
+    const style = TextStyle(fontSize: 20, fontWeight: FontWeight.w700);
+    final items = <(Widget, String)>[
+      (Text(formatWsDuration(Duration(milliseconds: result.durationMs)), style: style), context.tr('Tiempo')),
+      (Text('${result.hintsUsed}', style: style), context.tr('Pistas')),
+      // The points count up while the stars appear.
+      (ChallengeCountUp(value: result.points, prefix: '+', style: style), context.tr('Puntos')),
     ];
     return Row(
       children: [
@@ -25,7 +28,7 @@ class WsResultStats extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 12),
               child: Column(
                 children: [
-                  Text(value, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+                  value,
                   Text(label, style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant)),
                 ],
               ),

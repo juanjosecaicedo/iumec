@@ -10,6 +10,13 @@
 - **100-line maximum**: Presentation files (such as those in `lib/presentation/screens/` and `lib/presentation/widgets/`, including subdirectories) must have a **maximum of 100 lines**. If a file exceeds 100 lines, split it into smaller, focused, reusable widget files.
 - **Mandatory i18n**: All user-facing UI strings must be translatable using `context.tr('...')` or `AppStrings.of(context)` (never hardcode raw UI strings in screens or widgets) and include their English translation in `lib/core/l10n/translations_en.dart`.
 
+## Responsive Rules (mandatory)
+- **Every screen must be completable on a phone, a tablet and a computer**: whatever a screen is for (play a level, fill in a form, read a result), it must work start to finish at every size, with touch, mouse and keyboard. Check it at phone, tablet portrait, tablet landscape and computer widths before finishing.
+- **Window sizes**: compact `< 600` (phone), medium `600–839` (tablet portrait), expanded `≥ 840` (tablet landscape), large `≥ 1200` (computer); use `LuminaFaithDesignSystem.compactBreakpoint`/`expandedBreakpoint` and `ChallengeBreakpoints` (`lib/presentation/widgets/daily_challenge/adaptive/`), never ad-hoc numbers.
+- **No stretched layouts**: on medium and larger, center the content at a reading width (`ChallengeReadable`, at most 640–760) or split it in two panes (`ChallengeSplitLayout`, at most 1200). Bottom bars and main buttons follow the same width.
+- **Size from the space, not the device**: decide layouts with `LayoutBuilder`/`MediaQuery.sizeOf`; never assume a phone width or height. Content that may not fit vertically goes in a scroll view.
+- **Gestures**: a widget that is dragged (grids, sliders, canvases) must never sit inside a scroll view, which takes vertical and diagonal drags; everything works with the mouse too (and gets a suitable cursor), and tap targets are at least 44 px.
+
 ## Design System Rules (mandatory)
 - **Single source of truth**: Every color must come from `Theme.of(context).colorScheme` (preferred, adapts to dark mode) or the tokens in `LuminaFaithDesignSystem` (`lib/design_system.dart`). Follow `DESIGN.md`.
 - **No hardcoded colors** in `lib/presentation/**`: never use `Color(0x...)`, `Color.fromARGB/RGBO`, `Colors.blue/green/red/amber/orange/purple/grey...` or `Colors.x.shadeN`. Only `Colors.transparent`, and `Colors.white`/`Colors.black` for scrims or content over photos, are allowed. If a color is missing, add a token to `LuminaFaithDesignSystem` (and the light/dark `ThemeData`) and update `DESIGN.md`; do not define it locally.
