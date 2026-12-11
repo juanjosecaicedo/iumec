@@ -10,6 +10,7 @@ import '../../../screens/daily_challenge/daily_challenge_routes.dart';
 import '../../../screens/daily_challenge/daily_challenge_streak_screen.dart';
 import '../../../screens/daily_challenge/friends/friends_challenge_screen.dart';
 import '../../../screens/daily_challenge/friends/friends_home_screen.dart';
+import '../adaptive/challenge_sections.dart';
 import '../competition/competition_hub_card.dart';
 import '../friends/friends_hub_card.dart';
 import 'challenge_badges_row.dart';
@@ -27,9 +28,13 @@ class ChallengeGameSections extends StatelessWidget {
     final progress = context.watch<DailyChallengeGameProvider>().progress;
     if (progress == null) return const SizedBox.shrink();
     void open(Widget screen) => pushDailyChallenge(context, screen);
+    // On tablets and computers the module's sections open in place.
+    void go(ChallengeSection section, Widget screen) {
+      if (!ChallengeSectionScope.open(context, section)) open(screen);
+    }
 
     final parts = <Widget>[
-      ChallengeStreakCard(streak: progress.streak, onTap: () => open(const DailyChallengeStreakScreen())),
+      ChallengeStreakCard(streak: progress.streak, onTap: () => go(ChallengeSection.streak, const DailyChallengeStreakScreen())),
       if (progress.competition != null)
         CompetitionHubCard(
           competition: progress.competition!,
@@ -40,18 +45,18 @@ class ChallengeGameSections extends StatelessWidget {
           progress: progress.friends!,
           onOpen: () => progress.friends!.featuredIsInvitation && progress.friends!.featured != null
               ? open(FriendsChallengeScreen(challengeId: progress.friends!.featured!.id))
-              : open(const FriendsHomeScreen()),
+              : go(ChallengeSection.friends, const FriendsHomeScreen()),
         ),
       if (progress.missions.enabled && progress.missions.daily.isNotEmpty)
-        ChallengeMissionsCard(missions: progress.missions, onTap: () => open(const DailyChallengeMissionsScreen())),
+        ChallengeMissionsCard(missions: progress.missions, onTap: () => go(ChallengeSection.missions, const DailyChallengeMissionsScreen())),
       ChallengeLeagueGroupTiles(
         league: progress.league,
         group: progress.group,
-        onLeague: () => open(const DailyChallengeLeagueScreen()),
-        onGroup: () => open(const DailyChallengeGroupsScreen()),
+        onLeague: () => go(ChallengeSection.league, const DailyChallengeLeagueScreen()),
+        onGroup: () => go(ChallengeSection.groups, const DailyChallengeGroupsScreen()),
       ),
       if (progress.badges.enabled)
-        ChallengeBadgesRow(badges: progress.badges, onTap: () => open(const DailyChallengeBadgesScreen())),
+        ChallengeBadgesRow(badges: progress.badges, onTap: () => go(ChallengeSection.badges, const DailyChallengeBadgesScreen())),
     ];
 
     return Column(

@@ -4,6 +4,7 @@ import '../../../core/l10n/app_strings.dart';
 import '../../../domain/entities/daily_challenge.dart';
 import '../../../domain/entities/daily_challenge_progress.dart';
 import '../../providers/daily_challenge_provider.dart';
+import '../../widgets/daily_challenge/adaptive/challenge_split_layout.dart';
 import '../../widgets/daily_challenge/challenge_answer_summary.dart';
 import '../../widgets/daily_challenge/challenge_explanation_card.dart';
 import '../../widgets/daily_challenge/challenge_result_header.dart';
@@ -16,7 +17,8 @@ import 'daily_challenge_play.dart';
 import 'daily_challenge_ranking_screen.dart';
 import 'daily_challenge_routes.dart';
 
-/// Right or wrong, the points earned, the explanation and what comes next.
+/// Right or wrong, the points earned, the explanation and what comes next
+/// (the rewards beside it on tablets and computers).
 class DailyChallengeResultScreen extends StatelessWidget {
   final DailyChallengeQuestion question;
   final DailyChallengeAnswer answer;
@@ -49,9 +51,8 @@ class DailyChallengeResultScreen extends StatelessWidget {
           ),
         ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
-        children: staggered([
+      body: ChallengeSplitLayout(
+        primary: staggered([
           ChallengeResultHeader(answer: answer),
           ChallengeCelebrationTrigger(events: events),
           const SizedBox(height: 20),
@@ -61,17 +62,16 @@ class DailyChallengeResultScreen extends StatelessWidget {
             ChallengeAnswerSummary(question: question, answer: answer),
           const SizedBox(height: 14),
           ChallengeExplanationCard(explanation: answer.explanation, reference: answer.reference),
-          if (!answer.isPractice) ...[
+        ]),
+        secondary: [
+          if (!answer.isPractice) ...staggered([
             const SizedBox(height: 14),
             ChallengeStatsRow(stats: provider.stats, showRank: rankingVisible),
             const SizedBox(height: 14),
             ChallengeRewardsList(events: events),
-          ],
-        ]),
-      ),
-      bottomNavigationBar: SafeArea(
-        minimum: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-        child: FilledButton(
+          ]),
+        ],
+        action: FilledButton(
           style: FilledButton.styleFrom(
             minimumSize: const Size.fromHeight(54),
             textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),

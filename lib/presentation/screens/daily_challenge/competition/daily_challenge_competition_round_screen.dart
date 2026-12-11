@@ -11,6 +11,7 @@ import '../../../widgets/daily_challenge/competition/competition_round_done.dart
 import '../../../widgets/daily_challenge/competition/competition_round_header.dart';
 import '../daily_challenge_routes.dart';
 import 'daily_challenge_competition_standings_screen.dart';
+import '../../../widgets/daily_challenge/adaptive/challenge_breakpoints.dart';
 
 /// Today's round for a representative: one question at a time, then its answer.
 class DailyChallengeCompetitionRoundScreen extends StatefulWidget {
@@ -91,7 +92,7 @@ class _RoundScreenState extends State<DailyChallengeCompetitionRoundScreen> {
                 ),
               ),
       ),
-      body: body,
+      body: ChallengeReadable(child: body),
     );
   }
 }

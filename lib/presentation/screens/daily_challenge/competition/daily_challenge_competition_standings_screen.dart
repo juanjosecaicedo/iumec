@@ -7,6 +7,7 @@ import '../../../widgets/daily_challenge/competition/competition_labels.dart';
 import '../../../widgets/daily_challenge/competition/competition_my_unit_card.dart';
 import '../../../widgets/daily_challenge/competition/competition_representatives_list.dart';
 import '../../../widgets/daily_challenge/competition/competition_standings_list.dart';
+import '../../../widgets/daily_challenge/adaptive/challenge_breakpoints.dart';
 
 /// Standings of the competition, the member's group and, with
 /// representatives, how each of them is doing today.
@@ -30,7 +31,7 @@ class DailyChallengeCompetitionStandingsScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('Clasificación'))),
-      body: RefreshIndicator(
+      body: ChallengeReadable(child: RefreshIndicator(
         onRefresh: () => provider.load(c.id, silent: true),
         child: ListView(padding: const EdgeInsets.fromLTRB(20, 12, 20, 24), children: [
           Text(kicker, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: cs.onSurfaceVariant)),
@@ -57,7 +58,7 @@ class DailyChallengeCompetitionStandingsScreen extends StatelessWidget {
             ],
           ],
         ]),
-      ),
+      )),
     );
   }
 }

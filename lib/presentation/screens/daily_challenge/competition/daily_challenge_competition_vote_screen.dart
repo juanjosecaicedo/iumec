@@ -5,6 +5,7 @@ import '../../../../domain/entities/daily_challenge_competition.dart';
 import '../../../providers/daily_challenge_competition_provider.dart';
 import '../../../widgets/daily_challenge/competition/competition_candidate_tile.dart';
 import '../../../widgets/daily_challenge/competition/competition_labels.dart';
+import '../../../widgets/daily_challenge/adaptive/challenge_breakpoints.dart';
 
 /// Vote for up to [seats] candidates of the member's group, one vote each.
 /// Votes can change until voting closes; counts show only after it.
@@ -36,7 +37,7 @@ class DailyChallengeCompetitionVoteScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('Votación'))),
-      body: ListView(padding: const EdgeInsets.fromLTRB(20, 12, 20, 24), children: [
+      body: ChallengeReadable(child: ListView(padding: const EdgeInsets.fromLTRB(20, 12, 20, 24), children: [
         Text('${c.name} · ${d.myUnit.name}', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: cs.onSurfaceVariant)),
         Text(context.tr('Elige a tus representantes'), style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
         const SizedBox(height: 12),
@@ -65,7 +66,7 @@ class DailyChallengeCompetitionVoteScreen extends StatelessWidget {
           ),
           const SizedBox(height: 10),
         ],
-      ]),
+      ])),
     );
   }
 }

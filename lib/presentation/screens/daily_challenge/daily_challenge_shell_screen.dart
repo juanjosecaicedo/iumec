@@ -3,10 +3,11 @@ import 'package:provider/provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../providers/member_session_provider.dart';
 import '../document_lookup_screen.dart';
-import 'daily_challenge_hub_screen.dart';
+import 'daily_challenge_module_screen.dart';
 import 'daily_challenge_routes.dart';
 
-/// Entry point from the menu: asks the member to identify, then opens the hub.
+/// Entry point from the menu: asks the member to identify, then opens the
+/// module (the hub, with its menu on tablets and computers).
 class DailyChallengeShellScreen extends StatefulWidget {
   const DailyChallengeShellScreen({super.key});
 
@@ -39,6 +40,6 @@ class _DailyChallengeShellScreenState extends State<DailyChallengeShellScreen> {
         ),
       );
     }
-    return withDailyChallengeProviders(const DailyChallengeHubScreen());
+    return withDailyChallengeProviders(const DailyChallengeModuleScreen());
   }
 }

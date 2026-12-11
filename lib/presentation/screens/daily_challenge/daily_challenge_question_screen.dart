@@ -4,16 +4,20 @@ import 'package:provider/provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../domain/entities/daily_challenge.dart';
 import '../../providers/daily_challenge_provider.dart';
+import '../../widgets/daily_challenge/adaptive/challenge_answer_shortcuts.dart';
+import '../../widgets/daily_challenge/adaptive/challenge_keyboard_hint.dart';
+import '../../widgets/daily_challenge/adaptive/challenge_split_layout.dart';
 import '../../widgets/daily_challenge/challenge_confirm_dialog.dart';
 import '../../widgets/daily_challenge/challenge_labels.dart';
 import '../../widgets/daily_challenge/challenge_option_button.dart';
 import '../../widgets/daily_challenge/challenge_single_attempt_note.dart';
+import '../../widgets/daily_challenge/challenge_submit_button.dart';
 import '../../widgets/daily_challenge/motion/challenge_fade_in.dart';
-import '../../widgets/daily_challenge/motion/challenge_motion.dart';
 import 'daily_challenge_result_screen.dart';
 import 'daily_challenge_routes.dart';
 
-/// One question with large options. The answer is sent after confirming.
+/// One question with large options (beside it on tablets and computers, with
+/// keyboard shortcuts). The answer is sent after confirming.
 class DailyChallengeQuestionScreen extends StatefulWidget {
   final DailyChallengeQuestion question;
   final bool isPractice;
@@ -66,32 +70,26 @@ class _QuestionScreenState extends State<DailyChallengeQuestionScreen> {
           child: Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(widget.isPractice ? '${context.tr('Práctica')} · $subtitle' : subtitle)),
         ),
       ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
-        children: staggered([
-          Text(q.question ?? '', style: const TextStyle(fontSize: 24, height: 1.3, fontWeight: FontWeight.w700)),
-          const SizedBox(height: 20),
-          for (final option in q.options) ...[
-            ChallengeOptionButton(
-              option: option,
-              selected: option.id == _selected,
-              onTap: submitting ? null : () => setState(() => _selected = option.id),
-            ),
-            const SizedBox(height: 12),
-          ],
-          ChallengeSingleAttemptNote(isPractice: widget.isPractice),
-        ]),
-      ),
-      bottomNavigationBar: SafeArea(
-        minimum: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-        child: FilledButton(
-          onPressed: _selected == null || submitting ? null : _submit,
-          style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56), textStyle: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
-          child: AnimatedSwitcher(
-            duration: ChallengeMotion.of(context, ChallengeMotion.quick),
-            child: submitting
-                ? const SizedBox.square(key: ValueKey('busy'), dimension: 22, child: CircularProgressIndicator(strokeWidth: 2.5))
-                : Text(_selected == null ? context.tr('Elige una opción') : context.tr('Confirmar respuesta'), key: ValueKey(_selected == null)),
+      body: ChallengeAnswerShortcuts(
+        count: q.options.length,
+        onPick: submitting ? null : (i) => setState(() => _selected = q.options[i].id),
+        onSubmit: _selected == null || submitting ? null : _submit,
+        child: ChallengeSplitLayout(
+          panel: true,
+          primary: staggered([Text(q.question ?? '', style: const TextStyle(fontSize: 24, height: 1.3, fontWeight: FontWeight.w700))]),
+          secondary: staggered([
+            const SizedBox(height: 20),
+            for (final option in q.options) ...[
+              ChallengeOptionButton(option: option, selected: option.id == _selected, onTap: submitting ? null : () => setState(() => _selected = option.id)),
+              const SizedBox(height: 12),
+            ],
+            ChallengeSingleAttemptNote(isPractice: widget.isPractice),
+            const ChallengeKeyboardHint(),
+          ]),
+          action: ChallengeSubmitButton(
+            busy: submitting,
+            onPressed: _selected == null ? null : _submit,
+            label: _selected == null ? context.tr('Elige una opción') : context.tr('Confirmar respuesta'),
           ),
         ),
       ),

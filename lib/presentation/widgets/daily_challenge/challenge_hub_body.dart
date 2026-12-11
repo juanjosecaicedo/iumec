@@ -1,33 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/l10n/app_strings.dart';
-import '../../../domain/entities/daily_challenge.dart';
 import '../../providers/daily_challenge_provider.dart';
-import '../../screens/daily_challenge/daily_challenge_play.dart';
-import '../../screens/daily_challenge/daily_challenge_result_screen.dart';
-import '../../screens/daily_challenge/daily_challenge_routes.dart';
-import 'challenge_completed_banner.dart';
-import 'challenge_current_card.dart';
+import 'adaptive/challenge_breakpoints.dart';
+import 'challenge_hub_questions.dart';
 import 'challenge_labels.dart';
 import 'challenge_message_view.dart';
-import 'challenge_progress_header.dart';
-import 'challenge_question_tile.dart';
 import 'challenge_stats_row.dart';
 import 'game/challenge_game_sections.dart';
 import 'motion/challenge_fade_in.dart';
 
+/// Today's hub: one column on phones; on tablets and computers today's
+/// questions and the game side by side.
 class ChallengeHubBody extends StatelessWidget {
   const ChallengeHubBody({super.key});
-
-  void _open(BuildContext context, DailyChallengeQuestion question) {
-    final answer = question.answer;
-    pushDailyChallenge(
-      context,
-      answer == null
-          ? dailyChallengePlayScreen(question)
-          : DailyChallengeResultScreen(question: question, answer: answer),
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -56,38 +42,29 @@ class ChallengeHubBody extends StatelessWidget {
       ]);
     }
 
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
-      children: staggered([
-        Text(ChallengeLabels.date(context, today.date), style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
-        const SizedBox(height: 12),
-        // The game first (streak, missions, league, cell, badges), then the
-        // points, and today's questions at the end.
-        const ChallengeGameSections(),
-        ChallengeStatsRow(stats: provider.stats, showRank: today.settings.rankingVisible),
-        const SizedBox(height: 16),
-        if (today.questions.isEmpty)
-          ChallengeMessageView(
-            icon: Icons.wb_sunny_outlined,
-            title: context.tr('Hoy no hay preguntas'),
-            message: context.tr('Vuelve mañana para un nuevo reto.'),
-          )
-        else ...[
-          ChallengeProgressHeader(today: today),
-          const SizedBox(height: 14),
-          if (today.completed) ...[
-            const ChallengeCompletedBanner(),
-            const SizedBox(height: 12),
-          ],
-          for (final question in today.questions) ...[
-            if (question.isCurrent)
-              ChallengeCurrentCard(question: question, onAnswer: () => _open(context, question))
-            else
-              ChallengeQuestionTile(question: question, onTap: () => _open(context, question)),
-            const SizedBox(height: 12),
-          ],
-        ],
-      ]),
-    );
+    final date = Text(ChallengeLabels.date(context, today.date), style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant));
+    final stats = ChallengeStatsRow(stats: provider.stats, showRank: today.settings.rankingVisible);
+    final questions = ChallengeHubQuestions(today: today);
+
+    return LayoutBuilder(builder: (context, constraints) {
+      // Tablets and computers: today's questions on the left, the game beside them.
+      if (ChallengeBreakpoints.isWide(constraints.maxWidth)) {
+        return ListView(padding: const EdgeInsets.fromLTRB(28, 12, 28, 32), children: [
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Expanded(flex: 6, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: staggered([date, const SizedBox(height: 12), questions, stats]))),
+            const SizedBox(width: 24),
+            Expanded(flex: 5, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: staggered([const ChallengeGameSections()]))),
+          ]),
+        ]);
+      }
+      // Phones: the game first (streak, missions, league, cell, badges), then
+      // the points, and today's questions at the end.
+      return ChallengeReadable(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+          children: staggered([date, const SizedBox(height: 12), const ChallengeGameSections(), stats, const SizedBox(height: 16), questions]),
+        ),
+      );
+    });
   }
 }

@@ -4,6 +4,7 @@ import '../../../../core/l10n/app_strings.dart';
 import '../../../providers/daily_challenge_competition_provider.dart';
 import '../../../widgets/daily_challenge/competition/competition_applied_view.dart';
 import '../../../widgets/daily_challenge/competition/competition_apply_form.dart';
+import '../../../widgets/daily_challenge/adaptive/challenge_breakpoints.dart';
 
 /// Apply to represent the member's church or cell, or see the application sent.
 class DailyChallengeCompetitionApplyScreen extends StatelessWidget {
@@ -35,7 +36,7 @@ class DailyChallengeCompetitionApplyScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('Postularme'))),
-      body: d == null
+      body: ChallengeReadable(child: d == null
           ? const Center(child: CircularProgressIndicator())
           : d.hasApplied
               ? CompetitionAppliedView(
@@ -55,7 +56,7 @@ class DailyChallengeCompetitionApplyScreen extends StatelessWidget {
                     final ok = await provider.apply(pitch: pitch);
                     if (context.mounted) _feedback(context, ok, '¡Postulación enviada!');
                   },
-                ),
+                )),
     );
   }
 }

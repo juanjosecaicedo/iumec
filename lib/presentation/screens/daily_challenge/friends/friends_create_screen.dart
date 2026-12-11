@@ -11,6 +11,7 @@ import '../../../widgets/daily_challenge/friends/friend_length_validator.dart';
 import '../../../widgets/daily_challenge/friends/friend_step_header.dart';
 import '../daily_challenge_routes.dart';
 import 'friends_invite_screen.dart';
+import '../../../widgets/daily_challenge/adaptive/challenge_breakpoints.dart';
 
 /// Step 1 of 2: name, cover, format, who can play, dates and teams.
 class FriendsCreateScreen extends StatefulWidget {
@@ -68,7 +69,7 @@ class _FriendsCreateScreenState extends State<FriendsCreateScreen> {
 
     return Scaffold(
       appBar: AppBar(title: FriendStepHeader(step: 1, title: context.tr('Crear un reto'), subtitle: context.tr('Paso 1 de 2 · El reto'))),
-      body: Form(
+      body: ChallengeReadable(child: Form(
         key: _form,
         child: ListView(padding: const EdgeInsets.fromLTRB(20, 8, 20, 28), children: [
           label('Nombre del reto'),
@@ -93,7 +94,7 @@ class _FriendsCreateScreenState extends State<FriendsCreateScreen> {
             child: Text(context.tr('Siguiente: invitar')),
           ),
         ]),
-      ),
+      )),
     );
   }
 }

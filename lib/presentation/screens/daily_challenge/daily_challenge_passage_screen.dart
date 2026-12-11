@@ -6,6 +6,8 @@ import '../../../domain/entities/daily_challenge.dart';
 import '../../providers/daily_challenge_provider.dart';
 import '../../widgets/daily_challenge/challenge_labels.dart';
 import '../../widgets/daily_challenge/challenge_single_attempt_note.dart';
+import '../../widgets/daily_challenge/adaptive/challenge_split_layout.dart';
+import '../../widgets/daily_challenge/challenge_submit_button.dart';
 import '../../widgets/daily_challenge/passage/challenge_passage_body.dart';
 import '../../widgets/daily_challenge/passage/challenge_passage_confirm.dart';
 import '../../widgets/daily_challenge/passage/passage_answer_controller.dart';
@@ -68,24 +70,15 @@ class _PassageScreenState extends State<DailyChallengePassageScreen> {
       ),
       body: ListenableBuilder(
         listenable: _answer,
-        builder: (context, _) => ChallengePassageBody(
-          question: q,
-          answer: _answer,
-          enabled: !submitting,
-          footer: ChallengeSingleAttemptNote(isPractice: widget.isPractice),
-        ),
-      ),
-      bottomNavigationBar: SafeArea(
-        minimum: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-        child: ListenableBuilder(
-          listenable: _answer,
-          builder: (context, _) => FilledButton(
-            onPressed: !_answer.ready || submitting ? null : _submit,
-            style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56), textStyle: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
-            child: submitting
-                ? const SizedBox.square(dimension: 22, child: CircularProgressIndicator(strokeWidth: 2.5))
-                : Text(context.tr('Comprobar')),
-          ),
+        builder: (context, _) => ChallengeSplitLayout(
+          primary: [ChallengePassageSheet(question: q, answer: _answer)],
+          secondary: [
+            const SizedBox(height: 16),
+            ChallengePassageInput(answer: _answer, enabled: !submitting),
+            const SizedBox(height: 16),
+            ChallengeSingleAttemptNote(isPractice: widget.isPractice),
+          ],
+          action: ChallengeSubmitButton(busy: submitting, onPressed: _answer.ready ? _submit : null, label: context.tr('Comprobar')),
         ),
       ),
     );

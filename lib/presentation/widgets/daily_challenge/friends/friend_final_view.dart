@@ -8,6 +8,7 @@ import '../../../screens/daily_challenge/daily_challenge_routes.dart';
 import '../../../screens/daily_challenge/friends/friends_challenge_screen.dart';
 import 'friend_final_header.dart';
 import 'friend_labels.dart';
+import 'friend_pane_scope.dart';
 import 'friend_rank_row.dart';
 
 /// The end: the winner, the final table, a rematch and sharing.
@@ -24,7 +25,7 @@ class FriendFinalView extends StatelessWidget {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.tr(provider.actionError ?? ''))));
       return;
     }
-    replaceDailyChallenge(context, FriendsChallengeScreen(challengeId: next.summary.id));
+    if (!FriendPaneScope.open(context, next.summary.id)) replaceDailyChallenge(context, FriendsChallengeScreen(challengeId: next.summary.id));
   }
 
   void _share(BuildContext context) {

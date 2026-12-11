@@ -8,6 +8,7 @@ import '../../../widgets/daily_challenge/competition/competition_rank_tile.dart'
 import '../daily_challenge_routes.dart';
 import 'daily_challenge_competition_round_screen.dart';
 import 'daily_challenge_competition_standings_screen.dart';
+import '../../../widgets/daily_challenge/adaptive/challenge_breakpoints.dart';
 
 /// The elected representatives of the member's group, with their votes.
 class DailyChallengeCompetitionElectedScreen extends StatelessWidget {
@@ -34,7 +35,7 @@ class DailyChallengeCompetitionElectedScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(d.competition.name)),
-      body: ListView(padding: const EdgeInsets.fromLTRB(20, 12, 20, 24), children: [
+      body: ChallengeReadable(child: ListView(padding: const EdgeInsets.fromLTRB(20, 12, 20, 24), children: [
         CompetitionElectedHeader(detail: d, isMe: me),
         const SizedBox(height: 22),
         Text(context.tr('Representantes de {unit}').replaceAll('{unit}', d.myUnit.name), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
@@ -65,7 +66,7 @@ class DailyChallengeCompetitionElectedScreen extends StatelessWidget {
           style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
           child: Text(context.tr('Ver clasificación')),
         ),
-      ]),
+      ])),
     );
   }
 }

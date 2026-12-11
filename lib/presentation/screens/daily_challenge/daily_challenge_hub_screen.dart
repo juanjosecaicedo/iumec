@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../providers/daily_challenge_game_provider.dart';
 import '../../providers/daily_challenge_provider.dart';
+import '../../widgets/daily_challenge/adaptive/challenge_sections.dart';
 import '../../widgets/daily_challenge/challenge_hub_body.dart';
 import '../../widgets/daily_challenge/game/challenge_hub_welcome.dart';
 import 'daily_challenge_history_screen.dart';
@@ -50,10 +51,11 @@ class _DailyChallengeHubScreenState extends State<DailyChallengeHubScreen> {
             IconButton(
               tooltip: context.tr('Ranking'),
               icon: const Icon(Icons.emoji_events_outlined),
-              onPressed: () => pushDailyChallenge(
-                context,
-                const DailyChallengeRankingScreen(),
-              ),
+              onPressed: () {
+                if (!ChallengeSectionScope.open(context, ChallengeSection.ranking)) {
+                  pushDailyChallenge(context, const DailyChallengeRankingScreen());
+                }
+              },
             ),
         ],
       ),

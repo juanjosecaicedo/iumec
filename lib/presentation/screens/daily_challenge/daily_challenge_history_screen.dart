@@ -10,6 +10,7 @@ import '../../widgets/daily_challenge/motion/challenge_fade_in.dart';
 import 'daily_challenge_play.dart';
 import 'daily_challenge_result_screen.dart';
 import 'daily_challenge_routes.dart';
+import '../../widgets/daily_challenge/adaptive/challenge_breakpoints.dart';
 
 /// Earlier days, to review answers or practice the ones not answered.
 class DailyChallengeHistoryScreen extends StatefulWidget {
@@ -46,7 +47,7 @@ class _HistoryScreenState extends State<DailyChallengeHistoryScreen> {
 
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('Retos anteriores'))),
-      body: RefreshIndicator(
+      body: ChallengeReadable(child: RefreshIndicator(
         onRefresh: () => provider.loadHistory(reset: true),
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
@@ -74,7 +75,7 @@ class _HistoryScreenState extends State<DailyChallengeHistoryScreen> {
             ],
           ],
         ),
-      ),
+      )),
     );
   }
 }

@@ -13,6 +13,7 @@ import '../../../widgets/daily_challenge/friends/friend_status_view.dart';
 import '../../../widgets/daily_challenge/challenge_message_view.dart';
 import '../daily_challenge_routes.dart';
 import 'friends_invite_screen.dart';
+import '../../../widgets/daily_challenge/adaptive/challenge_breakpoints.dart';
 
 /// One friend challenge: the invitation, the teams forming, the live
 /// standings with nudges, or the result, depending on where it is.
@@ -60,11 +61,11 @@ class _FriendsChallengeScreenState extends State<FriendsChallengeScreen> {
         title: Text(d?.summary.name ?? context.tr('Reto entre amigos'), overflow: TextOverflow.ellipsis),
         actions: [if (d != null && d.me.accepted) FriendChallengeMenu(detail: d)],
       ),
-      body: d != null
+      body: ChallengeReadable(child: d != null
           ? RefreshIndicator(onRefresh: () => _load(silent: true), child: _body(d))
           : error != null
               ? ChallengeMessageView(icon: Icons.emoji_events_outlined, title: context.tr(error), onRetry: () => _load())
-              : const Center(child: CircularProgressIndicator()),
+              : const Center(child: CircularProgressIndicator())),
     );
   }
 }
