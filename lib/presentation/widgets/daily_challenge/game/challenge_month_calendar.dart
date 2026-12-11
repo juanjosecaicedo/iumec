@@ -32,12 +32,16 @@ class ChallengeMonthCalendar extends StatelessWidget {
             onMonthChanged: onMonthChanged,
           ),
           const SizedBox(height: 8),
-          GridView.count(
-            crossAxisCount: 7,
+          // Rows keep the dot's height however wide the card gets.
+          GridView(
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 7,
+              mainAxisExtent: 42,
+              mainAxisSpacing: 6,
+              crossAxisSpacing: 6,
+            ),
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            mainAxisSpacing: 6,
-            crossAxisSpacing: 6,
             children: [
               for (final h in heads.split(''))
                 Center(child: Text(h, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: cs.onSurfaceVariant))),

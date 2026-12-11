@@ -12,11 +12,15 @@ class ChallengeAsyncBody<T> extends StatelessWidget {
   final Future<void> Function() onRefresh;
   final List<Widget> Function(T value) builder;
 
+  /// How wide the content gets on tablets and computers.
+  final double maxWidth;
+
   const ChallengeAsyncBody({
     super.key,
     required this.data,
     required this.onRefresh,
     required this.builder,
+    this.maxWidth = ChallengeBreakpoints.readable,
   });
 
   @override
@@ -40,6 +44,7 @@ class ChallengeAsyncBody<T> extends StatelessWidget {
     }
 
     return ChallengeReadable(
+      maxWidth: maxWidth,
       child: RefreshIndicator(
         onRefresh: onRefresh,
         child: ListView(
