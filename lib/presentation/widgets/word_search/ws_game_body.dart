@@ -1,15 +1,18 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../domain/entities/word_search_play.dart';
 import '../../providers/word_search_game_provider.dart';
+import 'ws_card.dart';
 import 'ws_game_actions.dart';
-import 'ws_game_header.dart';
+import 'ws_game_progress.dart';
 import 'ws_grid.dart';
 import 'ws_hidden_panel.dart';
+import 'ws_paused_card.dart';
 import 'ws_verse_note.dart';
 import 'ws_word_chips.dart';
 
-/// The level being played: header, grid, words, the last verse and hints, or
-/// the hidden message once every word is found.
+/// The level being played, as in the design: words found and the letters
+/// being dragged, the grid in a card, the words, the last verse, and the hint
+/// and pause buttons at the bottom; the hidden message once every word is found.
 class WsGameBody extends StatelessWidget {
   final WordSearchGameProvider game;
 
@@ -25,49 +28,61 @@ class WsGameBody extends StatelessWidget {
         for (var r = h.zone!.rowFrom; r <= h.zone!.rowTo; r++)
           for (var c = h.zone!.colFrom; c <= h.zone!.colTo; c++) GridCell(r, c),
     };
-    final nextStep = hints.where((h) => h.word == _nextWord(puzzle)).firstOrNull?.step ?? 0;
+    final error = game.error;
 
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+    return Column(
       children: [
-        WsGameHeader(puzzle: puzzle, elapsed: () => game.elapsed, running: game.result == null && !game.allFound),
-        const SizedBox(height: 16),
-        WsGrid(
-          puzzle: puzzle,
-          found: game.foundCells,
-          zone: zone,
-          hintCells: {for (final h in hints) ...h.cells},
-          dimFound: game.needsHiddenMessage,
-          onSelect: game.allFound ? null : game.select,
+        Expanded(
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+            children: [
+              WsGameProgress(found: game.found.length, total: puzzle.words.length, selection: game.selectionText),
+              const SizedBox(height: 10),
+              if (game.paused)
+                WsPausedCard(onResume: game.togglePause)
+              else
+                WsCard(
+                  padding: const EdgeInsets.all(6),
+                  child: WsGrid(
+                    puzzle: puzzle,
+                    found: game.foundCells,
+                    zone: zone,
+                    hintCells: {for (final h in hints) ...h.cells},
+                    dimFound: game.needsHiddenMessage,
+                    onSelect: game.allFound ? null : game.select,
+                    onDrag: game.showSelection,
+                  ),
+                ),
+              const SizedBox(height: 14),
+              if (game.needsHiddenMessage)
+                WsHiddenPanel(
+                  pattern: puzzle.hiddenPattern!,
+                  leftover: game.leftoverLetters,
+                  busy: game.busy,
+                  onSubmit: (answer) => game.complete(hiddenAnswer: answer),
+                )
+              else ...[
+                WsWordChips(words: puzzle.words, isFound: game.isFound),
+                if (last != null && last.reference != null) ...[const SizedBox(height: 14), WsVerseNote(word: last)],
+              ],
+              if (error != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 10),
+                  child: Text(error, style: TextStyle(color: Theme.of(context).colorScheme.error, fontSize: 13)),
+                ),
+            ],
+          ),
         ),
-        const SizedBox(height: 16),
-        if (game.needsHiddenMessage)
-          WsHiddenPanel(
-            pattern: puzzle.hiddenPattern!,
-            leftover: game.leftoverLetters,
-            busy: game.busy,
-            onSubmit: (answer) => game.complete(hiddenAnswer: answer),
-          ),
-        if (game.needsHiddenMessage && game.error != null)
-          Padding(
-            padding: const EdgeInsets.only(top: 8),
-            child: Text(game.error!, style: TextStyle(color: Theme.of(context).colorScheme.error, fontSize: 13)),
-          ),
-        if (!game.needsHiddenMessage) ...[
-          WsWordChips(words: puzzle.words, isFound: game.isFound),
-          if (last != null && last.reference != null) ...[const SizedBox(height: 16), WsVerseNote(word: last)],
-          const SizedBox(height: 16),
+        if (!game.needsHiddenMessage)
           WsGameActions(
             busy: game.busy || game.allFound,
-            nextCost: nextStep < puzzle.hintCosts.length ? puzzle.hintCosts[nextStep] : null,
-            error: game.error,
+            paused: game.paused,
+            step: game.nextHintStep,
+            costs: puzzle.hintCosts,
             onHint: game.requestHint,
+            onPause: game.togglePause,
           ),
-        ],
       ],
     );
   }
-
-  String? _nextWord(WordSearchPuzzle puzzle) =>
-      puzzle.words.where((w) => !game.isFound(w.word)).firstOrNull?.word;
 }

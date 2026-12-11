@@ -78,7 +78,7 @@ class WsGridPainter extends CustomPainter {
 
   void _letter(Canvas canvas, String letter, Rect rect, Color color, double cell) {
     final painter = TextPainter(
-      text: TextSpan(text: letter, style: TextStyle(color: color, fontSize: cell * 0.5, fontWeight: FontWeight.w700)),
+      text: TextSpan(text: letter, style: TextStyle(color: color, fontSize: (cell * 0.46).clamp(10.0, 20.0), fontWeight: FontWeight.w700)),
       textDirection: TextDirection.ltr,
     )..layout();
     painter.paint(canvas, rect.center - Offset(painter.width / 2, painter.height / 2));

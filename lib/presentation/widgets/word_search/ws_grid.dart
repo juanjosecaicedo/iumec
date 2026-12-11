@@ -15,6 +15,9 @@ class WsGrid extends StatefulWidget {
   final bool dimFound;
   final String? Function(GridCell start, GridCell end)? onSelect;
 
+  /// The cells under the finger while dragging (empty when the drag ends).
+  final ValueChanged<List<GridCell>>? onDrag;
+
   const WsGrid({
     super.key,
     required this.puzzle,
@@ -23,6 +26,7 @@ class WsGrid extends StatefulWidget {
     this.zone = const {},
     this.dimFound = false,
     this.onSelect,
+    this.onDrag,
   });
 
   @override
@@ -39,16 +43,19 @@ class _WsGridState extends State<WsGrid> {
     return GridCell((p.dy / cell).floor().clamp(0, max).toInt(), (p.dx / cell).floor().clamp(0, max).toInt());
   }
 
-  void _update(Offset p, double side) {
+  void _update(Offset p, double side, {bool start = false}) {
+    if (start) _start = _cellAt(p, side);
     final end = snapLine(_start!, _cellAt(p, side), widget.puzzle.size);
     if (end != _end) HapticFeedback.selectionClick();
     setState(() => _end = end);
+    widget.onDrag?.call(gridLine(_start!, end) ?? const []);
   }
 
   void _finish() {
     final word = (_start != null && _end != null) ? widget.onSelect?.call(_start!, _end!) : null;
     if (word != null) HapticFeedback.mediumImpact();
     setState(() => _start = _end = null);
+    widget.onDrag?.call(const []);
   }
 
   @override
@@ -60,7 +67,7 @@ class _WsGridState extends State<WsGrid> {
       child: LayoutBuilder(builder: (context, box) {
         final side = box.maxWidth;
         return GestureDetector(
-          onPanStart: widget.onSelect == null ? null : (d) => setState(() => _start = _end = _cellAt(d.localPosition, side)),
+          onPanStart: widget.onSelect == null ? null : (d) => _update(d.localPosition, side, start: true),
           onPanUpdate: widget.onSelect == null ? null : (d) => _update(d.localPosition, side),
           onPanEnd: widget.onSelect == null ? null : (_) => _finish(),
           child: CustomPaint(

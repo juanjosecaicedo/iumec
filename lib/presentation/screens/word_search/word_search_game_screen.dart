@@ -6,6 +6,7 @@ import '../../providers/word_search_game_provider.dart';
 import '../../providers/word_search_map_provider.dart';
 import '../../widgets/daily_challenge/challenge_message_view.dart';
 import '../../widgets/word_search/ws_game_body.dart';
+import '../../widgets/word_search/ws_game_header.dart';
 import 'word_search_result_screen.dart';
 
 /// Plays one level. When it is finished, the result replaces this screen.
@@ -52,22 +53,30 @@ class _WordSearchGameScreenState extends State<WordSearchGameScreen> {
   Widget build(BuildContext context) {
     return ChangeNotifierProvider<WordSearchGameProvider>.value(
       value: _game,
-      child: Scaffold(
-        appBar: AppBar(title: Text(context.tr('Sopa bíblica'))),
-        body: SafeArea(
-          child: Consumer<WordSearchGameProvider>(builder: (context, game, _) {
-            if (game.loading) return const Center(child: CircularProgressIndicator());
-            if (game.puzzle == null) {
-              return ChallengeMessageView(
-                icon: Icons.lock_outline_rounded,
-                title: game.error ?? context.tr('No pudimos abrir el nivel.'),
-                onRetry: () => game.start(widget.levelId),
-              );
-            }
-            return WsGameBody(game: game);
-          }),
-        ),
-      ),
+      child: Consumer<WordSearchGameProvider>(builder: (context, game, _) {
+        final puzzle = game.puzzle;
+        return Scaffold(
+          appBar: AppBar(
+            titleSpacing: 0,
+            title: puzzle == null ? Text(context.tr('Sopa bíblica')) : WsGameTitle(puzzle: puzzle),
+            actions: [
+              if (puzzle != null)
+                WsClockPill(elapsed: () => game.elapsed, running: game.result == null && !game.allFound && !game.paused),
+            ],
+          ),
+          body: SafeArea(
+            child: game.loading
+                ? const Center(child: CircularProgressIndicator())
+                : puzzle == null
+                    ? ChallengeMessageView(
+                        icon: Icons.lock_outline_rounded,
+                        title: game.error ?? context.tr('No pudimos abrir el nivel.'),
+                        onRetry: () => game.start(widget.levelId),
+                      )
+                    : WsGameBody(game: game),
+          ),
+        );
+      }),
     );
   }
 }

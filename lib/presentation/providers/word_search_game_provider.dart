@@ -27,6 +27,10 @@ class WordSearchGameProvider extends ChangeNotifier with SafeNotifierMixin {
   String? lastFound;
   WordSearchLevelResult? result;
 
+  /// Letters under the finger while dragging, shown above the grid.
+  String selectionText = '';
+  bool paused = false;
+
   WordSearchPuzzle? get puzzle => play?.puzzle;
   Duration get elapsed => _clock.elapsed;
   Iterable<WordSearchFound> get found => _found.values;
@@ -65,6 +69,34 @@ class WordSearchGameProvider extends ChangeNotifier with SafeNotifierMixin {
       loading = false;
       notifyListeners();
     }
+  }
+
+  /// Number of hints already taken for the next word to find (0 to 3).
+  int get nextHintStep {
+    final p = puzzle;
+    if (p == null) return 0;
+    final next = p.words.where((w) => !_found.containsKey(w.word)).firstOrNull;
+    return next == null ? 0 : (_hints[next.word]?.step ?? 0);
+  }
+
+  void showSelection(List<GridCell> cells) {
+    final p = puzzle;
+    final text = p == null ? '' : cells.map(p.letterAt).join();
+    if (text == selectionText) return;
+    selectionText = text;
+    notifyListeners();
+  }
+
+  /// Stops the clock and hides the grid, so a pause does not count or help.
+  void togglePause() {
+    if (play == null || result != null) return;
+    paused = !paused;
+    if (paused) {
+      _clock.stop();
+    } else {
+      _clock.start();
+    }
+    notifyListeners();
   }
 
   /// Checks the cells between [a] and [b]; returns the word found, if any.
