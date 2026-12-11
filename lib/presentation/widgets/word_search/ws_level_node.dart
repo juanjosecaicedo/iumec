@@ -33,10 +33,11 @@ class WsLevelNode extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: isNext ? cs.primaryContainer : (done ? cs.surface : cs.surfaceContainer),
-                border: Border.all(color: isNext ? cs.primary : cs.outline, width: isNext ? 3 : 1),
+                border: Border.all(color: isNext ? cs.primary : (done ? cs.outline : cs.outlineVariant), width: isNext ? 3 : 1),
               ),
+              // Levels not reached yet are a small dot, with their number below.
               child: locked && !done
-                  ? Icon(Icons.lock_outline_rounded, size: 18, color: cs.onSurfaceVariant)
+                  ? Container(width: 5, height: 5, decoration: BoxDecoration(shape: BoxShape.circle, color: cs.onSurfaceVariant))
                   : Text(
                       '${level.number}',
                       style: TextStyle(

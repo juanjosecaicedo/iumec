@@ -2,7 +2,10 @@
 const Map<String, String> wordSearchEn = {
   '¡Lo descubriste!': 'You found it!',
   '¡Nivel {n} completado!': 'Level {n} complete!',
-  '{done} de {total} · {stars} ★': '{done} of {total} · {stars} ★',
+  '{done} de {total}': '{done} of {total}',
+  '{n} ★ de {max}': '{n} ★ of {max}',
+  '{n} mundos': '{n} worlds',
+  'Mundo {n} · {title}': 'World {n} · {title}',
   '{n} estrellas': '{n} stars',
   'Continuar · Nivel {n}': 'Continue · Level {n}',
   'Continúa en el nivel {n} · {world}': 'Continue on level {n} · {world}',
@@ -19,8 +22,7 @@ const Map<String, String> wordSearchEn = {
   'Mundo anterior': 'Previous world',
   'Mundo siguiente': 'Next world',
   'Muy bien. Sin pistas y más rápido ganas 3 estrellas': 'Well done. No hints and faster earns 3 stars',
-  'Necesitas {req} ★ para entrar · te faltan {n}. Repite niveles para ganar más estrellas.':
-      'You need {req} ★ to enter · {n} to go. Replay levels to earn more stars.',
+  'Necesitas {req} ★ para entrar · te faltan {n}': 'You need {req} ★ to enter · {n} to go',
   'Nivel superado. Repítelo para ganar más estrellas': 'Level passed. Replay it to earn more stars',
   'Niveles extra': 'Extra levels',
   'No lo descubriste': 'Not found',

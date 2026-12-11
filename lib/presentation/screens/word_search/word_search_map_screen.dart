@@ -55,7 +55,7 @@ class _WordSearchMapScreenState extends State<WordSearchMapScreen> {
                 ),
       bottomNavigationBar: map == null
           ? null
-          : WsContinueButton(next: map.next, onPressed: () => openWordSearchLevel(context, map.next!.id)),
+          : WsContinueButton(map: map, onPressed: () => openWordSearchLevel(context, map.next!.id)),
     );
   }
 }
