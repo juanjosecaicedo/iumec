@@ -1,8 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'home_daily_challenge_section.dart';
 import 'home_daily_verse_section.dart';
+import 'home_word_search_section.dart';
 
-/// The daily content of the home: verse of the day and today's challenge.
+/// The daily content of the home: verse of the day, today's challenge and the word search.
 class HomeDailySections extends StatelessWidget {
   const HomeDailySections({super.key});
 
@@ -16,6 +17,7 @@ class HomeDailySections extends StatelessWidget {
           child: HomeDailyVerseSection(),
         ),
         HomeDailyChallengeSection(),
+        HomeWordSearchSection(),
       ],
     );
   }

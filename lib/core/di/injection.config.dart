@@ -342,6 +342,16 @@ import 'package:iumec/domain/usecases/friend_challenge_usecases.dart'
     as _i4023;
 import 'package:iumec/presentation/providers/friend_challenge_provider.dart'
     as _i4024;
+import 'package:iumec/data/sources/remote/word_search_remote_data_source.dart'
+    as _i5001;
+import 'package:iumec/data/repositories/word_search_repository_impl.dart'
+    as _i5002;
+import 'package:iumec/domain/repositories/word_search_repository.dart' as _i5003;
+import 'package:iumec/domain/usecases/word_search_usecases.dart' as _i5004;
+import 'package:iumec/presentation/providers/word_search_map_provider.dart'
+    as _i5005;
+import 'package:iumec/presentation/providers/word_search_game_provider.dart'
+    as _i5006;
 import 'package:iumec/presentation/providers/daily_challenge_game_details_provider.dart'
     as _i4007;
 import 'package:iumec/presentation/providers/daily_challenge_game_provider.dart'
@@ -1302,6 +1312,42 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i4023.FriendChallengeSocialUseCase>(
       () => _i4023.FriendChallengeSocialUseCase(gh<_i4022.FriendChallengeRepository>()),
+    );
+    gh.lazySingleton<_i5001.WordSearchRemoteDataSource>(
+      () => _i5001.WordSearchRemoteDataSource(gh<_i519.Client>()),
+    );
+    gh.lazySingleton<_i5003.WordSearchRepository>(
+      () => _i5002.WordSearchRepositoryImpl(
+        gh<_i5001.WordSearchRemoteDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i5004.GetWordSearchMapUseCase>(
+      () => _i5004.GetWordSearchMapUseCase(gh<_i5003.WordSearchRepository>()),
+    );
+    gh.lazySingleton<_i5004.GetWordSearchWorldUseCase>(
+      () => _i5004.GetWordSearchWorldUseCase(gh<_i5003.WordSearchRepository>()),
+    );
+    gh.lazySingleton<_i5004.StartWordSearchLevelUseCase>(
+      () => _i5004.StartWordSearchLevelUseCase(gh<_i5003.WordSearchRepository>()),
+    );
+    gh.lazySingleton<_i5004.GetWordSearchHintUseCase>(
+      () => _i5004.GetWordSearchHintUseCase(gh<_i5003.WordSearchRepository>()),
+    );
+    gh.lazySingleton<_i5004.CompleteWordSearchLevelUseCase>(
+      () => _i5004.CompleteWordSearchLevelUseCase(gh<_i5003.WordSearchRepository>()),
+    );
+    gh.lazySingleton<_i5005.WordSearchMapProvider>(
+      () => _i5005.WordSearchMapProvider(
+        gh<_i5004.GetWordSearchMapUseCase>(),
+        gh<_i5004.GetWordSearchWorldUseCase>(),
+      ),
+    );
+    gh.factory<_i5006.WordSearchGameProvider>(
+      () => _i5006.WordSearchGameProvider(
+        gh<_i5004.StartWordSearchLevelUseCase>(),
+        gh<_i5004.GetWordSearchHintUseCase>(),
+        gh<_i5004.CompleteWordSearchLevelUseCase>(),
+      ),
     );
     gh.lazySingleton<_i4024.FriendChallengeProvider>(
       () => _i4024.FriendChallengeProvider(
