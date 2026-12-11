@@ -1,28 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../domain/entities/word_search_play.dart';
+import 'ws_grid_colors.dart';
 
-/// Colors of the grid, taken from the theme by [WsGrid].
-class WsGridColors {
-  final Color text;
-  final Color muted;
-  final Color found;
-  final Color foundText;
-  final Color selection;
-  final Color selectionText;
-  final Color zone;
-  final Color hint;
-
-  const WsGridColors({
-    required this.text,
-    required this.muted,
-    required this.found,
-    required this.foundText,
-    required this.selection,
-    required this.selectionText,
-    required this.zone,
-    required this.hint,
-  });
-}
+export 'ws_grid_colors.dart';
 
 /// Paints the letters, the words found, the drag in progress and the hints.
 class WsGridPainter extends CustomPainter {

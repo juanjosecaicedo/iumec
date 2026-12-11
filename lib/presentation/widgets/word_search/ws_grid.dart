@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/utils/grid_line.dart';
 import '../../../domain/entities/word_search_play.dart';
+import 'ws_drag_recognizer.dart';
 import 'ws_grid_painter.dart';
 
 /// The letter grid. A drag from the first to the last letter of a word, in
@@ -51,8 +52,9 @@ class _WsGridState extends State<WsGrid> {
     widget.onDrag?.call(gridLine(_start!, end) ?? const []);
   }
 
-  void _finish() {
-    final word = (_start != null && _end != null) ? widget.onSelect?.call(_start!, _end!) : null;
+  /// Ends the drag; a cancelled one (the gesture was taken away) selects nothing.
+  void _finish({bool cancel = false}) {
+    final word = (!cancel && _start != null && _end != null) ? widget.onSelect?.call(_start!, _end!) : null;
     if (word != null) HapticFeedback.mediumImpact();
     setState(() => _start = _end = null);
     widget.onDrag?.call(const []);
@@ -60,16 +62,24 @@ class _WsGridState extends State<WsGrid> {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
     final selection = (_start != null && _end != null) ? (gridLine(_start!, _end!) ?? const []).toSet() : <GridCell>{};
     return Semantics(
       label: context.tr('Cuadrícula de letras'),
       child: LayoutBuilder(builder: (context, box) {
         final side = box.maxWidth;
-        return GestureDetector(
-          onPanStart: widget.onSelect == null ? null : (d) => _update(d.localPosition, side, start: true),
-          onPanUpdate: widget.onSelect == null ? null : (d) => _update(d.localPosition, side),
-          onPanEnd: widget.onSelect == null ? null : (_) => _finish(),
+        final enabled = widget.onSelect != null;
+        return RawGestureDetector(
+          gestures: {
+            if (enabled)
+              WsDragRecognizer: GestureRecognizerFactoryWithHandlers<WsDragRecognizer>(
+                () => WsDragRecognizer(debugOwner: this),
+                (r) => r
+                  ..onStart = ((d) => _update(d.localPosition, side, start: true))
+                  ..onUpdate = ((d) => _update(d.localPosition, side))
+                  ..onEnd = ((_) => _finish())
+                  ..onCancel = (() => _finish(cancel: true)),
+              ),
+          },
           child: CustomPaint(
             size: Size.square(side),
             painter: WsGridPainter(
@@ -79,16 +89,7 @@ class _WsGridState extends State<WsGrid> {
               hintCells: widget.hintCells,
               zone: widget.zone,
               dimFound: widget.dimFound,
-              colors: WsGridColors(
-                text: cs.onSurface,
-                muted: cs.outline,
-                found: cs.primaryContainer,
-                foundText: cs.primary,
-                selection: cs.onSurface,
-                selectionText: cs.surface,
-                zone: cs.surfaceContainerHigh,
-                hint: cs.primary,
-              ),
+              colors: WsGridColors.of(Theme.of(context).colorScheme),
             ),
           ),
         );
