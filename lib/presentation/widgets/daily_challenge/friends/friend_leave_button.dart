@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../domain/entities/friend_challenge.dart';
 import '../../../providers/friend_challenge_provider.dart';
+import 'friend_pane_scope.dart';
 
 /// "Salir del reto" (or, for whoever created it, "Cancelar el reto"), after confirming.
 class FriendLeaveButton extends StatelessWidget {
@@ -30,7 +31,7 @@ class FriendLeaveButton extends StatelessWidget {
     final ok = await provider.leave();
     if (!context.mounted) return;
     if (ok) {
-      Navigator.of(context).pop();
+      if (!FriendPaneScope.close(context)) Navigator.of(context).pop();
     } else {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.tr(provider.actionError ?? ''))));
     }

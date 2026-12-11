@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../domain/entities/daily_challenge_league.dart';
 import '../../widgets/daily_challenge/game/challenge_league_outcome_view.dart';
+import '../../widgets/daily_challenge/adaptive/challenge_breakpoints.dart';
 
 /// Last week's league result: moved up, stayed or moved down.
 class DailyChallengeLeagueResultScreen extends StatelessWidget {
@@ -22,7 +23,7 @@ class DailyChallengeLeagueResultScreen extends StatelessWidget {
           ),
         ],
       ),
-      body: SafeArea(child: ChallengeLeagueOutcomeView(outcome: outcome)),
+      body: ChallengeReadable(child: SafeArea(child: ChallengeLeagueOutcomeView(outcome: outcome))),
       bottomNavigationBar: SafeArea(
         minimum: const EdgeInsets.fromLTRB(20, 8, 20, 16),
         child: FilledButton(

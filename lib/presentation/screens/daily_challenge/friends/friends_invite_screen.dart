@@ -8,6 +8,7 @@ import '../../../widgets/daily_challenge/friends/friend_labels.dart';
 import '../../../widgets/daily_challenge/friends/friend_step_header.dart';
 import '../daily_challenge_routes.dart';
 import 'friends_challenge_screen.dart';
+import '../../../widgets/daily_challenge/adaptive/challenge_breakpoints.dart';
 
 /// Step 2 of 2 (or "Invitar a más"): teammates and, in teams, rival captains.
 /// With a [draft] it creates the challenge; otherwise it invites to the one on screen.
@@ -64,13 +65,13 @@ class _FriendsInviteScreenState extends State<FriendsInviteScreen> {
             ? FriendStepHeader(step: 2, title: widget.draft!.name, subtitle: context.tr('Paso 2 de 2 · Invitar'))
             : Text(context.tr('Invitar a más')),
       ),
-      body: FriendInviteBody(
+      body: ChallengeReadable(child: FriendInviteBody(
         draft: widget.draft,
         detail: detail,
         team: _team,
         rivals: _rivals,
         onChanged: () => setState(() {}),
-      ),
+      )),
       bottomNavigationBar: SafeArea(
         minimum: const EdgeInsets.fromLTRB(20, 8, 20, 16),
         child: Column(mainAxisSize: MainAxisSize.min, children: [

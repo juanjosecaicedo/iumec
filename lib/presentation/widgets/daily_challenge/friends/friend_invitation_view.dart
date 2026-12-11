@@ -6,6 +6,7 @@ import '../../../providers/friend_challenge_provider.dart';
 import 'friend_banner.dart';
 import 'friend_invitation_details.dart';
 import 'friend_labels.dart';
+import 'friend_pane_scope.dart';
 
 /// An invitation: who invites, the teams so far, the rules, and join or decline.
 /// A rival captain names their team before joining.
@@ -33,7 +34,7 @@ class _FriendInvitationViewState extends State<FriendInvitationView> {
     if (!mounted) return;
     final text = !ok ? provider.actionError ?? '' : (accept ? '¡Ya estás en el reto!' : 'Rechazaste la invitación.');
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.tr(text))));
-    if (ok && !accept) Navigator.of(context).pop();
+    if (ok && !accept && !FriendPaneScope.close(context)) Navigator.of(context).pop();
   }
 
   @override

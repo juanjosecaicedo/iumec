@@ -1,11 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../providers/loadable.dart';
+import '../adaptive/challenge_breakpoints.dart';
 import '../challenge_message_view.dart';
 import '../motion/challenge_fade_in.dart';
 
 /// Spinner, error with retry, or the content of a game screen, inside a
-/// pull-to-refresh list.
+/// pull-to-refresh list, at a reading width on tablets and computers.
 class ChallengeAsyncBody<T> extends StatelessWidget {
   final Loadable<T> data;
   final Future<void> Function() onRefresh;
@@ -38,11 +39,13 @@ class ChallengeAsyncBody<T> extends StatelessWidget {
       ];
     }
 
-    return RefreshIndicator(
-      onRefresh: onRefresh,
-      child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
-        children: children,
+    return ChallengeReadable(
+      child: RefreshIndicator(
+        onRefresh: onRefresh,
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+          children: children,
+        ),
       ),
     );
   }

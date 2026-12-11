@@ -101,4 +101,12 @@ const Map<String, String> dailyChallengeGameEn = {
   '¡Vas en el primer lugar!': "You're in first place!",
   'Sigue sumando para subir de puesto.': 'Keep adding points to move up.',
   'A {p} pts del puesto #{r}': '{p} pts behind #{r}',
+  // Tablets and computers.
+  'Liga': 'League',
+  'Amigos': 'Friends',
+  'Elige un reto para verlo aquí.': 'Pick a challenge to see it here.',
+  'Teclado: 1–4 eligen · Enter confirma': 'Keyboard: 1–4 pick · Enter confirms',
+  '¡Llevo {n} días seguidos en el reto diario de {app}!': "I'm on a {n}-day streak in the {app} daily challenge!",
+  '¡Gané la insignia «{badge}» en el reto diario de {app}!': 'I earned the «{badge}» badge in the {app} daily challenge!',
+  '¡Completé todas las misiones de hoy en el reto diario de {app}!': "I completed all of today's missions in the {app} daily challenge!",
 };

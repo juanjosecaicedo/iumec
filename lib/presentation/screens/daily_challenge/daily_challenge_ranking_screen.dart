@@ -7,6 +7,7 @@ import '../../widgets/daily_challenge/challenge_period_selector.dart';
 import '../../widgets/daily_challenge/challenge_ranking_row.dart';
 import '../../widgets/daily_challenge/motion/challenge_fade_in.dart';
 import '../../widgets/daily_challenge/ranking/challenge_my_rank_card.dart';
+import '../../widgets/daily_challenge/adaptive/challenge_breakpoints.dart';
 
 /// The ranking of the church, or of the whole network when the church plays in
 /// it, for the week, month or all time, with the member's own place on top.
@@ -35,7 +36,7 @@ class _RankingScreenState extends State<DailyChallengeRankingScreen> {
 
     return Scaffold(
       appBar: AppBar(title: Text(context.tr('Ranking'))),
-      body: RefreshIndicator(
+      body: ChallengeReadable(child: RefreshIndicator(
         onRefresh: () => provider.loadRanking(),
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
@@ -73,7 +74,7 @@ class _RankingScreenState extends State<DailyChallengeRankingScreen> {
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 }
