@@ -1,6 +1,7 @@
 import 'package:injectable/injectable.dart';
 import '../entities/word_search_map.dart';
 import '../entities/word_search_play.dart';
+import '../entities/word_search_ranking.dart';
 import '../repositories/word_search_repository.dart';
 
 @lazySingleton
@@ -47,4 +48,13 @@ class CompleteWordSearchLevelUseCase {
     required int durationMs,
   }) =>
       _repository.complete(attemptId: attemptId, found: found, hiddenAnswer: hiddenAnswer, durationMs: durationMs);
+}
+
+@lazySingleton
+class GetWordSearchLeaderboardUseCase {
+  final WordSearchRepository _repository;
+  const GetWordSearchLeaderboardUseCase(this._repository);
+
+  Future<WordSearchLeaderboard> call(WordSearchRankPeriod period, WordSearchRankScope scope) =>
+      _repository.getLeaderboard(period, scope);
 }

@@ -7,6 +7,8 @@ import '../../../domain/entities/word_search_map.dart';
 import '../../../domain/entities/word_search_play.dart';
 import '../../models/word_search_model.dart';
 import '../../models/word_search_play_model.dart';
+import '../../models/word_search_ranking_model.dart';
+import '../../../domain/entities/word_search_ranking.dart';
 
 /// Bible word search endpoints. The member token is attached by [AppHttpClient].
 @lazySingleton
@@ -24,6 +26,11 @@ class WordSearchRemoteDataSource {
 
   Future<WordSearchMap> getMap() async =>
       WordSearchModel.map(await _send('GET', '$_base/map', 'cargar la sopa de letras'));
+
+  Future<WordSearchLeaderboard> getLeaderboard(WordSearchRankPeriod period, WordSearchRankScope scope) async =>
+      WordSearchRankingModel.fromJson(
+        await _send('GET', '$_base/leaderboard?period=${period.name}&scope=${scope.name}', 'cargar las posiciones'),
+      );
 
   Future<WordSearchWorldLevels> getWorld(int worldId) async =>
       WordSearchModel.worldLevels(await _send('GET', '$_base/worlds/$worldId', 'cargar el mundo'));

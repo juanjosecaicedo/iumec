@@ -106,6 +106,17 @@ class LuminaFaithDesignSystem {
   static const Color trophyGold = Color(0xFFF2B705);
   static const Color trophyGoldInk = Color(0xFFA87800);
 
+  /// Podium medals of the word search ranking: ring, background and text.
+  static const Color medalGold = Color(0xFFE0B23A);
+  static const Color medalGoldSoft = Color(0xFFFDF3D0);
+  static const Color medalGoldInk = Color(0xFF7A5500);
+  static const Color medalSilver = Color(0xFFA8B0BB);
+  static const Color medalSilverSoft = Color(0xFFEEF0F3);
+  static const Color medalSilverInk = Color(0xFF4B5563);
+  static const Color medalBronze = Color(0xFFC98A5A);
+  static const Color medalBronzeSoft = Color(0xFFF8E6D8);
+  static const Color medalBronzeInk = Color(0xFF8A4B1F);
+
   /// The palette names the API stores for chords and notes.
   static const List<String> chartPalette = [
     'green',
@@ -246,6 +257,21 @@ class LuminaFaithDesignSystem {
       line: base.withValues(alpha: dark ? 0.6 : 0.5),
       soft: base.withValues(alpha: dark ? 0.16 : 0.07),
     );
+  }
+
+  /// Gold, silver and bronze of the first three places on a podium: `ring`
+  /// borders the avatar, `soft` fills the avatar and the step, `ink` is their
+  /// text. In dark mode the soft fill becomes a translucent tint of the ring
+  /// and the text the ring itself. Null from the fourth place on.
+  static ({Color ring, Color soft, Color ink})? medalTone(BuildContext context, int rank) {
+    final tone = switch (rank) {
+      1 => (ring: medalGold, soft: medalGoldSoft, ink: medalGoldInk),
+      2 => (ring: medalSilver, soft: medalSilverSoft, ink: medalSilverInk),
+      3 => (ring: medalBronze, soft: medalBronzeSoft, ink: medalBronzeInk),
+      _ => null,
+    };
+    if (tone == null || Theme.of(context).brightness == Brightness.light) return tone;
+    return (ring: tone.ring, soft: tone.ring.withValues(alpha: 0.18), ink: tone.ring);
   }
 
   /// Returns [lightBg] (or a soft tint) in light mode and a dark-surface

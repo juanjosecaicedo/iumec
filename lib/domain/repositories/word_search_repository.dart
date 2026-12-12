@@ -1,11 +1,15 @@
 import '../entities/word_search_map.dart';
 import '../entities/word_search_play.dart';
+import '../entities/word_search_ranking.dart';
 
 abstract class WordSearchRepository {
   /// Totals, the level to continue with and every world.
   Future<WordSearchMap> getMap();
 
   Future<WordSearchWorldLevels> getWorld(int worldId);
+
+  /// The ranking by stars, with the place the member saw last time.
+  Future<WordSearchLeaderboard> getLeaderboard(WordSearchRankPeriod period, WordSearchRankScope scope);
 
   /// Opens a level: the grid and words, without their positions.
   Future<WordSearchAttemptStart> start(int levelId);
