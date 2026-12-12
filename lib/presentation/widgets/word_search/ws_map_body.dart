@@ -5,6 +5,7 @@ import '../../../domain/entities/word_search_map.dart';
 import '../../providers/word_search_map_provider.dart';
 import 'ws_level_path.dart';
 import 'ws_locked_note.dart';
+import 'ws_map_scene.dart';
 import 'ws_world_card.dart';
 
 /// The world on screen with its levels climbing upward, the locked world it
@@ -47,42 +48,52 @@ class _WsMapBodyState extends State<WsMapBody> {
     final locked = world?.state == WordSearchWorldState.locked;
     _scrollToNext('${world?.id}-${levels.length}-${map.next?.id}');
 
-    // On tablets and computers the map is a centred column; the whole width still scrolls.
+    // On tablets and computers the cards are a centred column; the landscape spans the whole width.
     final side = math.max(16.0, (MediaQuery.sizeOf(context).width - _maxWidth) / 2);
-    return ListView(
-      padding: EdgeInsets.fromLTRB(side, 8, side, 24),
-      children: [
-        if (world != null)
-          WsWorldCard(
-            world: world,
-            onPrevious: index > 0 ? () => provider.moveWorld(-1) : null,
-            onNext: following != null ? () => provider.moveWorld(1) : null,
-          ),
-        if (provider.showsEndless) ...[
-          const SizedBox(height: 16),
-          Text(context.tr('Niveles extra'), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
-          Text(
-            context.tr('Terminaste todos los mundos. Sigue jugando niveles nuevos.'),
-            style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
-          ),
-          WsLevelPath(levels: map.endless!, worldLocked: false, nextKey: _nextKey, onOpen: (l) => widget.onOpen(l.id)),
-        ],
-        if (following != null && following.state == WordSearchWorldState.locked && following.starsMissing > 0) ...[
+    return LayoutBuilder(
+      builder: (context, constraints) => ListView(
+        padding: const EdgeInsets.only(top: 8),
+        children: [
+          if (world != null)
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: side),
+              child: WsWorldCard(
+                world: world,
+                onPrevious: index > 0 ? () => provider.moveWorld(-1) : null,
+                onNext: following != null ? () => provider.moveWorld(1) : null,
+              ),
+            ),
           const SizedBox(height: 12),
-          WsLockedNote(world: following),
-        ],
-        if (world != null && locked && world.starsMissing > 0) ...[const SizedBox(height: 12), WsLockedNote(world: world)],
-        const SizedBox(height: 12),
-        if (provider.selectedWorld?.loading == true && levels.isEmpty)
-          const Padding(padding: EdgeInsets.all(32), child: Center(child: CircularProgressIndicator()))
-        else
-          WsLevelPath(
-            levels: levels,
-            worldLocked: locked,
-            nextKey: provider.showsEndless ? null : _nextKey,
-            onOpen: (l) => widget.onOpen(l.id),
+          WsMapScene(
+            minHeight: math.max(0.0, constraints.maxHeight - 140),
+            maxWidth: _maxWidth,
+            children: [
+              if (provider.showsEndless) ...[
+                Text(context.tr('Niveles extra'), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+                Text(
+                  context.tr('Terminaste todos los mundos. Sigue jugando niveles nuevos.'),
+                  style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                ),
+                WsLevelPath(levels: map.endless!, worldLocked: false, nextKey: _nextKey, onOpen: (l) => widget.onOpen(l.id)),
+              ],
+              if (following != null && following.state == WordSearchWorldState.locked && following.starsMissing > 0) ...[
+                WsLockedNote(world: following),
+                const SizedBox(height: 12),
+              ],
+              if (world != null && locked && world.starsMissing > 0) ...[WsLockedNote(world: world), const SizedBox(height: 12)],
+              if (provider.selectedWorld?.loading == true && levels.isEmpty)
+                const Padding(padding: EdgeInsets.all(32), child: Center(child: CircularProgressIndicator()))
+              else
+                WsLevelPath(
+                  levels: levels,
+                  worldLocked: locked,
+                  nextKey: provider.showsEndless ? null : _nextKey,
+                  onOpen: (l) => widget.onOpen(l.id),
+                ),
+            ],
           ),
-      ],
+        ],
+      ),
     );
   }
 }

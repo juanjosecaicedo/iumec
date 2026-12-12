@@ -21,6 +21,8 @@ class WsLockedNote extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
+        // White over the map landscape, so it reads as a sign on the trail.
+        color: cs.surface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: cs.outline),
       ),
