@@ -48,10 +48,16 @@ class WsLevelNode extends StatelessWidget {
                     ),
             ),
             const SizedBox(height: 4),
-            if (done) WsStars(earned: level.stars) else if (isNext && !locked)
-              Text(context.tr('Jugar'), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: cs.primary))
-            else
-              Text('${level.number}', style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
+            // A light pill under the label keeps it readable over the landscape.
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+              decoration: BoxDecoration(color: cs.surface.withValues(alpha: 0.85), borderRadius: BorderRadius.circular(999)),
+              child: done
+                  ? WsStars(earned: level.stars)
+                  : isNext && !locked
+                      ? Text(context.tr('Jugar'), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: cs.primary))
+                      : Text('${level.number}', style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
+            ),
           ],
         ),
       ),

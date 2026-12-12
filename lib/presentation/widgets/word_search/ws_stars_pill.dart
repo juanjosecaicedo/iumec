@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
+import '../../../design_system.dart';
 
 /// The member's total stars, for the app bar.
 class WsStarsPill extends StatelessWidget {
@@ -19,7 +20,7 @@ class WsStarsPill extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.star_rounded, size: 16, color: cs.onSurface),
+            const Icon(Icons.star_rounded, size: 16, color: LuminaFaithDesignSystem.starYellow),
             const SizedBox(width: 4),
             Text('$stars', style: const TextStyle(fontWeight: FontWeight.w600)),
           ],

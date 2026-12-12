@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import '../../../design_system.dart';
 
-/// [earned] filled stars out of [total], in the active color.
+/// [earned] filled stars out of [total]: won ones in the star yellow.
 class WsStars extends StatelessWidget {
   final int earned;
   final int total;
@@ -18,7 +19,7 @@ class WsStars extends StatelessWidget {
           Icon(
             i < earned ? Icons.star_rounded : Icons.star_border_rounded,
             size: size,
-            color: i < earned ? cs.primary : cs.outline,
+            color: i < earned ? LuminaFaithDesignSystem.starYellow : cs.outline,
           ),
       ],
     );

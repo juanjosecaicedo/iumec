@@ -2,6 +2,20 @@ import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'core/theme/app_sidebar_theme.dart';
 
+
+/// Colors of the word search map landscape ([LuminaFaithDesignSystem.mapScene]).
+typedef MapSceneColors = ({
+  Color sky,
+  Color hill,
+  Color hillDeep,
+  Color tree,
+  Color trunk,
+  Color cloud,
+  Color band,
+  Color walked,
+  Color ahead,
+});
+
 class LuminaFaithDesignSystem {
   // Brand Colors (from DESIGN.md)
   static const Color primary = Color(0xFF2A6C00);
@@ -105,6 +119,10 @@ class LuminaFaithDesignSystem {
   // Trophy of the first place in the daily challenge ranking.
   static const Color trophyGold = Color(0xFFF2B705);
   static const Color trophyGoldInk = Color(0xFFA87800);
+
+  /// Stars won in the word search (icons and the ★ in texts). The three stars
+  /// revealed when a level is finished keep the active color.
+  static const Color starYellow = Color(0xFFF2B705);
 
   /// Podium medals of the word search ranking: ring, background and text.
   static const Color medalGold = Color(0xFFE0B23A);
@@ -256,6 +274,36 @@ class LuminaFaithDesignSystem {
       ink: base,
       line: base.withValues(alpha: dark ? 0.6 : 0.5),
       soft: base.withValues(alpha: dark ? 0.16 : 0.07),
+    );
+  }
+
+  /// Landscape behind the word search map: sky, two hills, trees and their
+  /// trunks, clouds, the white band of the path and its dots (walked / ahead).
+  /// The only place where the app paints scenery; dark mode gets night tones.
+  static MapSceneColors mapScene(BuildContext context) {
+    if (Theme.of(context).brightness == Brightness.light) {
+      return (
+        sky: const Color(0xFFF4F9EF),
+        hill: const Color(0xFFE3EFD7),
+        hillDeep: const Color(0xFFD3E6C2),
+        tree: const Color(0xFFBFD9A8),
+        trunk: const Color(0xFFA3C48A),
+        cloud: Colors.white,
+        band: Colors.white.withValues(alpha: 0.9),
+        walked: const Color(0xFF8FBF6C),
+        ahead: const Color(0xFFC4C4C4),
+      );
+    }
+    return (
+      sky: const Color(0xFF141C16),
+      hill: const Color(0xFF1C2A1F),
+      hillDeep: const Color(0xFF223426),
+      tree: const Color(0xFF2E4733),
+      trunk: const Color(0xFF3A5A40),
+      cloud: Colors.white.withValues(alpha: 0.06),
+      band: Colors.white.withValues(alpha: 0.07),
+      walked: const Color(0xFF6FA352),
+      ahead: const Color(0xFF4E4E4E),
     );
   }
 
