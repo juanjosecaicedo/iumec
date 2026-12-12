@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
+import 'ws_star_text.dart';
 
 /// The way on after a level, fixed at the bottom: next level, replay or map.
 class WsResultActions extends StatelessWidget {
@@ -20,7 +21,7 @@ class WsResultActions extends StatelessWidget {
             FilledButton(
               onPressed: onNext,
               style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
-              child: Text(label),
+              child: WsStarText(label),
             ),
             const SizedBox(height: 10),
           ],

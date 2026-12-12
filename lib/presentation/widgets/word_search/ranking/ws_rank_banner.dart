@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../providers/word_search_rank_motion.dart';
 import 'ws_rank_timeline.dart';
+import '../ws_star_text.dart';
 
 /// What changed, once the rows have moved: green when the member went up
 /// (with a short vibration), grey and calm when someone passed them.
@@ -42,7 +43,7 @@ class WsRankBanner extends StatelessWidget {
                   Icon(m.rose ? Icons.arrow_upward_rounded : Icons.arrow_downward_rounded, size: 18, color: m.rose ? cs.primary : cs.onSurfaceVariant),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: Text(_message(context, m), style: TextStyle(fontSize: 14, fontWeight: m.rose ? FontWeight.w600 : FontWeight.w500, color: fg)),
+                    child: WsStarText(_message(context, m), style: TextStyle(fontSize: 14, fontWeight: m.rose ? FontWeight.w600 : FontWeight.w500, color: fg)),
                   ),
                   if (m.fell)
                     Text(

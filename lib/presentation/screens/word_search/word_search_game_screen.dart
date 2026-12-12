@@ -8,6 +8,7 @@ import '../../widgets/daily_challenge/challenge_message_view.dart';
 import '../../widgets/word_search/ws_game_body.dart';
 import '../../widgets/word_search/ws_game_header.dart';
 import 'word_search_result_screen.dart';
+import '../../../core/services/screen_awake.dart';
 
 /// Plays one level. When it is finished, the result replaces this screen.
 class WordSearchGameScreen extends StatefulWidget {
@@ -21,15 +22,20 @@ class WordSearchGameScreen extends StatefulWidget {
 
 class _WordSearchGameScreenState extends State<WordSearchGameScreen> {
   late final WordSearchGameProvider _game = sl<WordSearchGameProvider>()..start(widget.levelId);
+  // The screen stays on while the level is being played (not paused or finished).
+  final _playing = ValueNotifier(false);
+  late final ScreenAwake _awake;
   bool _shown = false;
 
   @override
   void initState() {
     super.initState();
+    _awake = ScreenAwake([_playing]);
     _game.addListener(_onChange);
   }
 
   void _onChange() {
+    _playing.value = _game.puzzle != null && _game.result == null && !_game.paused;
     final result = _game.result;
     if (result == null || _shown || !mounted) return;
     _shown = true;
@@ -45,6 +51,8 @@ class _WordSearchGameScreenState extends State<WordSearchGameScreen> {
   @override
   void dispose() {
     _game.removeListener(_onChange);
+    _awake.dispose();
+    _playing.dispose();
     _game.dispose();
     super.dispose();
   }

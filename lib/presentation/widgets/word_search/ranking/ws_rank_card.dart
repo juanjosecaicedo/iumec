@@ -5,6 +5,7 @@ import '../../../providers/word_search_rank_motion.dart';
 import '../ws_card.dart';
 import 'ws_rank_odometer.dart';
 import 'ws_rank_timeline.dart';
+import '../ws_star_text.dart';
 
 /// Tablets and computers: the member's place in big numbers, how many places
 /// they moved and out of how many players.
@@ -44,7 +45,7 @@ class WsRankCard extends StatelessWidget {
               ),
           ]),
         const SizedBox(height: 10),
-        Text(
+        WsStarText(
           m != null && m.places > 0 ? '${context.tr('Antes eras #{n}').replaceAll('{n}', '${m.fromRank}')} · $of' : of,
           style: TextStyle(fontSize: 14, color: cs.onSurfaceVariant),
         ),

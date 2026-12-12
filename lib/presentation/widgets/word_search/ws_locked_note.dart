@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../domain/entities/word_search_map.dart';
+import 'ws_star_text.dart';
 
 /// A world the member cannot enter yet: its name and the stars it asks for.
 /// Shown above the last level of the world before it, where the path leads.
@@ -32,7 +33,7 @@ class WsLockedNote extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(title, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
-                Text(needs, style: TextStyle(fontSize: 13, color: cs.onSurfaceVariant)),
+                WsStarText(needs, style: TextStyle(fontSize: 13, color: cs.onSurfaceVariant)),
               ],
             ),
           ),

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../domain/entities/word_search_map.dart';
 import 'ws_card.dart';
+import '../../../design_system.dart';
 
 /// The word search on the home: the level to continue with and the stars.
 class WsHomeCard extends StatelessWidget {
@@ -41,7 +42,7 @@ class WsHomeCard extends StatelessWidget {
                 ],
               ),
             ),
-            Icon(Icons.star_rounded, size: 16, color: cs.onSurface),
+            const Icon(Icons.star_rounded, size: 16, color: LuminaFaithDesignSystem.starYellow),
             const SizedBox(width: 2),
             Text('${map.stats.totalStars}', style: const TextStyle(fontWeight: FontWeight.w600)),
             const SizedBox(width: 4),

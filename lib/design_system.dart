@@ -106,6 +106,10 @@ class LuminaFaithDesignSystem {
   static const Color trophyGold = Color(0xFFF2B705);
   static const Color trophyGoldInk = Color(0xFFA87800);
 
+  /// Stars won in the word search (icons and the ★ in texts). The three stars
+  /// revealed when a level is finished keep the active color.
+  static const Color starYellow = Color(0xFFF2B705);
+
   /// Podium medals of the word search ranking: ring, background and text.
   static const Color medalGold = Color(0xFFE0B23A);
   static const Color medalGoldSoft = Color(0xFFFDF3D0);
