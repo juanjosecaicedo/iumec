@@ -10,6 +10,7 @@ abstract final class WordSearchRankingModel {
       players: (json['players'] as num?)?.toInt() ?? 0,
       resetsAt: DateTime.tryParse(json['resets_at'] as String? ?? '')?.toLocal(),
       totalStars: (json['total_stars'] as num?)?.toInt() ?? 0,
+      hidden: json['hidden'] == true,
       me: WordSearchRankMe(
         rank: (me['rank'] as num?)?.toInt(),
         stars: (me['stars'] as num?)?.toInt() ?? 0,
@@ -27,10 +28,16 @@ abstract final class WordSearchRankingModel {
         'players': board.players,
         'resets_at': board.resetsAt?.toUtc().toIso8601String(),
         'total_stars': board.totalStars,
+        'hidden': board.hidden,
         'me': {'rank': board.me.rank, 'stars': board.me.stars},
         'podium': board.podium.map(_entryJson).toList(),
         'around': board.around.map(_entryJson).toList(),
       };
+
+  static WordSearchRankPlace? place(Object? raw) {
+    if (raw is! Map || raw['rank'] is! num) return null;
+    return WordSearchRankPlace(rank: (raw['rank'] as num).toInt(), previousRank: (raw['previous_rank'] as num?)?.toInt());
+  }
 
   static List<WordSearchRankEntry> _entries(Object? raw) => [
         for (final item in (raw as List?) ?? const [])

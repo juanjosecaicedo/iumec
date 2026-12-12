@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../domain/entities/word_search_ranking.dart';
 import '../../../providers/word_search_ranking_provider.dart';
+import 'ws_rank_hidden_note.dart';
 import 'ws_rank_list.dart';
 
 /// The list of players around the member, or why there is none yet.
@@ -14,6 +15,7 @@ class WsRankZone extends StatelessWidget {
   Widget build(BuildContext context) {
     final board = provider.board!;
     final cs = Theme.of(context).colorScheme;
+    if (board.hidden) return WsRankHiddenNote(provider: provider);
     if (board.me.rank == null) {
       final week = board.period == WordSearchRankPeriod.week;
       return Padding(

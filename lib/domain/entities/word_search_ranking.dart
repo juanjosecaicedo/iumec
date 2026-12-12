@@ -43,6 +43,9 @@ class WordSearchLeaderboard {
   final int players;
   final DateTime? resetsAt;
   final int totalStars;
+
+  /// The member chose not to appear in the rankings.
+  final bool hidden;
   final WordSearchRankMe me;
   final List<WordSearchRankEntry> podium;
   final List<WordSearchRankEntry> around;
@@ -53,8 +56,20 @@ class WordSearchLeaderboard {
     required this.players,
     this.resetsAt,
     required this.totalStars,
+    this.hidden = false,
     required this.me,
     required this.podium,
     required this.around,
   });
+}
+
+/// The member's place this week in their church, shown after a level.
+class WordSearchRankPlace {
+  final int rank;
+  final int? previousRank;
+
+  const WordSearchRankPlace({required this.rank, this.previousRank});
+
+  /// Places moved since the ranking was last opened: positive is up.
+  int get moved => previousRank == null ? 0 : previousRank! - rank;
 }

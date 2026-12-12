@@ -21,6 +21,9 @@ class WordSearchRepositoryImpl implements WordSearchRepository {
       _remote.getLeaderboard(period, scope);
 
   @override
+  Future<bool> setRankingVisibility({required bool hidden}) => _remote.setRankingVisibility(hidden: hidden);
+
+  @override
   Future<WordSearchAttemptStart> start(int levelId) => _remote.start(levelId);
 
   @override

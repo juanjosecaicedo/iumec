@@ -11,6 +11,9 @@ abstract class WordSearchRepository {
   /// The ranking by stars, with the place the member saw last time.
   Future<WordSearchLeaderboard> getLeaderboard(WordSearchRankPeriod period, WordSearchRankScope scope);
 
+  /// Shows or hides the member in every ranking; returns whether they are hidden.
+  Future<bool> setRankingVisibility({required bool hidden});
+
   /// Opens a level: the grid and words, without their positions.
   Future<WordSearchAttemptStart> start(int levelId);
 

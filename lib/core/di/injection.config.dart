@@ -1343,12 +1343,16 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i5004.GetWordSearchLeaderboardUseCase>(
       () => _i5004.GetWordSearchLeaderboardUseCase(gh<_i5003.WordSearchRepository>()),
     );
+    gh.lazySingleton<_i5004.SetWordSearchRankingVisibilityUseCase>(
+      () => _i5004.SetWordSearchRankingVisibilityUseCase(gh<_i5003.WordSearchRepository>()),
+    );
     gh.lazySingleton<_i5007.WordSearchRankingCache>(
       () => const _i5007.WordSearchRankingCache(),
     );
     gh.factory<_i5008.WordSearchRankingProvider>(
       () => _i5008.WordSearchRankingProvider(
         gh<_i5004.GetWordSearchLeaderboardUseCase>(),
+        gh<_i5004.SetWordSearchRankingVisibilityUseCase>(),
         gh<_i5007.WordSearchRankingCache>(),
       ),
     );

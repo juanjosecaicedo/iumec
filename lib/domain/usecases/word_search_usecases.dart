@@ -58,3 +58,11 @@ class GetWordSearchLeaderboardUseCase {
   Future<WordSearchLeaderboard> call(WordSearchRankPeriod period, WordSearchRankScope scope) =>
       _repository.getLeaderboard(period, scope);
 }
+
+@lazySingleton
+class SetWordSearchRankingVisibilityUseCase {
+  final WordSearchRepository _repository;
+  const SetWordSearchRankingVisibilityUseCase(this._repository);
+
+  Future<bool> call({required bool hidden}) => _repository.setRankingVisibility(hidden: hidden);
+}

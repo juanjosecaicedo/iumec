@@ -13,9 +13,10 @@ import 'word_search_rank_motion.dart';
 @injectable
 class WordSearchRankingProvider extends ChangeNotifier with SafeNotifierMixin {
   final GetWordSearchLeaderboardUseCase _getLeaderboard;
+  final SetWordSearchRankingVisibilityUseCase _setVisibility;
   final WordSearchRankingCache _cache;
 
-  WordSearchRankingProvider(this._getLeaderboard, this._cache);
+  WordSearchRankingProvider(this._getLeaderboard, this._setVisibility, this._cache);
 
   WordSearchRankPeriod period = WordSearchRankPeriod.week;
   WordSearchRankScope scope = WordSearchRankScope.church;
@@ -24,6 +25,27 @@ class WordSearchRankingProvider extends ChangeNotifier with SafeNotifierMixin {
   int motionId = 0;
   bool loading = false;
   String? error;
+  bool savingVisibility = false;
+
+  /// Shows or hides the member in every ranking, then reloads the one on screen.
+  /// Returns an error message when it could not be saved.
+  Future<String?> setHidden(bool hidden) async {
+    if (savingVisibility) return null;
+    savingVisibility = true;
+    notifyListeners();
+    try {
+      await _setVisibility(hidden: hidden);
+      await load();
+      return null;
+    } on Failure catch (f) {
+      return f.message;
+    } catch (_) {
+      return 'No pudimos guardar tu preferencia.';
+    } finally {
+      savingVisibility = false;
+      notifyListeners();
+    }
+  }
 
   void setPeriod(WordSearchRankPeriod value) {
     if (value == period) return;

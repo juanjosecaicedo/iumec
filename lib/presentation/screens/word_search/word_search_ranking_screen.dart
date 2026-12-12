@@ -4,6 +4,7 @@ import '../../../core/l10n/app_strings.dart';
 import '../../providers/word_search_ranking_provider.dart';
 import '../../widgets/daily_challenge/adaptive/challenge_breakpoints.dart';
 import '../../widgets/daily_challenge/challenge_message_view.dart';
+import '../../widgets/word_search/ranking/ws_rank_menu.dart';
 import '../../widgets/word_search/ranking/ws_ranking_compact.dart';
 import '../../widgets/word_search/ranking/ws_ranking_wide.dart';
 import '../../widgets/word_search/ws_stars_pill.dart';
@@ -34,7 +35,10 @@ class _WordSearchRankingScreenState extends State<WordSearchRankingScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(context.tr('Posiciones')),
-        actions: [if (board != null) WsStarsPill(stars: board.totalStars)],
+        actions: [
+          if (board != null) WsStarsPill(stars: board.totalStars),
+          if (board != null) WsRankMenu(provider: provider),
+        ],
       ),
       body: board == null
           ? provider.loading

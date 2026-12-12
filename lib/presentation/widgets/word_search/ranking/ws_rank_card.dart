@@ -29,7 +29,10 @@ class WsRankCard extends StatelessWidget {
             style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, letterSpacing: 0.6, color: cs.onSurfaceVariant)),
         const SizedBox(height: 10),
         if (rank == null)
-          Text(context.tr('Juega un nivel para entrar a la tabla'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700))
+          Text(
+            context.tr(board.hidden ? 'No apareces en las posiciones' : 'Juega un nivel para entrar a la tabla'),
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+          )
         else
           Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 16, runSpacing: 8, children: [
             WsRankOdometer(from: m?.fromRank, to: rank, motionId: motionId),

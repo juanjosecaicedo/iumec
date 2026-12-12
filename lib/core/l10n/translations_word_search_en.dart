@@ -79,4 +79,14 @@ const Map<String, String> wordSearchEn = {
   'Jugar un nivel': 'Play a level',
   'Jugar un nivel y recuperarlo': 'Play a level to win it back',
   'No pudimos cargar las posiciones.': "We couldn't load the ranking.",
+  'Opciones': 'Options',
+  'Aparecer en las posiciones': 'Show me in the ranking',
+  'Ya no apareces en las posiciones.': "You're no longer shown in the ranking.",
+  'Vuelves a aparecer en las posiciones.': "You're shown in the ranking again.",
+  'No pudimos guardar tu preferencia.': "We couldn't save your choice.",
+  'No apareces en las posiciones': "You're not shown in the ranking",
+  'Nadie ve tu nombre ni tus estrellas aquí. Tus niveles y estrellas siguen guardados.':
+      'No one sees your name or stars here. Your levels and stars are still saved.',
+  'Volver a aparecer': 'Show me again',
+  'Ahora eres #{n} en tu sede': "You're now #{n} in your church",
 };
