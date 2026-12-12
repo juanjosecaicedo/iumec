@@ -33,7 +33,14 @@ class _WordSearchMapScreenState extends State<WordSearchMapScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(context.tr('Sopa bíblica')),
-        actions: [if (map != null) WsStarsPill(stars: map.stats.totalStars)],
+        actions: [
+          IconButton(
+            tooltip: context.tr('Posiciones'),
+            icon: const Icon(Icons.emoji_events_outlined),
+            onPressed: () => openWordSearchRanking(context),
+          ),
+          if (map != null) WsStarsPill(stars: map.stats.totalStars),
+        ],
       ),
       body: map == null
           ? provider.map.loading

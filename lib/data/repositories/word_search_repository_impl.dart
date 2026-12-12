@@ -1,6 +1,7 @@
 import 'package:injectable/injectable.dart';
 import '../../domain/entities/word_search_map.dart';
 import '../../domain/entities/word_search_play.dart';
+import '../../domain/entities/word_search_ranking.dart';
 import '../../domain/repositories/word_search_repository.dart';
 import '../sources/remote/word_search_remote_data_source.dart';
 
@@ -14,6 +15,13 @@ class WordSearchRepositoryImpl implements WordSearchRepository {
 
   @override
   Future<WordSearchWorldLevels> getWorld(int worldId) => _remote.getWorld(worldId);
+
+  @override
+  Future<WordSearchLeaderboard> getLeaderboard(WordSearchRankPeriod period, WordSearchRankScope scope) =>
+      _remote.getLeaderboard(period, scope);
+
+  @override
+  Future<bool> setRankingVisibility({required bool hidden}) => _remote.setRankingVisibility(hidden: hidden);
 
   @override
   Future<WordSearchAttemptStart> start(int levelId) => _remote.start(levelId);

@@ -352,6 +352,10 @@ import 'package:iumec/presentation/providers/word_search_map_provider.dart'
     as _i5005;
 import 'package:iumec/presentation/providers/word_search_game_provider.dart'
     as _i5006;
+import 'package:iumec/data/sources/local/word_search_ranking_cache.dart'
+    as _i5007;
+import 'package:iumec/presentation/providers/word_search_ranking_provider.dart'
+    as _i5008;
 import 'package:iumec/presentation/providers/daily_challenge_game_details_provider.dart'
     as _i4007;
 import 'package:iumec/presentation/providers/daily_challenge_game_provider.dart'
@@ -1335,6 +1339,22 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i5004.CompleteWordSearchLevelUseCase>(
       () => _i5004.CompleteWordSearchLevelUseCase(gh<_i5003.WordSearchRepository>()),
+    );
+    gh.lazySingleton<_i5004.GetWordSearchLeaderboardUseCase>(
+      () => _i5004.GetWordSearchLeaderboardUseCase(gh<_i5003.WordSearchRepository>()),
+    );
+    gh.lazySingleton<_i5004.SetWordSearchRankingVisibilityUseCase>(
+      () => _i5004.SetWordSearchRankingVisibilityUseCase(gh<_i5003.WordSearchRepository>()),
+    );
+    gh.lazySingleton<_i5007.WordSearchRankingCache>(
+      () => const _i5007.WordSearchRankingCache(),
+    );
+    gh.factory<_i5008.WordSearchRankingProvider>(
+      () => _i5008.WordSearchRankingProvider(
+        gh<_i5004.GetWordSearchLeaderboardUseCase>(),
+        gh<_i5004.SetWordSearchRankingVisibilityUseCase>(),
+        gh<_i5007.WordSearchRankingCache>(),
+      ),
     );
     gh.lazySingleton<_i5005.WordSearchMapProvider>(
       () => _i5005.WordSearchMapProvider(

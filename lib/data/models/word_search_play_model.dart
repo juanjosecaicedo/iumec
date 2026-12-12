@@ -1,3 +1,4 @@
+import 'word_search_ranking_model.dart';
 import '../../domain/entities/word_search_play.dart';
 import 'daily_challenge_json.dart';
 import 'word_search_model.dart';
@@ -80,6 +81,7 @@ class WordSearchPlayModel {
           .toList(),
       totalStars: jInt(json['total_stars']) ?? 0,
       next: json['next'] is Map<String, dynamic> ? WordSearchModel.levelRef(json['next'] as Map<String, dynamic>) : null,
+      ranking: WordSearchRankingModel.place(json['ranking']),
     );
   }
 }

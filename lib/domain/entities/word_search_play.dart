@@ -1,4 +1,5 @@
 import 'word_search_map.dart';
+import 'word_search_ranking.dart';
 
 /// A cell of the grid, counted from the top-left corner.
 class GridCell {
@@ -114,6 +115,8 @@ class WordSearchHidden {
 }
 
 class WordSearchLevelResult {
+  /// This week's place in the member's church; null when hidden or unranked.
+  final WordSearchRankPlace? ranking;
   final int stars;
   final int points;
   final int durationMs;
@@ -136,5 +139,6 @@ class WordSearchLevelResult {
     required this.verses,
     required this.totalStars,
     required this.next,
+    this.ranking,
   });
 }

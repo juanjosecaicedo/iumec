@@ -7,6 +7,8 @@ import '../../../domain/entities/word_search_map.dart';
 import '../../../domain/entities/word_search_play.dart';
 import '../../models/word_search_model.dart';
 import '../../models/word_search_play_model.dart';
+import '../../models/word_search_ranking_model.dart';
+import '../../../domain/entities/word_search_ranking.dart';
 
 /// Bible word search endpoints. The member token is attached by [AppHttpClient].
 @lazySingleton
@@ -24,6 +26,15 @@ class WordSearchRemoteDataSource {
 
   Future<WordSearchMap> getMap() async =>
       WordSearchModel.map(await _send('GET', '$_base/map', 'cargar la sopa de letras'));
+
+  Future<WordSearchLeaderboard> getLeaderboard(WordSearchRankPeriod period, WordSearchRankScope scope) async =>
+      WordSearchRankingModel.fromJson(
+        await _send('GET', '$_base/leaderboard?period=${period.name}&scope=${scope.name}', 'cargar las posiciones'),
+      );
+
+  /// Shows or hides the member in every ranking; returns the new state.
+  Future<bool> setRankingVisibility({required bool hidden}) async =>
+      (await _send('PUT', '$_base/ranking-visibility', 'guardar tu preferencia', {'hidden': hidden}))['hidden'] == true;
 
   Future<WordSearchWorldLevels> getWorld(int worldId) async =>
       WordSearchModel.worldLevels(await _send('GET', '$_base/worlds/$worldId', 'cargar el mundo'));
@@ -53,9 +64,11 @@ class WordSearchRemoteDataSource {
   Future<Map<String, dynamic>> _send(String method, String url, String action, [Map<String, dynamic>? body]) async {
     try {
       final uri = Uri.parse(url);
-      final response = method == 'GET'
-          ? await _client.get(uri, headers: _headers)
-          : await _client.post(uri, headers: _headers, body: jsonEncode(body ?? const {}));
+      final response = switch (method) {
+        'GET' => await _client.get(uri, headers: _headers),
+        'PUT' => await _client.put(uri, headers: _headers, body: jsonEncode(body ?? const {})),
+        _ => await _client.post(uri, headers: _headers, body: jsonEncode(body ?? const {})),
+      };
       if (response.statusCode == 200 || response.statusCode == 201) {
         final decoded = jsonDecode(response.body) as Map<String, dynamic>;
         return decoded['data'] is Map<String, dynamic> ? decoded['data'] as Map<String, dynamic> : decoded;

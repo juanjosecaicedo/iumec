@@ -5,6 +5,7 @@ import '../../widgets/daily_challenge/adaptive/challenge_split_layout.dart';
 import '../../widgets/word_search/ws_hidden_reveal.dart';
 import '../../widgets/word_search/ws_result_actions.dart';
 import '../../widgets/word_search/ws_result_header.dart';
+import '../../widgets/word_search/ws_result_rank.dart';
 import '../../widgets/word_search/ws_result_stats.dart';
 import '../../widgets/word_search/ws_result_verses.dart';
 import 'word_search_routes.dart';
@@ -35,6 +36,7 @@ class WordSearchResultScreen extends StatelessWidget {
             WsResultHeader(puzzle: puzzle, result: result),
             const SizedBox(height: 20),
             WsResultStats(result: result),
+            if (result.ranking != null) ...[const SizedBox(height: 12), WsResultRank(place: result.ranking!)],
             if (result.hidden != null) ...[const SizedBox(height: 16), WsHiddenReveal(hidden: result.hidden!)],
             const SizedBox(height: 20),
           ],
