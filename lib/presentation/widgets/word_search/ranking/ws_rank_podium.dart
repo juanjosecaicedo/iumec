@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../design_system.dart';
 import '../../../../domain/entities/word_search_ranking.dart';
+import '../ws_star_text.dart';
 
 /// The first three places in gold, silver and bronze, second on the left and
 /// third on the right, each on a step as tall as its place deserves.
@@ -56,7 +57,7 @@ class _Step extends StatelessWidget {
         const SizedBox(height: 4),
         Text(e.isMe ? context.tr('Tú') : e.name, maxLines: 1, overflow: TextOverflow.ellipsis,
             style: TextStyle(fontSize: large ? 14 : 13, fontWeight: FontWeight.w600)),
-        Text(caption, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
+        WsStarText(caption, maxLines: 1, style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
         const SizedBox(height: 4),
       ],
       Container(

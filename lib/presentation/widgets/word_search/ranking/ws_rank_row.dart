@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../domain/entities/word_search_ranking.dart';
+import '../ws_star_text.dart';
 
 /// One player in the list: place, initials, name (and church when every
 /// church is compared) and stars. The member's own row is the green one and
@@ -65,7 +66,7 @@ class WsRankRow extends StatelessWidget {
           const SizedBox(width: 8),
           SizedBox(
             width: 56,
-            child: Text('★ ${entry.stars}', textAlign: TextAlign.right, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+            child: WsStarText('★ ${entry.stars}', textAlign: TextAlign.right, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
           ),
         ]),
       ),

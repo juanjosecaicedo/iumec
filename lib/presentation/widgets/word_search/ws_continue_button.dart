@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../domain/entities/word_search_map.dart';
+import 'ws_star_text.dart';
 
 /// The main button of the map (continue with the next level, or what is
 /// missing) and the member's totals under it.
@@ -40,11 +41,11 @@ class WsContinueButton extends StatelessWidget {
                 FilledButton.icon(
                   onPressed: level != null && level.playable ? onPressed : null,
                   icon: const Icon(Icons.play_arrow_rounded),
-                  label: Text(label),
+                  label: WsStarText(label),
                   style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
                 ),
                 const SizedBox(height: 8),
-                Text(totals.join('   ·   '), style: TextStyle(fontSize: 13, color: cs.onSurfaceVariant)),
+                WsStarText(totals.join('   ·   '), style: TextStyle(fontSize: 13, color: cs.onSurfaceVariant)),
               ],
             ),
           ),
