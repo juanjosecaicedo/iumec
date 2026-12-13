@@ -14,7 +14,10 @@ class WsRankList extends StatelessWidget {
   final int motionId;
   final bool showChurch;
 
-  const WsRankList({super.key, required this.rows, required this.motion, required this.motionId, this.showChurch = false});
+  /// Put on the member's row, so the screen can scroll to it.
+  final GlobalKey? meKey;
+
+  const WsRankList({super.key, required this.rows, required this.motion, required this.motionId, this.showChurch = false, this.meKey});
 
   double get _rowHeight => showChurch ? 60 : 52;
 
@@ -38,6 +41,7 @@ class WsRankList extends StatelessWidget {
             child: Stack(children: [
               for (final row in ordered)
                 Positioned(
+                  key: row.isMe ? meKey : null,
                   left: 0,
                   right: 0,
                   top: (row.rank - first) * _rowHeight,
