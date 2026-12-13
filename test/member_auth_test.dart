@@ -17,7 +17,9 @@ import 'package:iumec/presentation/providers/member_lookup_session.dart';
 import 'package:iumec/presentation/providers/member_session_provider.dart';
 import 'package:iumec/presentation/screens/document_lookup_screen.dart';
 import 'package:iumec/presentation/widgets/login/login_actions.dart';
+import 'package:iumec/domain/entities/member_settings.dart';
 import 'package:iumec/presentation/widgets/member_settings/member_contact_fields.dart';
+import 'package:iumec/presentation/widgets/member_settings/member_profile_form_controller.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _FakePush implements PushNotificationService {
@@ -285,29 +287,39 @@ void main() {
     expect(codeRequests(), 2);
   });
 
-  testWidgets('email and phone cannot be edited from the profile',
+  testWidgets('email and phone change only through a code, not the form',
       (tester) async {
+    const profile = MemberFullProfile(
+      id: 1,
+      firstName: 'Ana',
+      lastName: 'Gómez',
+      fullName: 'Ana Gómez',
+      documentNumber: '1',
+      email: 'ana@example.com',
+      phone: '300',
+      churchName: 'IUMEC',
+      preferences: MemberPreferences(),
+    );
+    final form = MemberProfileFormController(profile);
+    addTearDown(form.dispose);
     await tester.pumpWidget(MaterialApp(
       home: Scaffold(
         body: SingleChildScrollView(
-          child: MemberContactFields(
-            emailCtrl: TextEditingController(text: 'ana@example.com'),
-            phoneCtrl: TextEditingController(text: '300'),
-            addressCtrl: TextEditingController(),
-            emergencyCtrl: TextEditingController(),
-            emergencyPhoneCtrl: TextEditingController(),
-            emergencyRelationshipCtrl: TextEditingController(),
-          ),
+          child: MemberContactFields(profile: profile, form: form),
         ),
       ),
     ));
 
-    bool readOnly(String key) =>
-        tester.widget<TextField>(find.byKey(ValueKey(key))).readOnly;
-
-    expect(readOnly('profile_email'), isTrue);
-    expect(readOnly('profile_phone'), isTrue);
-    expect(readOnly('profile_address'), isFalse);
+    expect(find.descendant(
+      of: find.byKey(const ValueKey('profile_email')),
+      matching: find.byType(TextField),
+    ), findsNothing);
+    expect(find.text('ana@example.com'), findsOneWidget);
+    expect(find.text('Cambiar'), findsNWidgets(2));
+    expect(
+      tester.widget<TextField>(find.byKey(const ValueKey('profile_address'))).readOnly,
+      isFalse,
+    );
   });
 
   group('sign-in from the main login screen', () {

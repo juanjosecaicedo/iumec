@@ -9,6 +9,18 @@ int _toInt(dynamic v) {
   return int.tryParse(s) ?? double.tryParse(s)?.round() ?? 0;
 }
 
+int? _toIntOrNull(dynamic v) {
+  if (v == null) return null;
+  if (v is int) return v;
+  return int.tryParse(v.toString());
+}
+
+double? _toDoubleOrNull(dynamic v) {
+  if (v == null) return null;
+  if (v is num) return v.toDouble();
+  return double.tryParse(v.toString());
+}
+
 String? _toStr(dynamic v) {
   if (v == null) return null;
   if (v is String) return v;
@@ -156,13 +168,21 @@ class MemberFullProfileModel extends MemberFullProfile {
     super.email,
     super.phone,
     super.address,
+    super.city,
     super.birthDate,
+    super.baptismDate,
     super.gender,
     super.maritalStatus,
+    super.occupation,
     super.emergencyContact,
     super.emergencyContactPhone,
     super.emergencyContactRelationship,
+    super.churchId,
     required super.churchName,
+    super.churchAddress,
+    super.churchCity,
+    super.churchLatitude,
+    super.churchLongitude,
     required super.preferences,
     super.family,
   });
@@ -196,13 +216,21 @@ class MemberFullProfileModel extends MemberFullProfile {
       email: _toStr(attrs['email']),
       phone: _toStr(attrs['phone']),
       address: _toStr(attrs['address']),
+      city: _toStr(attrs['city']),
       birthDate: _toStr(attrs['birth_date']),
+      baptismDate: _toStr(attrs['baptism_date']),
       gender: _toStr(attrs['gender']),
       maritalStatus: _toStr(attrs['marital_status']),
+      occupation: _toStr(attrs['occupation']),
       emergencyContact: emergencyName,
       emergencyContactPhone: emergencyPhone,
       emergencyContactRelationship: emergencyRelationship,
+      churchId: _toIntOrNull(church['id'] ?? attrs['church_id']),
       churchName: _toStr(church['name']) ?? 'IUMEC',
+      churchAddress: _toStr(church['address']),
+      churchCity: _toStr(church['city']),
+      churchLatitude: _toDoubleOrNull(church['latitude']),
+      churchLongitude: _toDoubleOrNull(church['longitude']),
       preferences: MemberPreferencesModel.fromJson(prefs),
       family: rawFamily != null ? MemberFamilyModel.fromJson(rawFamily) : null,
     );

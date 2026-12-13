@@ -1,5 +1,7 @@
 import 'package:injectable/injectable.dart';
 import '../../core/errors/failures.dart';
+import '../../domain/entities/member_contact_field.dart';
+import '../../domain/entities/member_profile_changes.dart';
 import '../../domain/entities/member_settings.dart';
 import '../../domain/repositories/member_settings_repository.dart';
 import '../sources/remote/member_settings_remote_data_source.dart';
@@ -28,32 +30,25 @@ class MemberSettingsRepositoryImpl implements MemberSettingsRepository {
   @override
   Future<MemberFullProfile> updateProfile({
     required int memberId,
-    String? firstName,
-    String? lastName,
-    String? email,
-    String? phone,
-    String? address,
-    String? birthDate,
-    String? gender,
-    String? maritalStatus,
-    String? emergencyContact,
-    String? emergencyContactPhone,
-    String? emergencyContactRelationship,
+    required MemberProfileChanges changes,
   }) => _guard(
-        () => _remote.updateProfile(
-          memberId: memberId,
-          firstName: firstName,
-          lastName: lastName,
-          email: email,
-          phone: phone,
-          address: address,
-          birthDate: birthDate,
-          gender: gender,
-          maritalStatus: maritalStatus,
-          emergencyContact: emergencyContact,
-          emergencyContactPhone: emergencyContactPhone,
-          emergencyContactRelationship: emergencyContactRelationship,
-        ),
+        () => _remote.updateProfile(memberId: memberId, changes: changes),
+      );
+
+  @override
+  Future<String> requestContactChange({
+    required MemberContactField field,
+    required String value,
+  }) => _guard(
+        () => _remote.requestContactChange(field: field, value: value),
+      );
+
+  @override
+  Future<MemberFullProfile> confirmContactChange({
+    required String changeId,
+    required String code,
+  }) => _guard(
+        () => _remote.confirmContactChange(changeId: changeId, code: code),
       );
 
   @override

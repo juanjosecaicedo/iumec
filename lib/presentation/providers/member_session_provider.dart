@@ -156,6 +156,7 @@ class MemberSessionProvider extends MemberLookupSession {
   Future<void> syncFromFullProfile(MemberFullProfile full) async {
     final current = _profile;
     if (current == null || current.id != full.id) return;
+    final moved = full.churchId != null && full.churchId != current.churchId;
     _profile = MemberProfileModel(
       id: current.id,
       firstName: full.firstName,
@@ -169,14 +170,15 @@ class MemberSessionProvider extends MemberLookupSession {
       documentNumber: full.documentNumber.isNotEmpty
           ? full.documentNumber
           : current.documentNumber,
-      churchId: current.churchId,
+      churchId: full.churchId ?? current.churchId,
       churchName: full.churchName.isNotEmpty
           ? full.churchName
           : current.churchName,
-      churchAddress: current.churchAddress,
-      churchCity: current.churchCity,
-      churchLatitude: current.churchLatitude,
-      churchLongitude: current.churchLongitude,
+      // A new church brings its own location; otherwise keep what we had.
+      churchAddress: moved ? full.churchAddress : current.churchAddress,
+      churchCity: moved ? full.churchCity : current.churchCity,
+      churchLatitude: moved ? full.churchLatitude : current.churchLatitude,
+      churchLongitude: moved ? full.churchLongitude : current.churchLongitude,
     );
     await _persistProfile(_profile!);
     notifyListeners();

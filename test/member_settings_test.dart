@@ -5,14 +5,18 @@ import 'package:http/testing.dart';
 import 'package:iumec/data/models/member_settings_model.dart';
 import 'package:iumec/data/repositories/member_settings_repository_impl.dart';
 import 'package:iumec/data/sources/remote/member_settings_remote_data_source.dart';
+import 'package:iumec/domain/entities/member_contact_field.dart';
+import 'package:iumec/domain/entities/member_profile_changes.dart';
 import 'package:iumec/domain/entities/member_settings.dart';
 import 'package:iumec/domain/usecases/add_family_member_usecase.dart';
+import 'package:iumec/domain/usecases/confirm_member_contact_change_usecase.dart';
 import 'package:iumec/domain/usecases/get_member_full_profile_usecase.dart';
 import 'package:iumec/domain/usecases/remove_family_member_usecase.dart';
+import 'package:iumec/domain/usecases/request_member_contact_change_usecase.dart';
 import 'package:iumec/domain/usecases/update_member_preferences_usecase.dart';
 import 'package:iumec/domain/usecases/update_member_profile_usecase.dart';
 import 'package:iumec/presentation/providers/member_settings_provider.dart';
-import 'package:iumec/presentation/widgets/member_settings/member_contact_tab.dart';
+import 'package:iumec/presentation/widgets/member_settings/member_profile_body.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -194,6 +198,9 @@ void main() {
           'gender',
           'marital_status',
           'emergency_contact',
+          'city',
+          'occupation',
+          'baptism_date',
         ]) {
           if (capturedPatchBody!.containsKey(key)) {
             attrs[key] = capturedPatchBody![key];
@@ -225,17 +232,21 @@ void main() {
 
     final updated = await repo.updateProfile(
       memberId: 9,
-      firstName: 'Juan José',
-      lastName: 'Caicedo Mina',
-      email: 'juanjosecaicedo6@gmail.com',
-      phone: '3235121557',
-      address: 'Calle 9 a #3-22',
-      birthDate: '1998-08-13',
-      gender: 'male',
-      maritalStatus: 'married',
-      emergencyContact: 'Karol Liceth Mina',
-      emergencyContactPhone: '3001112233',
-      emergencyContactRelationship: 'spouse',
+      changes: const MemberProfileChanges(
+        firstName: 'Juan José',
+        lastName: 'Caicedo Mina',
+        address: 'Calle 9 a #3-22',
+        city: 'Guachené, Cauca',
+        birthDate: '1998-08-13',
+        baptismDate: '2010-05-16',
+        gender: 'male',
+        maritalStatus: 'married',
+        occupation: 'Docente',
+        emergencyContact: 'Karol Liceth Mina',
+        emergencyContactPhone: '3001112233',
+        emergencyContactRelationship: 'spouse',
+        churchId: 7,
+      ),
     );
 
     expect(capturedPatchBody?['first_name'], 'Juan José');
@@ -243,6 +254,13 @@ void main() {
     expect(capturedPatchBody?['birth_date'], '1998-08-13');
     expect(capturedPatchBody?['gender'], 'male');
     expect(capturedPatchBody?['marital_status'], 'married');
+    expect(capturedPatchBody?['city'], 'Guachené, Cauca');
+    expect(capturedPatchBody?['occupation'], 'Docente');
+    expect(capturedPatchBody?['baptism_date'], '2010-05-16');
+    expect(capturedPatchBody?['church_id'], 7);
+    // Email and phone only change with a confirmation code.
+    expect(capturedPatchBody?.containsKey('email'), isFalse);
+    expect(capturedPatchBody?.containsKey('phone'), isFalse);
     expect(capturedPatchBody?['emergency_contact'], {
       'name': 'Karol Liceth Mina',
       'phone': '3001112233',
@@ -254,10 +272,65 @@ void main() {
     expect(updated.emergencyContact, 'Karol Liceth Mina');
     expect(updated.emergencyContactPhone, '3001112233');
     expect(updated.emergencyContactRelationship, 'spouse');
+    expect(updated.city, 'Guachené, Cauca');
+    expect(updated.occupation, 'Docente');
+    expect(updated.baptismDate, '2010-05-16');
+  });
+
+  test('contact change sends a code and confirms it', () async {
+    final calls = <String, Map<String, dynamic>>{};
+    final client = MockClient((req) async {
+      calls[req.url.path] = jsonDecode(req.body) as Map<String, dynamic>;
+      if (req.url.path.endsWith('/profile/contact/request-code')) {
+        return http.Response(
+          jsonEncode({
+            'data': {'change_id': 'abc-123'},
+          }),
+          200,
+        );
+      }
+      if (req.url.path.endsWith('/profile/contact/verify')) {
+        return http.Response(
+          jsonEncode({
+            'data': {
+              'id': '9',
+              'attributes': {
+                'id': 9,
+                'first_name': 'Juan',
+                'last_name': 'Caicedo',
+                'document_number': '1',
+                'email': 'nuevo@example.com',
+                'church': {'id': 4, 'name': 'IUMEC Guachené', 'city': 'Guachené'},
+              },
+            },
+          }),
+          200,
+        );
+      }
+      return http.Response(jsonEncode({'message': 'Ese ya es tu dato actual.'}), 422);
+    });
+    final repo = MemberSettingsRepositoryImpl(
+      MemberSettingsRemoteDataSource(client),
+    );
+
+    final id = await repo.requestContactChange(
+      field: MemberContactField.email,
+      value: ' nuevo@example.com ',
+    );
+    expect(id, 'abc-123');
+    expect(calls['/api/v1/public/member/profile/contact/request-code'],
+        {'field': 'email', 'value': 'nuevo@example.com'});
+
+    final profile = await repo.confirmContactChange(changeId: id, code: '123456');
+    expect(calls['/api/v1/public/member/profile/contact/verify'],
+        {'change_id': 'abc-123', 'code': '123456'});
+    expect(profile.email, 'nuevo@example.com');
+    expect(profile.churchId, 4);
+    expect(profile.churchCity, 'Guachené');
   });
 
   testWidgets(
-      'MemberContactTab displays read-only header and saves edited personal & contact fields',
+      'Mi perfil shows the member and church and saves edited personal data',
       (tester) async {
     Map<String, dynamic>? patchBody;
     final client = MockClient((req) async {
@@ -311,6 +384,8 @@ void main() {
       UpdateMemberPreferencesUseCase(repo),
       AddFamilyMemberUseCase(repo),
       RemoveFamilyMemberUseCase(repo),
+      RequestMemberContactChangeUseCase(repo),
+      ConfirmMemberContactChangeUseCase(repo),
     );
 
     const initialProfile = MemberFullProfile(
@@ -336,7 +411,7 @@ void main() {
         value: provider,
         child: const MaterialApp(
           home: Scaffold(
-            body: MemberContactTab(profile: initialProfile),
+            body: MemberProfileBody(profile: initialProfile, wide: false),
           ),
         ),
       ),
@@ -355,8 +430,8 @@ void main() {
     await tester.pump(const Duration(milliseconds: 200));
 
     expect(patchBody?['first_name'], 'Juan Carlos');
-    // Contact data is read-only, so the current value goes back unchanged.
-    expect(patchBody?['phone'], '3235121557');
+    // Email and phone change only with a code, never with the form.
+    expect(patchBody?.containsKey('phone'), isFalse);
     expect(provider.profile?.firstName, 'Juan Carlos');
     expect(find.byType(SnackBar), findsOneWidget);
   });

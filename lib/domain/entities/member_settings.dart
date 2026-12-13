@@ -78,13 +78,21 @@ class MemberFullProfile {
   final String? email;
   final String? phone;
   final String? address;
+  final String? city;
   final String? birthDate;
+  final String? baptismDate;
   final String? gender;
   final String? maritalStatus;
+  final String? occupation;
   final String? emergencyContact;
   final String? emergencyContactPhone;
   final String? emergencyContactRelationship;
+  final int? churchId;
   final String churchName;
+  final String? churchAddress;
+  final String? churchCity;
+  final double? churchLatitude;
+  final double? churchLongitude;
   final MemberPreferences preferences;
   final MemberFamily? family;
 
@@ -98,13 +106,21 @@ class MemberFullProfile {
     this.email,
     this.phone,
     this.address,
+    this.city,
     this.birthDate,
+    this.baptismDate,
     this.gender,
     this.maritalStatus,
+    this.occupation,
     this.emergencyContact,
     this.emergencyContactPhone,
     this.emergencyContactRelationship,
+    this.churchId,
     required this.churchName,
+    this.churchAddress,
+    this.churchCity,
+    this.churchLatitude,
+    this.churchLongitude,
     required this.preferences,
     this.family,
   });

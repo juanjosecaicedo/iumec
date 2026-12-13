@@ -1,3 +1,5 @@
+import '../entities/member_contact_field.dart';
+import '../entities/member_profile_changes.dart';
 import '../entities/member_settings.dart';
 
 abstract class MemberSettingsRepository {
@@ -5,17 +7,18 @@ abstract class MemberSettingsRepository {
 
   Future<MemberFullProfile> updateProfile({
     required int memberId,
-    String? firstName,
-    String? lastName,
-    String? email,
-    String? phone,
-    String? address,
-    String? birthDate,
-    String? gender,
-    String? maritalStatus,
-    String? emergencyContact,
-    String? emergencyContactPhone,
-    String? emergencyContactRelationship,
+    required MemberProfileChanges changes,
+  });
+
+  /// Sends a confirmation code and returns the id of the pending change.
+  Future<String> requestContactChange({
+    required MemberContactField field,
+    required String value,
+  });
+
+  Future<MemberFullProfile> confirmContactChange({
+    required String changeId,
+    required String code,
   });
 
   Future<MemberPreferences> updatePreferences({

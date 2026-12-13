@@ -3,9 +3,8 @@ import 'package:provider/provider.dart';
 import '../../core/l10n/app_strings.dart';
 import '../providers/member_session_provider.dart';
 import '../providers/member_settings_provider.dart';
-import '../widgets/member_settings/member_contact_tab.dart';
-import '../widgets/member_settings/member_family_tab.dart';
-import '../widgets/member_settings/member_preferences_tab.dart';
+import '../widgets/daily_challenge/adaptive/challenge_breakpoints.dart';
+import '../widgets/member_settings/member_profile_body.dart';
 import '../widgets/prayer_requests/prayer_empty_error_view.dart';
 
 class MemberSettingsScreen extends StatefulWidget {
@@ -31,41 +30,28 @@ class _MemberSettingsScreenState extends State<MemberSettingsScreen> {
     final p = context.watch<MemberSettingsProvider>();
     final profile = p.profile;
 
-    return DefaultTabController(
-      length: 3,
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(context.tr('Mi Perfil')),
-          bottom: TabBar(
-            labelColor: Theme.of(context).colorScheme.primary,
-            indicatorColor: Theme.of(context).colorScheme.primary,
-            tabs: [
-              Tab(text: context.tr('Contacto')),
-              Tab(text: context.tr('Preferencias')),
-              Tab(text: context.tr('Familia')),
-            ],
-          ),
-        ),
-        body: p.loading && profile == null
-            ? const Center(child: CircularProgressIndicator())
-            : p.error != null && profile == null
-                ? PrayerEmptyOrErrorView(
-                    icon: Icons.error_outline,
-                    title: context.tr('No se pudo cargar'),
-                    subtitle: p.error!,
-                    actionLabel: 'Reintentar',
-                    onAction: () => p.load(memberId),
-                  )
-                : profile == null
-                    ? const SizedBox.shrink()
-                    : TabBarView(
-                        children: [
-                          MemberContactTab(profile: profile),
-                          MemberPreferencesTab(profile: profile),
-                          MemberFamilyTab(profile: profile),
-                        ],
+    return Scaffold(
+      appBar: AppBar(title: Text(context.tr('Mi perfil'))),
+      body: p.loading && profile == null
+          ? const Center(child: CircularProgressIndicator())
+          : p.error != null && profile == null
+              ? PrayerEmptyOrErrorView(
+                  icon: Icons.error_outline,
+                  title: context.tr('No se pudo cargar'),
+                  subtitle: p.error!,
+                  actionLabel: context.tr('Reintentar'),
+                  onAction: () => p.load(memberId),
+                )
+              : profile == null
+                  ? const SizedBox.shrink()
+                  : LayoutBuilder(
+                      builder: (context, c) => MemberProfileBody(
+                        // A new form when another member's profile loads.
+                        key: ValueKey(profile.id),
+                        profile: profile,
+                        wide: ChallengeBreakpoints.isWide(c.maxWidth),
                       ),
-      ),
+                    ),
     );
   }
 }

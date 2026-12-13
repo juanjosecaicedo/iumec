@@ -3,6 +3,7 @@ import 'translations_daily_challenge_game_en.dart';
 import 'translations_daily_challenge_passage_en.dart';
 import 'translations_friend_challenges_en.dart';
 import 'translations_word_search_en.dart';
+import 'translations_member_profile_en.dart';
 import 'translations_metronome_en.dart';
 import 'translations_worship_agenda_en.dart';
 import 'translations_worship_chat_en.dart';
@@ -18,6 +19,7 @@ const Map<String, String> enTranslations = {
   ...dailyChallengePassageEn,
   ...friendChallengesEn,
   ...wordSearchEn,
+  ...memberProfileEn,
   ...worshipEn,
   ...worshipAgendaEn,
   ...worshipPlanEn,
