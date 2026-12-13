@@ -18,7 +18,7 @@ publish_to: "none" # Remove this line if you wish to publish to pub.dev
 # of the product and file versions while build-number is used as the build suffix.
 
 # Mayor . Menor . Parche + Build
-version: 1.40.0+90
+version: 1.40.1+91
 
 environment:
   sdk: ^3.12.1

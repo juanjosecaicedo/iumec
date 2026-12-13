@@ -43,37 +43,55 @@ class _NavigationShellState extends State<NavigationShell> {
     }
   }
 
+  bool get _canPopApp =>
+      !_isSidebarOpen && _currentIndex == NavigationTabIndex.home;
+
+  void _onPopInvoked(bool didPop, Object? _) {
+    if (didPop) return;
+    if (_isSidebarOpen) {
+      setState(() => _isSidebarOpen = false);
+      return;
+    }
+    if (_currentIndex != NavigationTabIndex.home) {
+      setState(() => _currentIndex = NavigationTabIndex.home);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final isAuthenticated = context.watch<AuthProvider>().isAuthenticated;
     final tabs = buildNavigationTabs(isAuthenticated: isAuthenticated, onTabChanged: _onTabChanged);
-    return NavigationShellScope(
-      onNavigateToTab: _onTabChanged,
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final width = constraints.maxWidth;
-          final isExpanded = width >= LuminaFaithDesignSystem.expandedBreakpoint;
-          final isMedium = !isExpanded && width >= LuminaFaithDesignSystem.compactBreakpoint;
-          return ChangeNotifierProvider.value(
-            value: sl<ChurchesProvider>(),
-            child: Stack(
-              children: [
-                Scaffold(
-                  appBar: NavigationAppBar(menuFocusNode: _menuButtonFocusNode, showMenuButton: !isExpanded, onOpenMenu: () => setState(() => _isSidebarOpen = true)),
-                  body: Row(
-                    children: [
-                      if (isExpanded) AppDockedSidebar(currentTabIndex: _currentIndex, onNavigateToTab: _onTabChanged),
-                      if (isMedium) AdaptiveNavigationRail(currentIndex: _currentIndex, onTap: _onTabChanged),
-                      Expanded(child: NavigationTabStack(coreTabs: tabs, currentIndex: _currentIndex)),
-                    ],
+    return PopScope(
+      canPop: _canPopApp,
+      onPopInvokedWithResult: _onPopInvoked,
+      child: NavigationShellScope(
+        onNavigateToTab: _onTabChanged,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final width = constraints.maxWidth;
+            final isExpanded = width >= LuminaFaithDesignSystem.expandedBreakpoint;
+            final isMedium = !isExpanded && width >= LuminaFaithDesignSystem.compactBreakpoint;
+            return ChangeNotifierProvider.value(
+              value: sl<ChurchesProvider>(),
+              child: Stack(
+                children: [
+                  Scaffold(
+                    appBar: NavigationAppBar(menuFocusNode: _menuButtonFocusNode, showMenuButton: !isExpanded, onOpenMenu: () => setState(() => _isSidebarOpen = true)),
+                    body: Row(
+                      children: [
+                        if (isExpanded) AppDockedSidebar(currentTabIndex: _currentIndex, onNavigateToTab: _onTabChanged),
+                        if (isMedium) AdaptiveNavigationRail(currentIndex: _currentIndex, onTap: _onTabChanged),
+                        Expanded(child: NavigationTabStack(coreTabs: tabs, currentIndex: _currentIndex)),
+                      ],
+                    ),
+                    bottomNavigationBar: (!isMedium && !isExpanded) ? BottomNavBar(currentIndex: _currentIndex, onTap: _onTabChanged) : null,
                   ),
-                  bottomNavigationBar: (!isMedium && !isExpanded) ? BottomNavBar(currentIndex: _currentIndex, onTap: _onTabChanged) : null,
-                ),
-                if (!isExpanded) AppSidebar(isOpen: _isSidebarOpen, currentTabIndex: _currentIndex, returnFocusNode: _menuButtonFocusNode, onClose: () => setState(() => _isSidebarOpen = false), onNavigateToTab: _onTabChanged),
-              ],
-            ),
-          );
-        },
+                  if (!isExpanded) AppSidebar(isOpen: _isSidebarOpen, currentTabIndex: _currentIndex, returnFocusNode: _menuButtonFocusNode, onClose: () => setState(() => _isSidebarOpen = false), onNavigateToTab: _onTabChanged),
+                ],
+              ),
+            );
+          },
+        ),
       ),
     );
   }

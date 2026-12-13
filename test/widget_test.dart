@@ -115,4 +115,35 @@ void main() {
       await tester.pump(const Duration(seconds: 16));
     },
   );
+
+  testWidgets(
+    'System back button returns to Home from sidebar screens before allowing exit',
+    (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(1280, 800);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(const IumecApp());
+
+      await tester.tap(find.text('Eventos'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.text('Eventos e Inscripciones'), findsOneWidget);
+
+      final popScopeFinder = find.byWidgetPredicate((w) => w is PopScope);
+      final popScopeBefore = tester.widget<PopScope>(popScopeFinder);
+      expect(popScopeBefore.canPop, isFalse);
+
+      await tester.binding.handlePopRoute();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+
+      expect(find.text('Eventos e Inscripciones'), findsNothing);
+      expect(find.text('Bienvenidos a Casa'), findsOneWidget);
+
+      final popScopeOnHome = tester.widget<PopScope>(popScopeFinder);
+      expect(popScopeOnHome.canPop, isTrue);
+      await tester.pump(const Duration(seconds: 16));
+    },
+  );
 }
