@@ -1,98 +1,71 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
+import '../../../domain/entities/member_contact_field.dart';
+import '../../../domain/entities/member_settings.dart';
+import 'contact_change/open_member_contact_change.dart';
+import 'member_contact_row.dart';
+import 'member_profile_form_controller.dart';
+import 'member_profile_section_card.dart';
 
+/// "Contacto y dirección": email and phone (changed with a code), address
+/// and city.
 class MemberContactFields extends StatelessWidget {
-  final TextEditingController emailCtrl;
-  final TextEditingController phoneCtrl;
-  final TextEditingController addressCtrl;
-  final TextEditingController emergencyCtrl;
-  final TextEditingController emergencyPhoneCtrl;
-  final TextEditingController emergencyRelationshipCtrl;
+  final MemberFullProfile profile;
+  final MemberProfileFormController form;
 
   const MemberContactFields({
     super.key,
-    required this.emailCtrl,
-    required this.phoneCtrl,
-    required this.addressCtrl,
-    required this.emergencyCtrl,
-    required this.emergencyPhoneCtrl,
-    required this.emergencyRelationshipCtrl,
+    required this.profile,
+    required this.form,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    final cs = Theme.of(context).colorScheme;
+    return MemberProfileSectionCard(
+      title: context.tr('Contacto y dirección'),
       children: [
-        _field(
-          const ValueKey('profile_email'),
-          emailCtrl,
-          context.tr('Correo electrónico'),
-          TextInputType.emailAddress,
-          lockedNote: context.tr(
-            'Para cambiar tu correo o teléfono, contacta a un administrador.',
+        MemberContactRow(
+          key: const ValueKey('profile_email'),
+          label: context.tr('Correo electrónico'),
+          value: profile.email,
+          onChange: () =>
+              openMemberContactChange(context, MemberContactField.email),
+        ),
+        MemberContactRow(
+          key: const ValueKey('profile_phone'),
+          label: context.tr('Teléfono'),
+          value: profile.phone,
+          onChange: () =>
+              openMemberContactChange(context, MemberContactField.phone),
+        ),
+        Text(
+          context.tr(
+            'Al cambiar tu correo o teléfono te enviaremos un código para confirmarlo.',
+          ),
+          style: Theme.of(context)
+              .textTheme
+              .bodySmall
+              ?.copyWith(color: cs.onSurfaceVariant),
+        ),
+        TextField(
+          key: const ValueKey('profile_address'),
+          controller: form.addressCtrl,
+          keyboardType: TextInputType.streetAddress,
+          decoration: InputDecoration(
+            labelText: context.tr('Dirección'),
+            hintText: context.tr('Calle, número, barrio'),
           ),
         ),
-        const SizedBox(height: 12),
-        _field(
-          const ValueKey('profile_phone'),
-          phoneCtrl,
-          context.tr('Teléfono'),
-          TextInputType.phone,
-          lockedNote: context.tr(
-            'Para cambiar tu correo o teléfono, contacta a un administrador.',
+        TextField(
+          key: const ValueKey('profile_city'),
+          controller: form.cityCtrl,
+          textCapitalization: TextCapitalization.words,
+          decoration: InputDecoration(
+            labelText: context.tr('Ciudad o municipio'),
           ),
-        ),
-        const SizedBox(height: 12),
-        _field(
-          const ValueKey('profile_address'),
-          addressCtrl,
-          context.tr('Dirección'),
-          TextInputType.streetAddress,
-        ),
-        const SizedBox(height: 12),
-        _field(
-          const ValueKey('profile_emergency_name'),
-          emergencyCtrl,
-          context.tr('Contacto de emergencia'),
-          TextInputType.text,
-        ),
-        const SizedBox(height: 12),
-        _field(
-          const ValueKey('profile_emergency_phone'),
-          emergencyPhoneCtrl,
-          context.tr('Teléfono de emergencia'),
-          TextInputType.phone,
-        ),
-        const SizedBox(height: 12),
-        _field(
-          const ValueKey('profile_emergency_relationship'),
-          emergencyRelationshipCtrl,
-          context.tr('Parentesco de emergencia'),
-          TextInputType.text,
         ),
       ],
-    );
-  }
-
-  Widget _field(
-    Key key,
-    TextEditingController c,
-    String label,
-    TextInputType type, {
-    String? lockedNote,
-  }) {
-    return TextField(
-      key: key,
-      controller: c,
-      keyboardType: type,
-      readOnly: lockedNote != null,
-      decoration: InputDecoration(
-        labelText: label,
-        helperText: lockedNote,
-        helperMaxLines: 2,
-        border: const OutlineInputBorder(),
-      ),
     );
   }
 }

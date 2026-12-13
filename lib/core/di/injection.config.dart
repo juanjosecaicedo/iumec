@@ -518,6 +518,10 @@ import 'package:iumec/domain/usecases/update_member_preferences_usecase.dart'
     as _i1068;
 import 'package:iumec/domain/usecases/update_member_profile_usecase.dart'
     as _i345;
+import 'package:iumec/domain/usecases/request_member_contact_change_usecase.dart'
+    as _i9001;
+import 'package:iumec/domain/usecases/confirm_member_contact_change_usecase.dart'
+    as _i9002;
 import 'package:iumec/domain/usecases/verify_2fa_usecase.dart' as _i316;
 import 'package:iumec/domain/usecases/worship_organize/add_worship_group_usecase.dart'
     as _i461;
@@ -1486,6 +1490,16 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i1058.MemberSettingsRepository>(),
       ),
     );
+    gh.lazySingleton<_i9001.RequestMemberContactChangeUseCase>(
+      () => _i9001.RequestMemberContactChangeUseCase(
+        gh<_i1058.MemberSettingsRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i9002.ConfirmMemberContactChangeUseCase>(
+      () => _i9002.ConfirmMemberContactChangeUseCase(
+        gh<_i1058.MemberSettingsRepository>(),
+      ),
+    );
     gh.lazySingleton<_i362.MyAttendancesProvider>(
       () => _i362.MyAttendancesProvider(
         gh<_i906.GetAttendancesPagedUseCase>(),
@@ -1525,6 +1539,8 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i1068.UpdateMemberPreferencesUseCase>(),
         gh<_i129.AddFamilyMemberUseCase>(),
         gh<_i944.RemoveFamilyMemberUseCase>(),
+        gh<_i9001.RequestMemberContactChangeUseCase>(),
+        gh<_i9002.ConfirmMemberContactChangeUseCase>(),
       ),
     );
     gh.factory<_i373.WorshipConversationProvider>(

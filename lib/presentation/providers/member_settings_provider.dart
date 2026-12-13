@@ -1,10 +1,14 @@
 import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 import '../../core/errors/failures.dart';
+import '../../domain/entities/member_contact_field.dart';
+import '../../domain/entities/member_profile_changes.dart';
 import '../../domain/entities/member_settings.dart';
 import '../../domain/usecases/add_family_member_usecase.dart';
+import '../../domain/usecases/confirm_member_contact_change_usecase.dart';
 import '../../domain/usecases/get_member_full_profile_usecase.dart';
 import '../../domain/usecases/remove_family_member_usecase.dart';
+import '../../domain/usecases/request_member_contact_change_usecase.dart';
 import '../../domain/usecases/update_member_preferences_usecase.dart';
 import '../../domain/usecases/update_member_profile_usecase.dart';
 
@@ -15,6 +19,8 @@ class MemberSettingsProvider extends ChangeNotifier {
   final UpdateMemberPreferencesUseCase _updatePreferences;
   final AddFamilyMemberUseCase _addFamily;
   final RemoveFamilyMemberUseCase _removeFamily;
+  final RequestMemberContactChangeUseCase _requestContactChange;
+  final ConfirmMemberContactChangeUseCase _confirmContactChange;
 
   MemberSettingsProvider(
     this._getProfile,
@@ -22,6 +28,8 @@ class MemberSettingsProvider extends ChangeNotifier {
     this._updatePreferences,
     this._addFamily,
     this._removeFamily,
+    this._requestContactChange,
+    this._confirmContactChange,
   );
 
   MemberFullProfile? _profile;
@@ -35,6 +43,12 @@ class MemberSettingsProvider extends ChangeNotifier {
   bool get submitting => _submitting;
   String? get error => _error;
   String? get actionError => _actionError;
+
+  void clearActionError() {
+    if (_actionError == null) return;
+    _actionError = null;
+    notifyListeners();
+  }
 
   Future<void> load(int memberId) async {
     if (_loading) return;
@@ -53,35 +67,43 @@ class MemberSettingsProvider extends ChangeNotifier {
     }
   }
 
-  Future<bool> saveContact({
+  Future<bool> saveProfile({
     required int memberId,
-    String? firstName,
-    String? lastName,
-    String? email,
-    String? phone,
-    String? address,
-    String? birthDate,
-    String? gender,
-    String? maritalStatus,
-    String? emergencyContact,
-    String? emergencyContactPhone,
-    String? emergencyContactRelationship,
-  }) async {
+    required MemberProfileChanges changes,
+  }) {
     return _run(memberId, () async {
-      _profile = await _updateProfile(
-        memberId: memberId,
-        firstName: firstName,
-        lastName: lastName,
-        email: email,
-        phone: phone,
-        address: address,
-        birthDate: birthDate,
-        gender: gender,
-        maritalStatus: maritalStatus,
-        emergencyContact: emergencyContact,
-        emergencyContactPhone: emergencyContactPhone,
-        emergencyContactRelationship: emergencyContactRelationship,
-      );
+      _profile = await _updateProfile(memberId: memberId, changes: changes);
+    });
+  }
+
+  /// Moves the member to the church they now attend.
+  Future<bool> changeChurch({required int memberId, required int churchId}) {
+    return saveProfile(
+      memberId: memberId,
+      changes: MemberProfileChanges.church(churchId),
+    );
+  }
+
+  /// Sends the confirmation code; returns the pending change id, or null.
+  Future<String?> requestContactChange({
+    required int memberId,
+    required MemberContactField field,
+    required String value,
+  }) async {
+    String? changeId;
+    final ok = await _run(memberId, () async {
+      changeId = await _requestContactChange(field: field, value: value);
+    });
+    return ok ? changeId : null;
+  }
+
+  Future<bool> confirmContactChange({
+    required int memberId,
+    required String changeId,
+    required String code,
+  }) {
+    return _run(memberId, () async {
+      _profile = await _confirmContactChange(changeId: changeId, code: code);
     });
   }
 

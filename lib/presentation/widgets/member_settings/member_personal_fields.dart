@@ -1,92 +1,98 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
+import 'member_date_field.dart';
+import 'member_option_dropdown.dart';
 import 'member_profile_form_controller.dart';
+import 'member_profile_section_card.dart';
+import 'member_two_fields.dart';
 
+/// "Datos personales": names, birth date, gender, marital status, occupation
+/// and baptism date.
 class MemberPersonalFields extends StatelessWidget {
   final MemberProfileFormController form;
-  final ValueChanged<String?> onGenderChanged;
-  final ValueChanged<String?> onMaritalChanged;
-  final VoidCallback onPickBirthDate;
+  final VoidCallback onChanged;
 
   const MemberPersonalFields({
     super.key,
     required this.form,
-    required this.onGenderChanged,
-    required this.onMaritalChanged,
-    required this.onPickBirthDate,
+    required this.onChanged,
   });
 
-  static const _genders = ['male', 'female'];
-  static const _maritals = ['single', 'married', 'divorced', 'widowed', 'free_union'];
+  static const _genders = {'male': 'Masculino', 'female': 'Femenino'};
+  static const _maritals = {
+    'single': 'Soltero/a',
+    'married': 'Casado/a',
+    'divorced': 'Divorciado/a',
+    'widowed': 'Viudo/a',
+    'free_union': 'Unión libre',
+  };
 
   @override
   Widget build(BuildContext context) {
-    final safeGender = _genders.contains(form.gender) ? form.gender : null;
-    final safeMarital = _maritals.contains(form.maritalStatus) ? form.maritalStatus : null;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    return MemberProfileSectionCard(
+      title: context.tr('Datos personales'),
       children: [
         TextField(
           key: const ValueKey('profile_first_name'),
           controller: form.firstNameCtrl,
-          decoration: InputDecoration(
-            labelText: context.tr('Nombres'),
-            border: const OutlineInputBorder(),
-          ),
+          textCapitalization: TextCapitalization.words,
+          decoration: InputDecoration(labelText: context.tr('Nombres')),
         ),
-        const SizedBox(height: 12),
         TextField(
           key: const ValueKey('profile_last_name'),
           controller: form.lastNameCtrl,
-          decoration: InputDecoration(
-            labelText: context.tr('Apellidos'),
-            border: const OutlineInputBorder(),
+          textCapitalization: TextCapitalization.words,
+          decoration: InputDecoration(labelText: context.tr('Apellidos')),
+        ),
+        MemberTwoFields(
+          first: MemberDateField(
+            key: const ValueKey('profile_birth_date'),
+            label: context.tr('Nacimiento'),
+            value: form.birthDate,
+            onChanged: (v) {
+              form.birthDate = v;
+              onChanged();
+            },
+          ),
+          second: MemberOptionDropdown(
+            id: 'profile_gender',
+            label: context.tr('Género'),
+            options: _genders,
+            value: form.gender,
+            onChanged: (v) {
+              form.gender = v;
+              onChanged();
+            },
           ),
         ),
-        const SizedBox(height: 12),
+        MemberOptionDropdown(
+          id: 'profile_marital',
+          label: context.tr('Estado civil'),
+          options: _maritals,
+          value: form.maritalStatus,
+          onChanged: (v) {
+            form.maritalStatus = v;
+            onChanged();
+          },
+        ),
         TextField(
-          key: const ValueKey('profile_birth_date'),
-          controller: form.birthDateCtrl,
-          readOnly: true,
-          onTap: onPickBirthDate,
+          key: const ValueKey('profile_occupation'),
+          controller: form.occupationCtrl,
+          textCapitalization: TextCapitalization.sentences,
           decoration: InputDecoration(
-            labelText: context.tr('Fecha de nacimiento'),
-            hintText: 'YYYY-MM-DD',
-            suffixIcon: const Icon(Icons.calendar_today_outlined),
-            border: const OutlineInputBorder(),
+            labelText: context.tr('Ocupación'),
+            hintText: context.tr('Ej. Docente, comerciante…'),
           ),
         ),
-        const SizedBox(height: 12),
-        DropdownButtonFormField<String>(
-          key: ValueKey('profile_gender_$safeGender'),
-          initialValue: safeGender,
-          decoration: InputDecoration(
-            labelText: context.tr('Género'),
-            border: const OutlineInputBorder(),
-          ),
-          items: [
-            DropdownMenuItem(value: 'male', child: Text(context.tr('Masculino'))),
-            DropdownMenuItem(value: 'female', child: Text(context.tr('Femenino'))),
-          ],
-          onChanged: onGenderChanged,
-        ),
-        const SizedBox(height: 12),
-        DropdownButtonFormField<String>(
-          key: ValueKey('profile_marital_$safeMarital'),
-          initialValue: safeMarital,
-          decoration: InputDecoration(
-            labelText: context.tr('Estado civil'),
-            border: const OutlineInputBorder(),
-          ),
-          items: [
-            DropdownMenuItem(value: 'single', child: Text(context.tr('Soltero/a'))),
-            DropdownMenuItem(value: 'married', child: Text(context.tr('Casado/a'))),
-            DropdownMenuItem(value: 'divorced', child: Text(context.tr('Divorciado/a'))),
-            DropdownMenuItem(value: 'widowed', child: Text(context.tr('Viudo/a'))),
-            DropdownMenuItem(value: 'free_union', child: Text(context.tr('Unión libre'))),
-          ],
-          onChanged: onMaritalChanged,
+        MemberDateField(
+          key: const ValueKey('profile_baptism_date'),
+          label: context.tr('Fecha de bautismo'),
+          value: form.baptismDate,
+          initialDate: DateTime.now(),
+          onChanged: (v) {
+            form.baptismDate = v;
+            onChanged();
+          },
         ),
       ],
     );
