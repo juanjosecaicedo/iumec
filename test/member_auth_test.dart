@@ -315,7 +315,12 @@ void main() {
       matching: find.byType(TextField),
     ), findsNothing);
     expect(find.text('ana@example.com'), findsOneWidget);
-    expect(find.text('Cambiar'), findsNWidgets(2));
+    for (final key in ['profile_email', 'profile_phone']) {
+      expect(find.descendant(
+        of: find.byKey(ValueKey(key)),
+        matching: find.byType(TextButton),
+      ), findsOneWidget);
+    }
     expect(
       tester.widget<TextField>(find.byKey(const ValueKey('profile_address'))).readOnly,
       isFalse,
