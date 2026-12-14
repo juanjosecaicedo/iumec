@@ -10,3 +10,11 @@ class GetDailyChallengeRankingUseCase {
   Future<DailyChallengeRanking> call({String period = 'month'}) =>
       _repository.getRanking(period: period);
 }
+
+@lazySingleton
+class SetDailyChallengeRankingVisibilityUseCase {
+  final DailyChallengeRepository _repository;
+  const SetDailyChallengeRankingVisibilityUseCase(this._repository);
+
+  Future<bool> call({required bool hidden}) => _repository.setRankingVisibility(hidden: hidden);
+}

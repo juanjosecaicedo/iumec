@@ -50,6 +50,25 @@ class DailyChallengeRemoteDataSource {
     );
   }
 
+  /// Shows or hides the member in the ranking; returns whether they are hidden.
+  Future<bool> setRankingVisibility({required bool hidden}) async {
+    try {
+      final response = await _client.put(
+        Uri.parse('$_base/ranking-visibility'),
+        headers: _headers,
+        body: jsonEncode({'hidden': hidden}),
+      );
+      if (response.statusCode == 200) {
+        return _data(jsonDecode(response.body) as Map<String, dynamic>)['hidden'] == true;
+      }
+      _throwForStatus(response, 'guardar tu preferencia');
+    } on Failure {
+      rethrow;
+    } catch (_) {
+      throw const NetworkFailure();
+    }
+  }
+
   Future<DailyChallengeHistoryPageModel> getHistory({int page = 1}) async {
     final uri = Uri.parse('$_base/history')
         .replace(queryParameters: {'page': '$page', 'per_page': '10'});
