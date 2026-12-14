@@ -23,6 +23,9 @@ abstract class DailyChallengeRepository {
 
   Future<DailyChallengeRanking> getRanking({String period = 'month'});
 
+  /// Shows or hides the member in the ranking; returns whether they are hidden.
+  Future<bool> setRankingVisibility({required bool hidden});
+
   Future<DailyChallengeHistoryPage> getHistory({int page = 1});
 
   /// Streak, missions, league, cell and badges for the hub.

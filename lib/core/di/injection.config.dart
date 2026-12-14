@@ -1106,6 +1106,11 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i383.DailyChallengeRepository>(),
       ),
     );
+    gh.lazySingleton<_i700.SetDailyChallengeRankingVisibilityUseCase>(
+      () => _i700.SetDailyChallengeRankingVisibilityUseCase(
+        gh<_i383.DailyChallengeRepository>(),
+      ),
+    );
     gh.lazySingleton<_i416.GetDailyChallengeStatsUseCase>(
       () => _i416.GetDailyChallengeStatsUseCase(
         gh<_i383.DailyChallengeRepository>(),
@@ -1392,6 +1397,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i891.DailyChallengeExtrasProvider>(
       () => _i891.DailyChallengeExtrasProvider(
         gh<_i700.GetDailyChallengeRankingUseCase>(),
+        gh<_i700.SetDailyChallengeRankingVisibilityUseCase>(),
         gh<_i949.GetDailyChallengeHistoryUseCase>(),
         gh<_i777.GetDailyChallengeQuestionUseCase>(),
       ),

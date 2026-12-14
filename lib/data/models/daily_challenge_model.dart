@@ -183,6 +183,13 @@ class DailyChallengeRankingModel extends DailyChallengeRanking {
     super.me,
     super.churchName,
     super.isNetwork,
+    super.players,
+    super.hidden,
+    super.resetsAt,
+    super.previousRank,
+    super.previousPoints,
+    super.podium,
+    super.around,
   });
 
   static DailyChallengeRankingEntry _entry(Map<String, dynamic> json) =>
@@ -199,12 +206,22 @@ class DailyChallengeRankingModel extends DailyChallengeRanking {
   factory DailyChallengeRankingModel.fromJson(Map<String, dynamic> json) {
     final meta = _map(json['meta']);
     final me = meta['me'];
+    final previous = _map(meta['previous']);
+    final resets = _toStr(meta['resets_at']);
+    List<DailyChallengeRankingEntry> rows(Object? value) => _list(value).map((e) => _entry(_map(e))).toList();
     return DailyChallengeRankingModel(
       period: _toStr(meta['period']) ?? 'month',
-      entries: _list(json['data']).map((e) => _entry(_map(e))).toList(),
+      entries: rows(json['data']),
       me: me is Map<String, dynamic> ? _entry(me) : null,
       churchName: _toStr(meta['church_name']),
       isNetwork: _toStr(meta['scope']) == 'network',
+      players: _toInt(meta['players']) ?? 0,
+      hidden: _toBool(meta['hidden']),
+      resetsAt: resets == null ? null : DateTime.tryParse(resets)?.toLocal(),
+      previousRank: _toInt(previous['rank']),
+      previousPoints: _toInt(previous['points']),
+      podium: rows(meta['podium']),
+      around: rows(meta['around']),
     );
   }
 }

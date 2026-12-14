@@ -36,6 +36,9 @@ class DailyChallengeRepositoryImpl implements DailyChallengeRepository {
       _remote.getRanking(period: period);
 
   @override
+  Future<bool> setRankingVisibility({required bool hidden}) => _remote.setRankingVisibility(hidden: hidden);
+
+  @override
   Future<DailyChallengeHistoryPage> getHistory({int page = 1}) =>
       _remote.getHistory(page: page);
 

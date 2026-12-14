@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:iumec/data/models/daily_challenge_model.dart';
 import 'package:iumec/domain/entities/daily_challenge.dart';
+import 'package:iumec/presentation/providers/daily_challenge_rank_motion.dart';
 
 void main() {
   group('DailyChallengeTodayModel', () {
@@ -120,5 +121,37 @@ void main() {
     expect(ranking.entries.where((e) => e.isMe), hasLength(1));
     expect(ranking.me?.rank, 2);
     expect(ranking.churchName, 'IUMEC Central');
+  });
+
+  test('ranking reads the board and how the member moved', () {
+    Map<String, dynamic> row(int rank, String name, int points, {bool me = false}) =>
+        {'rank': rank, 'display_name': name, 'points': points, 'current_streak': 2, 'is_me': me};
+    final ranking = DailyChallengeRankingModel.fromJson({
+      'data': [row(1, 'Ana P.', 90)],
+      'meta': {
+        'period': 'week',
+        'scope': 'network',
+        'players': 12,
+        'hidden': false,
+        'resets_at': '2026-12-21T00:00:00-05:00',
+        'previous': {'rank': 5, 'points': 40},
+        'podium': [row(1, 'Ana P.', 90), row(2, 'Luis V.', 80), row(3, 'Sara L.', 75)],
+        'around': [row(2, 'Luis V.', 80), row(3, 'Sara L.', 75), row(4, 'Rosa M.', 70, me: true), row(5, 'Pablo E.', 60)],
+      },
+    });
+
+    expect(ranking.players, 12);
+    expect(ranking.isNetwork, isTrue);
+    expect(ranking.resetsAt, isNotNull);
+    expect(ranking.podium, hasLength(3));
+    expect(ranking.mine?.rank, 4);
+    expect(ranking.mine?.initials, 'RM');
+
+    final motion = ChallengeRankMotion.of(ranking)!;
+    expect(motion.rose, isTrue);
+    expect(motion.places, 1);
+    expect(motion.pointsGained, 30);
+    expect(motion.otherName, 'Pablo E.');
+    expect(motion.fromRankOf(ranking.around[3]), 4);
   });
 }
