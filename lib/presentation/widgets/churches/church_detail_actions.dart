@@ -43,7 +43,7 @@ class ChurchDetailActions extends StatelessWidget {
           Expanded(
             child: OutlinedButton(
               style: OutlinedButton.styleFrom(shape: shape, padding: padding),
-              onPressed: () => ChurchShare.email(email!),
+              onPressed: () => ChurchShare.email(email),
               child: tile(Icons.mail_outline, context.tr('Correo')),
             ),
           ),

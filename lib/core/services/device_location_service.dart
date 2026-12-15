@@ -15,7 +15,7 @@ class DeviceLocationService {
       if (!await Geolocator.isLocationServiceEnabled()) return null;
       final permission = await Geolocator.checkPermission();
       if (!_granted(permission)) return null;
-      return _read();
+      return await _read();
     } catch (e) {
       debugPrint('[DeviceLocation] $e');
       return null;
@@ -32,7 +32,7 @@ class DeviceLocationService {
         permission = await Geolocator.requestPermission();
       }
       if (!_granted(permission)) return null;
-      return _read();
+      return await _read();
     } catch (e) {
       debugPrint('[DeviceLocation] $e');
       return null;

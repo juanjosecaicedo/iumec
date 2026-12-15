@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../design_system.dart';
 import '../../../domain/entities/church_directory_entry.dart';
 import 'church_card.dart';
 
