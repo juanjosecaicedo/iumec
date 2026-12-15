@@ -29,6 +29,8 @@ import 'package:iumec/core/services/daily_content_refresh_service.dart'
     as _i116;
 import 'package:iumec/core/services/in_app_update_service.dart' as _i248;
 import 'package:iumec/core/services/device_location_service.dart' as _i9910;
+import 'package:iumec/presentation/providers/attendance_calendar_provider.dart'
+    as _i9912;
 import 'package:iumec/presentation/providers/churches_directory_provider.dart'
     as _i9911;
 import 'package:iumec/core/services/notification_navigation_service.dart'
@@ -1760,6 +1762,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i70.GetChurchesUseCase>(
       () => _i70.GetChurchesUseCase(gh<_i636.ChurchRepository>()),
+    );
+    gh.factory<_i9912.AttendanceCalendarProvider>(
+      () => _i9912.AttendanceCalendarProvider(gh<_i70.GetChurchesUseCase>()),
     );
     gh.lazySingleton<_i17.CopyWorshipSongUseCase>(
       () => _i17.CopyWorshipSongUseCase(gh<_i854.WorshipSongsRepository>()),

@@ -84,6 +84,18 @@ class MyAttendancesProvider extends ChangeNotifier {
 
   Future<void> refresh(int memberId) => loadFirst(memberId);
 
+  /// Loads older pages until the history reaches back to [from] (the calendar
+  /// shows whole months). Assumes the API returns newest first.
+  Future<void> loadUntil(int memberId, DateTime from) async {
+    while (hasMore &&
+        !_loading &&
+        !_loadingMore &&
+        _error == null &&
+        (_items.isEmpty || !_items.last.date.toLocal().isBefore(from))) {
+      await loadMore(memberId);
+    }
+  }
+
   void reset() {
     _items = [];
     _summary = null;
