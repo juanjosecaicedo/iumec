@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-
 import '../../../core/l10n/app_strings.dart';
+
+/// The churches search box. Its look comes from the theme's input style.
 class ChurchesSearchBar extends StatelessWidget {
   final TextEditingController searchController;
   final ValueChanged<String> onSearchChanged;
@@ -13,48 +14,25 @@ class ChurchesSearchBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    return Container(
-      decoration: BoxDecoration(
-        color: cs.surfaceContainerLowest,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: cs.outlineVariant),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.03),
-            blurRadius: 6,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: TextField(
+    return ValueListenableBuilder<TextEditingValue>(
+      valueListenable: searchController,
+      builder: (context, value, _) => TextField(
         controller: searchController,
         onChanged: onSearchChanged,
         textInputAction: TextInputAction.search,
-        style: TextStyle(fontSize: 12.5, color: cs.onSurface),
         decoration: InputDecoration(
-          filled: false,
-          hintText: context.tr('Buscar por ciudad, barrio o nombre...'),
-          hintStyle: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
-          prefixIcon: Icon(
-            Icons.search,
-            size: 18,
-            color: cs.onSurfaceVariant,
-          ),
-          suffixIcon: searchController.text.isNotEmpty
-              ? IconButton(
-                  icon: const Icon(Icons.clear, size: 16),
+          hintText: context.tr('Ciudad, barrio o nombre'),
+          prefixIcon: const Icon(Icons.search, size: 20),
+          suffixIcon: value.text.isEmpty
+              ? null
+              : IconButton(
+                  tooltip: context.tr('Borrar búsqueda'),
+                  icon: const Icon(Icons.close, size: 18),
                   onPressed: () {
                     searchController.clear();
                     onSearchChanged('');
                   },
-                )
-              : null,
-          border: InputBorder.none,
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: 12,
-            vertical: 11,
-          ),
+                ),
         ),
       ),
     );

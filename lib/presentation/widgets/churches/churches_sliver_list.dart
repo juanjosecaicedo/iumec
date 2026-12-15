@@ -1,15 +1,14 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../design_system.dart';
-import '../../../domain/entities/church.dart';
+import '../../../domain/entities/church_directory_entry.dart';
 import 'church_card.dart';
 
 class ChurchesSliverList extends StatelessWidget {
-  final List<Church> churches;
+  final List<ChurchDirectoryEntry> entries;
   final double margin;
 
   const ChurchesSliverList({
     super.key,
-    required this.churches,
+    required this.entries,
     required this.margin,
   });
 
@@ -18,10 +17,9 @@ class ChurchesSliverList extends StatelessWidget {
     return SliverPadding(
       padding: EdgeInsets.symmetric(horizontal: margin),
       sliver: SliverList.separated(
-        itemCount: churches.length,
-        separatorBuilder: (_, _) =>
-            const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
-        itemBuilder: (_, i) => ChurchCard(church: churches[i]),
+        itemCount: entries.length,
+        separatorBuilder: (_, _) => const SizedBox(height: 12),
+        itemBuilder: (_, i) => ChurchCard(entry: entries[i]),
       ),
     );
   }

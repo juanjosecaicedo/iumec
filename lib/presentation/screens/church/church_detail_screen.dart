@@ -1,18 +1,31 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/di/injection.dart';
-import '../../../core/utils/color_utils.dart';
+import '../../../core/l10n/app_strings.dart';
 import '../../../domain/entities/church.dart';
+import '../../../domain/entities/church_directory_entry.dart';
 import '../../providers/events_provider.dart';
 import '../../providers/member_session_provider.dart';
-import '../../widgets/church_planning_calendar_widget.dart';
-import '../../widgets/churches/church_detail_header_banner.dart';
-import '../../widgets/churches/church_services_schedule_widget.dart';
-import '../../widgets/churches/church_upcoming_events_section.dart';
+import '../../widgets/churches/church_detail_body.dart';
+import '../../widgets/churches/church_share.dart';
 
+/// One church: where it is, how to get there and contact it, when it meets,
+/// its upcoming events and (for its own members) the planning calendar.
 class ChurchDetailScreen extends StatefulWidget {
   final Church church;
-  const ChurchDetailScreen({super.key, required this.church});
+
+  /// Distance from the member, when the list already knew it.
+  final double? distanceKm;
+
+  const ChurchDetailScreen({super.key, required this.church, this.distanceKm});
+
+  static Future<void> open(BuildContext context, ChurchDirectoryEntry entry) =>
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => ChurchDetailScreen(church: entry.church, distanceKm: entry.distanceKm),
+        ),
+      );
 
   @override
   State<ChurchDetailScreen> createState() => _ChurchDetailScreenState();
@@ -38,65 +51,26 @@ class _ChurchDetailScreenState extends State<ChurchDetailScreen> {
   @override
   Widget build(BuildContext context) {
     final church = widget.church;
-    final cs = Theme.of(context).colorScheme;
-    final color = parseHexColor(church.color, fallback: cs.primary);
-
     return MultiProvider(
       providers: [
         ChangeNotifierProvider.value(value: _eventsProvider),
         ChangeNotifierProvider.value(value: sl<MemberSessionProvider>()),
       ],
       child: Scaffold(
-        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
-          backgroundColor: cs.surfaceContainerLowest,
           elevation: 0,
-          leading: IconButton(
-            icon: Icon(Icons.arrow_back, color: cs.onSurface),
-            onPressed: () => Navigator.pop(context),
-          ),
-          title: Text(
-            church.name,
-            style: Theme.of(context).textTheme.headlineSmall!.copyWith(
-              fontWeight: FontWeight.bold,
-              fontSize: 18,
+          scrolledUnderElevation: 0,
+          actions: [
+            IconButton(
+              tooltip: context.tr('Compartir sede'),
+              icon: const Icon(Icons.ios_share),
+              onPressed: () => ChurchShare.share(context, church),
             ),
-          ),
+            const SizedBox(width: 4),
+          ],
         ),
-        body: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ChurchDetailHeaderBanner(church: church, color: color),
-              const SizedBox(height: 24),
-              ChurchUpcomingEventsSection(church: church),
-              _buildPlanningSection(church),
-              const SizedBox(height: 24),
-              ChurchServicesScheduleWidget(
-                services: church.services,
-                churchColor: color,
-              ),
-              const SizedBox(height: 32),
-            ],
-          ),
-        ),
+        body: ChurchDetailBody(church: church, distanceKm: widget.distanceKm),
       ),
     );
   }
-
-  Widget _buildPlanningSection(Church church) =>
-      Consumer<MemberSessionProvider>(
-        builder: (context, session, _) {
-          final profile = session.profile;
-          if (profile?.churchId?.toString() != church.id)
-            return const SizedBox.shrink();
-          return Padding(
-            padding: const EdgeInsets.only(top: 24),
-            child: ChurchPlanningCalendarWidget(
-              church: church,
-              documentNumber: profile!.documentNumber,
-            ),
-          );
-        },
-      );
 }

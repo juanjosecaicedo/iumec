@@ -28,6 +28,9 @@ import 'package:iumec/presentation/providers/metronome_provider.dart' as _i9907;
 import 'package:iumec/core/services/daily_content_refresh_service.dart'
     as _i116;
 import 'package:iumec/core/services/in_app_update_service.dart' as _i248;
+import 'package:iumec/core/services/device_location_service.dart' as _i9910;
+import 'package:iumec/presentation/providers/churches_directory_provider.dart'
+    as _i9911;
 import 'package:iumec/core/services/notification_navigation_service.dart'
     as _i1041;
 import 'package:iumec/core/services/push_notification_service.dart' as _i1052;
@@ -2228,6 +2231,14 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i786.ChurchSelectorProvider>(
       () => _i786.ChurchSelectorProvider(gh<_i924.GetChurchesPagedUseCase>()),
+    );
+    gh.lazySingleton<_i9910.DeviceLocationService>(
+      () => _i9910.DeviceLocationService(),
+    );
+    gh.factory<_i9911.ChurchesDirectoryProvider>(
+      () => _i9911.ChurchesDirectoryProvider(
+        gh<_i9910.DeviceLocationService>(),
+      ),
     );
     gh.lazySingleton<_i417.WorshipOrganizersProvider>(
       () => _i417.WorshipOrganizersProvider(

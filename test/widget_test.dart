@@ -49,7 +49,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
 
-    expect(find.text('Nuestras Sedes'), findsOneWidget);
+    expect(find.text('Ciudad, barrio o nombre'), findsOneWidget);
 
     await tester.tap(registroTab);
     await tester.pump();

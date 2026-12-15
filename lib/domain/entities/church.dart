@@ -1,5 +1,6 @@
 import 'church_service.dart';
 import 'church_social_links.dart';
+import 'geo_point.dart';
 
 class Church {
   final String id;
@@ -31,6 +32,9 @@ class Church {
     this.services = const [],
     this.socialLinks = const ChurchSocialLinks(),
   });
+
+  /// Where the church is on the map, when the API sent valid coordinates.
+  GeoPoint? get point => GeoPoint.tryParse(latitude, longitude);
 
   String get typeLabel {
     switch (churchType) {

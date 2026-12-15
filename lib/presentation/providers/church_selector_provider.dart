@@ -17,12 +17,16 @@ class ChurchSelectorProvider extends ChangeNotifier {
   int _currentPage = 0;
   int _lastPage = 1;
   String _searchQuery = '';
+  int _total = 0;
 
   List<Church> get churches => List.unmodifiable(_churches);
   bool get isLoading => _isLoading;
   bool get isLoadingMore => _isLoadingMore;
   String? get error => _error;
   bool get hasMore => _currentPage < _lastPage;
+
+  /// How many churches match the current search on the server, loaded or not.
+  int get total => _total > _churches.length ? _total : _churches.length;
 
   Future<void> initialize() async {
     _churches.clear();
@@ -49,6 +53,14 @@ class ChurchSelectorProvider extends ChangeNotifier {
     await _fetchPage(_currentPage + 1);
   }
 
+  /// Loads the remaining pages, for views that need every church at once
+  /// (the map, sorting by distance, today's services).
+  Future<void> loadAll() async {
+    while (hasMore && _error == null && !_isLoading && !_isLoadingMore) {
+      await _fetchPage(_currentPage + 1);
+    }
+  }
+
   Future<void> retry() async {
     _error = null;
     await _fetchPage(_currentPage == 0 ? 1 : _currentPage + 1);
@@ -72,6 +84,7 @@ class ChurchSelectorProvider extends ChangeNotifier {
       _churches.addAll(result.items);
       _currentPage = result.currentPage;
       _lastPage = result.lastPage;
+      _total = result.total;
       _error = null;
     } on ServerFailure catch (f) {
       _error = f.message;

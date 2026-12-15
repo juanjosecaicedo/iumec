@@ -1,73 +1,67 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../design_system.dart';
-import '../../providers/church_selector_provider.dart';
-import 'churches_empty_state.dart';
-import 'churches_error_state.dart';
-import 'churches_load_more_indicator.dart';
+import 'package:provider/provider.dart';
+import '../../../domain/entities/church_directory_entry.dart';
+import '../../providers/churches_directory_provider.dart';
+import '../daily_challenge/adaptive/challenge_breakpoints.dart';
+import 'churches_filter_chips.dart';
+import 'churches_list_pane.dart';
+import 'churches_map_pane.dart';
 import 'churches_search_header.dart';
-import 'churches_sliver_list.dart';
 
+/// Lays out the churches tab: on phones and tablets in portrait the list or
+/// the map (switched in the header); from tablets in landscape up, the list
+/// beside the map.
 class ChurchesContent extends StatelessWidget {
-  final ScrollController scrollController;
-  final ChurchSelectorProvider provider;
   final TextEditingController searchController;
   final ValueChanged<String> onSearchChanged;
+  final Future<void> Function() onRefresh;
 
   const ChurchesContent({
     super.key,
-    required this.scrollController,
-    required this.provider,
     required this.searchController,
     required this.onSearchChanged,
+    required this.onRefresh,
   });
 
   @override
   Widget build(BuildContext context) {
-    final double margin = LuminaFaithDesignSystem.getPageMargin(context);
-
-    return CustomScrollView(
-      controller: scrollController,
-      physics: const AlwaysScrollableScrollPhysics(),
-      slivers: [
-        SliverToBoxAdapter(
-          child: ChurchesSearchHeader(
-            totalChurches: provider.churches.length,
+    final view = context.select<ChurchesDirectoryProvider, ChurchesView>((p) => p.view);
+    return LayoutBuilder(builder: (context, constraints) {
+      final wide = ChallengeBreakpoints.isWide(constraints.maxWidth);
+      ChurchesListPane list() => ChurchesListPane(
             searchController: searchController,
             onSearchChanged: onSearchChanged,
+            onRefresh: onRefresh,
+            showViewToggle: !wide,
+          );
+
+      if (wide) {
+        return Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: ChallengeBreakpoints.split),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              SizedBox(width: 420, child: list()),
+              VerticalDivider(width: 1, color: Theme.of(context).colorScheme.outlineVariant),
+              const Expanded(child: ChurchesMapPane()),
+            ]),
           ),
-        ),
-        if (provider.isLoading)
-          const SliverFillRemaining(
-            child: Center(child: CircularProgressIndicator()),
-          )
-        else if (provider.error != null && provider.churches.isEmpty)
-          SliverFillRemaining(
-            child: ChurchesErrorState(
-              message: provider.error!,
-              onRetry: provider.retry,
-            ),
-          )
-        else if (provider.churches.isEmpty)
-          SliverFillRemaining(
-            child: ChurchesEmptyState(
-              hasQuery: searchController.text.isNotEmpty,
-            ),
-          )
-        else ...[
-          ChurchesSliverList(churches: provider.churches, margin: margin),
-          SliverToBoxAdapter(
-            child: ChurchesLoadMoreIndicator(
-              isLoadingMore: provider.isLoadingMore,
-              error: provider.error,
-              hasMore: provider.hasMore,
-              onRetry: provider.retry,
-            ),
+        );
+      }
+
+      if (view == ChurchesView.map) {
+        return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          ChurchesSearchHeader(
+            searchController: searchController,
+            onSearchChanged: onSearchChanged,
+            showViewToggle: true,
           ),
-          const SliverToBoxAdapter(
-            child: SizedBox(height: LuminaFaithDesignSystem.spaceLg),
-          ),
-        ],
-      ],
-    );
+          const ChurchesFilterChips(),
+          const SizedBox(height: 8),
+          const Expanded(child: ChurchesMapPane()),
+        ]);
+      }
+
+      return ChallengeReadable(child: list());
+    });
   }
 }

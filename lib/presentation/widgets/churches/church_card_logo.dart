@@ -2,50 +2,51 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/utils/church_formatters.dart';
 import '../../../domain/entities/church.dart';
 
+/// The church's logo, or its initials on a neutral tile. [onDark] is for the
+/// tile on the dark "nearest church" card.
 class ChurchCardLogo extends StatelessWidget {
   final Church church;
-  final Color color;
+  final double size;
+  final bool onDark;
 
-  const ChurchCardLogo({super.key, required this.church, required this.color});
+  const ChurchCardLogo({
+    super.key,
+    required this.church,
+    this.size = 44,
+    this.onDark = false,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final abbr = churchAbbreviation(church.name);
+    final cs = Theme.of(context).colorScheme;
+    final bg = onDark ? cs.surface : cs.surfaceContainer;
+    final initials = Center(
+      child: Text(
+        churchAbbreviation(church.name),
+        style: TextStyle(
+          color: cs.onSurface,
+          fontWeight: FontWeight.w700,
+          fontSize: size * 0.3,
+        ),
+      ),
+    );
+    final logo = church.logoUrl;
 
     return Container(
-      width: 44,
-      height: 44,
+      width: size,
+      height: size,
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.withValues(alpha: 0.25)),
+        color: bg,
+        borderRadius: BorderRadius.circular(size * 0.28),
       ),
       clipBehavior: Clip.antiAlias,
-      child: church.logoUrl != null && church.logoUrl!.isNotEmpty
+      child: logo != null && logo.isNotEmpty
           ? Image.network(
-              church.logoUrl!,
+              logo,
               fit: BoxFit.cover,
-              errorBuilder: (_, _, _) => Center(
-                child: Text(
-                  abbr,
-                  style: TextStyle(
-                    color: color,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 13,
-                  ),
-                ),
-              ),
+              errorBuilder: (_, _, _) => initials,
             )
-          : Center(
-              child: Text(
-                abbr,
-                style: TextStyle(
-                  color: color,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 13,
-                ),
-              ),
-            ),
+          : initials,
     );
   }
 }
