@@ -6,7 +6,8 @@ class MemberListScaffold extends StatelessWidget {
   final String? subtitle;
   final String fabHeroTag;
   final VoidCallback onLogout;
-  final VoidCallback onAdd;
+  /// Shows the + button when set.
+  final VoidCallback? onAdd;
   final Widget body;
 
   const MemberListScaffold({
@@ -15,7 +16,7 @@ class MemberListScaffold extends StatelessWidget {
     this.subtitle,
     required this.fabHeroTag,
     required this.onLogout,
-    required this.onAdd,
+    this.onAdd,
     required this.body,
   });
 
@@ -27,11 +28,13 @@ class MemberListScaffold extends StatelessWidget {
         subtitle: subtitle,
         onLogout: onLogout,
       ),
-      floatingActionButton: FloatingActionButton(
-        heroTag: fabHeroTag,
-        onPressed: onAdd,
-        child: const Icon(Icons.add),
-      ),
+      floatingActionButton: onAdd == null
+          ? null
+          : FloatingActionButton(
+              heroTag: fabHeroTag,
+              onPressed: onAdd,
+              child: const Icon(Icons.add),
+            ),
       body: body,
     );
   }
