@@ -13,11 +13,15 @@ class AppointmentDetailScreen extends StatefulWidget {
   final int memberId;
   final void Function(Appointment updated)? onCancelled;
 
+  /// Opens the booking form from the list, after closing this screen.
+  final VoidCallback? onBookAnother;
+
   const AppointmentDetailScreen({
     super.key,
     required this.appointmentId,
     required this.memberId,
     this.onCancelled,
+    this.onBookAnother,
   });
 
   @override
@@ -52,22 +56,9 @@ class _AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.surfaceContainerLowest,
         elevation: 0,
         scrolledUnderElevation: 0,
-        title: Text(
-          context.tr('Detalle de cita'),
-          style: Theme.of(context).textTheme.headlineSmall!.copyWith(
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(1),
-          child: Container(
-            color: Theme.of(context).colorScheme.outlineVariant,
-            height: 1,
-          ),
-        ),
+        title: Text(context.tr('Cita')),
       ),
       body: switch (provider.status) {
         DetailStatus.loading => const Center(
@@ -93,6 +84,12 @@ class _AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
                     memberId: widget.memberId,
                     onRescheduled: widget.onCancelled,
                   ),
+                  onBookAnother: widget.onBookAnother == null
+                      ? null
+                      : () {
+                          Navigator.pop(context);
+                          widget.onBookAnother!();
+                        },
                 ),
       },
     );

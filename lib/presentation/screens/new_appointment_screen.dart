@@ -1,94 +1,26 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:provider/provider.dart';
-import '../../domain/entities/appointment.dart';
-import '../providers/new_appointment_provider.dart';
-import '../widgets/new_appointment/appointment_actions.dart';
-import '../widgets/new_appointment/appointment_card.dart';
-import '../widgets/new_appointment/appointment_form.dart';
-import '../widgets/new_appointment/appointment_pickers.dart';
+import '../../core/l10n/app_strings.dart';
+import '../widgets/appointments/new_appointment_form.dart';
+import '../widgets/daily_challenge/adaptive/challenge_breakpoints.dart';
 
-class NewAppointmentScreen extends StatefulWidget {
+/// Booking an appointment on phones and tablets in portrait. Wide windows
+/// show the same form beside the list instead.
+class NewAppointmentScreen extends StatelessWidget {
   final int memberId;
   final VoidCallback? onCreated;
 
-  const NewAppointmentScreen({
-    super.key,
-    required this.memberId,
-    this.onCreated,
-  });
-
-  @override
-  State<NewAppointmentScreen> createState() => _NewAppointmentScreenState();
-}
-
-class _NewAppointmentScreenState extends State<NewAppointmentScreen> {
-  final _notesController = TextEditingController();
-  final _locationController = TextEditingController();
-  AppointmentCategory? _selectedCategory;
-  AppointmentType _selectedType = AppointmentType.inPerson;
-  DateTime? _selectedDate;
-  TimeOfDay? _selectedTime;
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback(
-      (_) => context.read<NewAppointmentProvider>().loadCategories(),
-    );
-  }
-
-  @override
-  void dispose() {
-    _notesController.dispose();
-    _locationController.dispose();
-    super.dispose();
-  }
+  const NewAppointmentScreen({super.key, required this.memberId, this.onCreated});
 
   @override
   Widget build(BuildContext context) {
-    final provider = context.watch<NewAppointmentProvider>();
     return Scaffold(
-      backgroundColor: Theme.of(context).colorScheme.surfaceContainerLowest,
-      body: AppointmentCard(
-        provider: provider,
-        form: AppointmentForm(
-          provider: provider,
-          selectedCategory: _selectedCategory,
-          selectedType: _selectedType,
-          selectedDate: _selectedDate,
-          selectedTime: _selectedTime,
-          locationController: _locationController,
-          notesController: _notesController,
-          onCategoryChanged: (v) => setState(() => _selectedCategory = v),
-          onTypeChanged: (v) => setState(() => _selectedType = v),
-          onPickDate: () async {
-            final p = await pickAppointmentDate(context);
-            if (p != null && mounted) {
-              setState(() {
-                _selectedDate = p;
-                _selectedTime = null;
-              });
-            }
-          },
-          onPickTime: () async {
-            final p = await pickAppointmentTime(
-              context,
-              selectedDate: _selectedDate,
-            );
-            if (p != null && mounted) setState(() => _selectedTime = p);
-          },
-          onSubmit: () => submitNewAppointment(
-            context,
-            memberId: widget.memberId,
-            category: _selectedCategory,
-            type: _selectedType,
-            date: _selectedDate,
-            time: _selectedTime,
-            location: _locationController.text,
-            notes: _notesController.text,
-            onCreated: widget.onCreated,
-          ),
-        ),
+      appBar: AppBar(
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        title: Text(context.tr('Nueva cita')),
+      ),
+      body: ChallengeReadable(
+        child: NewAppointmentForm(memberId: memberId, onCreated: onCreated),
       ),
     );
   }
