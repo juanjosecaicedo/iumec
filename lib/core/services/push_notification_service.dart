@@ -54,6 +54,19 @@ class PushNotificationService {
   String? _currentToken;
   String? _cachedDeviceName;
 
+  /// Asks for notification permission later (from onboarding) instead of
+  /// at start-up. Set before [init].
+  bool deferPermission = false;
+
+  /// Asks for notification permission now and registers the device. Used by
+  /// the onboarding once the person turns notifications on.
+  Future<void> enableNotifications() async {
+    if (!_supported) return;
+    await _requestPermissions();
+    await _syncToken();
+    if (!kIsWeb) await _subscribeToDefaultTopics();
+  }
+
   Future<void> init({int? memberId}) async {
     _currentMemberId = memberId;
     if (_initialized) return;
@@ -82,10 +95,12 @@ class PushNotificationService {
     if (!kIsWeb) {
       await _initLocalNotifications();
     }
-    await _requestPermissions();
-    await _syncToken();
-    if (!kIsWeb) {
-      await _subscribeToDefaultTopics();
+    if (!deferPermission) {
+      await _requestPermissions();
+      await _syncToken();
+      if (!kIsWeb) {
+        await _subscribeToDefaultTopics();
+      }
     }
 
     FirebaseMessaging.onMessage.listen((message) {
