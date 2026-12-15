@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../../design_system.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/member_session_provider.dart';
+import '../navigation_tab_indices.dart';
 import 'home_admin_header_bar.dart';
 import 'home_admin_metrics_section.dart';
 import 'home_daily_sections.dart';
@@ -55,6 +56,7 @@ class HomeBody extends StatelessWidget {
                     ),
                   HomeMemberOrGuestCard(
                     onOpenAppointments: () => onNavigateToTab(3),
+                    onOpenCommunity: () => onNavigateToTab(NavigationTabIndex.community),
                   ),
                   if (memberId != null)
                     HomeNextServiceSection(key: ValueKey(memberId), memberId: memberId),

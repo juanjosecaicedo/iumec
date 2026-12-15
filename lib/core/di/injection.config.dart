@@ -29,6 +29,8 @@ import 'package:iumec/core/services/daily_content_refresh_service.dart'
     as _i116;
 import 'package:iumec/core/services/in_app_update_service.dart' as _i248;
 import 'package:iumec/core/services/device_location_service.dart' as _i9910;
+import 'package:iumec/presentation/providers/member_birthday_provider.dart'
+    as _i9913;
 import 'package:iumec/presentation/providers/attendance_calendar_provider.dart'
     as _i9912;
 import 'package:iumec/presentation/providers/churches_directory_provider.dart'
@@ -1485,6 +1487,9 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i44.GetMemberFullProfileUseCase(
         gh<_i1058.MemberSettingsRepository>(),
       ),
+    );
+    gh.lazySingleton<_i9913.MemberBirthdayProvider>(
+      () => _i9913.MemberBirthdayProvider(gh<_i44.GetMemberFullProfileUseCase>()),
     );
     gh.lazySingleton<_i944.RemoveFamilyMemberUseCase>(
       () => _i944.RemoveFamilyMemberUseCase(
