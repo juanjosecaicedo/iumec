@@ -118,6 +118,7 @@ void main() {
             'data': {
               'member_id': 7,
               'score': 85,
+              'daily_challenge': {'accuracy': 80, 'answers': 12},
               'breakdown': {'baptism': 30, 'teams': 25},
               'milestones': {
                 'made_decision': true,
@@ -158,6 +159,7 @@ void main() {
     expect(profile.score, 85);
     expect(profile.milestones.baptized, isTrue);
     expect(profile.milestones.teamsCount, 2);
+    expect(profile.challengeAccuracy, 80);
 
     expect(birthdays.single, isA<MemberBirthdayModel>());
     expect(birthdays.single.fullName, 'Carlos Gómez');

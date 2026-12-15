@@ -24,10 +24,15 @@ class SpiritualProfile {
   final Map<String, int> breakdown;
   final SpiritualMilestones milestones;
 
+  /// Share of correct answers in the daily challenge (0–100), or null until
+  /// the member answers enough questions for it to count.
+  final int? challengeAccuracy;
+
   const SpiritualProfile({
     required this.memberId,
     required this.score,
     this.breakdown = const {},
     required this.milestones,
+    this.challengeAccuracy,
   });
 }

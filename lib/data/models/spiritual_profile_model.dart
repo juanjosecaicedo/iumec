@@ -6,6 +6,7 @@ class SpiritualProfileModel extends SpiritualProfile {
     required super.score,
     super.breakdown,
     required super.milestones,
+    super.challengeAccuracy,
   });
 
   factory SpiritualProfileModel.fromJson(Map<String, dynamic> json) {
@@ -16,11 +17,13 @@ class SpiritualProfileModel extends SpiritualProfile {
     );
     final rawMilestones = data['milestones'] as Map<String, dynamic>? ?? {};
     final rawTeams = rawMilestones['teams'] as List<dynamic>? ?? const [];
+    final challenge = data['daily_challenge'] as Map<String, dynamic>? ?? const {};
 
     return SpiritualProfileModel(
       memberId: (data['member_id'] as num?)?.toInt() ?? 0,
       score: (data['score'] as num?)?.toInt() ?? 0,
       breakdown: breakdown,
+      challengeAccuracy: (challenge['accuracy'] as num?)?.toInt(),
       milestones: SpiritualMilestones(
         madeDecision: rawMilestones['made_decision'] as bool? ?? false,
         decisionDate: rawMilestones['decision_date'] as String?,
