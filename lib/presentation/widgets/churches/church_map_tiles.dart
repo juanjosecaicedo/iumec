@@ -11,7 +11,8 @@ class ChurchMapTiles {
         userAgentPackageName: 'com.juan.iumec',
       );
 
-  static Widget attribution(BuildContext context) => SimpleAttributionLayer(
+  // ignore: deprecated_member_use
+  static Widget attribution(BuildContext context) => SimpleAttributionWidget(
         backgroundColor: Theme.of(context).colorScheme.surface.withValues(alpha: 0.85),
         source: const Text(_attribution),
       );
