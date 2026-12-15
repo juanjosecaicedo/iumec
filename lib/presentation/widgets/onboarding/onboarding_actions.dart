@@ -14,10 +14,18 @@ class OnboardingActions extends StatelessWidget {
   Widget build(BuildContext context) {
     const tall = Size(0, 54);
     final p = props;
+    final cs = Theme.of(context).colorScheme;
+    // The design asks for a solid green main button here, not the theme's
+    // light green tonal one.
+    final solid = FilledButton.styleFrom(
+      minimumSize: tall,
+      backgroundColor: cs.primary,
+      foregroundColor: cs.onPrimary,
+    );
 
     if (p.isLast) {
       final identify = FilledButton(
-        style: FilledButton.styleFrom(minimumSize: tall),
+        style: solid,
         onPressed: p.busy ? null : () => p.onExit(OnboardingExit.identify),
         child: Text(context.tr('Identificarme con mi cédula')),
       );
@@ -38,7 +46,7 @@ class OnboardingActions extends StatelessWidget {
     }
 
     final next = FilledButton(
-      style: FilledButton.styleFrom(minimumSize: tall),
+      style: solid,
       onPressed: p.onNext,
       child: Text(context.tr(p.step == 0 ? 'Comenzar' : 'Siguiente')),
     );
