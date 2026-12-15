@@ -1,7 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
+import '../../../design_system.dart';
 import '../../../domain/entities/spiritual_profile.dart';
+import 'spiritual_breakdown_section.dart';
+import 'spiritual_milestone_row.dart';
 
+/// The member's points and their steps of faith as a checklist: done steps
+/// with a check, pending ones in gray, the daily challenge accuracy as a bar,
+/// and where the points come from.
 class SpiritualProfileCard extends StatelessWidget {
   final SpiritualProfile profile;
   const SpiritualProfileCard({super.key, required this.profile});
@@ -10,80 +16,70 @@ class SpiritualProfileCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final m = profile.milestones;
-    final chips = [
-      (m.madeDecision, context.tr('Decisión de fe'), Icons.favorite_outline),
-      (m.baptized, context.tr('Bautizado'), Icons.water_drop_outlined),
-      (m.isPastor, context.tr('Pastor'), Icons.workspace_premium_outlined),
-      (m.teamsCount > 0, '${m.teamsCount} ${context.tr('Equipos')}', Icons.groups_outlined),
-      (profile.challengeAccuracy != null, _challenge(context), Icons.menu_book_outlined),
-    ];
-
-    return Card(
-      elevation: 0,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: cs.outlineVariant.withValues(alpha: 0.7)),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                const Icon(Icons.auto_awesome),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(context.tr('Perfil Espiritual'),
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
-                ),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(color: Theme.of(context).colorScheme.primaryContainer, borderRadius: BorderRadius.circular(12)),
-                  child: Text('${profile.score} pts',
-                      style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          color: Theme.of(context).colorScheme.primary)),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final c in chips)
-                  Chip(
-                    avatar: Icon(
-                      c.$3,
-                      size: 16,
-                      color: c.$1 ? cs.onSurface : cs.onSurfaceVariant,
-                    ),
-                    label: Text(
-                      c.$2,
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: c.$1 ? cs.onSurface : cs.onSurfaceVariant,
-                        fontWeight: c.$1 ? FontWeight.w600 : FontWeight.normal,
-                      ),
-                    ),
-                    backgroundColor: c.$1
-                        ? cs.surfaceContainer
-                        : cs.surfaceContainerLow,
-                    side: BorderSide.none,
-                  ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  /// Correct answers in the daily challenge, which counts in the spiritual score.
-  String _challenge(BuildContext context) {
     final accuracy = profile.challengeAccuracy;
-    if (accuracy == null) return context.tr('Reto diario');
-    return context.tr('Reto diario: {n} % de aciertos').replaceAll('{n}', '$accuracy');
+    final teams = m.teams.where((t) => t.trim().isNotEmpty).join(' · ');
+
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: cs.surface,
+        borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusXl - 4),
+        border: Border.all(color: cs.outlineVariant),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [
+          Semantics(
+            label: '${profile.score} ${context.tr('puntos')}',
+            excludeSemantics: true,
+            child: Container(
+              width: 84,
+              height: 84,
+              decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: cs.onSurface, width: 2)),
+              child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                Text('${profile.score}', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: cs.onSurface)),
+                Text(context.tr('puntos'), style: TextStyle(fontSize: 11, color: cs.onSurfaceVariant)),
+              ]),
+            ),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(context.tr('Perfil espiritual'),
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: cs.onSurface)),
+              const SizedBox(height: 4),
+              Text(context.tr('Tus pasos de fe y tu participación en la iglesia.'),
+                  style: TextStyle(fontSize: 13, height: 1.4, color: cs.onSurfaceVariant)),
+            ]),
+          ),
+        ]),
+        const SizedBox(height: 10),
+        SpiritualMilestoneRow(
+          done: m.madeDecision,
+          title: context.tr('Decisión de fe'),
+          detail: m.madeDecision ? m.decisionDate : context.tr('Aún no registrada · habla con tu pastor'),
+        ),
+        SpiritualMilestoneRow(
+          done: m.baptized,
+          title: context.tr('Bautizado'),
+          detail: m.baptized ? m.baptismDate : context.tr('Aún no registrado'),
+        ),
+        if (m.teamsCount > 0)
+          SpiritualMilestoneRow(
+            done: true,
+            title: '${context.tr('Sirves en')} ${m.teamsCount} ${context.tr(m.teamsCount == 1 ? 'equipo' : 'equipos')}',
+            detail: teams.isEmpty ? null : teams,
+          ),
+        if (m.isPastor) SpiritualMilestoneRow(done: true, title: context.tr('Pastor')),
+        SpiritualMilestoneRow.progress(
+          title: context.tr('Reto diario'),
+          value: accuracy,
+          detail: accuracy == null
+              ? context.tr('Responde más retos para ver tu porcentaje')
+              : context.tr('de respuestas correctas'),
+          isLast: true,
+        ),
+        if (profile.breakdown.isNotEmpty) SpiritualBreakdownSection(breakdown: profile.breakdown),
+      ]),
+    );
   }
 }
