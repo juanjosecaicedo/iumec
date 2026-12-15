@@ -1,4 +1,5 @@
 import 'translations_appointments_en.dart';
+import 'translations_home_guest_en.dart';
 import 'translations_attendance_calendar_en.dart';
 import 'translations_churches_en.dart';
 import 'translations_daily_challenge_competition_en.dart';
@@ -21,6 +22,7 @@ const Map<String, String> enTranslations = {
   ...churchesEn,
   ...attendanceCalendarEn,
   ...appointmentsEn,
+  ...homeGuestEn,
   ...dailyChallengeCompetitionEn,
   ...dailyChallengeGameEn,
   ...dailyChallengePassageEn,
