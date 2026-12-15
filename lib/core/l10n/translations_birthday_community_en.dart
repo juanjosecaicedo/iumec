@@ -27,4 +27,8 @@ const Map<String, String> birthdayCommunityEn = {
   '¡Gracias!': 'Thank you!',
   '¡Gracias, Señor!': 'Thank you, Lord!',
   '¿De dónde salen tus puntos?': 'Where do your points come from?',
+  'Asistencia a eventos': 'Event attendance',
+  'Asistencia a cultos': 'Service attendance',
+  'Antigüedad': 'Seniority',
+  'pt': 'pt',
 };
