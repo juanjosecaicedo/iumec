@@ -14,6 +14,8 @@ import 'core/services/notification_navigation_service.dart';
 import 'core/services/push_notification_service.dart';
 import 'design_system.dart';
 import 'firebase_options.dart';
+import 'core/services/onboarding_prefs.dart';
+import 'presentation/widgets/onboarding/app_start_gate.dart';
 import 'presentation/providers/app_config_provider.dart';
 import 'presentation/providers/app_settings_provider.dart';
 import 'presentation/providers/auth_provider.dart';
@@ -21,7 +23,6 @@ import 'presentation/providers/auto_attendance_provider.dart';
 import 'presentation/providers/daily_verse_provider.dart';
 import 'presentation/providers/member_session_provider.dart';
 import 'presentation/providers/volunteering_config_provider.dart';
-import 'presentation/widgets/navigation_shell.dart';
 
 @pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
@@ -54,17 +55,23 @@ void main() async {
   await initializeDateFormatting('es_CO', null);
   await initializeDateFormatting('en', null);
   setupDependencies();
+  final onboardingDone = await OnboardingPrefs.isDone();
+  // Until the onboarding asks (or if notifications were left off there), the
+  // app doesn't show the notification prompt at start-up.
+  sl<PushNotificationService>().deferPermission =
+      !onboardingDone || await OnboardingPrefs.notificationsOff();
   sl<PushNotificationService>().init();
   sl<NotificationNavigationService>().init();
   sl<DailyContentRefreshService>().init();
   WidgetsBinding.instance.addPostFrameCallback((_) {
     sl<InAppUpdateService>().start();
   });
-  runApp(const IumecApp());
+  runApp(IumecApp(showOnboarding: !onboardingDone));
 }
 
 class IumecApp extends StatelessWidget {
-  const IumecApp({super.key});
+  final bool showOnboarding;
+  const IumecApp({super.key, this.showOnboarding = false});
 
   @override
   Widget build(BuildContext context) {
@@ -90,7 +97,7 @@ class IumecApp extends StatelessWidget {
           theme: LuminaFaithDesignSystem.themeData,
           darkTheme: LuminaFaithDesignSystem.darkThemeData,
           themeMode: settings.flutterThemeMode,
-          home: const NavigationShell(),
+          home: AppStartGate(showOnboarding: showOnboarding),
           supportedLocales: const [Locale('es'), Locale('en')],
           localizationsDelegates: appLocalizationDelegates,
           locale: settings.resolveLocale(appConfig.config?.systemLanguage),
