@@ -27,6 +27,7 @@ void openAppointmentDetailScreen(
           appointmentId: appointmentId,
           memberId: memberId,
           onCancelled: listProvider.replaceAppointment,
+          onBookAnother: () => openNewAppointmentScreen(context, memberId: memberId),
         ),
       ),
     ),

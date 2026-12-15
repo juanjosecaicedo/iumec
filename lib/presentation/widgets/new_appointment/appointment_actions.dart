@@ -5,7 +5,9 @@ import '../../../domain/entities/create_appointment_params.dart';
 import '../../providers/new_appointment_provider.dart';
 
 import '../../../core/l10n/app_strings.dart';
-Future<void> submitNewAppointment(
+/// Validates and sends the request. Returns true when the appointment was
+/// created; with [popOnSuccess] it also closes the screen.
+Future<bool> submitNewAppointment(
   BuildContext context, {
   required int memberId,
   required AppointmentCategory? category,
@@ -15,18 +17,19 @@ Future<void> submitNewAppointment(
   required String location,
   required String notes,
   VoidCallback? onCreated,
+  bool popOnSuccess = true,
 }) async {
-  if (category == null) return _showError(context, 'Selecciona una categoría.');
+  if (category == null) return _fail(context, 'Selecciona una categoría.');
   if (date == null || time == null) {
-    return _showError(context, 'Selecciona fecha y hora.');
+    return _fail(context, 'Selecciona fecha y hora.');
   }
   final loc = location.trim();
   if (type == AppointmentType.inPerson && loc.isEmpty) {
-    return _showError(context, 'Ingresa la ubicación para la cita presencial.');
+    return _fail(context, 'Ingresa la ubicación para la cita presencial.');
   }
   final trimmedNotes = notes.trim();
   if (trimmedNotes.isEmpty) {
-    return _showError(context, 'Ingresa una nota para la cita.');
+    return _fail(context, 'Ingresa una nota para la cita.');
   }
 
   final scheduledAt = DateTime(
@@ -47,14 +50,20 @@ Future<void> submitNewAppointment(
       meetingLink: null,
     ),
   );
-  if (!context.mounted) return;
+  if (!context.mounted) return success;
   if (success) {
     onCreated?.call();
-    Navigator.pop(context);
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(context.tr('Cita creada exitosamente.'))));
+    final messenger = ScaffoldMessenger.of(context);
+    final message = context.tr('Cita creada exitosamente.');
+    if (popOnSuccess) Navigator.pop(context);
+    messenger.showSnackBar(SnackBar(content: Text(message)));
   }
+  return success;
+}
+
+bool _fail(BuildContext context, String msg) {
+  _showError(context, context.tr(msg));
+  return false;
 }
 
 void showAppointmentError(BuildContext context, String msg) =>
