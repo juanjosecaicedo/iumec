@@ -10,7 +10,7 @@ import 'home_featured_event_section.dart';
 import 'home_featured_news_section.dart';
 import 'home_footer.dart';
 import 'home_hero_card.dart';
-import 'home_member_welcome_card.dart';
+import 'home_member_or_guest_card.dart';
 import 'home_next_service_section.dart';
 import 'home_social_channels_card.dart';
 
@@ -53,13 +53,9 @@ class HomeBody extends StatelessWidget {
                         onToggleMetrics: onToggleAdminMetrics,
                       ),
                     ),
-                  if (memberId != null)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 12),
-                      child: HomeMemberWelcomeCard(
-                        onOpenAppointments: () => onNavigateToTab(3),
-                      ),
-                    ),
+                  HomeMemberOrGuestCard(
+                    onOpenAppointments: () => onNavigateToTab(3),
+                  ),
                   if (memberId != null)
                     HomeNextServiceSection(key: ValueKey(memberId), memberId: memberId),
                   const HomeDailySections(),
