@@ -15,6 +15,7 @@ class SpiritualProfileCard extends StatelessWidget {
       (m.baptized, context.tr('Bautizado'), Icons.water_drop_outlined),
       (m.isPastor, context.tr('Pastor'), Icons.workspace_premium_outlined),
       (m.teamsCount > 0, '${m.teamsCount} ${context.tr('Equipos')}', Icons.groups_outlined),
+      (profile.challengeAccuracy != null, _challenge(context), Icons.menu_book_outlined),
     ];
 
     return Card(
@@ -77,5 +78,12 @@ class SpiritualProfileCard extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  /// Correct answers in the daily challenge, which counts in the spiritual score.
+  String _challenge(BuildContext context) {
+    final accuracy = profile.challengeAccuracy;
+    if (accuracy == null) return context.tr('Reto diario');
+    return context.tr('Reto diario: {n} % de aciertos').replaceAll('{n}', '$accuracy');
   }
 }
