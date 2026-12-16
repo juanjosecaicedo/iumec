@@ -2,13 +2,18 @@ import 'package:injectable/injectable.dart';
 import '../../domain/entities/daily_verse.dart';
 import '../../domain/entities/daily_verse_my_assignment.dart';
 import '../../domain/repositories/daily_verse_repository.dart';
+import '../../domain/entities/daily_verse_video.dart';
+import '../sources/remote/daily_verse_content_remote_data_source.dart';
 import '../sources/remote/daily_verse_remote_data_source.dart';
+import '../sources/remote/daily_verse_video_uploader.dart';
 
 @LazySingleton(as: DailyVerseRepository)
 class DailyVerseRepositoryImpl implements DailyVerseRepository {
   final DailyVerseRemoteDataSource _remote;
+  final DailyVerseContentRemoteDataSource _content;
+  final DailyVerseVideoUploader _uploader;
 
-  const DailyVerseRepositoryImpl(this._remote);
+  const DailyVerseRepositoryImpl(this._remote, this._content, this._uploader);
 
   @override
   Future<DailyVerseToday> getToday({
@@ -47,22 +52,16 @@ class DailyVerseRepositoryImpl implements DailyVerseRepository {
     required String decision,
     String? reason,
   }) {
-    return _remote.respondAssignment(
-      token: token,
-      decision: decision,
-      reason: reason,
-    );
+    return _content.respond(token: token, decision: decision, reason: reason);
   }
 
   @override
-  Future<Map<String, dynamic>> uploadVideoFile({
+  Future<DailyVerseUploadedVideo> uploadVideo({
     required String token,
-    required String filePath,
+    required DailyVerseVideoFile file,
+    required void Function(double progress) onProgress,
   }) {
-    return _remote.uploadVideoFile(
-      token: token,
-      filePath: filePath,
-    );
+    return _uploader.upload(token: token, file: file, onProgress: onProgress);
   }
 
   @override
@@ -70,10 +69,6 @@ class DailyVerseRepositoryImpl implements DailyVerseRepository {
     required String token,
     required Map<String, dynamic> data,
   }) {
-    return _remote.submitVerse(
-      token: token,
-      data: data,
-    );
+    return _content.submit(token: token, data: data);
   }
 }
-

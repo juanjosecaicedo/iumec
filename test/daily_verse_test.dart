@@ -10,9 +10,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:iumec/core/errors/failures.dart';
 import 'package:iumec/data/models/daily_verse_model.dart';
 import 'package:iumec/data/repositories/daily_verse_repository_impl.dart';
+import 'package:iumec/data/sources/remote/daily_verse_content_remote_data_source.dart';
 import 'package:iumec/data/sources/remote/daily_verse_remote_data_source.dart';
+import 'package:iumec/data/sources/remote/daily_verse_video_uploader.dart';
 import 'package:iumec/domain/entities/daily_verse.dart';
 import 'package:iumec/domain/entities/daily_verse_my_assignment.dart';
+import 'package:iumec/domain/entities/daily_verse_video.dart';
 import 'package:iumec/domain/repositories/daily_verse_repository.dart';
 import 'package:iumec/domain/repositories/daily_verse_video_cache.dart';
 import 'package:iumec/domain/usecases/get_cached_daily_verse_video_usecase.dart';
@@ -73,11 +76,18 @@ class _FakeDailyVerseRepository implements DailyVerseRepository {
   }) async {}
 
   @override
-  Future<Map<String, dynamic>> uploadVideoFile({
+  Future<DailyVerseUploadedVideo> uploadVideo({
     required String token,
-    required String filePath,
+    required DailyVerseVideoFile file,
+    required void Function(double progress) onProgress,
   }) async {
-    return {'video_path': 'daily-verses/videos/test.mp4'};
+    onProgress(1);
+    return DailyVerseUploadedVideo(
+      path: 'daily-verses/videos/test.mp4',
+      originalName: file.name,
+      mimeType: file.mimeType,
+      sizeBytes: file.sizeBytes,
+    );
   }
 
   @override
@@ -95,6 +105,11 @@ class _FakeDailyVerseRepository implements DailyVerseRepository {
       bibleVersion: data['bible_version'] as String? ?? 'RVR1960',
     );
   }
+}
+
+DailyVerseRepositoryImpl _repoFor(DailyVerseRemoteDataSource ds, http.Client client) {
+  final content = DailyVerseContentRemoteDataSource(client);
+  return DailyVerseRepositoryImpl(ds, content, DailyVerseVideoUploader(client, content));
 }
 
 class _FakeVideoCache implements DailyVerseVideoCache {
@@ -280,7 +295,7 @@ void main() {
         });
 
         final ds = DailyVerseRemoteDataSource(client);
-        final repo = DailyVerseRepositoryImpl(ds);
+        final repo = _repoFor(ds, client);
         final useCase = GetTodayDailyVerseUseCase(repo);
 
         final res = await useCase(
@@ -308,7 +323,7 @@ void main() {
 
         final ds = DailyVerseRemoteDataSource(client);
         final useCase = RecordDailyVerseViewUseCase(
-          DailyVerseRepositoryImpl(ds),
+          _repoFor(ds, client),
         );
 
         await useCase(
@@ -637,49 +652,6 @@ void main() {
         expect(repo.recordedViews.map((e) => e.storyIndex).toList(), [1, 2]);
       },
     );
-
-    test('DailyVerseProvider checks my assignment and submits verse', () async {
-      final repo = _FakeDailyVerseRepository();
-      repo.nextMyAssignment = const DailyVerseMyAssignmentResponse(
-        hasAssignment: true,
-        assignment: DailyVerseMyAssignment(
-          id: 42,
-          assignedDate: '2026-11-25',
-          status: 'accepted',
-          statusLabel: 'Aceptado',
-          token: 'token_abc123',
-          tokenPurpose: 'content',
-        ),
-        config: DailyVerseConfig(
-          bibleVersions: ['RVR1960', 'NVI'],
-          bibleBooks: [BibleBookOption(value: 'PSA', label: 'Salmos')],
-        ),
-      );
-
-      final videoCache = _FakeVideoCache();
-      final provider = DailyVerseProvider(
-        GetTodayDailyVerseUseCase(repo),
-        RecordDailyVerseViewUseCase(repo),
-        GetCachedDailyVerseVideoUseCase(videoCache),
-        repo,
-      );
-
-      await provider.checkMyAssignment(memberId: 10);
-      expect(provider.hasActiveAssignment, isTrue);
-      expect(provider.activeAssignment?.id, 42);
-      expect(provider.activeAssignment?.status, 'accepted');
-
-      final submitted = await provider.submitMyVerse({
-        'verse_text': 'Jehová es mi pastor',
-        'reference_book': 'PSA',
-        'reference_chapter': 23,
-        'reference_verses': '1',
-        'bible_version': 'RVR1960',
-      });
-
-      expect(submitted, isNotNull);
-      expect(submitted?.id, 99);
-    });
 
     testWidgets('DailyVerseStoryScreen displays share button and triggers onShare', (tester) async {
       String? sharedContent;

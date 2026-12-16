@@ -16,6 +16,7 @@ import 'design_system.dart';
 import 'firebase_options.dart';
 import 'core/services/onboarding_prefs.dart';
 import 'presentation/widgets/onboarding/app_start_gate.dart';
+import 'presentation/providers/daily_verse_assignment_provider.dart';
 import 'presentation/providers/app_config_provider.dart';
 import 'presentation/providers/app_settings_provider.dart';
 import 'presentation/providers/auth_provider.dart';
@@ -83,6 +84,7 @@ class IumecApp extends StatelessWidget {
         ChangeNotifierProvider.value(value: sl<AppSettingsProvider>()..init()),
         ChangeNotifierProvider.value(value: sl<VolunteeringConfigProvider>()..ensureLoaded()),
         ChangeNotifierProvider.value(value: sl<DailyVerseProvider>()),
+        ChangeNotifierProvider.value(value: sl<DailyVerseAssignmentProvider>()),
         ChangeNotifierProxyProvider<MemberSessionProvider, AutoAttendanceProvider>(
           create: (_) => sl<AutoAttendanceProvider>(),
           update: (_, session, auto) => (auto ?? sl<AutoAttendanceProvider>())

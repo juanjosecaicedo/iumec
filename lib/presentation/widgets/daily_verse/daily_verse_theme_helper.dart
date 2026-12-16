@@ -48,6 +48,25 @@ class DailyVerseThemeHelper {
     return BoxDecoration(borderRadius: borderRadius, color: startColor);
   }
 
+  /// The same background from loose theme values, for the form's preview.
+  static BoxDecoration themeDecoration({
+    required bool gradient,
+    required String background,
+    String? gradientEnd,
+    BorderRadius? borderRadius,
+  }) {
+    final start = parseHexColor(background);
+    if (!gradient || gradientEnd == null) return BoxDecoration(borderRadius: borderRadius, color: start);
+    return BoxDecoration(
+      borderRadius: borderRadius,
+      gradient: LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [start, parseHexColor(gradientEnd, fallback: const Color(0xFF3B82F6))],
+      ),
+    );
+  }
+
   static TextAlign resolveTextAlign(String alignment) {
     switch (alignment) {
       case 'left':
