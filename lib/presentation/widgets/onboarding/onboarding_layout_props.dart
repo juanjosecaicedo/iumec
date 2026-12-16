@@ -7,6 +7,9 @@ class OnboardingLayoutProps {
   final int step;
   final Widget art;
   final bool busy;
+
+  /// The member already has a session, so the last step only lets them in.
+  final bool identified;
   final VoidCallback onNext;
   final VoidCallback onBack;
   final VoidCallback onSkip;
@@ -17,6 +20,7 @@ class OnboardingLayoutProps {
     required this.step,
     required this.art,
     required this.busy,
+    this.identified = false,
     required this.onNext,
     required this.onBack,
     required this.onSkip,

@@ -16,7 +16,10 @@ export '../widgets/onboarding/onboarding_steps.dart' show OnboardingExit;
 /// person left those switches on.
 class OnboardingScreen extends StatefulWidget {
   final ValueChanged<OnboardingExit> onFinish;
-  const OnboardingScreen({super.key, required this.onFinish});
+
+  /// Whether the member already has a session on this device.
+  final bool identified;
+  const OnboardingScreen({super.key, required this.onFinish, this.identified = false});
 
   @override
   State<OnboardingScreen> createState() => _OnboardingScreenState();
@@ -58,6 +61,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             step: _step,
             art: KeyedSubtree(key: ValueKey(_step), child: art),
             busy: _finishing,
+            identified: widget.identified,
             onNext: () => _go(_step + 1),
             onBack: () => _go(_step - 1),
             onSkip: () => _go(onboardingSteps.length - 1),

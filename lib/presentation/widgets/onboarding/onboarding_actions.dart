@@ -23,6 +23,16 @@ class OnboardingActions extends StatelessWidget {
       foregroundColor: cs.onPrimary,
     );
 
+    if (p.isLast && p.identified) {
+      // Already signed in: identifying or registering again makes no sense.
+      final enter = FilledButton(
+        style: solid,
+        onPressed: p.busy ? null : () => p.onExit(OnboardingExit.explore),
+        child: Text(context.tr('Ir al inicio')),
+      );
+      return wide ? Wrap(children: [enter]) : SizedBox(width: double.infinity, child: enter);
+    }
+
     if (p.isLast) {
       final identify = FilledButton(
         style: solid,
