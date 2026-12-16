@@ -59,12 +59,15 @@ class PushNotificationService {
   bool deferPermission = false;
 
   /// Asks for notification permission now and registers the device. Used by
-  /// the onboarding once the person turns notifications on.
-  Future<void> enableNotifications() async {
-    if (!_supported) return;
-    await _requestPermissions();
+  /// the onboarding once the person turns notifications on. Returns whether
+  /// notifications ended up allowed.
+  Future<bool> enableNotifications() async {
+    if (!_supported) return false;
+    final allowed = await _requestPermissions();
+    if (!allowed) return false;
     await _syncToken();
     if (!kIsWeb) await _subscribeToDefaultTopics();
+    return true;
   }
 
   Future<void> init({int? memberId}) async {
@@ -142,6 +145,19 @@ class PushNotificationService {
     }
   }
 
+  /// Undoes [enableNotifications] when the person turns them back off.
+  Future<void> disableNotifications() async {
+    if (!_supported) return;
+    if (!kIsWeb) {
+      try {
+        await FirebaseMessaging.instance.unsubscribeFromTopic(dailyVerseTopic);
+      } catch (e) {
+        debugPrint('[Push] topic unsubscription error: $e');
+      }
+    }
+    await unregisterCurrentToken();
+  }
+
   Future<void> unregisterCurrentToken() async {
     final token = _currentToken ?? await _safeGetToken();
     if (token == null) return;
@@ -193,7 +209,7 @@ class PushNotificationService {
     }
   }
 
-  Future<void> _requestPermissions() async {
+  Future<bool> _requestPermissions() async {
     try {
       final settings = await FirebaseMessaging.instance.requestPermission(
         alert: true,
@@ -201,8 +217,11 @@ class PushNotificationService {
         sound: true,
       );
       debugPrint('[Push] permission status: ${settings.authorizationStatus}');
+      return settings.authorizationStatus == AuthorizationStatus.authorized ||
+          settings.authorizationStatus == AuthorizationStatus.provisional;
     } catch (e) {
       debugPrint('[Push] requestPermission error: $e');
+      return false;
     }
   }
 

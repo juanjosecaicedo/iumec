@@ -3,8 +3,8 @@ import '../../../core/l10n/app_strings.dart';
 import '../../../design_system.dart';
 import 'onboarding_motion.dart';
 
-/// Step 5: switches for notifications and location. Nothing is asked to the
-/// system here; the onboarding asks when it finishes, only for what is on.
+/// Step 5: switches for notifications and location. Turning one on asks the
+/// system for that permission right away.
 class OnboardingPermissionsArt extends StatelessWidget {
   final bool notifications;
   final bool location;
