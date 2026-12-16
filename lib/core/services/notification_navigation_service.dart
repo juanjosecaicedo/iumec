@@ -4,7 +4,9 @@ import 'package:material_ui/material_ui.dart';
 import '../di/injection.dart';
 import 'push_notification_service.dart';
 import '../../presentation/providers/member_session_provider.dart';
+import '../../presentation/providers/daily_verse_assignment_provider.dart';
 import '../../presentation/providers/daily_verse_provider.dart';
+import '../../presentation/screens/my_daily_verses/my_daily_verses_shell_screen.dart';
 import '../../presentation/daily_verse/daily_verse_story_screen.dart';
 import '../../presentation/screens/daily_challenge/competition/daily_challenge_competition_screen.dart';
 import '../../presentation/screens/daily_challenge/daily_challenge_routes.dart';
@@ -16,6 +18,7 @@ class NotificationNavigationService {
   final PushNotificationService _pushService;
   final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
   StreamSubscription<Map<String, dynamic>>? _subscription;
+  StreamSubscription<Map<String, dynamic>>? _received;
   bool _isNavigating = false;
 
   NotificationNavigationService(this._pushService);
@@ -24,6 +27,11 @@ class NotificationNavigationService {
     _subscription?.cancel();
     _subscription = _pushService.onNotificationOpened.listen((data) {
       handleNotification(data);
+    });
+    // An assignment push in the foreground updates the card right away.
+    _received?.cancel();
+    _received = _pushService.onMessageReceived.listen((data) {
+      if (data['type'] == 'daily_verse_assignment') sl<DailyVerseAssignmentProvider>().refresh();
     });
 
     final initialData = _pushService.pendingNotificationData;
@@ -38,13 +46,17 @@ class NotificationNavigationService {
   void dispose() {
     _subscription?.cancel();
     _subscription = null;
+    _received?.cancel();
+    _received = null;
   }
 
   Future<void> handleNotification(Map<String, dynamic> data) async {
     final type = data['type']?.toString();
     final action = data['action']?.toString();
 
-    if (type == 'daily_verse' ||
+    if (type == 'daily_verse_assignment' || action == 'open_my_daily_verses') {
+      await _openMyDailyVerses();
+    } else if (type == 'daily_verse' ||
         type == 'daily_verse_published' ||
         action == 'open_story') {
       await _openDailyVerseStory();
@@ -78,6 +90,30 @@ class NotificationNavigationService {
         await navigator?.push<void>(dailyChallengeRoute(FriendsChallengeScreen(challengeId: friendChallengeId)));
       }
       await hub;
+    } finally {
+      _isNavigating = false;
+    }
+  }
+
+  /// Assignment pushes (chosen, reminders, changes) open "Mis publicaciones",
+  /// where the assignment card is, checked again first.
+  Future<void> _openMyDailyVerses() async {
+    if (_isNavigating) return;
+    _isNavigating = true;
+    try {
+      for (var i = 0; i < 10; i++) {
+        if (navigatorKey.currentState != null) break;
+        await Future<void>.delayed(const Duration(milliseconds: 200));
+      }
+      final profile = sl<MemberSessionProvider>().profile;
+      unawaited(sl<DailyVerseAssignmentProvider>().refresh(
+        memberId: profile?.id,
+        documentNumber: profile?.documentNumber,
+        churchId: profile?.churchId,
+      ));
+      await navigatorKey.currentState?.push<void>(
+        MaterialPageRoute(builder: (_) => const MyDailyVersesShellScreen()),
+      );
     } finally {
       _isNavigating = false;
     }

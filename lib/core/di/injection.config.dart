@@ -29,6 +29,14 @@ import 'package:iumec/core/services/daily_content_refresh_service.dart'
     as _i116;
 import 'package:iumec/core/services/in_app_update_service.dart' as _i248;
 import 'package:iumec/core/services/device_location_service.dart' as _i9910;
+import 'package:iumec/data/sources/remote/daily_verse_content_remote_data_source.dart'
+    as _i9920;
+import 'package:iumec/data/sources/remote/daily_verse_video_uploader.dart'
+    as _i9921;
+import 'package:iumec/presentation/providers/daily_verse_assignment_provider.dart'
+    as _i9922;
+import 'package:iumec/presentation/providers/daily_verse_submit_provider.dart'
+    as _i9923;
 import 'package:iumec/presentation/providers/member_birthday_provider.dart'
     as _i9913;
 import 'package:iumec/presentation/providers/attendance_calendar_provider.dart'
@@ -1014,10 +1022,27 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i98.AppointmentRemoteDataSource>(),
       ),
     );
+    gh.lazySingleton<_i9920.DailyVerseContentRemoteDataSource>(
+      () => _i9920.DailyVerseContentRemoteDataSource(gh<_i519.Client>()),
+    );
+    gh.lazySingleton<_i9921.DailyVerseVideoUploader>(
+      () => _i9921.DailyVerseVideoUploader(
+        gh<_i519.Client>(),
+        gh<_i9920.DailyVerseContentRemoteDataSource>(),
+      ),
+    );
     gh.lazySingleton<_i563.DailyVerseRepository>(
       () => _i150.DailyVerseRepositoryImpl(
         gh<_i178.DailyVerseRemoteDataSource>(),
+        gh<_i9920.DailyVerseContentRemoteDataSource>(),
+        gh<_i9921.DailyVerseVideoUploader>(),
       ),
+    );
+    gh.lazySingleton<_i9922.DailyVerseAssignmentProvider>(
+      () => _i9922.DailyVerseAssignmentProvider(gh<_i563.DailyVerseRepository>()),
+    );
+    gh.factory<_i9923.DailyVerseSubmitProvider>(
+      () => _i9923.DailyVerseSubmitProvider(gh<_i563.DailyVerseRepository>()),
     );
     gh.lazySingleton<_i136.PastoralVisitRepository>(
       () => _i594.PastoralVisitRepositoryImpl(
@@ -2021,7 +2046,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i964.GetTodayDailyVerseUseCase>(),
         gh<_i721.RecordDailyVerseViewUseCase>(),
         gh<_i87.GetCachedDailyVerseVideoUseCase>(),
-        gh<_i563.DailyVerseRepository>(),
       ),
     );
     gh.lazySingleton<_i423.ApproveSmallGroupMemberUseCase>(

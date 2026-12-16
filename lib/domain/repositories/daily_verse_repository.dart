@@ -1,5 +1,6 @@
 import '../entities/daily_verse.dart';
 import '../entities/daily_verse_my_assignment.dart';
+import '../entities/daily_verse_video.dart';
 
 abstract class DailyVerseRepository {
   Future<DailyVerseToday> getToday({
@@ -22,9 +23,11 @@ abstract class DailyVerseRepository {
     String? reason,
   });
 
-  Future<Map<String, dynamic>> uploadVideoFile({
+  /// Uploads the video and reports progress from 0 to 1.
+  Future<DailyVerseUploadedVideo> uploadVideo({
     required String token,
-    required String filePath,
+    required DailyVerseVideoFile file,
+    required void Function(double progress) onProgress,
   });
 
   Future<DailyVerse> submitVerse({

@@ -45,3 +45,9 @@ class ConflictFailure extends Failure {
   final Map<String, dynamic> body;
   const ConflictFailure(super.message, {this.details = const [], this.body = const {}});
 }
+
+/// What the request was about no longer exists or no longer belongs to the
+/// person (HTTP 404/403/410), such as a reassigned daily verse assignment.
+class GoneFailure extends Failure {
+  const GoneFailure(super.message);
+}

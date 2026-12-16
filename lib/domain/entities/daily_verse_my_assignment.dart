@@ -1,4 +1,5 @@
 import 'daily_verse.dart';
+import 'daily_verse_color_preset.dart';
 
 class BibleBookOption {
   final String value;
@@ -26,9 +27,18 @@ class DailyVerseConfig {
   final int videoMaxDurationSeconds;
   final int videoMaxSizeMb;
   final List<String> videoAllowedFormats;
-  final List<String> allowedColors;
+  final List<DailyVerseColorPreset> colorPresets;
   final List<String> allowedFonts;
-  final String? guidelines;
+  final double contrastMinRatio;
+
+  /// 'block' stops the submission below [contrastMinRatio]; 'warn' only warns.
+  final String contrastEnforcement;
+  final bool allowEditAfterSubmit;
+  final bool requireApproval;
+
+  /// Time of day the verse goes live, as 'HH:mm'.
+  final String? publishTime;
+  final List<String> guidelines;
 
   const DailyVerseConfig({
     this.bibleVersions = const ['RVR1960', 'NVI', 'DHH', 'TLA'],
@@ -39,10 +49,17 @@ class DailyVerseConfig {
     this.videoMaxDurationSeconds = 180,
     this.videoMaxSizeMb = 150,
     this.videoAllowedFormats = const ['mp4', 'mov', 'webm'],
-    this.allowedColors = const [],
+    this.colorPresets = const [],
     this.allowedFonts = const ['sans', 'serif', 'display', 'mono'],
-    this.guidelines,
+    this.contrastMinRatio = 4.5,
+    this.contrastEnforcement = 'warn',
+    this.allowEditAfterSubmit = true,
+    this.requireApproval = true,
+    this.publishTime,
+    this.guidelines = const [],
   });
+
+  bool get blocksLowContrast => contrastEnforcement == 'block';
 }
 
 class DailyVerseMyAssignment {
@@ -55,6 +72,8 @@ class DailyVerseMyAssignment {
   final String? responseDeadlineAt;
   final String? uploadDeadlineAt;
   final String? changesRequestedReason;
+  final String? memberName;
+  final String? churchName;
   final DailyVerse? existingVerse;
 
   const DailyVerseMyAssignment({
@@ -67,6 +86,8 @@ class DailyVerseMyAssignment {
     this.responseDeadlineAt,
     this.uploadDeadlineAt,
     this.changesRequestedReason,
+    this.memberName,
+    this.churchName,
     this.existingVerse,
   });
 

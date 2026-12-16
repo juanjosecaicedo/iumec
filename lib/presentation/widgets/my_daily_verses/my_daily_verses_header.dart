@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../domain/entities/my_daily_verse.dart';
@@ -13,10 +14,10 @@ class MyDailyVersesHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final tiles = [
-      (totals.publishedCount, 'Publicados'),
-      (totals.uniqueViewers, 'Personas alcanzadas'),
-      (totals.reactionsTotal, 'Reacciones'),
-      (totals.commentsTotal, 'Comentarios'),
+      (totals.publishedCount, 'Publicados', LucideIcons.bookOpen),
+      (totals.uniqueViewers, 'Personas alcanzadas', LucideIcons.eye),
+      (totals.reactionsTotal, 'Reacciones', LucideIcons.heart),
+      (totals.commentsTotal, 'Comentarios', LucideIcons.messageCircle),
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -37,10 +38,10 @@ class MyDailyVersesHeader extends StatelessWidget {
           physics: const NeverScrollableScrollPhysics(),
           mainAxisSpacing: 10,
           crossAxisSpacing: 10,
-          childAspectRatio: 2.3,
+          childAspectRatio: 2.1,
           children: [
-            for (final (value, label) in tiles)
-              MyDailyVerseStatTile(value: value, label: context.tr(label)),
+            for (final (value, label, icon) in tiles)
+              MyDailyVerseStatTile(value: value, label: context.tr(label), icon: icon),
           ],
         ),
       ],

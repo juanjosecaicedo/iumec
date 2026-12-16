@@ -5,8 +5,6 @@ import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/errors/failures.dart';
 import '../../domain/entities/daily_verse.dart';
-import '../../domain/entities/daily_verse_my_assignment.dart';
-import '../../domain/repositories/daily_verse_repository.dart';
 import '../../domain/usecases/get_cached_daily_verse_video_usecase.dart';
 import '../../domain/usecases/get_today_daily_verse_usecase.dart';
 import '../../domain/usecases/record_daily_verse_view_usecase.dart';
@@ -16,14 +14,12 @@ class DailyVerseProvider extends ChangeNotifier {
   final GetTodayDailyVerseUseCase _getTodayDailyVerse;
   final RecordDailyVerseViewUseCase _recordDailyVerseView;
   final GetCachedDailyVerseVideoUseCase _getCachedDailyVerseVideo;
-  final DailyVerseRepository? _repository;
 
   DailyVerseProvider(
     this._getTodayDailyVerse,
     this._recordDailyVerseView,
-    this._getCachedDailyVerseVideo, [
-    this._repository,
-  ]);
+    this._getCachedDailyVerseVideo,
+  );
 
   static const _viewerIdPrefKey = 'daily_verse_viewer_id';
 
@@ -34,9 +30,6 @@ class DailyVerseProvider extends ChangeNotifier {
   String? _lastContextSignature;
   Future<void>? _pending;
 
-  DailyVerseMyAssignmentResponse? _myAssignment;
-  bool _assignmentLoading = false;
-  String? _assignmentError;
 
   DailyVerseToday? get today => _today;
   bool get loading => _loading;
@@ -44,12 +37,6 @@ class DailyVerseProvider extends ChangeNotifier {
   bool get isOptedOut => _today?.isOptedOut ?? false;
   DailyVerse? get verse => _today?.verse;
 
-  DailyVerseMyAssignmentResponse? get myAssignment => _myAssignment;
-  DailyVerseMyAssignment? get activeAssignment => _myAssignment?.assignment;
-  bool get hasActiveAssignment =>
-      _myAssignment?.hasAssignment == true && _myAssignment?.assignment != null;
-  bool get assignmentLoading => _assignmentLoading;
-  String? get assignmentError => _assignmentError;
 
   /// Stable anonymous id of this device (shared by views, reactions and comments).
   Future<String> resolveViewerIdentifier() => _resolveViewerIdentifier();
@@ -237,110 +224,4 @@ class DailyVerseProvider extends ChangeNotifier {
       // Non-blocking analytics: swallow network/server errors quietly
     }
   }
-
-  Future<void> checkMyAssignment({
-    int? churchId,
-    int? memberId,
-    String? documentNumber,
-  }) async {
-    if (_repository == null) return;
-    if (memberId == null &&
-        (documentNumber == null || documentNumber.trim().isEmpty)) {
-      _myAssignment = null;
-      notifyListeners();
-      return;
-    }
-
-    _assignmentLoading = true;
-    _assignmentError = null;
-    notifyListeners();
-
-    try {
-      final res = await _repository.getMyAssignment(
-        churchId: churchId,
-        memberId: memberId,
-        documentNumber: documentNumber,
-      );
-      _myAssignment = res;
-    } catch (e) {
-      _assignmentError = e.toString();
-    } finally {
-      _assignmentLoading = false;
-      notifyListeners();
-    }
-  }
-
-  Future<bool> respondMyAssignment({
-    required String decision,
-    String? reason,
-    int? churchId,
-    int? memberId,
-    String? documentNumber,
-  }) async {
-    if (_repository == null || activeAssignment == null) return false;
-    _assignmentLoading = true;
-    notifyListeners();
-    try {
-      await _repository.respondAssignment(
-        token: activeAssignment!.token,
-        decision: decision,
-        reason: reason,
-      );
-      await checkMyAssignment(
-        churchId: churchId,
-        memberId: memberId,
-        documentNumber: documentNumber,
-      );
-      return true;
-    } catch (e) {
-      _assignmentError = e.toString();
-      _assignmentLoading = false;
-      notifyListeners();
-      return false;
-    }
-  }
-
-  Future<String?> uploadVideoFile(String filePath) async {
-    if (_repository == null || activeAssignment == null) return null;
-    try {
-      final res = await _repository.uploadVideoFile(
-        token: activeAssignment!.token,
-        filePath: filePath,
-      );
-      return res['video_path'] as String?;
-    } catch (e) {
-      _assignmentError = e.toString();
-      notifyListeners();
-      rethrow;
-    }
-  }
-
-  Future<DailyVerse?> submitMyVerse(
-    Map<String, dynamic> data, {
-    int? churchId,
-    int? memberId,
-    String? documentNumber,
-  }) async {
-    if (_repository == null || activeAssignment == null) return null;
-    _assignmentLoading = true;
-    notifyListeners();
-    try {
-      final verse = await _repository.submitVerse(
-        token: activeAssignment!.token,
-        data: data,
-      );
-      await checkMyAssignment(
-        churchId: churchId,
-        memberId: memberId,
-        documentNumber: documentNumber,
-      );
-      return verse;
-    } catch (e) {
-      _assignmentError = e.toString();
-      _assignmentLoading = false;
-      notifyListeners();
-      rethrow;
-    }
-  }
 }
-

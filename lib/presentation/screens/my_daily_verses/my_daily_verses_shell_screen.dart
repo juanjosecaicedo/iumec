@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/di/injection.dart';
 import '../../../core/l10n/app_strings.dart';
+import '../../providers/daily_verse_assignment_provider.dart';
 import '../../providers/member_session_provider.dart';
 import '../../providers/my_daily_verses_provider.dart';
 import '../document_lookup_screen.dart';
@@ -41,8 +42,12 @@ class _MyDailyVersesShellScreenState extends State<MyDailyVersesShellScreen> {
     }
     return ChangeNotifierProvider(
       key: ValueKey(profile.id),
-      create: (_) => sl<MyDailyVersesProvider>()
-        ..load(memberId: profile.id, documentNumber: profile.documentNumber),
+      create: (_) {
+        // Also right after identifying here.
+        context.read<DailyVerseAssignmentProvider>()
+            .refresh(memberId: profile.id, documentNumber: profile.documentNumber, churchId: profile.churchId);
+        return sl<MyDailyVersesProvider>()..load(memberId: profile.id, documentNumber: profile.documentNumber);
+      },
       child: const MyDailyVersesScreen(),
     );
   }
