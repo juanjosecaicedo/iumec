@@ -1,5 +1,13 @@
 /// English texts of the onboarding.
 const Map<String, String> onboardingEn = {
+  'Las notificaciones están desactivadas para IUMEC. Actívalas en los ajustes del teléfono.':
+      'Notifications are turned off for IUMEC. Turn them on in your phone settings.',
+  'Permiso concedido. Enciende la ubicación del teléfono para usarla.':
+      'Permission granted. Turn on your phone location to use it.',
+  'La ubicación está bloqueada para IUMEC. Actívala en los ajustes del teléfono.':
+      'Location is blocked for IUMEC. Turn it on in your phone settings.',
+  'No se concedió el permiso de ubicación.': 'Location permission was not granted.',
+  'Abrir ajustes': 'Open settings',
   'Activa solo lo que quieras. Puedes cambiarlo cuando quieras en Ajustes.':
       'Turn on only what you want. You can change it anytime in Settings.',
   'Agenda una cita con un pastor, mira quién cumple años y sigue tus pasos de fe.':

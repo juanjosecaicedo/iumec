@@ -3,6 +3,9 @@ import 'package:geolocator/geolocator.dart';
 import 'package:injectable/injectable.dart';
 import '../../domain/entities/geo_point.dart';
 
+/// What happened when asking for location.
+enum LocationAccess { granted, denied, deniedForever, serviceOff }
+
 /// Reads the device's position for screens that sort or show things by
 /// distance. Every method returns null instead of throwing: location is
 /// always optional in the app.
@@ -36,6 +39,49 @@ class DeviceLocationService {
     } catch (e) {
       debugPrint('[DeviceLocation] $e');
       return null;
+    }
+  }
+
+  /// Whether the member already allowed location, without asking.
+  Future<bool> isAllowed() async {
+    try {
+      return _granted(await Geolocator.checkPermission());
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Shows the permission prompt if it can still be shown and says how it
+  /// went, without reading the position.
+  Future<LocationAccess> requestAccess() async {
+    try {
+      var permission = await Geolocator.checkPermission();
+      if (permission == LocationPermission.denied) {
+        permission = await Geolocator.requestPermission();
+      }
+      if (permission == LocationPermission.deniedForever) {
+        return LocationAccess.deniedForever;
+      }
+      if (!_granted(permission)) return LocationAccess.denied;
+      if (!await Geolocator.isLocationServiceEnabled()) {
+        return LocationAccess.serviceOff;
+      }
+      return LocationAccess.granted;
+    } catch (e) {
+      debugPrint('[DeviceLocation] $e');
+      return LocationAccess.denied;
+    }
+  }
+
+  /// Opens the phone's settings: the location switch when that is what is
+  /// off, otherwise this app's permissions.
+  Future<void> openSettings({bool locationService = false}) async {
+    try {
+      locationService
+          ? await Geolocator.openLocationSettings()
+          : await Geolocator.openAppSettings();
+    } catch (e) {
+      debugPrint('[DeviceLocation] $e');
     }
   }
 

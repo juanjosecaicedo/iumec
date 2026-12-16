@@ -1,19 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 import '../../core/di/injection.dart';
-import '../../core/services/device_location_service.dart';
 import '../../core/services/onboarding_prefs.dart';
 import '../../core/services/push_notification_service.dart';
 import '../widgets/daily_challenge/adaptive/challenge_breakpoints.dart';
 import '../widgets/onboarding/onboarding_compact_layout.dart';
 import '../widgets/onboarding/onboarding_layout_props.dart';
+import '../widgets/onboarding/onboarding_permissions_mixin.dart';
 import '../widgets/onboarding/onboarding_steps.dart';
 import '../widgets/onboarding/onboarding_wide_layout.dart';
 
 export '../widgets/onboarding/onboarding_steps.dart' show OnboardingExit;
 
-/// The six-step welcome shown once per device. Finishing or skipping saves
-/// it as seen; then it asks for notifications and location only if the
-/// person left those switches on.
+/// The six-step welcome shown once per device. The permission switches ask
+/// the system as soon as they are turned on; finishing saves it as seen and,
+/// if notifications were left on without touching them, asks for them then.
 class OnboardingScreen extends StatefulWidget {
   final ValueChanged<OnboardingExit> onFinish;
 
@@ -25,10 +25,9 @@ class OnboardingScreen extends StatefulWidget {
   State<OnboardingScreen> createState() => _OnboardingScreenState();
 }
 
-class _OnboardingScreenState extends State<OnboardingScreen> {
+class _OnboardingScreenState extends State<OnboardingScreen>
+    with OnboardingPermissionsMixin {
   int _step = 0;
-  bool _notifications = true;
-  bool _location = false;
   bool _finishing = false;
 
   void _go(int step) => setState(() => _step = step.clamp(0, onboardingSteps.length - 1));
@@ -36,12 +35,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Future<void> _finish(OnboardingExit exit) async {
     if (_finishing) return;
     setState(() => _finishing = true);
-    await OnboardingPrefs.finish(notificationsOn: _notifications);
-    if (_notifications) {
-      sl<PushNotificationService>().deferPermission = false;
-      await sl<PushNotificationService>().enableNotifications();
+    await OnboardingPrefs.finish(notificationsOn: notificationsOn);
+    final push = sl<PushNotificationService>();
+    if (notificationsOn && !notificationsAsked) {
+      push.deferPermission = false;
+      await push.enableNotifications();
+    } else if (!notificationsOn && notificationsAsked) {
+      await push.disableNotifications();
     }
-    if (_location) await sl<DeviceLocationService>().request();
     widget.onFinish(exit);
   }
 
@@ -49,10 +50,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Widget build(BuildContext context) {
     final art = onboardingArt(
       step: _step,
-      notifications: _notifications,
-      location: _location,
-      onNotifications: (v) => setState(() => _notifications = v),
-      onLocation: (v) => setState(() => _location = v),
+      notifications: notificationsOn,
+      location: locationOn,
+      onNotifications: toggleNotifications,
+      onLocation: toggleLocation,
     );
     return Scaffold(
       body: SafeArea(
