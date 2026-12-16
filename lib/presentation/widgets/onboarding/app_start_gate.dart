@@ -21,14 +21,20 @@ class AppStartGate extends StatefulWidget {
 class _AppStartGateState extends State<AppStartGate> {
   late bool _onboarding = widget.showOnboarding;
 
-  void _finish(OnboardingExit exit) {
+  final _session = sl<MemberSessionProvider>();
+
+  Future<void> _finish(OnboardingExit exit) async {
+    // The saved session may still be loading when the person taps.
+    await _session.init();
+    if (!mounted) return;
     setState(() => _onboarding = false);
-    if (exit == OnboardingExit.explore) return;
+    // Someone already signed in goes straight to the app.
+    if (exit == OnboardingExit.explore || _session.isIdentified) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final ctx = sl<NotificationNavigationService>().navigatorKey.currentContext;
       if (ctx == null || !ctx.mounted) return;
       if (exit == OnboardingExit.identify) {
-        openMemberIdentification(ctx, sl<MemberSessionProvider>());
+        openMemberIdentification(ctx, _session);
       } else {
         openRegistrationOnboarding(ctx);
       }
@@ -40,7 +46,14 @@ class _AppStartGateState extends State<AppStartGate> {
     return AnimatedSwitcher(
       duration: const Duration(milliseconds: 350),
       child: _onboarding
-          ? OnboardingScreen(key: const ValueKey('onboarding'), onFinish: _finish)
+          ? ListenableBuilder(
+              key: const ValueKey('onboarding'),
+              listenable: _session,
+              builder: (context, child) => OnboardingScreen(
+                onFinish: _finish,
+                identified: _session.isIdentified,
+              ),
+            )
           : const NavigationShell(key: ValueKey('app')),
     );
   }

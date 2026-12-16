@@ -6,6 +6,8 @@ import '../../screens/document_lookup_screen.dart';
 /// Opens "identify with your ID" as its own screen and closes it once the
 /// member is identified. Leaving without finishing abandons the attempt.
 Future<void> openMemberIdentification(BuildContext context, MemberSessionProvider session) async {
+  // Already signed in: there is nothing to identify.
+  if (session.isIdentified) return;
   await Navigator.of(context).push<void>(
     MaterialPageRoute(
       builder: (lookupContext) => DocumentLookupScreen(
