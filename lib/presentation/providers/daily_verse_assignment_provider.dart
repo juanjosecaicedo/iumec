@@ -12,7 +12,6 @@ class DailyVerseAssignmentProvider extends ChangeNotifier {
   final DailyVerseRepository _repository;
 
   DailyVerseAssignmentProvider(this._repository);
-
   static const _lastKey = 'daily_verse_last_assignment';
 
   DailyVerseMyAssignmentResponse? _response;
@@ -30,9 +29,12 @@ class DailyVerseAssignmentProvider extends ChangeNotifier {
   bool get assignmentChanged => _changed;
 
   Future<void> refresh({int? memberId, String? documentNumber, int? churchId}) async {
-    (_memberId, _documentNumber, _churchId) = (memberId ?? _memberId, documentNumber ?? _documentNumber, churchId ?? _churchId);
+    _memberId = memberId ?? _memberId;
+    _documentNumber = documentNumber ?? _documentNumber;
+    _churchId = churchId ?? _churchId;
     if (_memberId == null && (_documentNumber ?? '').isEmpty) return;
-    (_loading, _error) = (true, null);
+    _loading = true;
+    _error = null;
     notifyListeners();
     try {
       _response = await _repository.getMyAssignment(memberId: _memberId, documentNumber: _documentNumber, churchId: _churchId);
@@ -53,8 +55,7 @@ class DailyVerseAssignmentProvider extends ChangeNotifier {
     notifyListeners();
     try {
       await _repository.respondAssignment(token: current.token, decision: decision, reason: reason);
-      // Declining ends the assignment: that is no change to warn about.
-      if (decision == 'reject') await _remember(null);
+      if (decision == 'reject') await _remember(null); // Declining is no change to warn about.
       return true;
     } on GoneFailure {
       await markGone();

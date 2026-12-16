@@ -17,13 +17,10 @@ class SubmittedEditButton extends StatelessWidget {
         final navigator = Navigator.of(context);
         await assignments.refresh();
         final assignment = assignments.assignment;
-        if (!context.mounted) return;
-        if (assignment == null) {
-          navigator.pop();
-          return;
-        }
         navigator.pop();
-        await openDailyVerseSubmit(navigator.context, assignment, assignments.config);
+        // The form opens from the app's navigator, not this closed screen.
+        final root = navigator.context;
+        if (assignment != null && root.mounted) await openDailyVerseSubmit(root, assignment, assignments.config);
       },
       child: Text(context.tr('Editar envío')),
     );
