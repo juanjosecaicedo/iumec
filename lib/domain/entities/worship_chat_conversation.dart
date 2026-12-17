@@ -9,17 +9,26 @@ class WorshipChatSubject {
   const WorshipChatSubject({required this.type, required this.id, this.meta});
 
   bool get isPlan => type == 'worship_plan';
+  bool get isTeam => type == 'team';
 }
 
-/// For a service: when it starts and how many people are scheduled.
+/// How many people are in it; for a service, also when it starts.
 class WorshipChatSubjectMeta {
-  final DateTime startsAt;
+  final DateTime? startsAt;
   final int peopleCount;
+  final String? churchName;
 
   const WorshipChatSubjectMeta({
-    required this.startsAt,
+    this.startsAt,
     required this.peopleCount,
+    this.churchName,
   });
+
+  WorshipChatSubjectMeta withPeople(int? count) => WorshipChatSubjectMeta(
+    startsAt: startsAt,
+    peopleCount: count ?? peopleCount,
+    churchName: churchName,
+  );
 }
 
 class WorshipChatConversation {
@@ -30,6 +39,9 @@ class WorshipChatConversation {
   final WorshipChatMessage? latestMessage;
   final WorshipChatSubject? subject;
 
+  /// The member's own role in the chat ("Líder"); null if none.
+  final String? viewerLabel;
+
   const WorshipChatConversation({
     required this.id,
     required this.name,
@@ -37,5 +49,8 @@ class WorshipChatConversation {
     required this.lastMessageAt,
     required this.latestMessage,
     this.subject,
+    this.viewerLabel,
   });
+
+  bool get isTeam => subject?.isTeam ?? false;
 }

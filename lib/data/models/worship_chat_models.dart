@@ -36,6 +36,17 @@ class WorshipChatMessageModel {
       createdAt: _date(json['created_at']) ?? DateTime.now(),
       senderLabel: system ? null : _label(json['sender_label']),
       isSystem: system,
+      quote: _quote(json['reply_to']),
+    );
+  }
+
+  static WorshipChatQuote? _quote(Object? raw) {
+    if (raw is! Map) return null;
+    final sender = raw['sender'];
+    return WorshipChatQuote(
+      senderName: sender is Map ? '${sender['name'] ?? ''}' : '',
+      body: '${raw['body'] ?? ''}',
+      isDeleted: raw['is_deleted'] == true,
     );
   }
 
@@ -65,6 +76,7 @@ class WorshipChatConversationModel {
           ? WorshipChatMessageModel.tryFromJson(latest)
           : null,
       subject: _subject(d['subject']),
+      viewerLabel: _label(d['viewer_label']),
     );
   }
 
@@ -75,10 +87,11 @@ class WorshipChatConversationModel {
     return WorshipChatSubject(
       type: '${raw['type']}',
       id: _int(raw['id']) ?? 0,
-      meta: meta is Map && startsAt != null
+      meta: meta is Map && (startsAt != null || raw['type'] == 'team')
           ? WorshipChatSubjectMeta(
               startsAt: startsAt,
               peopleCount: _int(meta['people_count']) ?? 0,
+              churchName: _label(meta['church_name']),
             )
           : null,
     );

@@ -91,6 +91,11 @@ class WorshipConversationProvider extends ChangeNotifier
       _messages = [..._messages.where((m) => m.id > 0), ...fresh, ...pending];
       _markReadQuietly();
       notifyListeners();
+    } on ForbiddenFailure {
+      // Taken out of the team or the service: nothing stays on screen.
+      _messages = [];
+      _error = 'Ya no tienes acceso a este chat.';
+      notifyListeners();
     } catch (_) {
       // Silent: the next tick tries again.
     }

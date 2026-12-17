@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../screens/app_settings_screen.dart';
+import '../screens/chat/chats_shell_screen.dart';
 import '../screens/courses_shell_screen.dart';
 import '../screens/daily_challenge/daily_challenge_shell_screen.dart';
 import '../screens/digital_card_shell_screen.dart';
@@ -36,6 +37,7 @@ Widget? buildSidebarDestination(int index) {
     NavigationTabIndex.visits => const PastoralVisitsShellScreen(),
     NavigationTabIndex.testimonies => const TestimoniesShellScreen(),
     NavigationTabIndex.myDailyVerses => const MyDailyVersesShellScreen(),
+    NavigationTabIndex.chats => const ChatsShellScreen(),
     NavigationTabIndex.settings => const AppSettingsScreen(),
     _ => null,
   };

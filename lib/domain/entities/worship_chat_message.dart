@@ -1,5 +1,18 @@
 enum WorshipChatMessageStatus { sent, sending, failed }
 
+/// The message another one answers, shortened.
+class WorshipChatQuote {
+  final String senderName;
+  final String body;
+  final bool isDeleted;
+
+  const WorshipChatQuote({
+    required this.senderName,
+    required this.body,
+    this.isDeleted = false,
+  });
+}
+
 class WorshipChatMessage {
   final int id;
   final String senderType;
@@ -15,6 +28,7 @@ class WorshipChatMessage {
 
   /// An automatic notice ("Lucía rechazó Coros"), with no sender.
   final bool isSystem;
+  final WorshipChatQuote? quote;
 
   const WorshipChatMessage({
     required this.id,
@@ -27,6 +41,7 @@ class WorshipChatMessage {
     this.status = WorshipChatMessageStatus.sent,
     this.senderLabel,
     this.isSystem = false,
+    this.quote,
   });
 
   bool isMine(int memberId) =>
@@ -44,6 +59,7 @@ class WorshipChatMessage {
         status: value,
         senderLabel: senderLabel,
         isSystem: isSystem,
+        quote: quote,
       );
 }
 

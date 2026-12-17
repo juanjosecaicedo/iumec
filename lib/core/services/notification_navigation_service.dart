@@ -6,6 +6,7 @@ import 'push_notification_service.dart';
 import '../../presentation/providers/member_session_provider.dart';
 import '../../presentation/providers/daily_verse_assignment_provider.dart';
 import '../../presentation/providers/daily_verse_provider.dart';
+import '../../presentation/screens/chat/chats_shell_screen.dart';
 import '../../presentation/screens/my_daily_verses/my_daily_verses_shell_screen.dart';
 import '../../presentation/daily_verse/daily_verse_story_screen.dart';
 import '../../presentation/screens/daily_challenge/competition/daily_challenge_competition_screen.dart';
@@ -67,6 +68,27 @@ class NotificationNavigationService {
         competitionId: int.tryParse('${data['competition_id'] ?? ''}'),
         friendChallengeId: int.tryParse('${data['friend_challenge_id'] ?? ''}'),
       );
+    } else if (type == 'chat_message') {
+      await _openChat(int.tryParse('${data['conversation_id'] ?? ''}'));
+    }
+  }
+
+  /// A message, or having been added to a team, opens that chat over the list.
+  Future<void> _openChat(int? conversationId) async {
+    if (_isNavigating) return;
+    _isNavigating = true;
+    try {
+      for (var i = 0; i < 10; i++) {
+        if (navigatorKey.currentState != null) break;
+        await Future<void>.delayed(const Duration(milliseconds: 200));
+      }
+      await navigatorKey.currentState?.push<void>(
+        MaterialPageRoute(
+          builder: (_) => ChatsShellScreen(conversationId: conversationId),
+        ),
+      );
+    } finally {
+      _isNavigating = false;
     }
   }
 

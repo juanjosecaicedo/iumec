@@ -13,6 +13,7 @@ import 'translations_friend_challenges_en.dart';
 import 'translations_word_search_en.dart';
 import 'translations_member_profile_en.dart';
 import 'translations_metronome_en.dart';
+import 'translations_team_channel_en.dart';
 import 'translations_worship_agenda_en.dart';
 import 'translations_worship_chat_en.dart';
 import 'translations_worship_en.dart';
@@ -40,6 +41,7 @@ const Map<String, String> enTranslations = {
   ...worshipAgendaEn,
   ...worshipPlanEn,
   ...worshipChatEn,
+  ...teamChannelEn,
   ...worshipSongsEn,
   ...worshipOrganizeEn,
   ...worshipTemplatesEn,

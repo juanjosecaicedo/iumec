@@ -3,8 +3,6 @@ const Map<String, String> worshipChatEn = {
   'Conversación': 'Conversation',
   'Archivo adjunto': 'Attachment',
   'Aún no tienes chats': 'You have no chats yet',
-  'Se crean al abrir una programación':
-      'They are created when you open a schedule',
   'No se pudieron cargar los chats.': 'Chats could not be loaded.',
   'No se pudieron cargar los chats': 'Chats could not be loaded',
   'No se pudieron cargar los mensajes.': 'Messages could not be loaded.',

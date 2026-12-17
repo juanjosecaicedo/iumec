@@ -34,6 +34,7 @@ List<AppSidebarItemConfig> buildQuickActionSidebarItems({
     _item('digital_card', 'Carnet', Icons.qr_code_2_outlined, NavigationTabIndex.digitalCard),
     _item('offerings', 'Ofrendas', Icons.volunteer_activism, NavigationTabIndex.offerings),
     _item('small_groups', 'Células', Icons.groups_2_outlined, NavigationTabIndex.smallGroups),
+    _item('chats', 'Chats', Icons.forum_outlined, NavigationTabIndex.chats),
     _item('worship', 'Alabanza', LucideIcons.music, NavigationTabIndex.worship),
     _item('profile', 'Mi Perfil', Icons.manage_accounts_outlined, NavigationTabIndex.profile),
     _item('reading', 'Lectura', Icons.menu_book_outlined, NavigationTabIndex.reading),
