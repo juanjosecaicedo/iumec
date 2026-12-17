@@ -4,7 +4,7 @@ import '../../../../core/l10n/app_strings.dart';
 import '../../../../domain/entities/worship_chat_conversation.dart';
 import '../../../providers/worship_chats_provider.dart';
 import '../../prayer_requests/prayer_empty_error_view.dart';
-import 'worship_chat_tile.dart';
+import 'worship_chat_sections.dart';
 
 /// The member's chats with loading, error and empty states and pull to refresh.
 class WorshipChatList extends StatelessWidget {
@@ -49,22 +49,17 @@ class WorshipChatList extends StatelessWidget {
                         child: PrayerEmptyOrErrorView(
                           icon: Icons.chat_bubble_outline,
                           title: context.tr('Aún no tienes chats'),
-                          subtitle: context.tr('Se crean al abrir una programación'),
+                          subtitle: context.tr(
+                            'Aquí verás los canales de tus equipos y los chats de tus programaciones',
+                          ),
                         ),
                       ),
                     ],
                   )
-                : ListView.builder(
-                    itemCount: p.items.length,
-                    itemBuilder: (_, i) => ColoredBox(
-                      color: p.items[i].id == selectedId
-                          ? Theme.of(context).colorScheme.surfaceContainerHigh
-                          : Colors.transparent,
-                      child: WorshipChatTile(
-                        chat: p.items[i],
-                        onTap: () => onOpen(p.items[i]),
-                      ),
-                    ),
+                : WorshipChatSections(
+                    chats: p.items,
+                    selectedId: selectedId,
+                    onOpen: onOpen,
                   ),
           );
         },

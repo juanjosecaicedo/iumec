@@ -3,7 +3,8 @@ import '../../../../core/l10n/app_strings.dart';
 import '../../../../core/utils/worship_chat_time.dart';
 import '../../../../domain/entities/worship_chat_conversation.dart';
 
-/// "Dom 6 dic · 6 personas" under the title of a service chat.
+/// "Dom 6 dic · 6 personas" under the title of a service chat, or
+/// "6 integrantes" under a team's.
 class WorshipChatMetaLine extends StatelessWidget {
   final WorshipChatSubjectMeta meta;
   const WorshipChatMetaLine(this.meta, {super.key});
@@ -12,9 +13,12 @@ class WorshipChatMetaLine extends StatelessWidget {
   Widget build(BuildContext context) {
     final locale = Localizations.localeOf(context).toString();
     final n = meta.peopleCount;
+    final startsAt = meta.startsAt;
     return Text(
-      '${worshipChatMetaDay(meta.startsAt, locale)} · $n '
-      '${context.tr(n == 1 ? 'persona' : 'personas')}',
+      startsAt == null
+          ? '$n ${context.tr(n == 1 ? 'integrante' : 'integrantes')}'
+          : '${worshipChatMetaDay(startsAt, locale)} · $n '
+                '${context.tr(n == 1 ? 'persona' : 'personas')}',
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
       style: TextStyle(

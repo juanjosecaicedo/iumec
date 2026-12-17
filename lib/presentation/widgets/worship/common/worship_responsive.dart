@@ -16,6 +16,9 @@ abstract final class WorshipWidths {
   /// A song's chart: lines of lyrics should not run across the whole screen.
   static const reading = 900.0;
 
+  /// A list of people: names and one action, easier to scan narrow.
+  static const people = 640.0;
+
   /// Two panes (list + detail) from this width.
   static const masterDetail = 900.0;
 

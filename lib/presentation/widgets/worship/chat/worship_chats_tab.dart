@@ -9,7 +9,11 @@ import 'worship_chat_list.dart';
 
 class WorshipChatsTab extends StatefulWidget {
   final WorshipChatsProvider? provider;
-  const WorshipChatsTab({super.key, this.provider});
+
+  /// A chat to open as soon as the list is here (from a notification).
+  final int? initialConversationId;
+
+  const WorshipChatsTab({super.key, this.provider, this.initialConversationId});
 
   @override
   State<WorshipChatsTab> createState() => _WorshipChatsTabState();
@@ -19,13 +23,21 @@ class _WorshipChatsTabState extends State<WorshipChatsTab> {
   late final WorshipChatsProvider _provider =
       widget.provider ?? sl<WorshipChatsProvider>();
   WorshipChatConversation? _selected;
+  bool _beside = false;
 
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _provider.load();
-    });
+    WidgetsBinding.instance.addPostFrameCallback((_) => _start());
+  }
+
+  Future<void> _start() async {
+    if (!mounted) return;
+    await _provider.load();
+    final id = widget.initialConversationId;
+    if (!mounted || id == null) return;
+    final chat = _provider.items.where((c) => c.id == id).firstOrNull;
+    if (chat != null) await _open(chat, beside: _beside);
   }
 
   /// On wide screens the chat opens beside the list; on phones, on top of it.
@@ -51,7 +63,7 @@ class _WorshipChatsTabState extends State<WorshipChatsTab> {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, c) {
-        final beside = WorshipMasterDetail.fits(c.maxWidth);
+        final beside = _beside = WorshipMasterDetail.fits(c.maxWidth);
         final list = Scaffold(
           appBar: AppBar(
             elevation: 0,

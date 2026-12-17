@@ -3,6 +3,7 @@ import '../../../../core/l10n/app_strings.dart';
 import '../../../../domain/entities/worship_chat_message.dart';
 import '../common/worship_avatar.dart';
 import 'worship_chat_bubble_footer.dart';
+import 'worship_chat_quote.dart';
 import 'worship_chat_sender_label.dart';
 
 class WorshipChatBubble extends StatelessWidget {
@@ -24,6 +25,8 @@ class WorshipChatBubble extends StatelessWidget {
     final text = message.body.isNotEmpty
         ? message.body
         : (message.hasAttachment ? context.tr('Archivo adjunto') : '');
+    final ink = mine ? cs.surface : cs.onSurface;
+    final quote = message.quote;
     final bubble = Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
@@ -35,13 +38,13 @@ class WorshipChatBubble extends StatelessWidget {
           bottomRight: Radius.circular(mine ? 6 : 18),
         ),
       ),
-      child: Text(
-        text,
-        style: TextStyle(
-          fontSize: 15,
-          height: 1.4,
-          color: mine ? cs.surface : cs.onSurface,
-        ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (quote != null) WorshipChatQuoteBox(quote, color: ink),
+          Text(text, style: TextStyle(fontSize: 15, height: 1.4, color: ink)),
+        ],
       ),
     );
     return Align(

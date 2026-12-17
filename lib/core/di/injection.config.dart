@@ -17,11 +17,24 @@ import 'package:iumec/core/di/register_module.dart' as _i152;
 import 'package:iumec/core/metronome/metronome_engine.dart' as _i9901;
 import 'package:iumec/data/repositories/metronome_repository_impl.dart'
     as _i9902;
+import 'package:iumec/data/repositories/team_channel_repository_impl.dart'
+    as _i9201;
 import 'package:iumec/data/sources/local/metronome_local_data_source.dart'
     as _i9903;
+import 'package:iumec/data/sources/remote/team_channel_remote_data_source.dart'
+    as _i9202;
 import 'package:iumec/domain/repositories/metronome_repository.dart' as _i9904;
+import 'package:iumec/domain/repositories/team_channel_repository.dart'
+    as _i9203;
+import 'package:iumec/domain/usecases/add_team_members_usecase.dart' as _i9204;
+import 'package:iumec/domain/usecases/get_channel_people_usecase.dart'
+    as _i9205;
 import 'package:iumec/domain/usecases/get_metronome_settings_usecase.dart'
     as _i9905;
+import 'package:iumec/domain/usecases/get_team_candidates_usecase.dart'
+    as _i9206;
+import 'package:iumec/domain/usecases/remove_team_member_usecase.dart'
+    as _i9207;
 import 'package:iumec/domain/usecases/save_metronome_settings_usecase.dart'
     as _i9906;
 import 'package:iumec/presentation/providers/metronome_provider.dart' as _i9907;
@@ -363,6 +376,10 @@ import 'package:iumec/data/repositories/word_search_repository_impl.dart'
     as _i5002;
 import 'package:iumec/domain/repositories/word_search_repository.dart' as _i5003;
 import 'package:iumec/domain/usecases/word_search_usecases.dart' as _i5004;
+import 'package:iumec/presentation/providers/team_candidates_provider.dart'
+    as _i9208;
+import 'package:iumec/presentation/providers/team_people_provider.dart'
+    as _i9209;
 import 'package:iumec/presentation/providers/word_search_map_provider.dart'
     as _i5005;
 import 'package:iumec/presentation/providers/word_search_game_provider.dart'
@@ -990,6 +1007,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i45.WorshipAgendaRemoteDataSource>(
       () => _i45.WorshipAgendaRemoteDataSource(gh<_i304.WorshipApi>()),
     );
+    gh.lazySingleton<_i9202.TeamChannelRemoteDataSource>(
+      () => _i9202.TeamChannelRemoteDataSource(gh<_i304.WorshipApi>()),
+    );
     gh.lazySingleton<_i313.WorshipChatRemoteDataSource>(
       () => _i313.WorshipChatRemoteDataSource(gh<_i304.WorshipApi>()),
     );
@@ -1113,6 +1133,11 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i163.CourseAssessmentRemoteDataSource>(),
       ),
     );
+    gh.lazySingleton<_i9203.TeamChannelRepository>(
+      () => _i9201.TeamChannelRepositoryImpl(
+        gh<_i9202.TeamChannelRemoteDataSource>(),
+      ),
+    );
     gh.lazySingleton<_i28.WorshipChatRepository>(
       () => _i919.WorshipChatRepositoryImpl(
         gh<_i313.WorshipChatRemoteDataSource>(),
@@ -1213,6 +1238,18 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i872.CourseRepository>(
       () => _i977.CourseRepositoryImpl(gh<_i961.CourseRemoteDataSource>()),
+    );
+    gh.lazySingleton<_i9204.AddTeamMembersUseCase>(
+      () => _i9204.AddTeamMembersUseCase(gh<_i9203.TeamChannelRepository>()),
+    );
+    gh.lazySingleton<_i9205.GetChannelPeopleUseCase>(
+      () => _i9205.GetChannelPeopleUseCase(gh<_i9203.TeamChannelRepository>()),
+    );
+    gh.lazySingleton<_i9206.GetTeamCandidatesUseCase>(
+      () => _i9206.GetTeamCandidatesUseCase(gh<_i9203.TeamChannelRepository>()),
+    );
+    gh.lazySingleton<_i9207.RemoveTeamMemberUseCase>(
+      () => _i9207.RemoveTeamMemberUseCase(gh<_i9203.TeamChannelRepository>()),
     );
     gh.lazySingleton<_i814.GetWorshipChatMessagesUseCase>(
       () =>
@@ -1582,6 +1619,18 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i944.RemoveFamilyMemberUseCase>(),
         gh<_i9001.RequestMemberContactChangeUseCase>(),
         gh<_i9002.ConfirmMemberContactChangeUseCase>(),
+      ),
+    );
+    gh.factory<_i9208.TeamCandidatesProvider>(
+      () => _i9208.TeamCandidatesProvider(
+        gh<_i9206.GetTeamCandidatesUseCase>(),
+        gh<_i9204.AddTeamMembersUseCase>(),
+      ),
+    );
+    gh.factory<_i9209.TeamPeopleProvider>(
+      () => _i9209.TeamPeopleProvider(
+        gh<_i9205.GetChannelPeopleUseCase>(),
+        gh<_i9207.RemoveTeamMemberUseCase>(),
       ),
     );
     gh.factory<_i373.WorshipConversationProvider>(

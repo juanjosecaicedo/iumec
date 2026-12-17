@@ -6,11 +6,13 @@ import '../../../../core/l10n/app_strings.dart';
 class WorshipSongSearchField extends StatefulWidget {
   final ValueChanged<String> onChanged;
   final Duration debounce;
+  final String hintKey;
 
   const WorshipSongSearchField({
     super.key,
     required this.onChanged,
     this.debounce = const Duration(milliseconds: 400),
+    this.hintKey = 'Título, artista o letra',
   });
 
   @override
@@ -37,7 +39,7 @@ class _WorshipSongSearchFieldState extends State<WorshipSongSearchField> {
       onChanged: _changed,
       textInputAction: TextInputAction.search,
       decoration: InputDecoration(
-        hintText: context.tr('Título, artista o letra'),
+        hintText: context.tr(widget.hintKey),
         prefixIcon: const Icon(Icons.search),
       ),
     );
