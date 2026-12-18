@@ -9,8 +9,7 @@ import '../../widgets/chat/new_channel_form.dart';
 import '../../widgets/worship/common/worship_responsive.dart';
 import 'pick_people.dart';
 
-/// Names a channel and chooses who is in it: people one picks, or a whole
-/// team one leads. Pops with the new chat.
+/// A channel of people one picks, or of a whole team one leads; pops with it.
 class NewChannelScreen extends StatefulWidget {
   /// Teams the member leads: (team id, name).
   final List<(int, String)> ledTeams;
@@ -40,10 +39,9 @@ class _NewChannelScreenState extends State<NewChannelScreen> {
       const ChatPeopleTarget.newChannel(),
       context.tr('Al canal nuevo'),
     );
-    if (picked != null && mounted) {
-      final known = {for (final p in _people) p.id};
-      setState(() => _people = [..._people, ...picked.where((p) => !known.contains(p.id))]);
-    }
+    if (picked == null || !mounted) return;
+    final known = {for (final p in _people) p.id};
+    setState(() => _people = [..._people, ...picked.where((p) => !known.contains(p.id))]);
   }
 
   void _set({bool saving = false, String? error}) {
@@ -56,10 +54,7 @@ class _NewChannelScreenState extends State<NewChannelScreen> {
 
   Future<void> _create() async {
     final name = _name.text.trim();
-    if (name.length < 2) {
-      _set(error: 'Escribe un nombre de al menos 2 letras.');
-      return;
-    }
+    if (name.length < 2) return _set(error: 'Escribe un nombre de al menos 2 letras.');
     _set(saving: true);
     try {
       final chat = await sl<CreateMemberChannelUseCase>()(
@@ -76,8 +71,7 @@ class _NewChannelScreenState extends State<NewChannelScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    return WorshipScaffold(
+  Widget build(BuildContext context) => WorshipScaffold(
       maxWidth: WorshipWidths.people,
       appBar: AppBar(title: Text(context.tr('Canal nuevo'))),
       body: NewChannelForm(
@@ -99,6 +93,5 @@ class _NewChannelScreenState extends State<NewChannelScreen> {
           ),
         ),
       ),
-    );
-  }
+  );
 }
