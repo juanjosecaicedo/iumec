@@ -1,5 +1,6 @@
 import '../entities/worship_chat_conversation.dart';
 import '../entities/worship_chat_message.dart';
+import '../entities/worship_upload.dart';
 
 abstract class WorshipChatRepository {
   Future<List<WorshipChatConversation>> getConversations();
@@ -15,7 +16,17 @@ abstract class WorshipChatRepository {
     int perPage = 30,
   });
 
-  Future<WorshipChatMessage> sendMessage(int conversationId, String body);
+  Future<WorshipChatMessage> sendMessage(
+    int conversationId,
+    String body, {
+    List<WorshipUpload> files = const [],
+  });
+
+  Future<void> deleteMessage(
+    int conversationId,
+    int messageId, {
+    required bool forEveryone,
+  });
 
   Future<void> markRead(int conversationId);
 }

@@ -27,6 +27,8 @@ import 'package:iumec/domain/repositories/metronome_repository.dart' as _i9904;
 import 'package:iumec/domain/repositories/team_channel_repository.dart'
     as _i9203;
 import 'package:iumec/domain/usecases/add_team_members_usecase.dart' as _i9204;
+import 'package:iumec/domain/usecases/delete_worship_chat_message_usecase.dart'
+    as _i9210;
 import 'package:iumec/domain/usecases/get_channel_people_usecase.dart'
     as _i9205;
 import 'package:iumec/domain/usecases/get_metronome_settings_usecase.dart'
@@ -1633,11 +1635,17 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i9207.RemoveTeamMemberUseCase>(),
       ),
     );
+    gh.lazySingleton<_i9210.DeleteWorshipChatMessageUseCase>(
+      () => _i9210.DeleteWorshipChatMessageUseCase(
+        gh<_i28.WorshipChatRepository>(),
+      ),
+    );
     gh.factory<_i373.WorshipConversationProvider>(
       () => _i373.WorshipConversationProvider(
         gh<_i814.GetWorshipChatMessagesUseCase>(),
         gh<_i9.SendWorshipChatMessageUseCase>(),
         gh<_i503.MarkWorshipChatReadUseCase>(),
+        gh<_i9210.DeleteWorshipChatMessageUseCase>(),
       ),
     );
     gh.lazySingleton<_i453.CreateWorshipUnavailabilityUseCase>(

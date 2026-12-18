@@ -66,6 +66,10 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Usamos la cámara para que tomes fotos y las envíes en tus chats.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Usamos tus fotos para que elijas las que quieres enviar en tus chats.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Requerimos permiso para guardar la entrada del evento con código QR en tu galería de fotos.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>

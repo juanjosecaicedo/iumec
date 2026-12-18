@@ -1,6 +1,7 @@
 import 'package:injectable/injectable.dart';
 import '../../domain/entities/worship_chat_conversation.dart';
 import '../../domain/entities/worship_chat_message.dart';
+import '../../domain/entities/worship_upload.dart';
 import '../../domain/repositories/worship_chat_repository.dart';
 import '../sources/remote/worship_chat_remote_data_source.dart';
 
@@ -26,8 +27,22 @@ class WorshipChatRepositoryImpl implements WorshipChatRepository {
       _remote.getMessages(conversationId, beforeId: beforeId, perPage: perPage);
 
   @override
-  Future<WorshipChatMessage> sendMessage(int conversationId, String body) =>
-      _remote.sendMessage(conversationId, body);
+  Future<WorshipChatMessage> sendMessage(
+    int conversationId,
+    String body, {
+    List<WorshipUpload> files = const [],
+  }) => _remote.sendMessage(conversationId, body, files: files);
+
+  @override
+  Future<void> deleteMessage(
+    int conversationId,
+    int messageId, {
+    required bool forEveryone,
+  }) => _remote.deleteMessage(
+    conversationId,
+    messageId,
+    forEveryone: forEveryone,
+  );
 
   @override
   Future<void> markRead(int conversationId) => _remote.markRead(conversationId);

@@ -1,8 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
+import '../../../../core/utils/chat_file_picker.dart';
+import '../../../../domain/entities/worship_upload.dart';
+import 'worship_chat_attach_button.dart';
+import 'worship_chat_pending_files.dart';
+import 'worship_chat_text_field.dart';
 
 class WorshipChatComposer extends StatefulWidget {
-  final void Function(String text) onSend;
+  final void Function(String text, List<WorshipUpload> files) onSend;
   const WorshipChatComposer({super.key, required this.onSend});
 
   @override
@@ -11,6 +16,7 @@ class WorshipChatComposer extends StatefulWidget {
 
 class _WorshipChatComposerState extends State<WorshipChatComposer> {
   final _controller = TextEditingController();
+  List<WorshipUpload> _files = [];
 
   @override
   void dispose() {
@@ -18,11 +24,17 @@ class _WorshipChatComposerState extends State<WorshipChatComposer> {
     super.dispose();
   }
 
+  void _add(List<WorshipUpload> picked) => setState(
+    () => _files = [..._files, ...picked].take(chatMaxFiles).toList(),
+  );
+
   void _submit() {
     final text = _controller.text.trim();
-    if (text.isEmpty) return;
+    if (text.isEmpty && _files.isEmpty) return;
+    final files = _files;
     _controller.clear();
-    widget.onSend(text);
+    setState(() => _files = []);
+    widget.onSend(text, files);
   }
 
   @override
@@ -30,47 +42,45 @@ class _WorshipChatComposerState extends State<WorshipChatComposer> {
     final cs = Theme.of(context).colorScheme;
     return SafeArea(
       top: false,
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+      child: DecoratedBox(
         decoration: BoxDecoration(
           border: Border(top: BorderSide(color: cs.outlineVariant)),
         ),
-        child: Row(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Expanded(
-              child: TextField(
-                controller: _controller,
-                minLines: 1,
-                maxLines: 4,
-                maxLength: 5000,
-                textCapitalization: TextCapitalization.sentences,
-                onSubmitted: (_) => _submit(),
-                decoration: InputDecoration(
-                  hintText: context.tr('Escribe un mensaje'),
-                  counterText: '',
-                  filled: true,
-                  fillColor: cs.surfaceContainer,
-                  contentPadding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 12,
-                  ),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(22),
-                    borderSide: BorderSide.none,
-                  ),
-                ),
+            if (_files.isNotEmpty)
+              WorshipChatPendingFiles(
+                files: _files,
+                onRemove: (i) => setState(() => _files = [..._files]..removeAt(i)),
               ),
-            ),
-            const SizedBox(width: 8),
-            IconButton(
-              tooltip: context.tr('Enviar'),
-              onPressed: _submit,
-              style: IconButton.styleFrom(
-                minimumSize: const Size(44, 44),
-                backgroundColor: cs.primaryContainer,
-                foregroundColor: cs.onPrimaryContainer,
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 8, 12, 8),
+              child: Row(
+                children: [
+                  WorshipChatAttachButton(
+                    onPicked: _add,
+                    enabled: _files.length < chatMaxFiles,
+                  ),
+                  Expanded(
+                    child: WorshipChatTextField(
+                      controller: _controller,
+                      onSubmit: _submit,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  IconButton(
+                    tooltip: context.tr('Enviar'),
+                    onPressed: _submit,
+                    style: IconButton.styleFrom(
+                      minimumSize: const Size(44, 44),
+                      backgroundColor: cs.primaryContainer,
+                      foregroundColor: cs.onPrimaryContainer,
+                    ),
+                    icon: const Icon(Icons.send_outlined),
+                  ),
+                ],
               ),
-              icon: const Icon(Icons.send_outlined),
             ),
           ],
         ),

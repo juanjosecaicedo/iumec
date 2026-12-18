@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../../domain/entities/worship_chat_message.dart';
 import 'worship_chat_bubble.dart';
+import 'worship_chat_deleted_bubble.dart';
 import 'worship_chat_day_separator.dart';
 import 'worship_chat_items.dart';
 import 'worship_chat_system_message.dart';
@@ -12,6 +13,9 @@ class WorshipChatMessageList extends StatefulWidget {
   final VoidCallback onNearTop;
   final void Function(WorshipChatMessage) onRetry;
 
+  /// Long press or right click on a sent message.
+  final void Function(WorshipChatMessage) onActions;
+
   const WorshipChatMessageList({
     super.key,
     required this.messages,
@@ -19,6 +23,7 @@ class WorshipChatMessageList extends StatefulWidget {
     required this.loadingOlder,
     required this.onNearTop,
     required this.onRetry,
+    required this.onActions,
   });
 
   @override
@@ -60,10 +65,20 @@ class _WorshipChatMessageListState extends State<WorshipChatMessageList> {
         if (item is DateTime) return WorshipChatDaySeparator(item);
         final m = item as WorshipChatMessage;
         if (m.isSystem) return WorshipChatSystemMessage(m.body);
-        return WorshipChatBubble(
-          message: m,
-          mine: m.isMine(widget.memberId),
-          onRetry: () => widget.onRetry(m),
+        final mine = m.isMine(widget.memberId);
+        final bubble = m.isDeleted
+            ? WorshipChatDeletedBubble(message: m, mine: mine)
+            : WorshipChatBubble(
+                message: m,
+                mine: mine,
+                onRetry: () => widget.onRetry(m),
+              );
+        if (m.id < 0) return bubble;
+        return GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onLongPress: () => widget.onActions(m),
+          onSecondaryTap: () => widget.onActions(m),
+          child: bubble,
         );
       },
     );
