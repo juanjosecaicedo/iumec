@@ -15,30 +15,46 @@ import 'package:http/http.dart' as _i519;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:iumec/core/di/register_module.dart' as _i152;
 import 'package:iumec/core/metronome/metronome_engine.dart' as _i9901;
+import 'package:iumec/data/repositories/member_chat_repository_impl.dart'
+    as _i9211;
 import 'package:iumec/data/repositories/metronome_repository_impl.dart'
     as _i9902;
 import 'package:iumec/data/repositories/team_channel_repository_impl.dart'
     as _i9201;
 import 'package:iumec/data/sources/local/metronome_local_data_source.dart'
     as _i9903;
+import 'package:iumec/data/sources/remote/member_chat_remote_data_source.dart'
+    as _i9212;
 import 'package:iumec/data/sources/remote/team_channel_remote_data_source.dart'
     as _i9202;
+import 'package:iumec/domain/repositories/member_chat_repository.dart'
+    as _i9213;
 import 'package:iumec/domain/repositories/metronome_repository.dart' as _i9904;
 import 'package:iumec/domain/repositories/team_channel_repository.dart'
     as _i9203;
 import 'package:iumec/domain/usecases/add_team_members_usecase.dart' as _i9204;
+import 'package:iumec/domain/usecases/create_member_channel_usecase.dart'
+    as _i9216;
+import 'package:iumec/domain/usecases/delete_member_channel_usecase.dart'
+    as _i9218;
 import 'package:iumec/domain/usecases/delete_worship_chat_message_usecase.dart'
     as _i9210;
 import 'package:iumec/domain/usecases/get_channel_people_usecase.dart'
     as _i9205;
+import 'package:iumec/domain/usecases/get_member_chat_settings_usecase.dart'
+    as _i9214;
 import 'package:iumec/domain/usecases/get_metronome_settings_usecase.dart'
     as _i9905;
 import 'package:iumec/domain/usecases/get_team_candidates_usecase.dart'
     as _i9206;
 import 'package:iumec/domain/usecases/remove_team_member_usecase.dart'
     as _i9207;
+import 'package:iumec/domain/usecases/rename_member_channel_usecase.dart'
+    as _i9217;
 import 'package:iumec/domain/usecases/save_metronome_settings_usecase.dart'
     as _i9906;
+import 'package:iumec/domain/usecases/start_member_direct_usecase.dart'
+    as _i9215;
 import 'package:iumec/presentation/providers/metronome_provider.dart' as _i9907;
 import 'package:iumec/core/services/daily_content_refresh_service.dart'
     as _i116;
@@ -1009,6 +1025,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i45.WorshipAgendaRemoteDataSource>(
       () => _i45.WorshipAgendaRemoteDataSource(gh<_i304.WorshipApi>()),
     );
+    gh.lazySingleton<_i9212.MemberChatRemoteDataSource>(
+      () => _i9212.MemberChatRemoteDataSource(gh<_i304.WorshipApi>()),
+    );
     gh.lazySingleton<_i9202.TeamChannelRemoteDataSource>(
       () => _i9202.TeamChannelRemoteDataSource(gh<_i304.WorshipApi>()),
     );
@@ -1135,6 +1154,11 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i163.CourseAssessmentRemoteDataSource>(),
       ),
     );
+    gh.lazySingleton<_i9213.MemberChatRepository>(
+      () => _i9211.MemberChatRepositoryImpl(
+        gh<_i9212.MemberChatRemoteDataSource>(),
+      ),
+    );
     gh.lazySingleton<_i9203.TeamChannelRepository>(
       () => _i9201.TeamChannelRepositoryImpl(
         gh<_i9202.TeamChannelRemoteDataSource>(),
@@ -1240,6 +1264,21 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i872.CourseRepository>(
       () => _i977.CourseRepositoryImpl(gh<_i961.CourseRemoteDataSource>()),
+    );
+    gh.lazySingleton<_i9214.GetMemberChatSettingsUseCase>(
+      () => _i9214.GetMemberChatSettingsUseCase(gh<_i9213.MemberChatRepository>()),
+    );
+    gh.lazySingleton<_i9215.StartMemberDirectUseCase>(
+      () => _i9215.StartMemberDirectUseCase(gh<_i9213.MemberChatRepository>()),
+    );
+    gh.lazySingleton<_i9216.CreateMemberChannelUseCase>(
+      () => _i9216.CreateMemberChannelUseCase(gh<_i9213.MemberChatRepository>()),
+    );
+    gh.lazySingleton<_i9217.RenameMemberChannelUseCase>(
+      () => _i9217.RenameMemberChannelUseCase(gh<_i9213.MemberChatRepository>()),
+    );
+    gh.lazySingleton<_i9218.DeleteMemberChannelUseCase>(
+      () => _i9218.DeleteMemberChannelUseCase(gh<_i9213.MemberChatRepository>()),
     );
     gh.lazySingleton<_i9204.AddTeamMembersUseCase>(
       () => _i9204.AddTeamMembersUseCase(gh<_i9203.TeamChannelRepository>()),

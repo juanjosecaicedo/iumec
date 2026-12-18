@@ -3,6 +3,7 @@ import 'package:iumec/core/errors/failures.dart';
 import 'package:iumec/data/models/channel_people_models.dart';
 import 'package:iumec/data/models/worship_chat_models.dart';
 import 'package:iumec/domain/entities/channel_people.dart';
+import 'package:iumec/domain/entities/chat_people_target.dart';
 import 'package:iumec/domain/entities/member_profile.dart';
 import 'package:iumec/domain/entities/worship_chat_conversation.dart';
 import 'package:iumec/domain/repositories/team_channel_repository.dart';
@@ -39,7 +40,7 @@ class FakeTeamRepo implements TeamChannelRepository {
 
   @override
   Future<TeamCandidatesPage> getCandidates(
-    int teamId, {
+    ChatPeopleTarget target, {
     String search = '',
     int page = 1,
   }) async {
@@ -51,14 +52,17 @@ class FakeTeamRepo implements TeamChannelRepository {
   }
 
   @override
-  Future<List<ChannelPerson>> addMembers(int teamId, List<int> ids) async {
+  Future<List<ChannelPerson>> addMembers(
+    ChatPeopleTarget target,
+    List<int> ids,
+  ) async {
     if (error != null) throw error!;
     added = ids;
     return [person(9, 'Elena Vargas')];
   }
 
   @override
-  Future<void> removeMember(int teamId, int memberId) async {
+  Future<void> removeMember(ChatPeopleTarget target, int memberId) async {
     if (error != null) throw error!;
     removed.add(memberId);
   }
@@ -158,7 +162,7 @@ void main() {
   test('candidates: whoever is in the team cannot be picked', () async {
     final repo = FakeTeamRepo();
     final p = candidates(repo);
-    await p.search(5, ' elena ');
+    await p.search(const ChatPeopleTarget.team(5), ' elena ');
     expect(repo.searches, ['elena']);
     p.toggle(p.items.first);
     expect(p.selectedCount, 0);
@@ -195,7 +199,7 @@ void main() {
   Widget info(FakeTeamRepo repo, ValueChanged<int> onCount) => app(
     TeamInfoScreen(
       conversationId: 3,
-      teamId: 5,
+      target: const ChatPeopleTarget.team(5),
       name: 'Alabanza',
       churchName: 'Central',
       onCountChanged: onCount,
@@ -245,8 +249,8 @@ void main() {
               onPressed: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(
                   builder: (_) => AddTeamPeopleScreen(
-                    teamId: 5,
-                    teamName: 'Alabanza',
+                    target: const ChatPeopleTarget.team(5),
+                    subtitle: 'To the team Alabanza',
                     provider: candidates(repo),
                   ),
                 ),

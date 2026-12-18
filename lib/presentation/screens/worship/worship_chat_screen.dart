@@ -1,19 +1,23 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
+import '../../../domain/entities/chat_people_target.dart';
 import '../../../domain/entities/worship_chat_conversation.dart';
 import '../../providers/worship_conversation_provider.dart';
+import '../../widgets/worship/chat/plan_link_button.dart';
 import '../../widgets/worship/chat/worship_chat_title.dart';
 import '../../widgets/worship/chat/worship_conversation_view.dart';
 import '../../widgets/worship/common/worship_responsive.dart';
-import '../chat/team_info_screen.dart';
-import 'worship_plan_detail_screen.dart';
+import '../chat/open_chat_people.dart';
 
 class WorshipChatScreen extends StatefulWidget {
   final int conversationId;
   final String? title;
   final WorshipChatSubject? subject;
 
-  /// The calendar button to the plan; off when the plan itself opened this.
+  /// Set for a channel: who manages it and whether it is a team's.
+  final WorshipChatConversation? channel;
+
+  /// Off when the plan itself opened this chat.
   final bool showPlanLink;
   final WorshipConversationProvider? provider;
 
@@ -22,6 +26,7 @@ class WorshipChatScreen extends StatefulWidget {
     required this.conversationId,
     this.title,
     this.subject,
+    this.channel,
     this.showPlanLink = true,
     this.provider,
   });
@@ -31,56 +36,59 @@ class WorshipChatScreen extends StatefulWidget {
 }
 
 class _WorshipChatScreenState extends State<WorshipChatScreen> {
-  /// Read again when the team's people are opened; null until then.
   int? _peopleCount;
+  late String? _title = widget.title;
 
-  void _openTeam(WorshipChatSubject team) => Navigator.of(context).push(
-    MaterialPageRoute<void>(
-      builder: (_) => TeamInfoScreen(
+  void _openPeople(ChatPeopleTarget target, {String? churchName}) =>
+      openChatPeople(
+        context,
         conversationId: widget.conversationId,
-        teamId: team.id,
-        name: widget.title ?? '',
-        churchName: team.meta?.churchName,
-        onCountChanged: (count) {
-          if (mounted) setState(() => _peopleCount = count);
+        target: target,
+        name: _title ?? '',
+        churchName: churchName,
+        editablePeople: widget.channel?.teamId == null,
+        onRenamed: (name) => setState(() => _title = name),
+        onCountChanged: (n) {
+          if (mounted) setState(() => _peopleCount = n);
         },
-      ),
-    ),
-  );
+      );
 
-  void _openPlan(WorshipChatSubject plan) => Navigator.of(context).push(
-    MaterialPageRoute<void>(
-      builder: (_) => WorshipPlanDetailScreen(planId: plan.id),
-    ),
-  );
+  VoidCallback? get _peopleAction {
+    final subject = widget.subject;
+    if (subject != null && subject.isTeam) {
+      return () => _openPeople(
+        ChatPeopleTarget.team(subject.id),
+        churchName: subject.meta?.churchName,
+      );
+    }
+    if (widget.channel != null) {
+      return () => _openPeople(ChatPeopleTarget.channel(widget.conversationId));
+    }
+    return null;
+  }
 
   @override
   Widget build(BuildContext context) {
     final subject = widget.subject;
-    final isTeam = subject != null && subject.isTeam;
+    final people = _peopleAction;
     return WorshipScaffold(
       maxWidth: WorshipWidths.reading,
       appBar: AppBar(
-        elevation: 0,
         scrolledUnderElevation: 0,
         title: WorshipChatTitle(
-          title: widget.title,
+          title: _title,
           meta: subject?.meta?.withPeople(_peopleCount),
-          onTap: isTeam ? () => _openTeam(subject) : null,
+          onTap: people,
         ),
         actions: [
-          if (isTeam)
+          if (people != null)
             IconButton(
               tooltip: context.tr('Integrantes'),
               icon: const Icon(Icons.people_outline),
-              onPressed: () => _openTeam(subject),
+              onPressed: people,
             ),
           if (widget.showPlanLink && subject != null && subject.isPlan)
-            IconButton(
-              tooltip: context.tr('Ver la programación'),
-              icon: const Icon(Icons.calendar_today_outlined),
-              onPressed: () => _openPlan(subject),
-            ),
+            PlanLinkButton(subject.id),
         ],
       ),
       body: WorshipConversationView(

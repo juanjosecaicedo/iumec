@@ -4,14 +4,18 @@ class ChannelPerson {
   final int id;
   final String name;
 
-  /// Only for candidates: they already belong to the team.
+  /// Only for candidates: they already belong to the team or the channel.
   final bool inTeam;
+
+  /// Their congregation, when the chat may reach other ones.
+  final String? churchName;
 
   const ChannelPerson({
     required this.type,
     required this.id,
     required this.name,
     this.inTeam = false,
+    this.churchName,
   });
 
   bool isMember(int memberId) => type == 'member' && id == memberId;

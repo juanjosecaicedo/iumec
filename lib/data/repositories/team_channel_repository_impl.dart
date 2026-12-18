@@ -1,5 +1,6 @@
 import 'package:injectable/injectable.dart';
 import '../../domain/entities/channel_people.dart';
+import '../../domain/entities/chat_people_target.dart';
 import '../../domain/repositories/team_channel_repository.dart';
 import '../sources/remote/team_channel_remote_data_source.dart';
 
@@ -14,16 +15,18 @@ class TeamChannelRepositoryImpl implements TeamChannelRepository {
 
   @override
   Future<TeamCandidatesPage> getCandidates(
-    int teamId, {
+    ChatPeopleTarget target, {
     String search = '',
     int page = 1,
-  }) => _remote.getCandidates(teamId, search: search, page: page);
+  }) => _remote.getCandidates(target, search: search, page: page);
 
   @override
-  Future<List<ChannelPerson>> addMembers(int teamId, List<int> memberIds) =>
-      _remote.addMembers(teamId, memberIds);
+  Future<List<ChannelPerson>> addMembers(
+    ChatPeopleTarget target,
+    List<int> memberIds,
+  ) => _remote.addMembers(target, memberIds);
 
   @override
-  Future<void> removeMember(int teamId, int memberId) =>
-      _remote.removeMember(teamId, memberId);
+  Future<void> removeMember(ChatPeopleTarget target, int memberId) =>
+      _remote.removeMember(target, memberId);
 }

@@ -1,22 +1,23 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/di/injection.dart';
 import '../../../core/l10n/app_strings.dart';
+import '../../../domain/entities/chat_people_target.dart';
 import '../../providers/team_candidates_provider.dart';
 import '../../widgets/chat/add_people_bar.dart';
 import '../../widgets/chat/candidate_list.dart';
 import '../../widgets/worship/common/worship_responsive.dart';
 import '../../widgets/worship/songs/worship_song_search_field.dart';
 
-/// A leader picks people of their church; pops with the ones added.
+/// Picks people of the member's church, or of the network when allowed.
 class AddTeamPeopleScreen extends StatefulWidget {
-  final int teamId;
-  final String teamName;
+  final ChatPeopleTarget target;
+  final String subtitle;
   final TeamCandidatesProvider? provider;
 
   const AddTeamPeopleScreen({
     super.key,
-    required this.teamId,
-    required this.teamName,
+    required this.target,
+    required this.subtitle,
     this.provider,
   });
 
@@ -32,7 +33,7 @@ class _AddTeamPeopleScreenState extends State<AddTeamPeopleScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _provider.search(widget.teamId);
+      if (mounted) _provider.search(widget.target);
     });
   }
 
@@ -49,25 +50,19 @@ class _AddTeamPeopleScreenState extends State<AddTeamPeopleScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return WorshipScaffold(
       maxWidth: WorshipWidths.people,
       appBar: AppBar(
-        elevation: 0,
-        scrolledUnderElevation: 0,
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(context.tr('Agregar personas')),
             Text(
-              context
-                  .tr('Al equipo {name}')
-                  .replaceAll('{name}', widget.teamName),
+              widget.subtitle,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 13,
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-              ),
+              style: TextStyle(fontSize: 13, color: cs.onSurfaceVariant),
             ),
           ],
         ),
@@ -77,14 +72,14 @@ class _AddTeamPeopleScreenState extends State<AddTeamPeopleScreen> {
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
             child: WorshipSongSearchField(
-              hintKey: 'Buscar en mi iglesia',
-              onChanged: (text) => _provider.search(widget.teamId, text),
+              hintKey: 'Buscar por nombre',
+              onChanged: (text) => _provider.search(widget.target, text),
             ),
           ),
           Expanded(
             child: CandidateList(
               provider: _provider,
-              onRetry: () => _provider.search(widget.teamId),
+              onRetry: () => _provider.search(widget.target),
             ),
           ),
         ],

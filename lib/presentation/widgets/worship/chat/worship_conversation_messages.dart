@@ -1,0 +1,34 @@
+import 'package:material_ui/material_ui.dart';
+import '../../../../core/l10n/app_strings.dart';
+import '../../../providers/worship_conversation_provider.dart';
+import 'worship_chat_message_actions.dart';
+import 'worship_chat_message_list.dart';
+
+/// The messages of an open conversation, or a hint while there are none.
+class WorshipConversationMessages extends StatelessWidget {
+  final WorshipConversationProvider provider;
+  final int memberId;
+
+  const WorshipConversationMessages({
+    super.key,
+    required this.provider,
+    required this.memberId,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    if (provider.messages.isEmpty) {
+      return Center(
+        child: Text(context.tr('Aún no hay mensajes. Escribe el primero.')),
+      );
+    }
+    return WorshipChatMessageList(
+      messages: provider.messages,
+      memberId: memberId,
+      loadingOlder: provider.loadingOlder,
+      onNearTop: provider.loadOlder,
+      onRetry: provider.retry,
+      onActions: (m) => deleteWorshipChatMessage(context, provider, m),
+    );
+  }
+}

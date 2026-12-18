@@ -1,3 +1,4 @@
+import 'chat_push.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'package:device_info_plus/device_info_plus.dart';
@@ -108,7 +109,8 @@ class PushNotificationService {
 
     FirebaseMessaging.onMessage.listen((message) {
       if (message.data.isNotEmpty) _receivedController.add(message.data);
-      _showForegroundNotification(message);
+      // The chat on screen already shows the message.
+      if (!OpenChat.isShowing(message.data)) _showForegroundNotification(message);
     });
 
     FirebaseMessaging.onMessageOpenedApp.listen((message) {

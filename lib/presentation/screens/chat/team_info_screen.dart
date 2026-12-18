@@ -1,30 +1,35 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/di/injection.dart';
-import '../../../core/l10n/app_strings.dart';
-import '../../../domain/entities/channel_people.dart';
+import '../../../domain/entities/chat_people_target.dart';
 import '../../providers/team_people_provider.dart';
-import '../../widgets/chat/remove_person_sheet.dart';
+import '../../widgets/chat/team_info_app_bar.dart';
 import '../../widgets/chat/team_info_body.dart';
-import '../../widgets/chat/team_notices.dart';
 import '../../widgets/worship/common/worship_responsive.dart';
-import 'add_team_people_screen.dart';
+import 'team_info_actions.dart';
 
-/// Who is in a team's channel; its leaders add and remove people here.
+/// Who is in a team's or a channel's chat; whoever manages it adds and
+/// removes people here.
 class TeamInfoScreen extends StatefulWidget {
   final int conversationId;
-  final int teamId;
+  final ChatPeopleTarget target;
   final String name;
   final String? churchName;
   final ValueChanged<int> onCountChanged;
+
+  /// A team's extra channel is its whole team: nobody is added there.
+  final bool editablePeople;
+  final ValueChanged<String>? onRenamed;
   final TeamPeopleProvider? provider;
 
   const TeamInfoScreen({
     super.key,
     required this.conversationId,
-    required this.teamId,
+    required this.target,
     required this.name,
     required this.onCountChanged,
     this.churchName,
+    this.editablePeople = true,
+    this.onRenamed,
     this.provider,
   });
 
@@ -32,15 +37,27 @@ class TeamInfoScreen extends StatefulWidget {
   State<TeamInfoScreen> createState() => _TeamInfoScreenState();
 }
 
-class _TeamInfoScreenState extends State<TeamInfoScreen> {
+class _TeamInfoScreenState extends State<TeamInfoScreen>
+    with TeamInfoActions<TeamInfoScreen> {
   late final TeamPeopleProvider _provider =
       widget.provider ?? sl<TeamPeopleProvider>();
-  String? _notice;
+  late String _name = widget.name;
+
+  @override
+  TeamPeopleProvider get peopleProvider => _provider;
+  @override
+  ChatPeopleTarget get peopleTarget => widget.target;
+  @override
+  int get conversationId => widget.conversationId;
+  @override
+  String get chatName => _name;
+  @override
+  ValueChanged<int> get onCountChanged => widget.onCountChanged;
 
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _load());
+    WidgetsBinding.instance.addPostFrameCallback((_) => loadPeople());
   }
 
   @override
@@ -49,51 +66,32 @@ class _TeamInfoScreenState extends State<TeamInfoScreen> {
     super.dispose();
   }
 
-  Future<void> _load() async {
-    if (!mounted) return;
-    await _provider.load(widget.conversationId);
-    _reportCount();
-  }
-
-  void _reportCount() {
-    final people = _provider.people;
-    if (mounted && people != null) widget.onCountChanged(people.count);
-  }
-
-  Future<void> _add() async {
-    final added = await Navigator.of(context).push<List<ChannelPerson>>(
-      MaterialPageRoute(
-        builder: (_) =>
-            AddTeamPeopleScreen(teamId: widget.teamId, teamName: widget.name),
+  @override
+  Widget build(BuildContext context) {
+    return WorshipScaffold(
+      maxWidth: WorshipWidths.people,
+      appBar: teamInfoAppBar(
+        context,
+        isChannel: isChannel,
+        provider: _provider,
+        conversationId: widget.conversationId,
+        name: _name,
+        canLeave: widget.editablePeople,
+        onRenamed: (name) {
+          setState(() => _name = name);
+          widget.onRenamed?.call(name);
+        },
+      ),
+      body: TeamInfoBody(
+        provider: _provider,
+        name: _name,
+        churchName: widget.churchName,
+        notice: notice,
+        editablePeople: widget.editablePeople,
+        onRetry: loadPeople,
+        onAdd: addPeople,
+        onRemove: removePerson,
       ),
     );
-    if (!mounted || added == null || added.isEmpty) return;
-    setState(() => _notice = addedPeopleNotice(context, added));
-    await _load();
   }
-
-  Future<void> _remove(ChannelPerson person) async {
-    if (!await confirmRemovePerson(context, person.name) || !mounted) return;
-    final error = await _provider.remove(widget.teamId, person);
-    if (!mounted) return;
-    setState(
-      () => _notice = removedPersonNotice(context, person.name, error),
-    );
-    _reportCount();
-  }
-
-  @override
-  Widget build(BuildContext context) => WorshipScaffold(
-    maxWidth: WorshipWidths.people,
-    appBar: AppBar(title: Text(context.tr('Equipo'))),
-    body: TeamInfoBody(
-      provider: _provider,
-      name: widget.name,
-      churchName: widget.churchName,
-      notice: _notice,
-      onRetry: _load,
-      onAdd: _add,
-      onRemove: _remove,
-    ),
-  );
 }

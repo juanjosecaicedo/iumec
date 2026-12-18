@@ -30,6 +30,15 @@ class MemberPrivacySwitches extends StatelessWidget {
           onChanged: (v) =>
               onChanged(preferences.copyWith(showInChallengeRanking: v)),
         ),
+        SwitchListTile(
+          title: Text(context.tr('Recibir mensajes directos')),
+          subtitle: Text(
+            context.tr('Otros miembros pueden escribirte de forma privada en el chat.'),
+          ),
+          value: preferences.acceptDirectMessages,
+          onChanged: (v) =>
+              onChanged(preferences.copyWith(acceptDirectMessages: v)),
+        ),
       ],
     );
   }

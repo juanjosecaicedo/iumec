@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
+import '../../../domain/entities/channel_people.dart';
 import '../../providers/team_candidates_provider.dart';
 import '../prayer_requests/prayer_empty_error_view.dart';
 import 'candidate_tile.dart';
@@ -9,10 +10,14 @@ class CandidateList extends StatelessWidget {
   final TeamCandidatesProvider provider;
   final VoidCallback onRetry;
 
+  /// One tap picks a single person (a one to one chat) instead of a selection.
+  final ValueChanged<ChannelPerson>? onPick;
+
   const CandidateList({
     super.key,
     required this.provider,
     required this.onRetry,
+    this.onPick,
   });
 
   bool _onScroll(ScrollNotification n) {
@@ -44,7 +49,7 @@ class CandidateList extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.all(24),
               child: Text(
-                context.tr('Nadie de tu iglesia coincide con esa búsqueda.'),
+                context.tr('Nadie coincide con esa búsqueda.'),
                 textAlign: TextAlign.center,
               ),
             ),
@@ -62,7 +67,10 @@ class CandidateList extends StatelessWidget {
                 : CandidateTile(
                     person: items[i],
                     selected: provider.isSelected(items[i]),
-                    onTap: () => provider.toggle(items[i]),
+                    onTap: onPick == null
+                        ? () => provider.toggle(items[i])
+                        : () => onPick!(items[i]),
+                    single: onPick != null,
                   ),
           ),
         );

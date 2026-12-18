@@ -1,11 +1,13 @@
+import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import '../../../../core/di/injection.dart';
-import '../../../../core/l10n/app_strings.dart';
+import '../../../../core/services/chat_push.dart';
+import '../../../../domain/entities/member_chat_settings.dart';
 import '../../../../domain/entities/worship_chat_conversation.dart';
 import '../../../providers/worship_chats_provider.dart';
 import '../../../screens/worship/worship_chat_screen.dart';
 import '../common/worship_master_detail.dart';
-import 'worship_chat_list.dart';
+import 'worship_chats_pane.dart';
 
 class WorshipChatsTab extends StatefulWidget {
   final WorshipChatsProvider? provider;
@@ -24,15 +26,27 @@ class _WorshipChatsTabState extends State<WorshipChatsTab> {
       widget.provider ?? sl<WorshipChatsProvider>();
   WorshipChatConversation? _selected;
   bool _beside = false;
+  MemberChatSettings? _settings;
+  StreamSubscription<Map<String, dynamic>>? _pushes;
 
   @override
   void initState() {
     super.initState();
+    _pushes = listenChatPushes((_) => _provider.load(silent: true));
     WidgetsBinding.instance.addPostFrameCallback((_) => _start());
+  }
+
+  @override
+  void dispose() {
+    _pushes?.cancel();
+    super.dispose();
   }
 
   Future<void> _start() async {
     if (!mounted) return;
+    loadMemberChatSettings().then((s) {
+      if (mounted) setState(() => _settings = s);
+    });
     await _provider.load();
     final id = widget.initialConversationId;
     if (!mounted || id == null) return;
@@ -57,6 +71,7 @@ class _WorshipChatsTabState extends State<WorshipChatsTab> {
     conversationId: chat.id,
     title: chat.name,
     subject: chat.subject,
+    channel: chat.isChannel ? chat : null,
   );
 
   @override
@@ -64,17 +79,11 @@ class _WorshipChatsTabState extends State<WorshipChatsTab> {
     return LayoutBuilder(
       builder: (context, c) {
         final beside = _beside = WorshipMasterDetail.fits(c.maxWidth);
-        final list = Scaffold(
-          appBar: AppBar(
-            elevation: 0,
-            scrolledUnderElevation: 0,
-            title: Text(context.tr('Chats')),
-          ),
-          body: WorshipChatList(
-            provider: _provider,
-            selectedId: beside ? _selected?.id : null,
-            onOpen: (chat) => _open(chat, beside: beside),
-          ),
+        final list = WorshipChatsPane(
+          provider: _provider,
+          settings: _settings,
+          selectedId: beside ? _selected?.id : null,
+          onOpen: (chat) => _open(chat, beside: beside),
         );
         if (!beside) return list;
         final selected = _selected;

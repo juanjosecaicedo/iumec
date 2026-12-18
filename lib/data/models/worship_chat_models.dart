@@ -94,6 +94,9 @@ class WorshipChatConversationModel {
           : null,
       subject: _subject(d['subject']),
       viewerLabel: _label(d['viewer_label']),
+      type: _label(d['type']) ?? 'subject',
+      teamId: _int(d['team_id']),
+      canManage: d['can_manage'] == true,
     );
   }
 
