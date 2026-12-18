@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../domain/entities/worship_chat_message.dart';
 import '../common/worship_avatar.dart';
+import 'worship_chat_attachments.dart';
 import 'worship_chat_bubble_footer.dart';
 import 'worship_chat_quote.dart';
 import 'worship_chat_sender_label.dart';
@@ -22,9 +23,9 @@ class WorshipChatBubble extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final failed = message.status == WorshipChatMessageStatus.failed;
-    final text = message.body.isNotEmpty
-        ? message.body
-        : (message.hasAttachment ? context.tr('Archivo adjunto') : '');
+    final text = message.body;
+    final files =
+        message.attachments.isNotEmpty || message.pendingFiles.isNotEmpty;
     final ink = mine ? cs.surface : cs.onSurface;
     final quote = message.quote;
     final bubble = Container(
@@ -43,7 +44,12 @@ class WorshipChatBubble extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (quote != null) WorshipChatQuoteBox(quote, color: ink),
-          Text(text, style: TextStyle(fontSize: 15, height: 1.4, color: ink)),
+          if (files) WorshipChatAttachments(message, color: ink),
+          if (text.isNotEmpty || !files)
+            Text(
+              text.isEmpty ? context.tr('Archivo adjunto') : text,
+              style: TextStyle(fontSize: 15, height: 1.4, color: ink),
+            ),
         ],
       ),
     );

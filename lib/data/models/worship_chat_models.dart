@@ -1,4 +1,5 @@
 import '../../core/utils/worship_date_format.dart';
+import '../../domain/entities/worship_chat_attachment.dart';
 import '../../domain/entities/worship_chat_conversation.dart';
 import '../../domain/entities/worship_chat_message.dart';
 
@@ -37,13 +38,29 @@ class WorshipChatMessageModel {
       senderLabel: system ? null : _label(json['sender_label']),
       isSystem: system,
       quote: _quote(json['reply_to']),
+      attachments: _attachments(attachments),
+      isDeleted: json['is_deleted'] == true,
+      canDeleteForEveryone: json['can_delete_for_everyone'] == true,
     );
   }
+
+  static List<WorshipChatAttachment> _attachments(Object? raw) => [
+    if (raw is List)
+      for (final a in raw.whereType<Map>())
+        WorshipChatAttachment(
+          id: _int(a['id']) ?? 0,
+          fileName: '${a['file_name'] ?? ''}',
+          fileSize: _int(a['file_size']) ?? 0,
+          fileType: '${a['file_type'] ?? 'document'}',
+          url: '${a['url'] ?? ''}',
+        ),
+  ];
 
   static WorshipChatQuote? _quote(Object? raw) {
     if (raw is! Map) return null;
     final sender = raw['sender'];
     return WorshipChatQuote(
+      id: _int(raw['id']),
       senderName: sender is Map ? '${sender['name'] ?? ''}' : '',
       body: '${raw['body'] ?? ''}',
       isDeleted: raw['is_deleted'] == true,

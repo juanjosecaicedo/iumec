@@ -15,7 +15,11 @@ class WorshipChatTileTexts extends StatelessWidget {
     if (m == null) {
       return chat.isTeam ? context.tr('Aún no hay mensajes') : '';
     }
-    final text = m.hasAttachment ? context.tr('Archivo adjunto') : m.body;
+    if (m.isDeleted) return context.tr('Se eliminó este mensaje');
+    final photo = m.attachments.isNotEmpty && m.attachments.first.isImage;
+    final text = m.body.isNotEmpty
+        ? m.body
+        : context.tr(photo ? 'Foto' : 'Archivo adjunto');
     if (!chat.isTeam || m.isSystem || m.senderName.isEmpty) return text;
     return '${m.senderName.split(' ').first}: $text';
   }

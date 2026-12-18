@@ -2,6 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 import '../../core/errors/failures.dart';
 import '../../domain/entities/worship_chat_message.dart';
+import '../../domain/entities/worship_upload.dart';
+import '../../domain/usecases/delete_worship_chat_message_usecase.dart';
 import '../../domain/usecases/get_worship_chat_messages_usecase.dart';
 import '../../domain/usecases/mark_worship_chat_read_usecase.dart';
 import '../../domain/usecases/send_worship_chat_message_usecase.dart';
@@ -14,7 +16,13 @@ class WorshipConversationProvider extends ChangeNotifier
   final GetWorshipChatMessagesUseCase _getMessages;
   final SendWorshipChatMessageUseCase _send;
   final MarkWorshipChatReadUseCase _markRead;
-  WorshipConversationProvider(this._getMessages, this._send, this._markRead);
+  final DeleteWorshipChatMessageUseCase _delete;
+  WorshipConversationProvider(
+    this._getMessages,
+    this._send,
+    this._markRead,
+    this._delete,
+  );
 
   int _conversationId = 0;
   int _localId = 0;
@@ -77,7 +85,8 @@ class WorshipConversationProvider extends ChangeNotifier
     }
   }
 
-  /// Polling: pulls the newest page and appends what is not here yet.
+  /// Polling: pulls the newest page, appends what is not here yet and shows
+  /// as deleted what others deleted meanwhile.
   Future<void> poll() async {
     if (_loading || _conversationId == 0) return;
     try {
@@ -86,10 +95,20 @@ class WorshipConversationProvider extends ChangeNotifier
       final fresh = page.items.reversed
           .where((m) => !known.contains(m.id))
           .toList();
-      if (fresh.isEmpty) return;
-      final pending = _messages.where((m) => m.id < 0).toList();
-      _messages = [..._messages.where((m) => m.id > 0), ...fresh, ...pending];
-      _markReadQuietly();
+      final deleted = page.items
+          .where((m) => m.isDeleted && known.contains(m.id))
+          .map((m) => m.id)
+          .where((id) => _messages.any((m) => m.id == id && !m.isDeleted))
+          .toSet();
+      if (fresh.isEmpty && deleted.isEmpty) return;
+      for (final id in deleted) {
+        _markDeleted(id);
+      }
+      if (fresh.isNotEmpty) {
+        final pending = _messages.where((m) => m.id < 0).toList();
+        _messages = [..._messages.where((m) => m.id > 0), ...fresh, ...pending];
+        _markReadQuietly();
+      }
       notifyListeners();
     } on ForbiddenFailure {
       // Taken out of the team or the service: nothing stays on screen.
@@ -105,18 +124,20 @@ class WorshipConversationProvider extends ChangeNotifier
     String text, {
     required int memberId,
     required String name,
+    List<WorshipUpload> files = const [],
   }) async {
     final body = text.trim();
-    if (body.isEmpty) return;
+    if (body.isEmpty && files.isEmpty) return;
     final local = WorshipChatMessage(
       id: -(++_localId),
       senderType: 'member',
       senderId: memberId,
       senderName: name,
       body: body,
-      hasAttachment: false,
+      hasAttachment: files.isNotEmpty,
       createdAt: DateTime.now(),
       status: WorshipChatMessageStatus.sending,
+      pendingFiles: files,
     );
     _messages = [..._messages, local];
     notifyListeners();
@@ -132,7 +153,11 @@ class WorshipConversationProvider extends ChangeNotifier
   Future<void> _deliver(WorshipChatMessage local) async {
     _sendError = null;
     try {
-      final sent = await _send(_conversationId, local.body);
+      final sent = await _send(
+        _conversationId,
+        local.body,
+        files: local.pendingFiles,
+      );
       final exists = _messages.any((m) => m.id == sent.id);
       if (exists) {
         _messages = _messages.where((m) => m.id != local.id).toList();
@@ -146,6 +171,39 @@ class WorshipConversationProvider extends ChangeNotifier
     } catch (_) {
       _replace(local.id, local.withStatus(WorshipChatMessageStatus.failed));
     }
+  }
+
+  /// Returns what went wrong, or null once it is gone.
+  Future<String?> delete(
+    WorshipChatMessage message, {
+    required bool forEveryone,
+  }) async {
+    try {
+      await _delete(_conversationId, message.id, forEveryone: forEveryone);
+    } on Failure catch (f) {
+      return f.message;
+    } catch (_) {
+      return 'No se pudo eliminar el mensaje.';
+    }
+    if (forEveryone) {
+      _markDeleted(message.id);
+    } else {
+      _messages = _messages.where((m) => m.id != message.id).toList();
+    }
+    notifyListeners();
+    return null;
+  }
+
+  /// Leaves the notice and marks the quotes of it as deleted.
+  void _markDeleted(int id) {
+    _messages = [
+      for (final m in _messages)
+        m.id == id
+            ? m.asDeleted()
+            : m.quote?.id == id
+            ? m.withQuoteDeleted()
+            : m,
+    ];
   }
 
   void _replace(int id, WorshipChatMessage message) {

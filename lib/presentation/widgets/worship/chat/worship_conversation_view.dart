@@ -6,6 +6,7 @@ import '../../../providers/member_session_provider.dart';
 import '../../../providers/worship_conversation_provider.dart';
 import '../../prayer_requests/prayer_empty_error_view.dart';
 import 'worship_chat_composer.dart';
+import 'worship_chat_message_actions.dart';
 import 'worship_chat_message_list.dart';
 import 'worship_chat_poller.dart';
 
@@ -26,6 +27,7 @@ class WorshipConversationView extends StatefulWidget {
 }
 
 class _WorshipConversationViewState extends State<WorshipConversationView> {
+  static const _empty = 'Aún no hay mensajes. Escribe el primero.';
   late final WorshipConversationProvider _provider =
       widget.provider ?? sl<WorshipConversationProvider>();
   late final WorshipChatPoller _poller = WorshipChatPoller(() {
@@ -71,24 +73,23 @@ class _WorshipConversationViewState extends State<WorshipConversationView> {
           children: [
             Expanded(
               child: _provider.messages.isEmpty
-                  ? Center(
-                      child: Text(
-                        context.tr('Aún no hay mensajes. Escribe el primero.'),
-                      ),
-                    )
+                  ? Center(child: Text(context.tr(_empty)))
                   : WorshipChatMessageList(
                       messages: _provider.messages,
                       memberId: profile?.id ?? 0,
                       loadingOlder: _provider.loadingOlder,
                       onNearTop: _provider.loadOlder,
                       onRetry: _provider.retry,
+                      onActions: (m) =>
+                          deleteWorshipChatMessage(context, _provider, m),
                     ),
             ),
             WorshipChatComposer(
-              onSend: (t) => _provider.send(
+              onSend: (t, files) => _provider.send(
                 t,
                 memberId: profile?.id ?? 0,
                 name: profile?.fullName ?? '',
+                files: files,
               ),
             ),
           ],

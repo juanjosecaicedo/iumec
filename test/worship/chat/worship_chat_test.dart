@@ -5,7 +5,9 @@ import 'package:iumec/core/errors/failures.dart';
 import 'package:iumec/data/models/worship_chat_models.dart';
 import 'package:iumec/domain/entities/worship_chat_conversation.dart';
 import 'package:iumec/domain/entities/worship_chat_message.dart';
+import 'package:iumec/domain/entities/worship_upload.dart';
 import 'package:iumec/domain/repositories/worship_chat_repository.dart';
+import 'package:iumec/domain/usecases/delete_worship_chat_message_usecase.dart';
 import 'package:iumec/domain/usecases/get_worship_chat_messages_usecase.dart';
 import 'package:iumec/domain/usecases/get_worship_chats_usecase.dart';
 import 'package:iumec/domain/usecases/mark_worship_chat_read_usecase.dart';
@@ -82,9 +84,17 @@ class FakeRepo implements WorshipChatRepository {
     return WorshipChatMessagesPage(list, hasMore: list.length == 2);
   }
 
+  List<int> deleted = [];
+  List<WorshipUpload> sentFiles = [];
+
   @override
-  Future<WorshipChatMessage> sendMessage(int c, String body) async {
+  Future<WorshipChatMessage> sendMessage(
+    int c,
+    String body, {
+    List<WorshipUpload> files = const [],
+  }) async {
     sends++;
+    sentFiles = files;
     if (failSend) throw const NetworkFailure();
     return WorshipChatMessage(
       id: 100 + sends,
@@ -95,6 +105,16 @@ class FakeRepo implements WorshipChatRepository {
       hasAttachment: false,
       createdAt: DateTime.now(),
     );
+  }
+
+  @override
+  Future<void> deleteMessage(
+    int c,
+    int messageId, {
+    required bool forEveryone,
+  }) async {
+    if (failSend) throw const ForbiddenFailure('No');
+    deleted.add(messageId);
   }
 
   @override
@@ -122,6 +142,7 @@ WorshipConversationProvider build(FakeRepo r) => WorshipConversationProvider(
   GetWorshipChatMessagesUseCase(r),
   SendWorshipChatMessageUseCase(r),
   MarkWorshipChatReadUseCase(r),
+  DeleteWorshipChatMessageUseCase(r),
 );
 
 void main() {
