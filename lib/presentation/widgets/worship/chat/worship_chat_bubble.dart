@@ -1,10 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../../core/l10n/app_strings.dart';
 import '../../../../domain/entities/worship_chat_message.dart';
 import '../common/worship_avatar.dart';
-import 'worship_chat_attachments.dart';
+import 'worship_chat_bubble_box.dart';
 import 'worship_chat_bubble_footer.dart';
-import 'worship_chat_quote.dart';
 import 'worship_chat_sender_label.dart';
 
 class WorshipChatBubble extends StatelessWidget {
@@ -21,38 +19,7 @@ class WorshipChatBubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
     final failed = message.status == WorshipChatMessageStatus.failed;
-    final text = message.body;
-    final files =
-        message.attachments.isNotEmpty || message.pendingFiles.isNotEmpty;
-    final ink = mine ? cs.surface : cs.onSurface;
-    final quote = message.quote;
-    final bubble = Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      decoration: BoxDecoration(
-        color: mine ? cs.onSurface : cs.surfaceContainer,
-        borderRadius: BorderRadius.only(
-          topLeft: const Radius.circular(18),
-          topRight: const Radius.circular(18),
-          bottomLeft: Radius.circular(mine ? 18 : 6),
-          bottomRight: Radius.circular(mine ? 6 : 18),
-        ),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (quote != null) WorshipChatQuoteBox(quote, color: ink),
-          if (files) WorshipChatAttachments(message, color: ink),
-          if (text.isNotEmpty || !files)
-            Text(
-              text.isEmpty ? context.tr('Archivo adjunto') : text,
-              style: TextStyle(fontSize: 15, height: 1.4, color: ink),
-            ),
-        ],
-      ),
-    );
     return Align(
       alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
       child: ConstrainedBox(
@@ -78,7 +45,7 @@ class WorshipChatBubble extends StatelessWidget {
                       name: message.senderName,
                       label: message.senderLabel,
                     ),
-                  bubble,
+                  WorshipChatBubbleBox(message: message, mine: mine),
                   WorshipChatBubbleFooter(
                     message: message,
                     failed: failed,

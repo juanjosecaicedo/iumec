@@ -15,6 +15,17 @@ import 'package:http/http.dart' as _i519;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:iumec/core/di/register_module.dart' as _i152;
 import 'package:iumec/core/metronome/metronome_engine.dart' as _i9901;
+import 'package:iumec/data/repositories/emoji_repository_impl.dart' as _i9931;
+import 'package:iumec/data/sources/local/emoji_local_data_source.dart' as _i9932;
+import 'package:iumec/domain/repositories/emoji_repository.dart' as _i9933;
+import 'package:iumec/domain/usecases/get_emoji_catalog_usecase.dart' as _i9934;
+import 'package:iumec/domain/usecases/get_emoji_preferences_usecase.dart'
+    as _i9935;
+import 'package:iumec/domain/usecases/save_emoji_preferences_usecase.dart'
+    as _i9936;
+import 'package:iumec/domain/usecases/search_emojis_usecase.dart' as _i9937;
+import 'package:iumec/presentation/providers/emoji_picker_provider.dart'
+    as _i9938;
 import 'package:iumec/data/repositories/member_chat_repository_impl.dart'
     as _i9211;
 import 'package:iumec/data/repositories/metronome_repository_impl.dart'
@@ -771,6 +782,32 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i341.AppSettingsRepository>(
       () => _i334.AppSettingsRepositoryImpl(
         gh<_i727.AppSettingsLocalDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i9932.EmojiLocalDataSource>(
+      () => _i9932.EmojiLocalDataSource(),
+    );
+    gh.lazySingleton<_i9933.EmojiRepository>(
+      () => _i9931.EmojiRepositoryImpl(gh<_i9932.EmojiLocalDataSource>()),
+    );
+    gh.lazySingleton<_i9934.GetEmojiCatalogUseCase>(
+      () => _i9934.GetEmojiCatalogUseCase(gh<_i9933.EmojiRepository>()),
+    );
+    gh.lazySingleton<_i9935.GetEmojiPreferencesUseCase>(
+      () => _i9935.GetEmojiPreferencesUseCase(gh<_i9933.EmojiRepository>()),
+    );
+    gh.lazySingleton<_i9936.SaveEmojiPreferencesUseCase>(
+      () => _i9936.SaveEmojiPreferencesUseCase(gh<_i9933.EmojiRepository>()),
+    );
+    gh.lazySingleton<_i9937.SearchEmojisUseCase>(
+      () => const _i9937.SearchEmojisUseCase(),
+    );
+    gh.factory<_i9938.EmojiPickerProvider>(
+      () => _i9938.EmojiPickerProvider(
+        gh<_i9934.GetEmojiCatalogUseCase>(),
+        gh<_i9935.GetEmojiPreferencesUseCase>(),
+        gh<_i9936.SaveEmojiPreferencesUseCase>(),
+        gh<_i9937.SearchEmojisUseCase>(),
       ),
     );
     gh.factory<_i9901.MetronomeEngine>(() => _i9901.MetronomeEngine());
