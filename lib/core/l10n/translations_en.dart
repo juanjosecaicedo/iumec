@@ -1104,4 +1104,11 @@ const Map<String, String> enTranslations = {
       'What would you like to ask about this lesson?',
   '¿Qué mejorarías de esta lección?': 'What would you improve in this lesson?',
   '¿Salir de la evaluación?': 'Leave the evaluation?',
+  'General': 'General',
+  'Jóvenes': 'Youth',
+  'Niños': 'Kids',
+  'Caballeros': 'Men',
+  'Damas': 'Women',
+  'Parejas': 'Couples',
+  'Adultos mayores': 'Seniors',
 };

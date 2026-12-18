@@ -3,6 +3,7 @@ import '../../../core/l10n/app_strings.dart';
 import '../../../core/utils/church_formatters.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/church_service.dart';
+import 'service_audience_chip.dart';
 
 /// One service in the weekly schedule: day (only on its first service), time
 /// and name. The next service gets the active green.
@@ -51,6 +52,10 @@ class ChurchWeekScheduleRow extends StatelessWidget {
                 Text(time, style: TextStyle(fontSize: 14, fontWeight: strong, color: isNext ? cs.primary : cs.onSurface)),
                 if (service.name.trim().isNotEmpty)
                   Text(service.name, style: TextStyle(fontSize: 12.5, color: isNext ? cs.primary : cs.onSurfaceVariant)),
+                if (service.isSegmentedAudience) ...[
+                  const SizedBox(height: 4),
+                  ServiceAudienceChip(audience: service.targetAudience, highlighted: isNext),
+                ],
               ],
             ),
           ),

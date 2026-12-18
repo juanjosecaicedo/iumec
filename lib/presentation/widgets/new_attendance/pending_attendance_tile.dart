@@ -5,6 +5,7 @@ class PendingAttendanceTile extends StatelessWidget {
   final IconData icon;
   final String title;
   final String subtitle;
+  final Widget? badge;
   final VoidCallback onTap;
 
   const PendingAttendanceTile({
@@ -12,6 +13,7 @@ class PendingAttendanceTile extends StatelessWidget {
     required this.icon,
     required this.title,
     required this.subtitle,
+    this.badge,
     required this.onTap,
   });
 
@@ -67,6 +69,10 @@ class PendingAttendanceTile extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
+                    if (badge != null) ...[
+                      const SizedBox(height: 4),
+                      badge!,
+                    ],
                   ],
                 ),
               ),

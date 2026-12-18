@@ -7,6 +7,7 @@ import '../../../domain/entities/attendance.dart';
 import '../../../domain/entities/church_service.dart';
 import '../../providers/attendance_calendar_provider.dart';
 import '../../providers/my_attendances_provider.dart';
+import '../churches/service_audience_chip.dart';
 import '../member_list/member_list_navigation.dart';
 import 'attendance_day_row.dart';
 
@@ -46,14 +47,13 @@ class AttendanceDayPanel extends StatelessWidget {
       for (final s in services) {
         final time = formatServiceTime(s.startTime);
         final passed = month.serviceStart(date.day, s).isBefore(now);
+        final audience = s.isSegmentedAudience
+            ? ' · ${ServiceAudienceChip.labelFor(context, s.targetAudience)}'
+            : '';
         rows.add(AttendanceDayRow(
           icon: passed ? Icons.remove : Icons.schedule,
-          title: passed ? '${s.name} · $time' : '${context.tr('Culto a las')} $time',
-          subtitle: passed
-              ? context.tr('No hay asistencia registrada')
-              : isToday
-                  ? context.tr('Regístrala al llegar a la sede')
-                  : context.tr('Próximo culto'),
+          title: '${s.name} · $time',
+          subtitle: '${passed ? context.tr('No hay asistencia registrada') : isToday ? context.tr('Regístrala al llegar a la sede') : context.tr('Próximo culto')}$audience',
         ));
       }
     } else {

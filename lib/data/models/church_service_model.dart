@@ -10,6 +10,7 @@ class ChurchServiceModel extends ChurchService {
     required super.day,
     super.description,
     super.expectedAttendees,
+    super.targetAudience = 'general',
     List<ServiceExceptionModel> super.upcomingExceptions = const [],
   });
 
@@ -40,6 +41,7 @@ class ChurchServiceModel extends ChurchService {
       day: (attrs['day'] as num?)?.toInt() ?? 1,
       description: attrs['description'] as String?,
       expectedAttendees: (attrs['expected_attendees'] as num?)?.toInt(),
+      targetAudience: (attrs['target_audience'] as String?) ?? 'general',
       upcomingExceptions: parsedExceptions,
     );
   }

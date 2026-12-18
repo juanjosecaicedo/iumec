@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../domain/entities/attendance.dart';
 import '../../providers/pending_attendance_provider.dart';
+import '../churches/service_audience_chip.dart';
 import 'pending_attendance_error_view.dart';
 import 'pending_attendance_tile.dart';
 
@@ -82,6 +83,9 @@ class PendingAttendanceList extends StatelessWidget {
               subtitle:
                   '${s.dayLabel} · ${s.startTime.substring(0, 5)} - '
                   '${s.endTime.substring(0, 5)}',
+              badge: s.isSegmentedAudience
+                  ? ServiceAudienceChip(audience: s.targetAudience)
+                  : null,
               onTap: () => onSelectService(s),
             ),
           ),

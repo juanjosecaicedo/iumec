@@ -42,6 +42,7 @@ class PendingService {
   final int day;
   final String? description;
   final int? expectedAttendees;
+  final String targetAudience;
 
   const PendingService({
     required this.id,
@@ -51,7 +52,10 @@ class PendingService {
     required this.day,
     this.description,
     this.expectedAttendees,
+    this.targetAudience = 'general',
   });
+
+  bool get isSegmentedAudience => targetAudience != 'general';
 
   static const Map<int, String> _dayNames = {
     1: 'Lunes',

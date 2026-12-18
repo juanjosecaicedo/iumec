@@ -8,6 +8,7 @@ class ChurchService {
   final int day;
   final String? description;
   final int? expectedAttendees;
+  final String targetAudience;
   final List<ServiceException> upcomingExceptions;
 
   const ChurchService({
@@ -18,8 +19,11 @@ class ChurchService {
     required this.day,
     this.description,
     this.expectedAttendees,
+    this.targetAudience = 'general',
     this.upcomingExceptions = const [],
   });
+
+  bool get isSegmentedAudience => targetAudience != 'general';
 
   bool get hasUpcomingException => upcomingExceptions.isNotEmpty;
 

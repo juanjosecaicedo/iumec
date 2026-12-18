@@ -45,6 +45,7 @@ class PendingServiceModel extends PendingService {
     required super.day,
     super.description,
     super.expectedAttendees,
+    super.targetAudience = 'general',
   });
 
   factory PendingServiceModel.fromJson(Map<String, dynamic> json) {
@@ -57,6 +58,7 @@ class PendingServiceModel extends PendingService {
       day: (attrs['day'] as num?)?.toInt() ?? 0,
       description: attrs['description'] as String?,
       expectedAttendees: (attrs['expected_attendees'] as num?)?.toInt(),
+      targetAudience: (attrs['target_audience'] as String?) ?? 'general',
     );
   }
 }
