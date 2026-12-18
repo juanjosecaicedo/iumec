@@ -103,6 +103,7 @@ void main() {
   });
 
   group('composer', () {
+    // Tests run in English (the default locale of MaterialApp).
     Future<TextField> open(WidgetTester tester, double width) async {
       tester.view.physicalSize = Size(width, 900);
       tester.view.devicePixelRatio = 1;
@@ -124,10 +125,10 @@ void main() {
 
     testWidgets('on a phone the panel replaces the keyboard', (tester) async {
       final field = await open(tester, 390);
-      expect(find.byTooltip('Mostrar el teclado'), findsOneWidget);
+      expect(find.byTooltip('Show the keyboard'), findsOneWidget);
       await tester.tap(find.text('😀').first);
       expect(field.controller!.text, '😀');
-      await tester.tap(find.byTooltip('Borrar'));
+      await tester.tap(find.byTooltip('Delete'));
       expect(field.controller!.text, '');
       await tester.tap(find.byWidget(field));
       await tester.pumpAndSettle();
@@ -144,7 +145,7 @@ void main() {
       expect(field.controller!.text, '❤️');
       await tester.tapAt(const Offset(20, 20));
       await tester.pumpAndSettle();
-      expect(find.text('Buscar emoji'), findsNothing);
+      expect(find.text('Search emoji'), findsNothing);
     });
   });
 }
