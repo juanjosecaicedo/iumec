@@ -46,13 +46,21 @@ class _NewChannelScreenState extends State<NewChannelScreen> {
     }
   }
 
+  void _set({bool saving = false, String? error}) {
+    if (!mounted) return;
+    setState(() {
+      _saving = saving;
+      _error = error;
+    });
+  }
+
   Future<void> _create() async {
     final name = _name.text.trim();
     if (name.length < 2) {
-      setState(() => _error = 'Escribe un nombre de al menos 2 letras.');
+      _set(error: 'Escribe un nombre de al menos 2 letras.');
       return;
     }
-    setState(() => (_saving, _error) = (true, null));
+    _set(saving: true);
     try {
       final chat = await sl<CreateMemberChannelUseCase>()(
         name,
@@ -61,9 +69,9 @@ class _NewChannelScreenState extends State<NewChannelScreen> {
       );
       if (mounted) Navigator.of(context).pop(chat);
     } on Failure catch (f) {
-      if (mounted) setState(() => (_saving, _error) = (false, f.message));
+      _set(error: f.message);
     } catch (_) {
-      if (mounted) setState(() => (_saving, _error) = (false, 'No se pudo crear el canal.'));
+      _set(error: 'No se pudo crear el canal.');
     }
   }
 
