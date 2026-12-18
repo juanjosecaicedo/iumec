@@ -1,5 +1,6 @@
 import 'package:injectable/injectable.dart';
 import '../../../domain/entities/channel_people.dart';
+import '../../../domain/entities/chat_people_target.dart';
 import '../../models/channel_people_models.dart';
 import 'worship_api.dart';
 
@@ -14,28 +15,49 @@ class TeamChannelRemoteDataSource {
       );
 
   Future<TeamCandidatesPage> getCandidates(
-    int teamId, {
+    ChatPeopleTarget target, {
     String search = '',
     int page = 1,
-  }) async => ChannelPeopleModel.page(
-    await _api.get(
-      'teams/$teamId/candidates',
-      query: {'page': '$page', if (search.isNotEmpty) 'search': search},
-    ),
-  );
+  }) async {
+    final query = {'page': '$page', if (search.isNotEmpty) 'search': search};
+    final json = switch (target.kind) {
+      ChatPeopleKind.team => await _api.get(
+        'teams/${target.id}/candidates',
+        query: query,
+      ),
+      ChatPeopleKind.channel => await _api.get(
+        'chat/contacts',
+        query: {...query, 'for': 'channel', 'conversation_id': '${target.id}'},
+      ),
+      ChatPeopleKind.direct => await _api.get(
+        'chat/contacts',
+        query: {...query, 'for': 'direct'},
+      ),
+      ChatPeopleKind.newChannel => await _api.get(
+        'chat/contacts',
+        query: {...query, 'for': 'channel'},
+      ),
+    };
+    return ChannelPeopleModel.page(json);
+  }
 
   Future<List<ChannelPerson>> addMembers(
-    int teamId,
+    ChatPeopleTarget target,
     List<int> memberIds,
   ) async {
     final json = await _api.post(
-      'teams/$teamId/members',
+      '${_peoplePath(target)}/members',
       body: {'member_ids': memberIds},
     );
     return ChannelPeopleModel.list(json['data']);
   }
 
-  Future<void> removeMember(int teamId, int memberId) async {
-    await _api.delete('teams/$teamId/members/$memberId');
+  Future<void> removeMember(ChatPeopleTarget target, int memberId) async {
+    await _api.delete('${_peoplePath(target)}/members/$memberId');
   }
+
+  String _peoplePath(ChatPeopleTarget target) =>
+      target.kind == ChatPeopleKind.team
+      ? 'teams/${target.id}'
+      : 'chat/channels/${target.id}';
 }

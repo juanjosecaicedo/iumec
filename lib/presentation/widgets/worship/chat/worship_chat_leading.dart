@@ -16,6 +16,7 @@ class WorshipChatLeading extends StatelessWidget {
     if (subject != null && subject.isTeam) {
       return const ChatSubjectIcon(Icons.groups_outlined);
     }
+    if (chat.isChannel) return const ChatSubjectIcon(Icons.tag);
     if (subject != null && subject.isPlan) {
       return const ChatSubjectIcon(Icons.calendar_today_outlined);
     }

@@ -8,16 +8,31 @@ class CandidateTile extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
+  /// A plain row that is picked at once, not a checkbox.
+  final bool single;
+
   const CandidateTile({
     super.key,
     required this.person,
     required this.selected,
     required this.onTap,
+    this.single = false,
   });
 
   @override
   Widget build(BuildContext context) {
     final avatar = WorshipAvatar(person.name);
+    final church = person.churchName;
+    final subtitle = church == null ? null : Text(church);
+    if (single) {
+      return ListTile(
+        minTileHeight: 60,
+        leading: avatar,
+        title: Text(person.name),
+        subtitle: subtitle,
+        onTap: onTap,
+      );
+    }
     if (person.inTeam) {
       return ListTile(
         enabled: false,
@@ -32,6 +47,7 @@ class CandidateTile extends StatelessWidget {
       onChanged: (_) => onTap(),
       secondary: avatar,
       title: Text(person.name),
+      subtitle: subtitle,
     );
   }
 }

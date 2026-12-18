@@ -42,6 +42,15 @@ class WorshipChatConversation {
   /// The member's own role in the chat ("Líder"); null if none.
   final String? viewerLabel;
 
+  /// "subject", "member_direct" or "channel".
+  final String type;
+
+  /// The team a channel belongs to, whose people are its people.
+  final int? teamId;
+
+  /// The member may rename the channel and choose its people.
+  final bool canManage;
+
   const WorshipChatConversation({
     required this.id,
     required this.name,
@@ -50,7 +59,13 @@ class WorshipChatConversation {
     required this.latestMessage,
     this.subject,
     this.viewerLabel,
+    this.type = 'subject',
+    this.teamId,
+    this.canManage = false,
   });
+
+  bool get isChannel => type == 'channel';
+  bool get isMemberDirect => type == 'member_direct';
 
   bool get isTeam => subject?.isTeam ?? false;
 }

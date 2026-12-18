@@ -1,12 +1,17 @@
+import 'worship_chat_attachment.dart';
+import 'worship_upload.dart';
+
 enum WorshipChatMessageStatus { sent, sending, failed }
 
 /// The message another one answers, shortened.
 class WorshipChatQuote {
+  final int? id;
   final String senderName;
   final String body;
   final bool isDeleted;
 
   const WorshipChatQuote({
+    this.id,
     required this.senderName,
     required this.body,
     this.isDeleted = false,
@@ -29,6 +34,16 @@ class WorshipChatMessage {
   /// An automatic notice ("Lucía rechazó Coros"), with no sender.
   final bool isSystem;
   final WorshipChatQuote? quote;
+  final List<WorshipChatAttachment> attachments;
+
+  /// Files of a message still being sent, kept to show them and to retry.
+  final List<WorshipUpload> pendingFiles;
+
+  /// Deleted for everyone: only the notice remains.
+  final bool isDeleted;
+
+  /// The member sent it less than 48 hours ago.
+  final bool canDeleteForEveryone;
 
   const WorshipChatMessage({
     required this.id,
@@ -42,25 +57,52 @@ class WorshipChatMessage {
     this.senderLabel,
     this.isSystem = false,
     this.quote,
+    this.attachments = const [],
+    this.pendingFiles = const [],
+    this.isDeleted = false,
+    this.canDeleteForEveryone = false,
   });
 
   bool isMine(int memberId) =>
       !isSystem && senderType == 'member' && senderId == memberId;
 
   WorshipChatMessage withStatus(WorshipChatMessageStatus value) =>
-      WorshipChatMessage(
-        id: id,
-        senderType: senderType,
-        senderId: senderId,
-        senderName: senderName,
-        body: body,
-        hasAttachment: hasAttachment,
-        createdAt: createdAt,
-        status: value,
-        senderLabel: senderLabel,
-        isSystem: isSystem,
-        quote: quote,
-      );
+      _copy(status: value);
+
+  /// What stays once it is deleted for everyone.
+  WorshipChatMessage asDeleted() => _copy(deleted: true);
+
+  /// Its quote, once the quoted message was deleted.
+  WorshipChatMessage withQuoteDeleted() => _copy(
+    quote: WorshipChatQuote(
+      id: quote?.id,
+      senderName: quote?.senderName ?? '',
+      body: '',
+      isDeleted: true,
+    ),
+  );
+
+  WorshipChatMessage _copy({
+    WorshipChatMessageStatus? status,
+    WorshipChatQuote? quote,
+    bool deleted = false,
+  }) => WorshipChatMessage(
+    id: id,
+    senderType: senderType,
+    senderId: senderId,
+    senderName: senderName,
+    body: deleted ? '' : body,
+    hasAttachment: !deleted && hasAttachment,
+    createdAt: createdAt,
+    status: status ?? this.status,
+    senderLabel: senderLabel,
+    isSystem: isSystem,
+    quote: deleted ? null : (quote ?? this.quote),
+    attachments: deleted ? const [] : attachments,
+    pendingFiles: deleted ? const [] : pendingFiles,
+    isDeleted: deleted || isDeleted,
+    canDeleteForEveryone: !deleted && canDeleteForEveryone,
+  );
 }
 
 class WorshipChatMessagesPage {

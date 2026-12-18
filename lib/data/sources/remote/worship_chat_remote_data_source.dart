@@ -1,6 +1,7 @@
 import 'package:injectable/injectable.dart';
 import '../../../domain/entities/worship_chat_conversation.dart';
 import '../../../domain/entities/worship_chat_message.dart';
+import '../../../domain/entities/worship_upload.dart';
 import '../../models/worship_chat_models.dart';
 import 'worship_api.dart';
 
@@ -37,18 +38,35 @@ class WorshipChatRemoteDataSource {
 
   Future<WorshipChatMessage> sendMessage(
     int conversationId,
-    String body,
-  ) async {
-    final json = await _api.post(
-      'chat/conversations/$conversationId/messages',
-      body: {'body': body},
-    );
+    String body, {
+    List<WorshipUpload> files = const [],
+  }) async {
+    final path = 'chat/conversations/$conversationId/messages';
+    final json = files.isEmpty
+        ? await _api.post(path, body: {'body': body})
+        : await _api.upload(
+            path,
+            fields: {if (body.isNotEmpty) 'body': body},
+            files: [for (final f in files) ('attachments[]', f.name, f.bytes)],
+          );
     final data = json['data'];
     final message = data is Map<String, dynamic>
         ? WorshipChatMessageModel.tryFromJson(data)
         : null;
     if (message == null) throw StateError('Invalid message response');
     return message;
+  }
+
+  /// [forEveryone] only works on the member's own messages, for 48 hours.
+  Future<void> deleteMessage(
+    int conversationId,
+    int messageId, {
+    required bool forEveryone,
+  }) async {
+    await _api.delete(
+      'chat/conversations/$conversationId/messages/$messageId',
+      body: {'for': forEveryone ? 'everyone' : 'me'},
+    );
   }
 
   Future<void> markRead(int conversationId) async {
