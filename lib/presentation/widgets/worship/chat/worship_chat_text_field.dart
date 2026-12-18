@@ -6,7 +6,7 @@ class WorshipChatTextField extends StatelessWidget {
   final VoidCallback onSubmit;
   final FocusNode? focusNode;
   final VoidCallback? onTap;
-  final Widget? suffix;
+  final double endPadding;
 
   const WorshipChatTextField({
     super.key,
@@ -14,7 +14,7 @@ class WorshipChatTextField extends StatelessWidget {
     required this.onSubmit,
     this.focusNode,
     this.onTap,
-    this.suffix,
+    this.endPadding = 16,
   });
 
   @override
@@ -33,10 +33,7 @@ class WorshipChatTextField extends StatelessWidget {
         counterText: '',
         filled: true,
         fillColor: Theme.of(context).colorScheme.surfaceContainer,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        suffixIcon: suffix == null
-            ? null
-            : Padding(padding: const EdgeInsets.only(right: 2), child: suffix),
+        contentPadding: EdgeInsets.fromLTRB(16, 12, endPadding, 12),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(22),
           borderSide: BorderSide.none,

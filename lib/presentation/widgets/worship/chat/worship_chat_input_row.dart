@@ -38,12 +38,18 @@ class WorshipChatInputRow extends StatelessWidget {
             enabled: fileCount < chatMaxFiles,
           ),
           Expanded(
-            child: WorshipChatTextField(
-              controller: controller,
-              focusNode: focusNode,
-              onSubmit: onSubmit,
-              onTap: onFieldTap,
-              suffix: emojiButton,
+            child: Stack(
+              alignment: Alignment.bottomRight,
+              children: [
+                WorshipChatTextField(
+                  controller: controller,
+                  focusNode: focusNode,
+                  onSubmit: onSubmit,
+                  onTap: onFieldTap,
+                  endPadding: 50,
+                ),
+                Padding(padding: const EdgeInsets.all(2), child: emojiButton),
+              ],
             ),
           ),
           const SizedBox(width: 8),
