@@ -1,0 +1,56 @@
+import 'package:material_ui/material_ui.dart';
+import '../../../../core/l10n/app_strings.dart';
+import '../../../../core/utils/emoji_text.dart';
+import '../../../../domain/entities/worship_chat_message.dart';
+import 'worship_chat_attachments.dart';
+import 'worship_chat_quote.dart';
+
+/// The body of a message: quote, files and text in a bubble. A message of only
+/// one to three emojis is shown large and without the bubble.
+class WorshipChatBubbleBox extends StatelessWidget {
+  final WorshipChatMessage message;
+  final bool mine;
+
+  const WorshipChatBubbleBox({super.key, required this.message, required this.mine});
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final text = message.body;
+    final files =
+        message.attachments.isNotEmpty || message.pendingFiles.isNotEmpty;
+    final quote = message.quote;
+    if (!files && quote == null && isOnlyEmojis(text)) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 2),
+        child: Text(text.trim(), style: const TextStyle(fontSize: 40, height: 1.2)),
+      );
+    }
+    final ink = mine ? cs.surface : cs.onSurface;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      decoration: BoxDecoration(
+        color: mine ? cs.onSurface : cs.surfaceContainer,
+        borderRadius: BorderRadius.only(
+          topLeft: const Radius.circular(18),
+          topRight: const Radius.circular(18),
+          bottomLeft: Radius.circular(mine ? 18 : 6),
+          bottomRight: Radius.circular(mine ? 6 : 18),
+        ),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (quote != null) WorshipChatQuoteBox(quote, color: ink),
+          if (files) WorshipChatAttachments(message, color: ink),
+          if (text.isNotEmpty || !files)
+            Text(
+              text.isEmpty ? context.tr('Archivo adjunto') : text,
+              style: TextStyle(fontSize: 15, height: 1.4, color: ink),
+            ),
+        ],
+      ),
+    );
+  }
+}

@@ -1,14 +1,18 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../../core/l10n/app_strings.dart';
+import '../../../../core/di/injection.dart';
 import '../../../../core/utils/chat_file_picker.dart';
+import '../../../../core/utils/emoji_text.dart';
+import '../../../../design_system.dart';
 import '../../../../domain/entities/worship_upload.dart';
-import 'worship_chat_attach_button.dart';
+import '../../../providers/emoji_picker_provider.dart';
+import 'emoji/chat_emoji_composer_parts.dart';
+import 'worship_chat_input_row.dart';
 import 'worship_chat_pending_files.dart';
-import 'worship_chat_text_field.dart';
 
 class WorshipChatComposer extends StatefulWidget {
   final void Function(String text, List<WorshipUpload> files) onSend;
-  const WorshipChatComposer({super.key, required this.onSend});
+  final EmojiPickerProvider? emojiPicker;
+  const WorshipChatComposer({super.key, required this.onSend, this.emojiPicker});
 
   @override
   State<WorshipChatComposer> createState() => _WorshipChatComposerState();
@@ -16,11 +20,20 @@ class WorshipChatComposer extends StatefulWidget {
 
 class _WorshipChatComposerState extends State<WorshipChatComposer> {
   final _controller = TextEditingController();
+  final _focus = FocusNode();
+  final _tapGroup = Object();
   List<WorshipUpload> _files = [];
+  bool _emojiOpen = false;
+  EmojiPickerProvider? _picker;
+
+  EmojiPickerProvider get _emojis =>
+      _picker ??= widget.emojiPicker ?? (sl<EmojiPickerProvider>()..load());
 
   @override
   void dispose() {
+    if (widget.emojiPicker == null) _picker?.dispose();
     _controller.dispose();
+    _focus.dispose();
     super.dispose();
   }
 
@@ -37,54 +50,48 @@ class _WorshipChatComposerState extends State<WorshipChatComposer> {
     widget.onSend(text, files);
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    return SafeArea(
-      top: false,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          border: Border(top: BorderSide(color: cs.outlineVariant)),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (_files.isNotEmpty)
-              WorshipChatPendingFiles(
-                files: _files,
-                onRemove: (i) => setState(() => _files = [..._files]..removeAt(i)),
-              ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(4, 8, 12, 8),
-              child: Row(
-                children: [
-                  WorshipChatAttachButton(
-                    onPicked: _add,
-                    enabled: _files.length < chatMaxFiles,
-                  ),
-                  Expanded(
-                    child: WorshipChatTextField(
-                      controller: _controller,
-                      onSubmit: _submit,
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  IconButton(
-                    tooltip: context.tr('Enviar'),
-                    onPressed: _submit,
-                    style: IconButton.styleFrom(
-                      minimumSize: const Size(44, 44),
-                      backgroundColor: cs.primaryContainer,
-                      foregroundColor: cs.onPrimaryContainer,
-                    ),
-                    icon: const Icon(Icons.send_outlined),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
+  /// On a phone the picker takes the keyboard's place, and the other way round.
+  void _toggleEmojis(bool compact) {
+    final open = !_emojiOpen;
+    setState(() => _emojiOpen = open);
+    if (compact) open ? _focus.unfocus() : _focus.requestFocus();
   }
+
+  void _write(String char, bool compact) {
+    insertAtCursor(_controller, char);
+    if (!compact) _focus.requestFocus();
+  }
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(builder: (context, box) {
+    final compact = box.maxWidth < LuminaFaithDesignSystem.compactBreakpoint;
+    final parts = ChatEmojiComposerParts(
+      open: _emojiOpen,
+      compact: compact,
+      tapGroup: _tapGroup,
+      picker: () => _emojis,
+      onToggle: () => _toggleEmojis(compact),
+      onClose: () => setState(() => _emojiOpen = false),
+      onEmoji: (c) => _write(c, compact),
+      onBackspace: () => deleteBeforeCursor(_controller),
+    );
+    return parts.frame(context, [
+      if (_files.isNotEmpty)
+        WorshipChatPendingFiles(
+          files: _files,
+          onRemove: (i) => setState(() => _files = [..._files]..removeAt(i)),
+        ),
+      WorshipChatInputRow(
+        controller: _controller,
+        focusNode: _focus,
+        fileCount: _files.length,
+        onPicked: _add,
+        onSubmit: _submit,
+        onFieldTap: () {
+          if (_emojiOpen && compact) setState(() => _emojiOpen = false);
+        },
+        emojiButton: parts.button(),
+      ),
+    ]);
+  });
 }
