@@ -77,6 +77,7 @@ class MemberPreferencesModel extends MemberPreferences {
     super.notifyEmail,
     super.showBirthdayInCommunity,
     super.showInChallengeRanking,
+    super.acceptDirectMessages,
     super.preferredLanguage,
   });
 
@@ -92,6 +93,7 @@ class MemberPreferencesModel extends MemberPreferences {
           _toBool(data['show_birthday_in_community'], true),
       showInChallengeRanking:
           _toBool(data['show_in_challenge_ranking'], true),
+      acceptDirectMessages: _toBool(data['accept_direct_messages'], true),
       preferredLanguage: _toStr(data['preferred_language']) ?? 'es',
     );
   }

@@ -172,6 +172,7 @@ class MemberSettingsRemoteDataSource {
           'notify_email': preferences.notifyEmail,
           'show_birthday_in_community': preferences.showBirthdayInCommunity,
           'show_in_challenge_ranking': preferences.showInChallengeRanking,
+          'accept_direct_messages': preferences.acceptDirectMessages,
           'preferred_language': preferences.preferredLanguage,
         }),
       );

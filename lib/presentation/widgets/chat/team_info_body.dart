@@ -13,6 +13,7 @@ class TeamInfoBody extends StatelessWidget {
   final String name;
   final String? churchName;
   final String? notice;
+  final bool editablePeople;
   final VoidCallback onRetry;
   final VoidCallback onAdd;
   final ValueChanged<ChannelPerson> onRemove;
@@ -23,6 +24,7 @@ class TeamInfoBody extends StatelessWidget {
     required this.name,
     required this.churchName,
     required this.notice,
+    this.editablePeople = true,
     required this.onRetry,
     required this.onAdd,
     required this.onRemove,
@@ -55,7 +57,7 @@ class TeamInfoBody extends StatelessWidget {
               churchName: churchName,
               count: people.count,
               notice: notice,
-              onAdd: people.canManage ? onAdd : null,
+              onAdd: people.canManage && editablePeople ? onAdd : null,
             ),
             ChannelPeopleSection(
               title: context.tr('Líderes'),
@@ -68,7 +70,8 @@ class TeamInfoBody extends StatelessWidget {
               people: people.members,
               memberId: me,
               emptyText: context.tr('Aún no hay integrantes.'),
-              onRemove: people.canManage && !provider.removing
+              onRemove:
+                  people.canManage && editablePeople && !provider.removing
                   ? onRemove
                   : null,
             ),

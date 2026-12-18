@@ -2,12 +2,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/l10n/app_strings.dart';
+import '../../../../core/services/chat_push.dart';
 import '../../../providers/member_session_provider.dart';
 import '../../../providers/worship_conversation_provider.dart';
 import '../../prayer_requests/prayer_empty_error_view.dart';
 import 'worship_chat_composer.dart';
-import 'worship_chat_message_actions.dart';
-import 'worship_chat_message_list.dart';
+import 'worship_conversation_messages.dart';
 import 'worship_chat_poller.dart';
 
 /// A conversation without app bar: used by the full screen and by the plan tab.
@@ -27,16 +27,17 @@ class WorshipConversationView extends StatefulWidget {
 }
 
 class _WorshipConversationViewState extends State<WorshipConversationView> {
-  static const _empty = 'Aún no hay mensajes. Escribe el primero.';
   late final WorshipConversationProvider _provider =
       widget.provider ?? sl<WorshipConversationProvider>();
   late final WorshipChatPoller _poller = WorshipChatPoller(() {
     if (mounted && TickerMode.of(context)) _provider.poll();
   });
+  late final OpenChatWatch _watch;
 
   @override
   void initState() {
     super.initState();
+    _watch = OpenChatWatch(widget.conversationId, () => _provider.poll());
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       _provider.open(widget.conversationId);
@@ -46,6 +47,7 @@ class _WorshipConversationViewState extends State<WorshipConversationView> {
 
   @override
   void dispose() {
+    _watch.dispose();
     _poller.dispose();
     if (widget.provider == null) _provider.dispose();
     super.dispose();
@@ -72,17 +74,10 @@ class _WorshipConversationViewState extends State<WorshipConversationView> {
         return Column(
           children: [
             Expanded(
-              child: _provider.messages.isEmpty
-                  ? Center(child: Text(context.tr(_empty)))
-                  : WorshipChatMessageList(
-                      messages: _provider.messages,
-                      memberId: profile?.id ?? 0,
-                      loadingOlder: _provider.loadingOlder,
-                      onNearTop: _provider.loadOlder,
-                      onRetry: _provider.retry,
-                      onActions: (m) =>
-                          deleteWorshipChatMessage(context, _provider, m),
-                    ),
+              child: WorshipConversationMessages(
+                provider: _provider,
+                memberId: profile?.id ?? 0,
+              ),
             ),
             WorshipChatComposer(
               onSend: (t, files) => _provider.send(

@@ -2,11 +2,12 @@ import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 import '../../core/errors/failures.dart';
 import '../../domain/entities/channel_people.dart';
+import '../../domain/entities/chat_people_target.dart';
 import '../../domain/usecases/get_channel_people_usecase.dart';
 import '../../domain/usecases/remove_team_member_usecase.dart';
 import 'safe_notifier_mixin.dart';
 
-/// The people of ONE team's channel: build one per screen.
+/// The people of ONE team's or channel's chat: build one per screen.
 @injectable
 class TeamPeopleProvider extends ChangeNotifier with SafeNotifierMixin {
   final GetChannelPeopleUseCase _getPeople;
@@ -35,12 +36,12 @@ class TeamPeopleProvider extends ChangeNotifier with SafeNotifierMixin {
   }
 
   /// Returns what went wrong, or null once they are out of the team.
-  Future<String?> remove(int teamId, ChannelPerson person) async {
+  Future<String?> remove(ChatPeopleTarget target, ChannelPerson person) async {
     if (_removing) return null;
     _removing = true;
     notifyListeners();
     try {
-      await _remove(teamId, person.id);
+      await _remove(target, person.id);
       final p = _people;
       if (p != null) {
         _people = ChannelPeople(

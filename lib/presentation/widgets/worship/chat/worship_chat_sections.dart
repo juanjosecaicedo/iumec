@@ -4,7 +4,7 @@ import '../../../../domain/entities/worship_chat_conversation.dart';
 import '../../chat/chat_section_title.dart';
 import 'worship_chat_tile.dart';
 
-/// The chats, with the member's teams first when there are any.
+/// The chats by kind: teams, channels, direct messages and schedules.
 class WorshipChatSections extends StatelessWidget {
   final List<WorshipChatConversation> chats;
   final int? selectedId;
@@ -19,12 +19,21 @@ class WorshipChatSections extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final teams = chats.where((c) => c.isTeam).toList();
-    final others = chats.where((c) => !c.isTeam).toList();
+    final groups = [
+      ('Mis equipos', chats.where((c) => c.isTeam).toList()),
+      ('Canales', chats.where((c) => c.isChannel).toList()),
+      ('Mensajes directos', chats.where((c) => c.isMemberDirect).toList()),
+      (
+        'Programaciones',
+        chats.where((c) => !c.isTeam && !c.isChannel && !c.isMemberDirect).toList(),
+      ),
+    ].where((g) => g.$2.isNotEmpty).toList();
+    // A title only says something when there is more than one kind.
     final rows = <Object>[
-      if (teams.isNotEmpty) ...[context.tr('Mis equipos'), ...teams],
-      if (teams.isNotEmpty && others.isNotEmpty) context.tr('Programaciones'),
-      ...others,
+      for (final (title, items) in groups) ...[
+        if (groups.length > 1) context.tr(title),
+        ...items,
+      ],
     ];
     return ListView.builder(
       physics: const AlwaysScrollableScrollPhysics(),
