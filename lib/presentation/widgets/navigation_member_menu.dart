@@ -1,84 +1,79 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../core/l10n/app_strings.dart';
 import '../../domain/entities/member_profile.dart';
 import '../providers/member_session_provider.dart';
+import '../screens/member_settings_shell_screen.dart';
+import 'navigation_member_menu_chip.dart';
+import 'navigation_member_menu_items.dart';
+import 'navigation_tab_indices.dart';
 
 /// Member session dropdown chip shown in [NavigationUserMenu].
 class NavigationMemberMenu extends StatelessWidget {
   final MemberProfile member;
   final String initials;
 
-  const NavigationMemberMenu({
-    super.key,
-    required this.member,
-    required this.initials,
-  });
+  const NavigationMemberMenu({super.key, required this.member, required this.initials});
+
+  void _onSelected(BuildContext context, String value) {
+    if (value == 'profile') {
+      NavigationShellScope.openOrPush(
+        context,
+        tabIndex: NavigationTabIndex.profile,
+        fallback: (_) => const MemberSettingsShellScreen(),
+      );
+      return;
+    }
+    if (value == 'clear_member') {
+      context.read<MemberSessionProvider>().clearSession();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final cs = Theme.of(context).colorScheme;
     return PopupMenuButton<String>(
       tooltip: context.tr('Sesión de Miembro'),
-      onSelected: (v) {
-        if (v == 'clear_member') context.read<MemberSessionProvider>().clearSession();
-      },
+      offset: const Offset(0, 44),
+      color: cs.surface,
+      surfaceTintColor: Colors.transparent,
+      elevation: 6,
+      constraints: const BoxConstraints(minWidth: 264, maxWidth: 288),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: cs.outlineVariant),
+      ),
+      onSelected: (v) => _onSelected(context, v),
       itemBuilder: (ctx) => [
-        PopupMenuItem(
+        PopupMenuItem<String>(
           enabled: false,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(member.fullName, style: TextStyle(fontWeight: FontWeight.bold, color: theme.colorScheme.onSurface)),
-              Text('Doc: ${member.documentNumber}', style: TextStyle(fontSize: 11, color: theme.colorScheme.onSurfaceVariant)),
-            ],
+          padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+          child: NavigationMemberMenuHeader(member: member),
+        ),
+        const PopupMenuDivider(height: 1),
+        PopupMenuItem<String>(
+          value: 'profile',
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          child: NavigationMemberMenuActionTile(
+            icon: LucideIcons.user,
+            title: ctx.tr('Mi Perfil'),
+            subtitle: ctx.tr('Datos personales y ajustes'),
+            showChevron: true,
           ),
         ),
-        const PopupMenuDivider(),
-        PopupMenuItem(
+        PopupMenuItem<String>(
           value: 'clear_member',
-          child: Row(
-            children: [
-              Icon(Icons.exit_to_app, size: 18, color: Theme.of(context).colorScheme.error),
-              const SizedBox(width: 8),
-              Text(ctx.tr('Cambiar documento')),
-            ],
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          child: NavigationMemberMenuActionTile(
+            icon: LucideIcons.logOut,
+            title: ctx.tr('Cambiar documento'),
+            subtitle: ctx.tr('Cerrar sesión de miembro'),
+            destructive: true,
           ),
         ),
       ],
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-        decoration: BoxDecoration(
-          color: theme.colorScheme.surface,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: theme.colorScheme.outlineVariant),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            CircleAvatar(
-              radius: 12,
-              backgroundColor: theme.colorScheme.onSurface,
-              child: Text(initials, style: TextStyle(color: theme.colorScheme.surface, fontSize: 10, fontWeight: FontWeight.bold)),
-            ),
-            const SizedBox(width: 6),
-            ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 80),
-              child: Text(
-                member.firstName,
-                style: theme.textTheme.bodySmall!.copyWith(
-                  color: theme.colorScheme.onSurface,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 12,
-                ),
-                overflow: TextOverflow.ellipsis,
-                maxLines: 1,
-              ),
-            ),
-            Icon(Icons.arrow_drop_down, size: 16, color: theme.colorScheme.onSurfaceVariant),
-          ],
-        ),
-      ),
+      child: NavigationMemberMenuChip(initials: initials, firstName: member.firstName),
     );
   }
 }

@@ -87,6 +87,8 @@ const Map<String, String> enTranslations = {
       'Search by city, neighborhood, or name...',
   'CULTOS Y REUNIONES:': 'SERVICES & MEETINGS:',
   'Cambiar documento': 'Change document',
+  'Datos personales y ajustes': 'Personal info and settings',
+  'Cerrar sesión de miembro': 'Sign out of member session',
   'Cambiar identificación': 'Change ID',
   'Canceladas': 'Cancelled',
   'Cancelar': 'Cancel',
