@@ -26,27 +26,33 @@ class DailyVerseEngagementConfig {
       commentsEnabled && (identified || commentsAllowAnonymous);
 }
 
-/// Reaction totals, visible comments and the viewer's own reaction.
+/// Reaction totals, visible comments, shares and the viewer's own reaction.
 class DailyVerseEngagementSummary {
   final Map<String, int> reactions;
   final int reactionsTotal;
   final int commentsCount;
+  final int sharesCount;
   final String? myReaction;
 
   const DailyVerseEngagementSummary({
     this.reactions = const {},
     this.reactionsTotal = 0,
     this.commentsCount = 0,
+    this.sharesCount = 0,
     this.myReaction,
   });
 
   int count(String type) => reactions[type] ?? 0;
 
-  DailyVerseEngagementSummary copyWith({int? commentsCount}) =>
+  DailyVerseEngagementSummary copyWith({
+    int? commentsCount,
+    int? sharesCount,
+  }) =>
       DailyVerseEngagementSummary(
         reactions: reactions,
         reactionsTotal: reactionsTotal,
         commentsCount: commentsCount ?? this.commentsCount,
+        sharesCount: sharesCount ?? this.sharesCount,
         myReaction: myReaction,
       );
 }

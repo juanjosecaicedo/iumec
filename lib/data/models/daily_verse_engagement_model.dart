@@ -33,6 +33,7 @@ class DailyVerseEngagementSummaryModel {
       reactionsTotal: (json['reactions_total'] as num?)?.toInt() ??
           reactions.values.fold<int>(0, (a, b) => a + b),
       commentsCount: (json['comments_count'] as num?)?.toInt() ?? 0,
+      sharesCount: (json['shares_count'] as num?)?.toInt() ?? 0,
       myReaction: json['my_reaction'] as String?,
     );
   }

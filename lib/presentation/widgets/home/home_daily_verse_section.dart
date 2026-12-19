@@ -77,7 +77,16 @@ class _HomeDailyVerseSectionState extends State<HomeDailyVerseSection> {
                   churchId: member?.churchId,
                 ),
               ),
-            );
+            ).then((_) {
+              if (!mounted) return;
+              dailyVerse.loadToday(
+                churchId: member?.churchId,
+                memberId: member?.id,
+                documentNumber: member?.documentNumber,
+                forceRefresh: true,
+                silent: true,
+              );
+            });
           },
         ),
         if (member != null) ...[

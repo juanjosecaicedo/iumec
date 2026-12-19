@@ -8,6 +8,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:iumec/core/errors/failures.dart';
+import 'package:iumec/data/models/daily_verse_engagement_model.dart';
 import 'package:iumec/data/models/daily_verse_model.dart';
 import 'package:iumec/data/repositories/daily_verse_repository_impl.dart';
 import 'package:iumec/data/sources/remote/daily_verse_content_remote_data_source.dart';
@@ -488,6 +489,56 @@ void main() {
         );
         await tester.pump();
         expect(opened, isTrue);
+      },
+    );
+
+    testWidgets(
+      'DailyVerseHomeCard displays reactions, comments and shares counts',
+      (tester) async {
+        final summary = DailyVerseEngagementSummaryModel.fromJson({
+          'reactions': {'love': 30, 'amen': 12},
+          'reactions_total': 42,
+          'comments_count': 12,
+          'shares_count': 8,
+          'my_reaction': 'love',
+        });
+        expect(summary.sharesCount, 8);
+
+        await tester.pumpWidget(
+          MaterialApp(
+            locale: const Locale('es'),
+            home: Scaffold(
+              body: DailyVerseHomeCard(
+                today: DailyVerseToday(
+                  enabled: true,
+                  source: 'scheduled',
+                  date: '2026-11-10',
+                  verse: const DailyVerse(
+                    id: 1,
+                    verseText: 'La paz os dejo, mi paz os doy',
+                    referenceBook: 'Juan',
+                    referenceChapter: 14,
+                    referenceVerses: '27',
+                    formattedReference: 'Juan 14:27',
+                    bibleVersion: 'RVR1960',
+                  ),
+                  engagement: summary,
+                ),
+                isLoading: false,
+                error: null,
+                onRetry: () {},
+                onOpenStory: (_) {},
+              ),
+            ),
+          ),
+        );
+
+        expect(find.text('42'), findsOneWidget);
+        expect(find.text('12'), findsOneWidget);
+        expect(find.text('8'), findsOneWidget);
+        expect(find.byIcon(LucideIcons.heart), findsOneWidget);
+        expect(find.byIcon(LucideIcons.messageCircle), findsOneWidget);
+        expect(find.byIcon(LucideIcons.share2), findsOneWidget);
       },
     );
 
