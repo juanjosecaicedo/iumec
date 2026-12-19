@@ -34,7 +34,7 @@ lib/
 ## Reglas estrictas
 
 - **Widgets** nunca llaman HTTP directamente; solo consumen providers/bloc/cubit.
-- **Límite de líneas en presentación**: Los archivos de presentación (como `lib/presentation/screens/` y `lib/presentation/widgets/`, incluyendo sus subcarpetas) deben tener un **máximo de 100 líneas** por archivo. Si un archivo supera este límite, debe dividirse en widgets o componentes más pequeños y reutilizables.
+- **Límite de líneas en presentación**: Los archivos de presentación (como `lib/presentation/screens/`, `lib/presentation/daily_verse`  y `lib/presentation/widgets/`, incluyendo sus subcarpetas) deben tener un **máximo de 100 líneas** por archivo. Si un archivo supera este límite, debe dividirse en widgets o componentes más pequeños y reutilizables.
 - **Internacionalización obligatoria**: Todos los textos visibles en la UI deben ser traducibles mediante `context.tr('...')` o `AppStrings.of(context)` (nunca dejar textos quemados directamente en pantallas o widgets) y contar con su respectiva traducción en `lib/core/l10n/translations_en.dart`.
 - **Diseño responsive obligatorio**: toda pantalla debe poder **completarse en teléfono, tablet y PC**: lo que la pantalla sirve para hacer (jugar un nivel, llenar un formulario, leer un resultado) debe funcionar de principio a fin en cualquier tamaño, con toque, mouse y teclado. Antes de terminar, revísala en ancho de teléfono, tablet vertical, tablet horizontal y PC.
   - Tamaños: compacto `< 600` (teléfono), mediano `600–839` (tablet vertical), expandido `≥ 840` (tablet horizontal), grande `≥ 1200` (PC). Usa `LuminaFaithDesignSystem.compactBreakpoint`/`expandedBreakpoint` y `ChallengeBreakpoints` (`lib/presentation/widgets/daily_challenge/adaptive/`), nunca números sueltos.
