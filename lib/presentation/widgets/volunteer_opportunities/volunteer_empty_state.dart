@@ -28,17 +28,15 @@ class VolunteerEmptyState extends StatelessWidget {
                 color: Theme.of(context).colorScheme.surfaceContainer,
                 shape: BoxShape.circle,
               ),
-              child: Icon(
-                icon,
-                size: 40,
-              ),
+              child: Icon(icon, size: 40),
             ),
             const SizedBox(height: LuminaFaithDesignSystem.spaceSm),
             Text(
               title,
-              style: Theme.of(context).textTheme.headlineSmall!.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
+              textAlign: TextAlign.center,
+              style: Theme.of(
+                context,
+              ).textTheme.headlineSmall!.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: LuminaFaithDesignSystem.spaceXs),
             Text(
