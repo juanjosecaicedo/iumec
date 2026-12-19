@@ -11,9 +11,13 @@ class MarkPrayerAnsweredUseCase {
     required int id,
     required int memberId,
     String? answeredNote,
+    bool shareAsTestimony = false,
+    bool testimonyAnonymous = false,
   }) => _repository.markAnswered(
         id: id,
         memberId: memberId,
         answeredNote: answeredNote,
+        shareAsTestimony: shareAsTestimony,
+        testimonyAnonymous: testimonyAnonymous,
       );
 }

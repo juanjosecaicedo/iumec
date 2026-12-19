@@ -1,8 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import '../../../core/di/injection.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../domain/entities/create_prayer_request_params.dart';
 import '../../providers/prayer_requests_provider.dart';
+import '../../providers/prayer_wall_provider.dart';
+import 'prayer_category_selector.dart';
+import 'prayer_text_field.dart';
+import 'prayer_urgent_switch.dart';
 import 'prayer_visibility_selector.dart';
 
 class CreatePrayerRequestSheet extends StatefulWidget {
@@ -10,8 +15,7 @@ class CreatePrayerRequestSheet extends StatefulWidget {
   const CreatePrayerRequestSheet({super.key, required this.memberId});
 
   @override
-  State<CreatePrayerRequestSheet> createState() =>
-      _CreatePrayerRequestSheetState();
+  State<CreatePrayerRequestSheet> createState() => _CreatePrayerRequestSheetState();
 }
 
 class _CreatePrayerRequestSheetState extends State<CreatePrayerRequestSheet> {
@@ -19,6 +23,8 @@ class _CreatePrayerRequestSheetState extends State<CreatePrayerRequestSheet> {
   final _titleCtrl = TextEditingController();
   final _descCtrl = TextEditingController();
   String _visibility = 'public';
+  String _category = 'other';
+  bool _urgent = false;
 
   @override
   void dispose() {
@@ -35,34 +41,24 @@ class _CreatePrayerRequestSheetState extends State<CreatePrayerRequestSheet> {
       title: _titleCtrl.text.trim(),
       description: _descCtrl.text.trim(),
       visibility: _visibility,
+      category: _category,
+      isUrgent: _urgent,
     ));
     if (!mounted) return;
     if (created != null) {
       Navigator.of(context).pop(true);
     } else if (p.actionError != null) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(p.actionError!)));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(p.actionError!)));
     }
-  }
-
-  Widget _field(TextEditingController ctrl, String label, String err,
-      {int maxLines = 1}) {
-    return TextFormField(
-      controller: ctrl,
-      maxLines: maxLines,
-      decoration: InputDecoration(
-          labelText: context.tr(label), border: const OutlineInputBorder()),
-      validator: (v) =>
-          (v == null || v.trim().isEmpty) ? context.tr(err) : null,
-    );
   }
 
   @override
   Widget build(BuildContext context) {
     final submitting = context.watch<PrayerRequestsProvider>().submitting;
-    final bottom = MediaQuery.of(context).viewInsets.bottom;
+    final categories = sl<PrayerWallProvider>().settings.categories;
+    const gap = SizedBox(height: 12);
     return Padding(
-      padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + bottom),
+      padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + MediaQuery.viewInsetsOf(context).bottom),
       child: SingleChildScrollView(
         child: Form(
           key: _formKey,
@@ -71,22 +67,28 @@ class _CreatePrayerRequestSheetState extends State<CreatePrayerRequestSheet> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(context.tr('Nueva Petición de Oración'),
-                  style: Theme.of(context)
-                      .textTheme
-                      .titleLarge
-                      ?.copyWith(fontWeight: FontWeight.bold)),
-              const SizedBox(height: 12),
-              _field(_titleCtrl, 'Título', 'El título es obligatorio'),
-              const SizedBox(height: 12),
-              _field(_descCtrl, 'Descripción', 'La descripción es obligatoria', maxLines: 4),
-              const SizedBox(height: 12),
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+              gap,
+              PrayerTextField(controller: _titleCtrl, label: 'Título', requiredError: 'El título es obligatorio'),
+              gap,
+              PrayerTextField(
+                  controller: _descCtrl,
+                  label: 'Descripción',
+                  requiredError: 'La descripción es obligatoria',
+                  maxLines: 4),
+              gap,
+              PrayerCategorySelector(
+                  categories: categories, value: _category, onChanged: (v) => setState(() => _category = v)),
+              gap,
               PrayerVisibilitySelector(value: _visibility, onChanged: (v) => setState(() => _visibility = v)),
-              const SizedBox(height: 12),
+              gap,
+              PrayerUrgentSwitch(value: _urgent, onChanged: (v) => setState(() => _urgent = v)),
+              gap,
               FilledButton(
-                style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 14)),
+                style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
                 onPressed: submitting ? null : _submit,
                 child: submitting
-                    ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                    ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
                     : Text(context.tr('Enviar Petición')),
               ),
             ],

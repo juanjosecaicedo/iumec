@@ -26,6 +26,7 @@ class PrayerRequestRemoteDataSource {
     bool mine = false,
     String? status,
     String? search,
+    String? category,
     int page = 1,
     int perPage = 15,
   }) async {
@@ -38,6 +39,7 @@ class PrayerRequestRemoteDataSource {
         if (status != null && status.isNotEmpty) 'status': status,
         if (search != null && search.trim().isNotEmpty)
           'search': search.trim(),
+        if (category != null && category.isNotEmpty) 'category': category,
       };
       final uri = Uri.parse(_base).replace(queryParameters: query);
       final response = await _client.get(uri, headers: _headers);
@@ -65,6 +67,8 @@ class PrayerRequestRemoteDataSource {
           'title': params.title,
           'description': params.description,
           'visibility': params.visibility,
+          'category': params.category,
+          'is_urgent': params.isUrgent,
         }),
       );
       if (response.statusCode == 201 || response.statusCode == 200) {
@@ -107,6 +111,8 @@ class PrayerRequestRemoteDataSource {
     required int id,
     required int memberId,
     String? answeredNote,
+    bool shareAsTestimony = false,
+    bool testimonyAnonymous = false,
   }) async {
     try {
       final response = await _client.patch(
@@ -116,6 +122,8 @@ class PrayerRequestRemoteDataSource {
           'member_id': memberId,
           if (answeredNote != null && answeredNote.trim().isNotEmpty)
             'answered_note': answeredNote.trim(),
+          if (shareAsTestimony) 'share_as_testimony': true,
+          if (shareAsTestimony) 'testimony_anonymous': testimonyAnonymous,
         }),
       );
       if (response.statusCode == 200) {

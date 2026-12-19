@@ -200,6 +200,34 @@ import 'package:iumec/data/sources/remote/pastoral_visit_remote_data_source.dart
     as _i547;
 import 'package:iumec/data/sources/remote/prayer_request_remote_data_source.dart'
     as _i156;
+import 'package:iumec/data/sources/remote/prayer_wall_remote_data_source.dart'
+    as _i9950;
+import 'package:iumec/domain/repositories/prayer_wall_repository.dart'
+    as _i9951;
+import 'package:iumec/data/repositories/prayer_wall_repository_impl.dart'
+    as _i9952;
+import 'package:iumec/domain/usecases/get_prayer_wall_settings_usecase.dart'
+    as _i9953;
+import 'package:iumec/domain/usecases/get_pray_queue_usecase.dart'
+    as _i9954;
+import 'package:iumec/domain/usecases/get_prayer_updates_usecase.dart'
+    as _i9955;
+import 'package:iumec/domain/usecases/post_prayer_update_usecase.dart'
+    as _i9956;
+import 'package:iumec/domain/usecases/get_prayer_encouragements_usecase.dart'
+    as _i9957;
+import 'package:iumec/domain/usecases/post_prayer_encouragement_usecase.dart'
+    as _i9958;
+import 'package:iumec/domain/usecases/renew_prayer_request_usecase.dart'
+    as _i9959;
+import 'package:iumec/domain/usecases/archive_prayer_request_usecase.dart'
+    as _i9960;
+import 'package:iumec/presentation/providers/prayer_wall_provider.dart'
+    as _i9961;
+import 'package:iumec/presentation/providers/pray_now_provider.dart'
+    as _i9962;
+import 'package:iumec/presentation/providers/prayer_detail_provider.dart'
+    as _i9963;
 import 'package:iumec/data/sources/remote/push_notification_remote_data_source.dart'
     as _i259;
 import 'package:iumec/data/sources/remote/reading_plan_remote_data_source.dart'
@@ -1765,6 +1793,8 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i962.CreatePrayerRequestUseCase>(),
         gh<_i935.TogglePrayUseCase>(),
         gh<_i170.MarkPrayerAnsweredUseCase>(),
+        gh<_i9959.RenewPrayerRequestUseCase>(),
+        gh<_i9960.ArchivePrayerRequestUseCase>(),
       ),
     );
     gh.lazySingleton<_i835.WorshipChatsProvider>(
@@ -2440,6 +2470,58 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i464.AssignSchedulePersonUseCase>(),
         gh<_i747.RemoveSchedulePersonUseCase>(),
         gh<_i720.PublishSchedulePlanUseCase>(),
+      ),
+    );
+    gh.lazySingleton<_i9950.PrayerWallRemoteDataSource>(
+      () => _i9950.PrayerWallRemoteDataSource(gh<_i519.Client>()),
+    );
+    gh.lazySingleton<_i9951.PrayerWallRepository>(
+      () => _i9952.PrayerWallRepositoryImpl(
+        gh<_i9950.PrayerWallRemoteDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i9953.GetPrayerWallSettingsUseCase>(
+      () => _i9953.GetPrayerWallSettingsUseCase(gh<_i9951.PrayerWallRepository>()),
+    );
+    gh.lazySingleton<_i9954.GetPrayQueueUseCase>(
+      () => _i9954.GetPrayQueueUseCase(gh<_i9951.PrayerWallRepository>()),
+    );
+    gh.lazySingleton<_i9955.GetPrayerUpdatesUseCase>(
+      () => _i9955.GetPrayerUpdatesUseCase(gh<_i9951.PrayerWallRepository>()),
+    );
+    gh.lazySingleton<_i9956.PostPrayerUpdateUseCase>(
+      () => _i9956.PostPrayerUpdateUseCase(gh<_i9951.PrayerWallRepository>()),
+    );
+    gh.lazySingleton<_i9957.GetPrayerEncouragementsUseCase>(
+      () => _i9957.GetPrayerEncouragementsUseCase(gh<_i9951.PrayerWallRepository>()),
+    );
+    gh.lazySingleton<_i9958.PostPrayerEncouragementUseCase>(
+      () => _i9958.PostPrayerEncouragementUseCase(gh<_i9951.PrayerWallRepository>()),
+    );
+    gh.lazySingleton<_i9959.RenewPrayerRequestUseCase>(
+      () => _i9959.RenewPrayerRequestUseCase(gh<_i9951.PrayerWallRepository>()),
+    );
+    gh.lazySingleton<_i9960.ArchivePrayerRequestUseCase>(
+      () => _i9960.ArchivePrayerRequestUseCase(gh<_i9951.PrayerWallRepository>()),
+    );
+    gh.lazySingleton<_i9961.PrayerWallProvider>(
+      () => _i9961.PrayerWallProvider(
+        gh<_i9953.GetPrayerWallSettingsUseCase>(),
+        gh<_i9954.GetPrayQueueUseCase>(),
+      ),
+    );
+    gh.factory<_i9962.PrayNowProvider>(
+      () => _i9962.PrayNowProvider(
+        gh<_i9954.GetPrayQueueUseCase>(),
+        gh<_i935.TogglePrayUseCase>(),
+      ),
+    );
+    gh.factory<_i9963.PrayerDetailProvider>(
+      () => _i9963.PrayerDetailProvider(
+        gh<_i9955.GetPrayerUpdatesUseCase>(),
+        gh<_i9957.GetPrayerEncouragementsUseCase>(),
+        gh<_i9956.PostPrayerUpdateUseCase>(),
+        gh<_i9958.PostPrayerEncouragementUseCase>(),
       ),
     );
     return this;

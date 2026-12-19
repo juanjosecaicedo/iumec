@@ -29,7 +29,7 @@ class PrayerPrayButton extends StatelessWidget {
           color: hasPrayed ? cs.primaryContainer : cs.outlineVariant,
         ),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        minimumSize: const Size(0, 34),
+        minimumSize: const Size(0, 44),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       ),
       icon: loading

@@ -7,6 +7,7 @@ class GetPrayerRequestsParams {
   final bool mine;
   final String? status;
   final String? search;
+  final String? category;
   final int page;
   final int perPage;
 
@@ -15,6 +16,7 @@ class GetPrayerRequestsParams {
     this.mine = false,
     this.status,
     this.search,
+    this.category,
     this.page = 1,
     this.perPage = 15,
   });
@@ -31,6 +33,7 @@ class GetPrayerRequestsUseCase {
         mine: params.mine,
         status: params.status,
         search: params.search,
+        category: params.category,
         page: params.page,
         perPage: params.perPage,
       );

@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../providers/prayer_requests_provider.dart';
-import 'mark_answered_dialog.dart';
+import 'mark_answered_sheet.dart';
 import 'prayer_paginated_list.dart';
 
 class MyPrayerRequestsTab extends StatefulWidget {
@@ -36,22 +36,6 @@ class _MyPrayerRequestsTabState extends State<MyPrayerRequestsTab> {
     super.dispose();
   }
 
-  Future<void> _handleMarkAnswered(int requestId) async {
-    final note = await showMarkAnsweredDialog(context);
-    if (note == null || !mounted) return;
-    final p = context.read<PrayerRequestsProvider>();
-    final ok = await p.markAnswered(
-      id: requestId,
-      memberId: widget.memberId,
-      answeredNote: note.isEmpty ? null : note,
-    );
-    if (!mounted) return;
-    final msg = ok
-        ? context.tr('Petición marcada como respondida')
-        : (p.actionError ?? context.tr('No se pudo marcar como respondida'));
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
-  }
-
   @override
   Widget build(BuildContext context) {
     final p = context.watch<PrayerRequestsProvider>();
@@ -71,7 +55,7 @@ class _MyPrayerRequestsTabState extends State<MyPrayerRequestsTab> {
       isTogglingPray: p.isToggling,
       onTogglePray: (item) =>
           p.togglePray(id: item.id, memberId: widget.memberId),
-      onMarkAnswered: (item) => _handleMarkAnswered(item.id),
+      onMarkAnswered: (item) => markPrayerAnswered(context, item),
     );
   }
 }
