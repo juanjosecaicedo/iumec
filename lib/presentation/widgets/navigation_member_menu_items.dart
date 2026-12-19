@@ -2,17 +2,16 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../core/l10n/app_strings.dart';
 import '../../domain/entities/member_profile.dart';
+import 'member_settings/member_profile_header.dart';
 
 class NavigationMemberMenuHeader extends StatelessWidget {
   final MemberProfile member;
-
   const NavigationMemberMenuHeader({super.key, required this.member});
 
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final docPrefix = (member.documentType?.trim().isNotEmpty ?? false) ? member.documentType!.trim() : 'C.C.';
-
+    final docLabel = MemberProfileHeader.docTypeLabel(context, member.documentType);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
@@ -40,7 +39,7 @@ class NavigationMemberMenuHeader extends StatelessWidget {
         ),
         const SizedBox(height: 2),
         Text(
-          '$docPrefix ${member.documentNumber}',
+          '$docLabel · ${member.documentNumber}',
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(fontSize: 11, color: cs.onSurfaceVariant),

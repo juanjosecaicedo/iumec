@@ -12,7 +12,7 @@ void main() {
       firstName: 'Juan José',
       lastName: 'Caicedo',
       fullName: 'Juan José Caicedo',
-      documentType: 'C.C.',
+      documentType: 'national_id',
       documentNumber: '1112495038',
       churchName: 'IUMEC Guachené Luz y Verdad',
     );
@@ -38,7 +38,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Juan José Caicedo'), findsOneWidget);
-    expect(find.text('C.C. 1112495038'), findsOneWidget);
+    expect(find.textContaining('national_id'), findsNothing);
+    expect(find.textContaining('1112495038'), findsOneWidget);
     expect(find.textContaining('IUMEC Guachené'), findsNothing);
 
     final profileFinder = find.byWidgetPredicate(
