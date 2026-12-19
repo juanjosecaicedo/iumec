@@ -6,6 +6,8 @@ import '../../domain/entities/prayer_request.dart';
 import '../../domain/usecases/create_prayer_request_usecase.dart';
 import '../../domain/usecases/get_prayer_requests_usecase.dart';
 import '../../domain/usecases/mark_prayer_answered_usecase.dart';
+import '../../domain/usecases/archive_prayer_request_usecase.dart';
+import '../../domain/usecases/renew_prayer_request_usecase.dart';
 import '../../domain/usecases/toggle_pray_usecase.dart';
 
 @lazySingleton
@@ -14,12 +16,16 @@ class PrayerRequestsProvider extends ChangeNotifier {
   final CreatePrayerRequestUseCase _createRequest;
   final TogglePrayUseCase _togglePray;
   final MarkPrayerAnsweredUseCase _markAnswered;
+  final RenewPrayerRequestUseCase _renew;
+  final ArchivePrayerRequestUseCase _archive;
 
   PrayerRequestsProvider(
     this._getRequests,
     this._createRequest,
     this._togglePray,
     this._markAnswered,
+    this._renew,
+    this._archive,
   );
 
   List<PrayerRequest> _wallItems = [];
@@ -37,6 +43,7 @@ class PrayerRequestsProvider extends ChangeNotifier {
   String? _myError;
 
   String? _statusFilter;
+  String? _categoryFilter;
   bool _submitting = false;
   String? _actionError;
   final Set<int> _togglingIds = {};
@@ -54,13 +61,15 @@ class PrayerRequestsProvider extends ChangeNotifier {
   bool get myHasMore => _myPage < _myLastPage;
 
   String? get statusFilter => _statusFilter;
+  String? get categoryFilter => _categoryFilter;
   bool get submitting => _submitting;
   String? get actionError => _actionError;
   bool isToggling(int id) => _togglingIds.contains(id);
 
-  Future<void> loadWall(int memberId, {String? status}) async {
+  Future<void> loadWall(int memberId, {String? status, String? category}) async {
     if (_wallLoading) return;
     _statusFilter = status;
+    _categoryFilter = category;
     _wallLoading = true;
     _wallError = null;
     notifyListeners();
@@ -69,6 +78,7 @@ class PrayerRequestsProvider extends ChangeNotifier {
         GetPrayerRequestsParams(
           memberId: memberId,
           status: _statusFilter,
+          category: _categoryFilter,
           page: 1,
         ),
       );
@@ -94,6 +104,7 @@ class PrayerRequestsProvider extends ChangeNotifier {
         GetPrayerRequestsParams(
           memberId: memberId,
           status: _statusFilter,
+          category: _categoryFilter,
           page: _wallPage + 1,
         ),
       );
@@ -206,6 +217,8 @@ class PrayerRequestsProvider extends ChangeNotifier {
     required int id,
     required int memberId,
     String? answeredNote,
+    bool shareAsTestimony = false,
+    bool testimonyAnonymous = false,
   }) async {
     if (_submitting) return false;
     _submitting = true;
@@ -216,6 +229,8 @@ class PrayerRequestsProvider extends ChangeNotifier {
         id: id,
         memberId: memberId,
         answeredNote: answeredNote,
+        shareAsTestimony: shareAsTestimony,
+        testimonyAnonymous: testimonyAnonymous,
       );
       _replaceItem(updated);
       return true;
@@ -224,6 +239,47 @@ class PrayerRequestsProvider extends ChangeNotifier {
       return false;
     } catch (_) {
       _actionError = 'No se pudo marcar como respondida.';
+      return false;
+    } finally {
+      _submitting = false;
+      notifyListeners();
+    }
+  }
+
+  /// The author confirms the request is still current.
+  Future<bool> renew({required int id, required int memberId}) =>
+      _runOnItem(() => _renew(id, memberId), 'No se pudo renovar la petición.');
+
+  /// The author takes the request off the wall.
+  Future<bool> archive({required int id, required int memberId}) =>
+      _runOnItem(() => _archive(id, memberId), 'No se pudo archivar la petición.');
+
+  PrayerRequest? findById(int id) {
+    for (final item in [..._wallItems, ..._myItems]) {
+      if (item.id == id) return item;
+    }
+    return null;
+  }
+
+  /// Keeps the lists in step with a request changed elsewhere (detail screen).
+  void applyUpdate(PrayerRequest updated) {
+    _replaceItem(updated);
+    notifyListeners();
+  }
+
+  Future<bool> _runOnItem(Future<PrayerRequest> Function() action, String fallback) async {
+    if (_submitting) return false;
+    _submitting = true;
+    _actionError = null;
+    notifyListeners();
+    try {
+      _replaceItem(await action());
+      return true;
+    } on Failure catch (f) {
+      _actionError = f.message;
+      return false;
+    } catch (_) {
+      _actionError = fallback;
       return false;
     } finally {
       _submitting = false;
@@ -251,6 +307,7 @@ class PrayerRequestsProvider extends ChangeNotifier {
     _myError = null;
     _actionError = null;
     _statusFilter = null;
+    _categoryFilter = null;
     _togglingIds.clear();
     notifyListeners();
   }

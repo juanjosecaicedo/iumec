@@ -13,6 +13,7 @@ import '../../presentation/screens/daily_challenge/competition/daily_challenge_c
 import '../../presentation/screens/daily_challenge/daily_challenge_routes.dart';
 import '../../presentation/screens/daily_challenge/daily_challenge_shell_screen.dart';
 import '../../presentation/screens/daily_challenge/friends/friends_challenge_screen.dart';
+import '../../presentation/screens/prayer_requests_shell_screen.dart';
 
 @lazySingleton
 class NotificationNavigationService {
@@ -70,6 +71,26 @@ class NotificationNavigationService {
       );
     } else if (type == 'chat_message') {
       await _openChat(int.tryParse('${data['conversation_id'] ?? ''}'));
+    } else if (type != null && type.startsWith('prayer_')) {
+      // Someone prayed, encouraged, an urgent request or a renewal reminder.
+      await _openPrayerWall();
+    }
+  }
+
+  /// Prayer wall notifications open the wall.
+  Future<void> _openPrayerWall() async {
+    if (_isNavigating) return;
+    _isNavigating = true;
+    try {
+      for (var i = 0; i < 10; i++) {
+        if (navigatorKey.currentState != null) break;
+        await Future<void>.delayed(const Duration(milliseconds: 200));
+      }
+      await navigatorKey.currentState?.push<void>(
+        MaterialPageRoute(builder: (_) => const PrayerRequestsShellScreen()),
+      );
+    } finally {
+      _isNavigating = false;
     }
   }
 

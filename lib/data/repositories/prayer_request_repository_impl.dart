@@ -16,6 +16,7 @@ class PrayerRequestRepositoryImpl implements PrayerRequestRepository {
     bool mine = false,
     String? status,
     String? search,
+    String? category,
     int page = 1,
     int perPage = 15,
   }) => _remote.getPrayerRequests(
@@ -23,6 +24,7 @@ class PrayerRequestRepositoryImpl implements PrayerRequestRepository {
         mine: mine,
         status: status,
         search: search,
+        category: category,
         page: page,
         perPage: perPage,
       );
@@ -42,9 +44,13 @@ class PrayerRequestRepositoryImpl implements PrayerRequestRepository {
     required int id,
     required int memberId,
     String? answeredNote,
+    bool shareAsTestimony = false,
+    bool testimonyAnonymous = false,
   }) => _remote.markAnswered(
         id: id,
         memberId: memberId,
         answeredNote: answeredNote,
+        shareAsTestimony: shareAsTestimony,
+        testimonyAnonymous: testimonyAnonymous,
       );
 }

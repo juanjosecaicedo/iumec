@@ -8,6 +8,7 @@ abstract class PrayerRequestRepository {
     bool mine = false,
     String? status,
     String? search,
+    String? category,
     int page = 1,
     int perPage = 15,
   });
@@ -23,5 +24,7 @@ abstract class PrayerRequestRepository {
     required int id,
     required int memberId,
     String? answeredNote,
+    bool shareAsTestimony = false,
+    bool testimonyAnonymous = false,
   });
 }

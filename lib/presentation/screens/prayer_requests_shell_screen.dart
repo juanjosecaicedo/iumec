@@ -4,6 +4,7 @@ import '../../core/di/injection.dart';
 import '../../core/l10n/app_strings.dart';
 import '../providers/member_session_provider.dart';
 import '../providers/prayer_requests_provider.dart';
+import '../providers/prayer_wall_provider.dart';
 import 'document_lookup_screen.dart';
 import 'prayer_requests_screen.dart';
 
@@ -42,8 +43,11 @@ class _PrayerRequestsShellScreenState extends State<PrayerRequestsShellScreen> {
       );
     }
 
-    return ChangeNotifierProvider.value(
-      value: sl<PrayerRequestsProvider>(),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider.value(value: sl<PrayerRequestsProvider>()),
+        ChangeNotifierProvider.value(value: sl<PrayerWallProvider>()),
+      ],
       child: const PrayerRequestsScreen(),
     );
   }

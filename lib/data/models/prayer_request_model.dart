@@ -21,6 +21,15 @@ class PrayerRequestModel extends PrayerRequest {
     super.churchName,
     super.createdAt,
     super.updatedAt,
+    super.category,
+    super.categoryLabel,
+    super.isUrgent,
+    super.needsRenewal,
+    super.testimonyId,
+    super.updatesCount,
+    super.encouragementsCount,
+    super.latestUpdateBody,
+    super.latestUpdateAt,
   });
 
   static DateTime? _parseDate(dynamic raw) {
@@ -84,6 +93,11 @@ class PrayerRequestModel extends PrayerRequest {
     return _toStr(churchAttrs['name']);
   }
 
+  static Map<String, dynamic>? _latestUpdate(Map<String, dynamic> attrs) {
+    final raw = attrs['latest_update'];
+    return raw is Map<String, dynamic> ? raw : null;
+  }
+
   factory PrayerRequestModel.fromJson(Map<String, dynamic> json) {
     final attrs = json['attributes'] is Map<String, dynamic>
         ? json['attributes'] as Map<String, dynamic>
@@ -110,6 +124,15 @@ class PrayerRequestModel extends PrayerRequest {
       churchName: _extractChurchName(attrs),
       createdAt: _parseDate(attrs['created_at']),
       updatedAt: _parseDate(attrs['updated_at']),
+      category: _toStr(attrs['category']) ?? 'other',
+      categoryLabel: _toStr(attrs['category_label']) ?? '',
+      isUrgent: _toBool(attrs['is_urgent'], false),
+      needsRenewal: _toBool(attrs['needs_renewal'], false),
+      testimonyId: _parseInt(attrs['testimony_id']),
+      updatesCount: _parseInt(attrs['updates_count']) ?? 0,
+      encouragementsCount: _parseInt(attrs['encouragements_count']) ?? 0,
+      latestUpdateBody: _latestUpdate(attrs)?['body']?.toString(),
+      latestUpdateAt: _parseDate(_latestUpdate(attrs)?['created_at']),
     );
   }
 
@@ -133,6 +156,13 @@ class PrayerRequestModel extends PrayerRequest {
           'is_owner': isOwner,
           'created_at': createdAt?.toIso8601String(),
           'updated_at': updatedAt?.toIso8601String(),
+          'category': category,
+          'category_label': categoryLabel,
+          'is_urgent': isUrgent,
+          'needs_renewal': needsRenewal,
+          'testimony_id': testimonyId,
+          'updates_count': updatesCount,
+          'encouragements_count': encouragementsCount,
         },
       };
 }

@@ -18,6 +18,15 @@ class PrayerRequest {
   final String? churchName;
   final DateTime? createdAt;
   final DateTime? updatedAt;
+  final String category;
+  final String categoryLabel;
+  final bool isUrgent;
+  final bool needsRenewal;
+  final int? testimonyId;
+  final int updatesCount;
+  final int encouragementsCount;
+  final String? latestUpdateBody;
+  final DateTime? latestUpdateAt;
 
   const PrayerRequest({
     required this.id,
@@ -39,6 +48,15 @@ class PrayerRequest {
     this.churchName,
     this.createdAt,
     this.updatedAt,
+    this.category = 'other',
+    this.categoryLabel = '',
+    this.isUrgent = false,
+    this.needsRenewal = false,
+    this.testimonyId,
+    this.updatesCount = 0,
+    this.encouragementsCount = 0,
+    this.latestUpdateBody,
+    this.latestUpdateAt,
   });
 
   bool get isAnswered => status == 'answered';
@@ -55,6 +73,11 @@ class PrayerRequest {
     String? answeredNote,
     int? prayersCount,
     bool? hasPrayed,
+    bool? needsRenewal,
+    int? updatesCount,
+    int? encouragementsCount,
+    String? latestUpdateBody,
+    DateTime? latestUpdateAt,
   }) {
     return PrayerRequest(
       id: id,
@@ -76,6 +99,15 @@ class PrayerRequest {
       churchName: churchName,
       createdAt: createdAt,
       updatedAt: updatedAt,
+      category: category,
+      categoryLabel: categoryLabel,
+      isUrgent: isUrgent,
+      needsRenewal: needsRenewal ?? this.needsRenewal,
+      testimonyId: testimonyId,
+      updatesCount: updatesCount ?? this.updatesCount,
+      encouragementsCount: encouragementsCount ?? this.encouragementsCount,
+      latestUpdateBody: latestUpdateBody ?? this.latestUpdateBody,
+      latestUpdateAt: latestUpdateAt ?? this.latestUpdateAt,
     );
   }
 }
