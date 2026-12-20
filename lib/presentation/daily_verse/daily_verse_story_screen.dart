@@ -1377,18 +1377,24 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
                       color: textColor,
                     ),
                     const SizedBox(width: 6),
-                    Text(
-                      context.tr(
-                        _verse.hasVideo
-                            ? 'Mantén presionado para pausar · Toca para ver video'
-                            : _hasSummary
-                                ? 'Mantén presionado para pausar · Toca para leer la reflexión'
-                                : 'Mantén presionado para pausar · Desliza para cerrar',
-                      ),
-                      style: TextStyle(
-                        color: textColor,
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w500,
+                    // Flexible: the story card on tablets/PC is narrower than a phone.
+                    Flexible(
+                      child: Text(
+                        context.tr(
+                          _verse.hasVideo
+                              ? 'Mantén presionado para pausar · Toca para ver video'
+                              : _hasSummary
+                                  ? 'Mantén presionado para pausar · Toca para leer la reflexión'
+                                  : 'Mantén presionado para pausar · Desliza para cerrar',
+                        ),
+                        textAlign: TextAlign.center,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: textColor,
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                     ),
                   ],
