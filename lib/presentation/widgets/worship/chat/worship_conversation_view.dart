@@ -9,7 +9,7 @@ import '../../../providers/member_session_provider.dart';
 import '../../../providers/worship_conversation_provider.dart';
 import '../../prayer_requests/prayer_empty_error_view.dart';
 import 'worship_conversation_body.dart';
-import 'worship_chat_poller.dart';
+import 'worship_chat_resume.dart';
 
 /// A conversation without app bar: used by the full screen and by the plan tab.
 class WorshipConversationView extends StatefulWidget {
@@ -30,8 +30,8 @@ class WorshipConversationView extends StatefulWidget {
 class _WorshipConversationViewState extends State<WorshipConversationView> {
   late final WorshipConversationProvider _provider =
       widget.provider ?? sl<WorshipConversationProvider>();
-  late final WorshipChatPoller _poller = WorshipChatPoller(() {
-    if (mounted && TickerMode.of(context)) _provider.poll();
+  late final WorshipChatResume _resume = WorshipChatResume(() {
+    if (mounted) _provider.poll();
   });
   late final OpenChatWatch _watch;
   MemberProfile? _me; // kept from build: dispose may still say "stopped"
@@ -45,12 +45,12 @@ class _WorshipConversationViewState extends State<WorshipConversationView> {
     super.initState();
     _watch = OpenChatWatch(
       widget.conversationId,
-      () => _provider.poll(force: true),
+      () => _provider.poll(),
     );
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       _provider.open(widget.conversationId);
-      _poller.start();
+      _resume.start();
     });
   }
 
@@ -58,7 +58,7 @@ class _WorshipConversationViewState extends State<WorshipConversationView> {
   void dispose() {
     _watch.dispose();
     _typing.dispose();
-    _poller.dispose();
+    _resume.dispose();
     if (widget.provider == null) _provider.dispose();
     super.dispose();
   }

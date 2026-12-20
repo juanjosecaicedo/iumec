@@ -4,7 +4,10 @@ import '../../domain/repositories/chat_realtime_repository.dart';
 import '../sources/remote/chat_realtime_remote_data_source.dart';
 
 /// Laravel's chat events and the typing whispers of the panel and of the app.
+/// A (re)subscription counts as a change too: it catches up on whatever came
+/// while the socket was down, so no timer has to poll.
 const _changes = {
+  'pusher_internal:subscription_succeeded',
   'message.sent',
   'message.read',
   'message.deleted',
