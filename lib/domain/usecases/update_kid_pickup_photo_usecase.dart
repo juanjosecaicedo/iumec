@@ -7,6 +7,6 @@ class UpdateKidPickupPhotoUseCase {
   final KidsCheckinRepository _repository;
   const UpdateKidPickupPhotoUseCase(this._repository);
 
-  Future<KidPickupPerson> call(int memberId, int personId, String photoPath) =>
-      _repository.updatePickupPhoto(memberId, personId, photoPath);
+  Future<KidPickupPerson> call(int memberId, int personId, KidPhoto photo) =>
+      _repository.updatePickupPhoto(memberId, personId, photo);
 }

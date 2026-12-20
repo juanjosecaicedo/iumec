@@ -3,6 +3,7 @@ import 'package:http/http.dart' as http;
 import 'package:injectable/injectable.dart';
 import '../../../core/constants/api_constants.dart';
 import '../../../core/errors/failures.dart';
+import '../../../domain/entities/kids/kid_pickup_person.dart';
 import '../../../domain/entities/kids/new_kid.dart';
 import 'member_api_client.dart';
 
@@ -65,11 +66,11 @@ class KidsCheckinRemoteDataSource {
       Uri.parse('${MemberApiClient.base}$_path/pickup-people/$personId/photo').replace(queryParameters: _q(memberId));
 
   /// Sends a form with the photo the parent picked; used to add a person or replace a photo.
-  Future<Json> upload(String path, Map<String, String> fields, String photoPath) async {
+  Future<Json> upload(String path, Map<String, String> fields, KidPhoto photo) async {
     final request = http.MultipartRequest('POST', Uri.parse('${MemberApiClient.base}$_path/$path'))
       ..headers.addAll(photoHeaders)
       ..fields.addAll(fields)
-      ..files.add(await http.MultipartFile.fromPath('photo', photoPath));
+      ..files.add(http.MultipartFile.fromBytes('photo', photo.bytes, filename: photo.name));
     return _send(() async => http.Response.fromStream(await _client.send(request).timeout(const Duration(minutes: 2))));
   }
 

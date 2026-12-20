@@ -53,13 +53,13 @@ class KidsCheckinRepositoryImpl implements KidsCheckinRepository {
       if (person.relationship != null) 'relationship': person.relationship!,
       if (person.documentLast4 != null) 'document_last4': person.documentLast4!,
       if (person.expiresAt != null) 'expires_at': person.expiresAt!.toIso8601String().substring(0, 10),
-    }, person.photoPath);
+    }, person.photo);
     return KidsCheckinModels.person(body['data'] as Map<String, dynamic>);
   }
 
   @override
-  Future<KidPickupPerson> updatePickupPhoto(int memberId, int personId, String photoPath) async {
-    final body = await _remote.upload('pickup-people/$personId/photo', {'member_id': '$memberId'}, photoPath);
+  Future<KidPickupPerson> updatePickupPhoto(int memberId, int personId, KidPhoto photo) async {
+    final body = await _remote.upload('pickup-people/$personId/photo', {'member_id': '$memberId'}, photo);
     return KidsCheckinModels.person(body['data'] as Map<String, dynamic>);
   }
 

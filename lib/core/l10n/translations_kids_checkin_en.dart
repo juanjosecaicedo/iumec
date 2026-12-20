@@ -50,4 +50,7 @@ const Map<String, String> kidsCheckinEn = {
   '{years} años {months} meses': '{years} years {months} months',
   '¿Quiénes vienen hoy?': 'Who\'s coming today?',
   'Últimos 4 dígitos del documento': 'Last 4 digits of the document',
+  'Foto de la persona autorizada': 'Photo of the authorized person',
+  'No pudimos abrir la foto. Revisa el permiso de la cámara e inténtalo de nuevo.':
+      "We couldn't open the photo. Check the camera permission and try again.",
 };

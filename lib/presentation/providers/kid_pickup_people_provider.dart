@@ -52,8 +52,8 @@ class KidPickupPeopleProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> updatePhoto(int memberId, int personId, String photoPath) async {
-    final updated = await _updatePhoto(memberId, personId, photoPath);
+  Future<void> updatePhoto(int memberId, int personId, KidPhoto photo) async {
+    final updated = await _updatePhoto(memberId, personId, photo);
     people = [for (final p in people) p.id == personId ? updated : p];
     _photoVersion++;
     notifyListeners();
