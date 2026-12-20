@@ -3,11 +3,12 @@ import 'package:provider/provider.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../core/services/chat_push.dart';
+import '../../../../core/utils/typing_signal.dart';
+import '../../../../domain/entities/member_profile.dart';
 import '../../../providers/member_session_provider.dart';
 import '../../../providers/worship_conversation_provider.dart';
 import '../../prayer_requests/prayer_empty_error_view.dart';
-import 'worship_chat_composer.dart';
-import 'worship_conversation_messages.dart';
+import 'worship_conversation_body.dart';
 import 'worship_chat_poller.dart';
 
 /// A conversation without app bar: used by the full screen and by the plan tab.
@@ -33,11 +34,19 @@ class _WorshipConversationViewState extends State<WorshipConversationView> {
     if (mounted && TickerMode.of(context)) _provider.poll();
   });
   late final OpenChatWatch _watch;
+  MemberProfile? _me; // kept from build: dispose may still say "stopped"
+  late final TypingSignal _typing = TypingSignal((on) {
+    final me = _me;
+    if (me != null) _provider.typing(on, memberId: me.id, name: me.fullName);
+  });
 
   @override
   void initState() {
     super.initState();
-    _watch = OpenChatWatch(widget.conversationId, () => _provider.poll());
+    _watch = OpenChatWatch(
+      widget.conversationId,
+      () => _provider.poll(force: true),
+    );
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       _provider.open(widget.conversationId);
@@ -48,6 +57,7 @@ class _WorshipConversationViewState extends State<WorshipConversationView> {
   @override
   void dispose() {
     _watch.dispose();
+    _typing.dispose();
     _poller.dispose();
     if (widget.provider == null) _provider.dispose();
     super.dispose();
@@ -55,7 +65,7 @@ class _WorshipConversationViewState extends State<WorshipConversationView> {
 
   @override
   Widget build(BuildContext context) {
-    final profile = context.read<MemberSessionProvider>().profile;
+    final profile = _me = context.read<MemberSessionProvider>().profile;
     return ListenableBuilder(
       listenable: _provider,
       builder: (context, _) {
@@ -71,23 +81,11 @@ class _WorshipConversationViewState extends State<WorshipConversationView> {
             onAction: () => _provider.open(widget.conversationId),
           );
         }
-        return Column(
-          children: [
-            Expanded(
-              child: WorshipConversationMessages(
-                provider: _provider,
-                memberId: profile?.id ?? 0,
-              ),
-            ),
-            WorshipChatComposer(
-              onSend: (t, files) => _provider.send(
-                t,
-                memberId: profile?.id ?? 0,
-                name: profile?.fullName ?? '',
-                files: files,
-              ),
-            ),
-          ],
+        return WorshipConversationBody(
+          provider: _provider,
+          memberId: profile?.id ?? 0,
+          name: profile?.fullName ?? '',
+          onTextChanged: _typing.changed,
         );
       },
     );

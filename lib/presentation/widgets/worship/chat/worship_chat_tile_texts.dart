@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../domain/entities/worship_chat_conversation.dart';
+import '../../../providers/member_session_provider.dart';
 import '../common/worship_badge.dart';
+import '../plan/plan_maybe_read.dart';
 
 /// Name, the member's role in it and the last message, for the chats list.
 class WorshipChatTileTexts extends StatelessWidget {
@@ -20,7 +22,11 @@ class WorshipChatTileTexts extends StatelessWidget {
     final text = m.body.isNotEmpty
         ? m.body
         : context.tr(photo ? 'Foto' : 'Archivo adjunto');
-    if (!chat.isTeam || m.isSystem || m.senderName.isEmpty) return text;
+    if (m.isSystem) return text;
+    final me = maybeProvide<MemberSessionProvider>(context)?.profile?.id;
+    if (me != null && m.isMine(me)) return '${context.tr('Tú')}: $text';
+    final group = !chat.isMemberDirect && chat.type != 'direct';
+    if (!group || m.senderName.isEmpty) return text;
     return '${m.senderName.split(' ').first}: $text';
   }
 

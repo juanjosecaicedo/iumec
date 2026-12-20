@@ -1,4 +1,5 @@
 import 'package:injectable/injectable.dart';
+import '../../../domain/entities/chat_realtime.dart';
 import '../../../domain/entities/member_chat_settings.dart';
 import '../../../domain/entities/worship_chat_conversation.dart';
 import '../../models/worship_chat_models.dart';
@@ -16,6 +17,22 @@ class MemberChatRemoteDataSource {
       directMessages: d['direct_messages'] == true,
       channels: d['channels'] == true,
       crossChurch: d['cross_church'] == true,
+      realtime: _realtime(d['realtime']),
+    );
+  }
+
+  ChatRealtimeConfig? _realtime(Object? r) {
+    if (r is! Map) return null;
+    final key = r['key'], host = r['host'], port = r['port'];
+    if (key is! String || key.isEmpty || host is! String || host.isEmpty) {
+      return null;
+    }
+    final secure = r['scheme'] != 'http';
+    return ChatRealtimeConfig(
+      key: key,
+      host: host,
+      port: port is int ? port : (secure ? 443 : 80),
+      secure: secure,
     );
   }
 

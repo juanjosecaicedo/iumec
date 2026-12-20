@@ -1,14 +1,43 @@
+import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 import '../../core/errors/failures.dart';
 import '../../domain/entities/worship_chat_conversation.dart';
 import '../../domain/usecases/get_worship_chats_usecase.dart';
+import '../../domain/usecases/watch_chat_inbox_usecase.dart';
 import 'safe_notifier_mixin.dart';
 
 @lazySingleton
 class WorshipChatsProvider extends ChangeNotifier with SafeNotifierMixin {
   final GetWorshipChatsUseCase _getChats;
-  WorshipChatsProvider(this._getChats);
+  final WatchChatInboxUseCase _inbox;
+  WorshipChatsProvider(this._getChats, this._inbox);
+
+  StreamSubscription<void>? _live;
+  Timer? _liveReload;
+  int _watchers = 0;
+
+  /// Reloads the list as soon as a message reaches any chat of [memberId].
+  /// Call [stopLive] as many times as this.
+  void goLive(int? memberId) {
+    _watchers++;
+    if (memberId == null || memberId == 0 || _live != null) return;
+    _live = _inbox(memberId).listen((_) {
+      _liveReload?.cancel();
+      _liveReload = Timer(
+        const Duration(milliseconds: 400),
+        () => load(silent: true),
+      );
+    }, onError: (_) {});
+  }
+
+  void stopLive() {
+    if (_watchers > 0) _watchers--;
+    if (_watchers > 0) return;
+    _liveReload?.cancel();
+    _live?.cancel();
+    _live = null;
+  }
 
   List<WorshipChatConversation> _items = [];
   bool _loading = false;
@@ -42,6 +71,8 @@ class WorshipChatsProvider extends ChangeNotifier with SafeNotifierMixin {
   }
 
   void reset() {
+    _watchers = 1;
+    stopLive();
     _generation++;
     _items = [];
     _loading = false;

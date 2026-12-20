@@ -1,0 +1,41 @@
+import 'package:material_ui/material_ui.dart';
+import '../../../providers/worship_conversation_provider.dart';
+import 'worship_chat_composer.dart';
+import 'worship_chat_typing_line.dart';
+import 'worship_conversation_messages.dart';
+
+/// The messages, who is writing, and the message bar of a loaded conversation.
+class WorshipConversationBody extends StatelessWidget {
+  final WorshipConversationProvider provider;
+  final int memberId;
+  final String name;
+  final ValueChanged<String> onTextChanged;
+
+  const WorshipConversationBody({
+    super.key,
+    required this.provider,
+    required this.memberId,
+    required this.name,
+    required this.onTextChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Expanded(
+          child: WorshipConversationMessages(
+            provider: provider,
+            memberId: memberId,
+          ),
+        ),
+        WorshipChatTypingLine(typers: provider.typers),
+        WorshipChatComposer(
+          onTextChanged: onTextChanged,
+          onSend: (t, files) =>
+              provider.send(t, memberId: memberId, name: name, files: files),
+        ),
+      ],
+    );
+  }
+}
