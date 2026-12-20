@@ -1429,7 +1429,10 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
                 aspectRatio: controller.value.aspectRatio > 0
                     ? controller.value.aspectRatio
                     : 9 / 16,
-                child: VideoPlayer(controller),
+                // On the web the video is an HTML platform view, which wins
+                // plain taps in the gesture arena: ignore it so tapping left or
+                // right of the video still changes the story.
+                child: IgnorePointer(child: VideoPlayer(controller)),
               ),
             ),
           if (_videoInitializing)
