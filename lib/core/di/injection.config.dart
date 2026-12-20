@@ -15,6 +15,17 @@ import 'package:http/http.dart' as _i519;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:iumec/core/di/register_module.dart' as _i152;
 import 'package:iumec/core/metronome/metronome_engine.dart' as _i9901;
+import 'package:iumec/data/repositories/chat_realtime_repository_impl.dart'
+    as _i9880;
+import 'package:iumec/data/sources/remote/chat_realtime_remote_data_source.dart'
+    as _i9881;
+import 'package:iumec/data/sources/remote/pusher_socket.dart' as _i9882;
+import 'package:iumec/domain/repositories/chat_realtime_repository.dart'
+    as _i9883;
+import 'package:iumec/domain/usecases/watch_chat_conversation_usecase.dart'
+    as _i9884;
+import 'package:iumec/domain/usecases/watch_chat_inbox_usecase.dart' as _i9885;
+import 'package:iumec/domain/usecases/send_chat_typing_usecase.dart' as _i9886;
 import 'package:iumec/data/repositories/emoji_repository_impl.dart' as _i9931;
 import 'package:iumec/data/sources/local/emoji_local_data_source.dart' as _i9932;
 import 'package:iumec/domain/repositories/emoji_repository.dart' as _i9933;
@@ -1125,6 +1136,30 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i9212.MemberChatRemoteDataSource>(
       () => _i9212.MemberChatRemoteDataSource(gh<_i304.WorshipApi>()),
     );
+    gh.lazySingleton<_i9882.PusherSocket>(() => _i9882.PusherSocket());
+    gh.lazySingleton<_i9881.ChatRealtimeRemoteDataSource>(
+      () => _i9881.ChatRealtimeRemoteDataSource(
+        gh<_i304.WorshipApi>(),
+        gh<_i9212.MemberChatRemoteDataSource>(),
+        gh<_i9882.PusherSocket>(),
+      ),
+    );
+    gh.lazySingleton<_i9883.ChatRealtimeRepository>(
+      () => _i9880.ChatRealtimeRepositoryImpl(
+        gh<_i9881.ChatRealtimeRemoteDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i9884.WatchChatConversationUseCase>(
+      () => _i9884.WatchChatConversationUseCase(
+        gh<_i9883.ChatRealtimeRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i9885.WatchChatInboxUseCase>(
+      () => _i9885.WatchChatInboxUseCase(gh<_i9883.ChatRealtimeRepository>()),
+    );
+    gh.lazySingleton<_i9886.SendChatTypingUseCase>(
+      () => _i9886.SendChatTypingUseCase(gh<_i9883.ChatRealtimeRepository>()),
+    );
     gh.lazySingleton<_i9202.TeamChannelRemoteDataSource>(
       () => _i9202.TeamChannelRemoteDataSource(gh<_i304.WorshipApi>()),
     );
@@ -1782,6 +1817,8 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i9.SendWorshipChatMessageUseCase>(),
         gh<_i503.MarkWorshipChatReadUseCase>(),
         gh<_i9210.DeleteWorshipChatMessageUseCase>(),
+        gh<_i9884.WatchChatConversationUseCase>(),
+        gh<_i9886.SendChatTypingUseCase>(),
       ),
     );
     gh.lazySingleton<_i453.CreateWorshipUnavailabilityUseCase>(
@@ -1830,7 +1867,10 @@ extension GetItInjectableX on _i174.GetIt {
       ),
     );
     gh.lazySingleton<_i835.WorshipChatsProvider>(
-      () => _i835.WorshipChatsProvider(gh<_i230.GetWorshipChatsUseCase>()),
+      () => _i835.WorshipChatsProvider(
+        gh<_i230.GetWorshipChatsUseCase>(),
+        gh<_i9885.WatchChatInboxUseCase>(),
+      ),
     );
     gh.factory<_i604.RegistrationProvider>(
       () => _i604.RegistrationProvider(gh<_i726.RegisterMemberUseCase>()),

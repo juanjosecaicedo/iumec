@@ -1,12 +1,16 @@
+import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 import '../../core/errors/failures.dart';
+import '../../domain/entities/chat_realtime.dart';
 import '../../domain/entities/worship_chat_message.dart';
 import '../../domain/entities/worship_upload.dart';
 import '../../domain/usecases/delete_worship_chat_message_usecase.dart';
 import '../../domain/usecases/get_worship_chat_messages_usecase.dart';
 import '../../domain/usecases/mark_worship_chat_read_usecase.dart';
+import '../../domain/usecases/send_chat_typing_usecase.dart';
 import '../../domain/usecases/send_worship_chat_message_usecase.dart';
+import '../../domain/usecases/watch_chat_conversation_usecase.dart';
 import 'safe_notifier_mixin.dart';
 
 /// State of ONE conversation: build one per screen, never share it.
@@ -17,12 +21,20 @@ class WorshipConversationProvider extends ChangeNotifier
   final SendWorshipChatMessageUseCase _send;
   final MarkWorshipChatReadUseCase _markRead;
   final DeleteWorshipChatMessageUseCase _delete;
+  final WatchChatConversationUseCase _watch;
+  final SendChatTypingUseCase _sendTyping;
   WorshipConversationProvider(
     this._getMessages,
     this._send,
     this._markRead,
     this._delete,
+    this._watch,
+    this._sendTyping,
   );
+
+  /// While the WebSocket is live, polling is only a safety net.
+  static const livePollEvery = Duration(seconds: 30);
+  static const typingFor = Duration(seconds: 6);
 
   int _conversationId = 0;
   int _localId = 0;
@@ -32,6 +44,12 @@ class WorshipConversationProvider extends ChangeNotifier
   bool _hasMore = false;
   String? _error;
   String? _sendError;
+  StreamSubscription<ChatLiveEvent>? _live;
+  final Map<String, String?> _typers = {};
+  final Map<String, Timer> _typerTimers = {};
+  DateTime? _lastPoll;
+  bool _polling = false;
+  bool _pollAgain = false;
 
   int get conversationId => _conversationId;
   List<WorshipChatMessage> get messages => _messages;
@@ -41,8 +59,13 @@ class WorshipConversationProvider extends ChangeNotifier
   String? get error => _error;
   String? get sendError => _sendError;
 
+  /// Who is writing now (a name, or null when the name is unknown).
+  List<String?> get typers => _typers.values.toList();
+
   Future<void> open(int conversationId) async {
     _conversationId = conversationId;
+    _live?.cancel();
+    _live = _watch(conversationId).listen(_onLive, onError: (_) {});
     _loading = true;
     _error = null;
     notifyListeners();
@@ -50,6 +73,7 @@ class WorshipConversationProvider extends ChangeNotifier
       final page = await _getMessages(conversationId);
       _messages = page.items.reversed.toList();
       _hasMore = page.hasMore;
+      _lastPoll = DateTime.now();
       _markReadQuietly();
     } on Failure catch (f) {
       _error = f.message;
@@ -85,10 +109,36 @@ class WorshipConversationProvider extends ChangeNotifier
     }
   }
 
-  /// Polling: pulls the newest page, appends what is not here yet and shows
-  /// as deleted what others deleted meanwhile.
-  Future<void> poll() async {
+  /// Pulls the newest page, appends what is not here yet and shows as deleted
+  /// what others deleted meanwhile. With a live WebSocket the timer's calls
+  /// are skipped unless [livePollEvery] passed; its events [force] one.
+  Future<void> poll({bool force = false}) async {
     if (_loading || _conversationId == 0) return;
+    final last = _lastPoll;
+    if (!force &&
+        _watch.isLive &&
+        last != null &&
+        DateTime.now().difference(last) < livePollEvery) {
+      return;
+    }
+    if (_polling) {
+      _pollAgain = true;
+      return;
+    }
+    _polling = true;
+    try {
+      await _pull();
+      _lastPoll = DateTime.now();
+    } finally {
+      _polling = false;
+      if (_pollAgain) {
+        _pollAgain = false;
+        unawaited(poll(force: true));
+      }
+    }
+  }
+
+  Future<void> _pull() async {
     try {
       final page = await _getMessages(_conversationId);
       final known = {for (final m in _messages) m.id};
@@ -107,6 +157,9 @@ class WorshipConversationProvider extends ChangeNotifier
       if (fresh.isNotEmpty) {
         final pending = _messages.where((m) => m.id < 0).toList();
         _messages = [..._messages.where((m) => m.id > 0), ...fresh, ...pending];
+        for (final m in fresh) {
+          _stopTyping('${m.senderType == 'member' ? 'm' : 'u'}${m.senderId}');
+        }
         _markReadQuietly();
       }
       notifyListeners();
@@ -118,6 +171,44 @@ class WorshipConversationProvider extends ChangeNotifier
     } catch (_) {
       // Silent: the next tick tries again.
     }
+  }
+
+  void _onLive(ChatLiveEvent event) {
+    switch (event) {
+      case ChatChanged():
+        poll(force: true);
+      case final ChatTyping t when t.typing:
+        _typerTimers[t.who]?.cancel();
+        _typerTimers[t.who] = Timer(typingFor, () {
+          _stopTyping(t.who);
+          notifyListeners();
+        });
+        _typers[t.who] = t.name;
+        notifyListeners();
+      case final ChatTyping t:
+        _stopTyping(t.who);
+        notifyListeners();
+    }
+  }
+
+  void _stopTyping(String who) {
+    _typerTimers.remove(who)?.cancel();
+    _typers.remove(who);
+  }
+
+  /// Tells the others whether the member is writing.
+  void typing(bool on, {required int memberId, required String name}) {
+    if (_conversationId == 0) return;
+    _sendTyping(_conversationId, memberId: memberId, name: name, typing: on);
+  }
+
+  @override
+  void dispose() {
+    _live?.cancel();
+    for (final t in _typerTimers.values) {
+      t.cancel();
+    }
+    super.dispose();
   }
 
   Future<void> send(

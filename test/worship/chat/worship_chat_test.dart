@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -6,12 +7,17 @@ import 'package:iumec/data/models/worship_chat_models.dart';
 import 'package:iumec/domain/entities/worship_chat_conversation.dart';
 import 'package:iumec/domain/entities/worship_chat_message.dart';
 import 'package:iumec/domain/entities/worship_upload.dart';
+import 'package:iumec/domain/entities/chat_realtime.dart';
+import 'package:iumec/domain/repositories/chat_realtime_repository.dart';
 import 'package:iumec/domain/repositories/worship_chat_repository.dart';
 import 'package:iumec/domain/usecases/delete_worship_chat_message_usecase.dart';
 import 'package:iumec/domain/usecases/get_worship_chat_messages_usecase.dart';
 import 'package:iumec/domain/usecases/get_worship_chats_usecase.dart';
 import 'package:iumec/domain/usecases/mark_worship_chat_read_usecase.dart';
+import 'package:iumec/domain/usecases/send_chat_typing_usecase.dart';
 import 'package:iumec/domain/usecases/send_worship_chat_message_usecase.dart';
+import 'package:iumec/domain/usecases/watch_chat_conversation_usecase.dart';
+import 'package:iumec/domain/usecases/watch_chat_inbox_usecase.dart';
 import 'package:iumec/domain/entities/member_profile.dart';
 import 'package:iumec/presentation/providers/member_session_provider.dart';
 import 'package:iumec/presentation/screens/worship/worship_chat_screen.dart';
@@ -138,12 +144,45 @@ class FakeSession extends ChangeNotifier implements MemberSessionProvider {
 WorshipChatMessage m(int id) =>
     WorshipChatMessageModel.tryFromJson(msgJson(id, 'm$id'))!;
 
-WorshipConversationProvider build(FakeRepo r) => WorshipConversationProvider(
-  GetWorshipChatMessagesUseCase(r),
-  SendWorshipChatMessageUseCase(r),
-  MarkWorshipChatReadUseCase(r),
-  DeleteWorshipChatMessageUseCase(r),
-);
+/// The chat's WebSocket, driven by the test.
+class FakeRealtime implements ChatRealtimeRepository {
+  final conversation = StreamController<ChatLiveEvent>.broadcast();
+  final inbox = StreamController<void>.broadcast();
+  final sent = <bool>[];
+  @override
+  bool isLive = false;
+
+  @override
+  Stream<ChatLiveEvent> watchConversation(int conversationId) =>
+      conversation.stream;
+
+  @override
+  Stream<void> watchInbox(int memberId) => inbox.stream;
+
+  @override
+  void sendTyping(
+    int conversationId, {
+    required int memberId,
+    required String name,
+    required bool typing,
+  }) => sent.add(typing);
+}
+
+WorshipConversationProvider build(FakeRepo r, [FakeRealtime? live]) =>
+    WorshipConversationProvider(
+      GetWorshipChatMessagesUseCase(r),
+      SendWorshipChatMessageUseCase(r),
+      MarkWorshipChatReadUseCase(r),
+      DeleteWorshipChatMessageUseCase(r),
+      WatchChatConversationUseCase(live ?? FakeRealtime()),
+      SendChatTypingUseCase(live ?? FakeRealtime()),
+    );
+
+WorshipChatsProvider chatsProvider(FakeRepo r, [FakeRealtime? live]) =>
+    WorshipChatsProvider(
+      GetWorshipChatsUseCase(r),
+      WatchChatInboxUseCase(live ?? FakeRealtime()),
+    );
 
 void main() {
   setUpAll(() async {
@@ -241,7 +280,7 @@ void main() {
 
   test('chats provider exposes error', () async {
     final repo = FakeRepo()..chatsError = const NetworkFailure();
-    final p = WorshipChatsProvider(GetWorshipChatsUseCase(repo));
+    final p = chatsProvider(repo);
     await p.load();
     expect(p.error, isNotNull);
   });
@@ -267,7 +306,7 @@ void main() {
           ),
         ),
       ];
-    final p = WorshipChatsProvider(GetWorshipChatsUseCase(repo));
+    final p = chatsProvider(repo);
     await tester.pumpWidget(
       MaterialApp(
         locale: const Locale('es'),
@@ -276,7 +315,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('Conversation'), findsOneWidget);
-    expect(find.text('Attachment'), findsOneWidget);
+    expect(find.text('Pablo: Attachment'), findsOneWidget);
     expect(find.text('2'), findsOneWidget);
 
     repo.chats = [];
