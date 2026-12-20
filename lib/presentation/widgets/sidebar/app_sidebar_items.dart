@@ -29,6 +29,7 @@ List<AppSidebarItemConfig> buildQuickActionSidebarItems({
       volunteeringEnabled ? NavigationTabIndex.volunteering : NavigationTabIndex.registration,
     ),
     _item('prayer', 'Oración', Icons.volunteer_activism_outlined, NavigationTabIndex.prayer),
+    _item('kids', 'Mis niños', Icons.child_care_outlined, NavigationTabIndex.kids),
     _item('community', 'Comunidad', Icons.auto_awesome_outlined, NavigationTabIndex.community),
     _item('courses', 'Cursos', Icons.school_outlined, NavigationTabIndex.courses),
     _item('digital_card', 'Carnet', Icons.qr_code_2_outlined, NavigationTabIndex.digitalCard),

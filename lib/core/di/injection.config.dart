@@ -228,6 +228,38 @@ import 'package:iumec/presentation/providers/pray_now_provider.dart'
     as _i9962;
 import 'package:iumec/presentation/providers/prayer_detail_provider.dart'
     as _i9963;
+import 'package:iumec/data/sources/remote/kids_checkin_remote_data_source.dart'
+    as _i9970;
+import 'package:iumec/domain/repositories/kids_checkin_repository.dart'
+    as _i9971;
+import 'package:iumec/data/repositories/kids_checkin_repository_impl.dart'
+    as _i9972;
+import 'package:iumec/domain/usecases/get_kids_family_usecase.dart'
+    as _i9973;
+import 'package:iumec/domain/usecases/add_kid_usecase.dart'
+    as _i9974;
+import 'package:iumec/domain/usecases/update_kid_care_usecase.dart'
+    as _i9975;
+import 'package:iumec/domain/usecases/get_kids_services_usecase.dart'
+    as _i9976;
+import 'package:iumec/domain/usecases/pre_checkin_kids_usecase.dart'
+    as _i9977;
+import 'package:iumec/domain/usecases/get_active_kids_checkins_usecase.dart'
+    as _i9978;
+import 'package:iumec/domain/usecases/respond_kid_alert_usecase.dart'
+    as _i9979;
+import 'package:iumec/domain/usecases/get_kid_pickup_people_usecase.dart'
+    as _i9980;
+import 'package:iumec/domain/usecases/add_kid_pickup_person_usecase.dart'
+    as _i9981;
+import 'package:iumec/domain/usecases/update_kid_pickup_photo_usecase.dart'
+    as _i9982;
+import 'package:iumec/domain/usecases/remove_kid_pickup_person_usecase.dart'
+    as _i9983;
+import 'package:iumec/presentation/providers/kids_checkin_provider.dart'
+    as _i9984;
+import 'package:iumec/presentation/providers/kid_pickup_people_provider.dart'
+    as _i9985;
 import 'package:iumec/data/sources/remote/push_notification_remote_data_source.dart'
     as _i259;
 import 'package:iumec/data/sources/remote/reading_plan_remote_data_source.dart'
@@ -2522,6 +2554,66 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i9957.GetPrayerEncouragementsUseCase>(),
         gh<_i9956.PostPrayerUpdateUseCase>(),
         gh<_i9958.PostPrayerEncouragementUseCase>(),
+      ),
+    );
+    gh.lazySingleton<_i9970.KidsCheckinRemoteDataSource>(
+      () => _i9970.KidsCheckinRemoteDataSource(gh<_i519.Client>()),
+    );
+    gh.lazySingleton<_i9971.KidsCheckinRepository>(
+      () => _i9972.KidsCheckinRepositoryImpl(
+        gh<_i9970.KidsCheckinRemoteDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i9973.GetKidsFamilyUseCase>(
+      () => _i9973.GetKidsFamilyUseCase(gh<_i9971.KidsCheckinRepository>()),
+    );
+    gh.lazySingleton<_i9974.AddKidUseCase>(
+      () => _i9974.AddKidUseCase(gh<_i9971.KidsCheckinRepository>()),
+    );
+    gh.lazySingleton<_i9975.UpdateKidCareUseCase>(
+      () => _i9975.UpdateKidCareUseCase(gh<_i9971.KidsCheckinRepository>()),
+    );
+    gh.lazySingleton<_i9976.GetKidsServicesUseCase>(
+      () => _i9976.GetKidsServicesUseCase(gh<_i9971.KidsCheckinRepository>()),
+    );
+    gh.lazySingleton<_i9977.PreCheckinKidsUseCase>(
+      () => _i9977.PreCheckinKidsUseCase(gh<_i9971.KidsCheckinRepository>()),
+    );
+    gh.lazySingleton<_i9978.GetActiveKidsCheckinsUseCase>(
+      () => _i9978.GetActiveKidsCheckinsUseCase(gh<_i9971.KidsCheckinRepository>()),
+    );
+    gh.lazySingleton<_i9979.RespondKidAlertUseCase>(
+      () => _i9979.RespondKidAlertUseCase(gh<_i9971.KidsCheckinRepository>()),
+    );
+    gh.lazySingleton<_i9980.GetKidPickupPeopleUseCase>(
+      () => _i9980.GetKidPickupPeopleUseCase(gh<_i9971.KidsCheckinRepository>()),
+    );
+    gh.lazySingleton<_i9981.AddKidPickupPersonUseCase>(
+      () => _i9981.AddKidPickupPersonUseCase(gh<_i9971.KidsCheckinRepository>()),
+    );
+    gh.lazySingleton<_i9982.UpdateKidPickupPhotoUseCase>(
+      () => _i9982.UpdateKidPickupPhotoUseCase(gh<_i9971.KidsCheckinRepository>()),
+    );
+    gh.lazySingleton<_i9983.RemoveKidPickupPersonUseCase>(
+      () => _i9983.RemoveKidPickupPersonUseCase(gh<_i9971.KidsCheckinRepository>()),
+    );
+    gh.lazySingleton<_i9984.KidsCheckinProvider>(
+      () => _i9984.KidsCheckinProvider(
+        gh<_i9973.GetKidsFamilyUseCase>(),
+        gh<_i9976.GetKidsServicesUseCase>(),
+        gh<_i9978.GetActiveKidsCheckinsUseCase>(),
+        gh<_i9977.PreCheckinKidsUseCase>(),
+        gh<_i9979.RespondKidAlertUseCase>(),
+        gh<_i9974.AddKidUseCase>(),
+        gh<_i9975.UpdateKidCareUseCase>(),
+      ),
+    );
+    gh.lazySingleton<_i9985.KidPickupPeopleProvider>(
+      () => _i9985.KidPickupPeopleProvider(
+        gh<_i9980.GetKidPickupPeopleUseCase>(),
+        gh<_i9981.AddKidPickupPersonUseCase>(),
+        gh<_i9982.UpdateKidPickupPhotoUseCase>(),
+        gh<_i9983.RemoveKidPickupPersonUseCase>(),
       ),
     );
     return this;

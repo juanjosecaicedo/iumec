@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 /// Top-level destination indices hosted inside [NavigationShell].
 ///
 /// Indices `0..4` correspond to the primary bottom bar / navigation rail items.
-/// Indices `5..22` are top-level sidebar destinations rendered inside the shell
+/// Indices `5..23` are top-level sidebar destinations rendered inside the shell
 /// so they always keep the app navigation and sidebar without a back button.
 abstract final class NavigationTabIndex {
   static const int home = 0;
@@ -29,6 +29,7 @@ abstract final class NavigationTabIndex {
   static const int myDailyVerses = 20;
   static const int settings = 21;
   static const int chats = 22;
+  static const int kids = 23;
 }
 
 /// Exposes [NavigationShell]'s tab switcher to descendant widgets.
