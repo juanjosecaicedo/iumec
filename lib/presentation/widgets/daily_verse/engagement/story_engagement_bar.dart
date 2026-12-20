@@ -1,94 +1,67 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import '../../../../core/l10n/app_strings.dart';
 import '../../../providers/daily_verse_engagement_provider.dart';
-import 'reaction_picker.dart';
 import 'story_engagement_buttons.dart';
+import 'story_reactions.dart';
 
-/// Bottom bar of the daily verse story: comment entry, comment count and
-/// reactions. Lives over the story, so it uses white content on a black scrim.
-class StoryEngagementBar extends StatefulWidget {
+/// Bottom of the daily verse story: the glass reaction tray and, under it,
+/// the comment pill and counters. White content on a black scrim.
+class StoryEngagementBar extends StatelessWidget {
   final VoidCallback onOpenComments;
-  final ValueChanged<bool> onPickerToggled;
+
+  /// True while the viewer hovers or presses a reaction (pauses the story).
+  final ValueChanged<bool> onInteractionChanged;
 
   const StoryEngagementBar({
     super.key,
     required this.onOpenComments,
-    required this.onPickerToggled,
+    required this.onInteractionChanged,
   });
 
-  @override
-  State<StoryEngagementBar> createState() => _StoryEngagementBarState();
-}
-
-class _StoryEngagementBarState extends State<StoryEngagementBar> {
-  bool _pickerOpen = false;
-
-  void _setPicker(bool open) {
-    if (_pickerOpen == open) return;
-    setState(() => _pickerOpen = open);
-    widget.onPickerToggled(open);
-  }
-
-  Future<void> _react(String type) async {
-    _setPicker(false);
-    final error = await context.read<DailyVerseEngagementProvider>().react(type);
-    if (error != null && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(error)));
-    }
-  }
-
-  void _onHeartTap(DailyVerseEngagementProvider engagement) {
-    if (!engagement.canReact) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(context.tr('Identifícate como miembro para reaccionar.')),
-      ));
-      return;
-    }
-    _setPicker(!_pickerOpen);
-  }
+  /// Height the bar covers over the story, without the bottom safe area.
+  static double heightFor({required bool reactions}) => reactions ? 156 : 82;
 
   @override
   Widget build(BuildContext context) {
     final engagement = context.watch<DailyVerseEngagementProvider>();
     final config = engagement.config;
 
+    // Opaque so taps between the controls never change the story.
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: () => _setPicker(false),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          if (_pickerOpen)
-            Padding(
-              padding: const EdgeInsets.only(right: 12, bottom: 10),
-              child: ReactionPicker(
-                selected: engagement.summary.myReaction,
-                onSelected: _react,
-              ),
-            ),
-          Container(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.bottomCenter,
-                end: Alignment.topCenter,
-                colors: [Colors.black.withValues(alpha: 0.55), Colors.transparent],
-              ),
-            ),
-            padding: const EdgeInsets.fromLTRB(12, 18, 12, 12),
-            child: SafeArea(
-              top: false,
-              child: StoryEngagementButtons(
-                summary: engagement.summary,
-                showComments: config.commentsEnabled,
-                showReactions: config.reactionsEnabled,
-                onOpenComments: widget.onOpenComments,
-                onHeartTap: () => _onHeartTap(engagement),
-              ),
+      onTap: () {},
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.bottomCenter,
+            end: Alignment.topCenter,
+            colors: [Colors.black.withValues(alpha: 0.6), Colors.transparent],
+          ),
+        ),
+        child: SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(12, 24, 12, 12),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (config.reactionsEnabled) ...[
+                  StoryReactions(
+                    engagement: engagement,
+                    onActiveChanged: onInteractionChanged,
+                  ),
+                  const SizedBox(height: 14),
+                ],
+                StoryEngagementButtons(
+                  summary: engagement.summary,
+                  showComments: config.commentsEnabled,
+                  showReactions: config.reactionsEnabled,
+                  onOpenComments: onOpenComments,
+                ),
+              ],
             ),
           ),
-        ],
+        ),
       ),
     );
   }
