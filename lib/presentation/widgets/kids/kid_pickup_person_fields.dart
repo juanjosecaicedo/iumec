@@ -7,11 +7,11 @@ class KidPickupPersonControllers {
   final relationship = TextEditingController();
   final document = TextEditingController();
 
-  NewKidPickupPerson toPerson(String photoPath) => NewKidPickupPerson(
+  NewKidPickupPerson toPerson(KidPhoto photo) => NewKidPickupPerson(
         name: name.text.trim(),
         relationship: relationship.text.trim().isEmpty ? null : relationship.text.trim(),
         documentLast4: document.text.trim().isEmpty ? null : document.text.trim(),
-        photoPath: photoPath,
+        photo: photo,
       );
 
   void dispose() {

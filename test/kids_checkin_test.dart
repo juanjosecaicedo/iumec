@@ -1,4 +1,9 @@
+import 'dart:typed_data';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:iumec/data/sources/remote/kids_checkin_remote_data_source.dart';
 import 'package:iumec/data/models/kids_checkin_models.dart';
 import 'package:iumec/domain/entities/kids/kid_checkin.dart';
 import 'package:iumec/domain/entities/kids/kid_child.dart';
@@ -61,6 +66,21 @@ void main() {
     expect(pass.waitingAlert, isNull);
   });
 
+  test('the photo is uploaded from memory with its file name', () async {
+    http.BaseRequest? sent;
+    final client = MockClient((request) async {
+      sent = request;
+      return http.Response('{"data":{"id":"9","attributes":{"name":"Rosa","has_photo":true}}}', 201);
+    });
+    final remote = KidsCheckinRemoteDataSource(client);
+    final body = await remote.upload('pickup-people', {'member_id': '1', 'name': 'Rosa'},
+        KidPhoto(bytes: Uint8List.fromList([1, 2, 3]), name: 'camera.jpg'));
+
+    expect(KidsCheckinModels.person(body['data'] as Map<String, dynamic>).hasPhoto, isTrue);
+    expect(sent!.headers['content-type'], startsWith('multipart/form-data'));
+    expect(sent!.contentLength, greaterThan(0));
+  });
+
   test('removing a person rolls back when the API refuses', () async {
     final repo = _FakeRepository();
     final provider = KidPickupPeopleProvider(GetKidPickupPeopleUseCase(repo), AddKidPickupPersonUseCase(repo),
@@ -98,7 +118,7 @@ class _FakeRepository implements KidsCheckinRepository {
   @override
   Future<KidPickupPerson> addPickupPerson(int memberId, NewKidPickupPerson person) => throw UnimplementedError();
   @override
-  Future<KidPickupPerson> updatePickupPhoto(int memberId, int personId, String photoPath) => throw UnimplementedError();
+  Future<KidPickupPerson> updatePickupPhoto(int memberId, int personId, KidPhoto photo) => throw UnimplementedError();
   @override
   Future<KidsFamily> getFamily(int memberId) => throw UnimplementedError();
   @override

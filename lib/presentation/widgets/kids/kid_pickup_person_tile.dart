@@ -15,10 +15,10 @@ class KidPickupPersonTile extends StatelessWidget {
   Future<void> _changePhoto(BuildContext context) async {
     final provider = context.read<KidPickupPeopleProvider>();
     final messenger = ScaffoldMessenger.of(context);
-    final path = await pickKidPhoto(context);
-    if (path == null || !context.mounted) return;
+    final photo = await pickKidPhoto(context);
+    if (photo == null || !context.mounted) return;
     try {
-      await provider.updatePhoto(memberId, person.id, path);
+      await provider.updatePhoto(memberId, person.id, photo);
     } catch (e) {
       if (context.mounted) messenger.showSnackBar(SnackBar(content: Text(kidsErrorText(context, e))));
     }

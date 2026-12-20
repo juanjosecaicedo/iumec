@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/l10n/app_strings.dart';
@@ -6,6 +5,7 @@ import '../../../domain/entities/kids/kid_pickup_person.dart';
 import '../../providers/kid_pickup_people_provider.dart';
 import '../../widgets/daily_challenge/adaptive/challenge_breakpoints.dart';
 import '../../widgets/kids/kid_photo_picker.dart';
+import '../../widgets/kids/kid_photo_preview.dart';
 import '../../widgets/kids/kid_pickup_person_fields.dart';
 import '../../widgets/kids/kids_error_text.dart';
 
@@ -21,9 +21,17 @@ class AddKidPickupPersonScreen extends StatefulWidget {
 class _AddKidPickupPersonScreenState extends State<AddKidPickupPersonScreen> {
   final _form = GlobalKey<FormState>();
   final _fields = KidPickupPersonControllers();
-  String? _photo;
+  KidPhoto? _photo;
   bool _saving = false;
   bool _photoMissing = false;
+
+  @override
+  void initState() {
+    super.initState();
+    recoverKidPhoto().then((photo) {
+      if (photo != null && mounted) setState(() => _photo = photo);
+    });
+  }
 
   @override
   void dispose() {
@@ -61,15 +69,10 @@ class _AddKidPickupPersonScreenState extends State<AddKidPickupPersonScreen> {
                 child: InkWell(
                   customBorder: const CircleBorder(),
                   onTap: () async {
-                    final path = await pickKidPhoto(context);
-                    if (path != null) setState(() => _photo = path);
+                    final photo = await pickKidPhoto(context);
+                    if (photo != null && mounted) setState(() => _photo = photo);
                   },
-                  child: CircleAvatar(
-                    radius: 56,
-                    backgroundColor: scheme.surfaceContainer,
-                    backgroundImage: _photo == null ? null : FileImage(File(_photo!)),
-                    child: _photo == null ? Icon(Icons.add_a_photo_outlined, color: scheme.onSurfaceVariant) : null,
-                  ),
+                  child: KidPhotoPreview(photo: _photo),
                 ),
               ),
               const SizedBox(height: 8),

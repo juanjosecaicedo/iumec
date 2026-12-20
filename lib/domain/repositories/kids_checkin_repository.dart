@@ -14,7 +14,7 @@ abstract class KidsCheckinRepository {
   Future<KidAlert> respondAlert(int memberId, int alertId, {required bool onMyWay});
   Future<List<KidPickupPerson>> getPickupPeople(int memberId);
   Future<KidPickupPerson> addPickupPerson(int memberId, NewKidPickupPerson person);
-  Future<KidPickupPerson> updatePickupPhoto(int memberId, int personId, String photoPath);
+  Future<KidPickupPerson> updatePickupPhoto(int memberId, int personId, KidPhoto photo);
   Future<void> removePickupPerson(int memberId, int personId);
   Uri pickupPhotoUri(int memberId, int personId);
 }
