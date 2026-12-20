@@ -13,6 +13,7 @@ import '../../presentation/screens/daily_challenge/competition/daily_challenge_c
 import '../../presentation/screens/daily_challenge/daily_challenge_routes.dart';
 import '../../presentation/screens/daily_challenge/daily_challenge_shell_screen.dart';
 import '../../presentation/screens/daily_challenge/friends/friends_challenge_screen.dart';
+import '../../presentation/screens/kids/kids_shell_screen.dart';
 import '../../presentation/screens/prayer_requests_shell_screen.dart';
 
 @lazySingleton
@@ -71,9 +72,27 @@ class NotificationNavigationService {
       );
     } else if (type == 'chat_message') {
       await _openChat(int.tryParse('${data['conversation_id'] ?? ''}'));
+    } else if (type != null && type.startsWith('kids_checkin_')) {
+      // A teacher's call, a pickup to review or a child handed over.
+      await _push((_) => const KidsShellScreen());
     } else if (type != null && type.startsWith('prayer_')) {
       // Someone prayed, encouraged, an urgent request or a renewal reminder.
       await _openPrayerWall();
+    }
+  }
+
+  /// Opens [builder] once the navigator is ready, ignoring taps while one is opening.
+  Future<void> _push(WidgetBuilder builder) async {
+    if (_isNavigating) return;
+    _isNavigating = true;
+    try {
+      for (var i = 0; i < 10; i++) {
+        if (navigatorKey.currentState != null) break;
+        await Future<void>.delayed(const Duration(milliseconds: 200));
+      }
+      await navigatorKey.currentState?.push<void>(MaterialPageRoute(builder: builder));
+    } finally {
+      _isNavigating = false;
     }
   }
 

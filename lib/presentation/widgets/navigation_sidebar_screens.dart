@@ -5,6 +5,7 @@ import '../screens/courses_shell_screen.dart';
 import '../screens/daily_challenge/daily_challenge_shell_screen.dart';
 import '../screens/digital_card_shell_screen.dart';
 import '../screens/events/event_list_screen.dart';
+import '../screens/kids/kids_shell_screen.dart';
 import '../screens/member_community_shell_screen.dart';
 import '../screens/member_settings_shell_screen.dart';
 import '../screens/my_daily_verses/my_daily_verses_shell_screen.dart';
@@ -38,6 +39,7 @@ Widget? buildSidebarDestination(int index) {
     NavigationTabIndex.testimonies => const TestimoniesShellScreen(),
     NavigationTabIndex.myDailyVerses => const MyDailyVersesShellScreen(),
     NavigationTabIndex.chats => const ChatsShellScreen(),
+    NavigationTabIndex.kids => const KidsShellScreen(),
     NavigationTabIndex.settings => const AppSettingsScreen(),
     _ => null,
   };
