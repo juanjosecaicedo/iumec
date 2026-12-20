@@ -854,6 +854,9 @@ const Map<String, String> enTranslations = {
   'REFLEXIÓN': 'REFLECTION',
   'Reaccionar': 'React',
   'Reacciones': 'Reactions',
+  'Reaccionar a la historia': 'React to the story',
+  'Historia anterior': 'Previous story',
+  'Historia siguiente': 'Next story',
   'Recorrido de historias': 'Story journey',
   'Resumen': 'Summary',
   'Se publicará como “Anónimo” si no escribes tu nombre.':

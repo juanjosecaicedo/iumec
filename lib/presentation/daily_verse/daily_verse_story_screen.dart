@@ -22,6 +22,7 @@ import '../widgets/daily_verse/engagement/story_engagement_bar.dart';
 import '../widgets/daily_verse/summary/summary_story_slide.dart';
 import '../widgets/daily_verse/daily_verse_theme_helper.dart';
 import '../widgets/daily_verse/daily_verse_video_player_factory.dart';
+import '../widgets/daily_verse/story_frame/story_wide_frame.dart';
 
 import '../../core/l10n/app_strings.dart';
 typedef DailyVerseVideoControllerBuilder =
@@ -63,7 +64,9 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
   bool get _onVideo => _verse.hasVideo && _currentIndex == 1;
   bool get _onSummary => _hasSummary && _currentIndex == _summaryIndex;
   bool get _showEngagement => _engagement != null;
-  double get _barInset => _showEngagement ? 76 : 0;
+  double get _barInset => _showEngagement
+      ? StoryEngagementBar.heightFor(reactions: _engagement!.config.reactionsEnabled)
+      : 0;
 
   /// Timer of the current non-video story (verse or summary).
   AnimationController? get _activeTimer => _currentIndex == 0
@@ -161,7 +164,7 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
     if (mounted) _resumeAfterInteraction();
   }
 
-  void _onPickerToggled(bool open) =>
+  void _onInteractionChanged(bool open) =>
       open ? _pauseForInteraction() : _resumeAfterInteraction();
 
   /// Pauses without the "hold" dimming (reaction picker, comments sheet).
@@ -426,16 +429,37 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
 
   void _handleTapUp(TapUpDetails details, double width) {
     if (_closing || _dragOffsetY > 10) return;
-    final dx = details.localPosition.dx;
-    if (dx < width * 0.30) {
-      if (_currentIndex > 0) {
-        _goToStory(_currentIndex - 1);
-      } else {
-        _story1Controller.forward(from: 0.0);
-      }
+    if (details.localPosition.dx < width * 0.30) {
+      _goToPrevious();
     } else {
       _advanceOrClose();
     }
+  }
+
+  /// Previous story, or restarts the first one when already on it.
+  void _goToPrevious() {
+    if (_closing) return;
+    if (_currentIndex > 0) {
+      _goToStory(_currentIndex - 1);
+    } else {
+      _story1Controller.forward(from: 0.0);
+    }
+  }
+
+  /// Blurred background behind the story card on tablets and computers.
+  Widget _buildWideBackdrop() {
+    final thumb = _verse.thumbnailUrl?.trim();
+    if (_onVideo && thumb != null && thumb.isNotEmpty) {
+      return CachedNetworkImage(
+        imageUrl: thumb,
+        fit: BoxFit.cover,
+        errorWidget: (_, _, _) => const ColoredBox(color: Colors.black),
+      );
+    }
+    if (_onVideo) return const ColoredBox(color: Colors.black);
+    return DecoratedBox(
+      decoration: DailyVerseThemeHelper.buildBackgroundDecoration(_verse),
+    );
   }
 
   @override
@@ -893,16 +917,23 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
 
   @override
   Widget build(BuildContext context) {
-    final screenSize = MediaQuery.of(context).size;
     final dragProgress = (_dragOffsetY / 300).clamp(0.0, 1.0);
     final scale = 1.0 - (dragProgress * 0.08);
     final bgOpacity = (1.0 - (dragProgress * 0.45)).clamp(0.3, 1.0);
 
     return Scaffold(
       backgroundColor: Colors.black.withValues(alpha: bgOpacity),
-      body: GestureDetector(
+      body: StoryWideFrame(
+        backdrop: _buildWideBackdrop(),
+        canGoBack: _currentIndex > 0,
+        onPrevious: _goToPrevious,
+        onNext: () {
+          if (!_closing) _advanceOrClose();
+        },
+        onClose: _closeStory,
+        story: LayoutBuilder(builder: (context, constraints) => GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTapUp: (details) => _handleTapUp(details, screenSize.width),
+        onTapUp: (details) => _handleTapUp(details, constraints.maxWidth),
         onLongPressStart: (_) => _pauseCurrentStory(),
         onLongPressEnd: (_) => _resumeCurrentStory(),
         onLongPressCancel: _resumeCurrentStory,
@@ -974,7 +1005,7 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
                           opacity: _isHoldingPause ? 0 : 1,
                           child: StoryEngagementBar(
                             onOpenComments: _openComments,
-                            onPickerToggled: _onPickerToggled,
+                            onInteractionChanged: _onInteractionChanged,
                           ),
                         ),
                       ),
@@ -986,6 +1017,7 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
             ),
           ),
         ),
+      )),
       ),
     );
   }
@@ -1122,6 +1154,7 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
                             ),
                           ),
                   ),
+                  if (!StoryWideFrame.isWide(MediaQuery.sizeOf(context).width))
                   Container(
                     width: 36,
                     height: 36,
