@@ -126,6 +126,9 @@ void main() {
     expect([typing.who, typing.name, typing.typing], ['m9', 'Ana Ruiz', true]);
     expect((events[2] as ChatTyping).who, 'u3');
     expect(events, hasLength(3));
+    ws.say('pusher_internal:subscription_succeeded', {}, channel: channel);
+    await settle();
+    expect(events.last, isA<ChatChanged>(), reason: 'catch up after reconnecting');
 
     repo.sendTyping(5, memberId: 1, name: 'Juan', typing: true);
     expect(ws.sink.sent.last, {
@@ -137,7 +140,7 @@ void main() {
 
   test('the conversation shows who writes and refreshes on events', () async {
     final repo = FakeRepo()..newestFirst = [m(1)];
-    final live = FakeRealtime()..isLive = true;
+    final live = FakeRealtime();
     final p = build(repo, live);
     await p.open(3);
     live.conversation.add(const ChatTyping(memberId: 9, name: 'Ana Ruiz', typing: true));
@@ -145,8 +148,7 @@ void main() {
     expect(p.typers, ['Ana Ruiz']);
 
     repo.newestFirst = [m(2), m(1)];
-    await p.poll(); // the WebSocket is live: the timer's call waits
-    expect(p.messages.map((e) => e.id), [1]);
+    expect(p.messages.map((e) => e.id), [1], reason: 'only events refresh');
     live.conversation.add(const ChatChanged());
     await settle();
     expect(p.messages.map((e) => e.id), [1, 2]);

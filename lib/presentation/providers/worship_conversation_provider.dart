@@ -32,8 +32,6 @@ class WorshipConversationProvider extends ChangeNotifier
     this._sendTyping,
   );
 
-  /// While the WebSocket is live, polling is only a safety net.
-  static const livePollEvery = Duration(seconds: 30);
   static const typingFor = Duration(seconds: 6);
 
   int _conversationId = 0;
@@ -47,7 +45,6 @@ class WorshipConversationProvider extends ChangeNotifier
   StreamSubscription<ChatLiveEvent>? _live;
   final Map<String, String?> _typers = {};
   final Map<String, Timer> _typerTimers = {};
-  DateTime? _lastPoll;
   bool _polling = false;
   bool _pollAgain = false;
 
@@ -73,7 +70,6 @@ class WorshipConversationProvider extends ChangeNotifier
       final page = await _getMessages(conversationId);
       _messages = page.items.reversed.toList();
       _hasMore = page.hasMore;
-      _lastPoll = DateTime.now();
       _markReadQuietly();
     } on Failure catch (f) {
       _error = f.message;
@@ -110,17 +106,10 @@ class WorshipConversationProvider extends ChangeNotifier
   }
 
   /// Pulls the newest page, appends what is not here yet and shows as deleted
-  /// what others deleted meanwhile. With a live WebSocket the timer's calls
-  /// are skipped unless [livePollEvery] passed; its events [force] one.
-  Future<void> poll({bool force = false}) async {
+  /// what others deleted meanwhile. Called by the WebSocket's events, push
+  /// notifications and the app coming back to the front, never on a timer.
+  Future<void> poll() async {
     if (_loading || _conversationId == 0) return;
-    final last = _lastPoll;
-    if (!force &&
-        _watch.isLive &&
-        last != null &&
-        DateTime.now().difference(last) < livePollEvery) {
-      return;
-    }
     if (_polling) {
       _pollAgain = true;
       return;
@@ -128,12 +117,11 @@ class WorshipConversationProvider extends ChangeNotifier
     _polling = true;
     try {
       await _pull();
-      _lastPoll = DateTime.now();
     } finally {
       _polling = false;
       if (_pollAgain) {
         _pollAgain = false;
-        unawaited(poll(force: true));
+        unawaited(poll());
       }
     }
   }
@@ -176,7 +164,7 @@ class WorshipConversationProvider extends ChangeNotifier
   void _onLive(ChatLiveEvent event) {
     switch (event) {
       case ChatChanged():
-        poll(force: true);
+        poll();
       case final ChatTyping t when t.typing:
         _typerTimers[t.who]?.cancel();
         _typerTimers[t.who] = Timer(typingFor, () {

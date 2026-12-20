@@ -9,6 +9,4 @@ class WatchChatConversationUseCase {
 
   Stream<ChatLiveEvent> call(int conversationId) =>
       _repository.watchConversation(conversationId);
-
-  bool get isLive => _repository.isLive;
 }
