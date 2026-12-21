@@ -4,6 +4,7 @@ import '../../../core/l10n/app_strings.dart';
 import '../../../domain/entities/member_settings.dart';
 import '../../providers/member_settings_provider.dart';
 import 'add_family_member_dialog.dart';
+import '../member_avatar/member_avatar_view.dart';
 
 class MemberFamilyTab extends StatelessWidget {
   final MemberFullProfile profile;
@@ -53,7 +54,7 @@ class MemberFamilyTab extends StatelessWidget {
               elevation: 0,
               margin: const EdgeInsets.only(bottom: 8),
               child: ListTile(
-                leading: const CircleAvatar(child: Icon(Icons.person_outline)),
+                leading: MemberAvatarView(name: m.fullName, url: m.avatarUrl),
                 title: Text(m.fullName),
                 subtitle: Text(m.relationship),
                 trailing: m.memberId == profile.id

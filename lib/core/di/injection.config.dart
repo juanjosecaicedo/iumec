@@ -829,6 +829,22 @@ import 'package:iumec/presentation/providers/worship_templates_provider.dart'
 import 'package:iumec/presentation/providers/worship_unavailability_provider.dart'
     as _i561;
 import 'package:iumec/services/event_api_service.dart' as _i179;
+import 'package:iumec/data/sources/remote/member_avatar_remote_data_source.dart'
+    as _i9990;
+import 'package:iumec/domain/repositories/member_avatar_repository.dart'
+    as _i9991;
+import 'package:iumec/data/repositories/member_avatar_repository_impl.dart'
+    as _i9992;
+import 'package:iumec/domain/usecases/get_avatar_presets_usecase.dart'
+    as _i9993;
+import 'package:iumec/domain/usecases/choose_avatar_preset_usecase.dart'
+    as _i9994;
+import 'package:iumec/domain/usecases/upload_avatar_photo_usecase.dart'
+    as _i9995;
+import 'package:iumec/domain/usecases/remove_member_avatar_usecase.dart'
+    as _i9996;
+import 'package:iumec/presentation/providers/member_avatar_provider.dart'
+    as _i9997;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -2668,6 +2684,36 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i9981.AddKidPickupPersonUseCase>(),
         gh<_i9982.UpdateKidPickupPhotoUseCase>(),
         gh<_i9983.RemoveKidPickupPersonUseCase>(),
+      ),
+    );
+    gh.lazySingleton<_i9990.MemberAvatarRemoteDataSource>(
+      () => _i9990.MemberAvatarRemoteDataSource(gh<_i519.Client>()),
+    );
+    gh.lazySingleton<_i9991.MemberAvatarRepository>(
+      () => _i9992.MemberAvatarRepositoryImpl(
+        gh<_i9990.MemberAvatarRemoteDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i9993.GetAvatarPresetsUseCase>(
+      () => _i9993.GetAvatarPresetsUseCase(gh<_i9991.MemberAvatarRepository>()),
+    );
+    gh.lazySingleton<_i9994.ChooseAvatarPresetUseCase>(
+      () => _i9994.ChooseAvatarPresetUseCase(gh<_i9991.MemberAvatarRepository>()),
+    );
+    gh.lazySingleton<_i9995.UploadAvatarPhotoUseCase>(
+      () => _i9995.UploadAvatarPhotoUseCase(gh<_i9991.MemberAvatarRepository>()),
+    );
+    gh.lazySingleton<_i9996.RemoveMemberAvatarUseCase>(
+      () => _i9996.RemoveMemberAvatarUseCase(gh<_i9991.MemberAvatarRepository>()),
+    );
+    gh.lazySingleton<_i9997.MemberAvatarProvider>(
+      () => _i9997.MemberAvatarProvider(
+        gh<_i9993.GetAvatarPresetsUseCase>(),
+        gh<_i9994.ChooseAvatarPresetUseCase>(),
+        gh<_i9995.UploadAvatarPhotoUseCase>(),
+        gh<_i9996.RemoveMemberAvatarUseCase>(),
+        gh<_i162.MemberSettingsProvider>(),
+        gh<_i23.MemberSessionProvider>(),
       ),
     );
     return this;

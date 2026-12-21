@@ -26,6 +26,28 @@ class MemberApiClient {
   Future<Map<String, dynamic>> patch(String path, Map<String, dynamic> body) =>
       _send(() => _client.patch(Uri.parse('$base$path'), headers: _headers, body: jsonEncode(body)));
 
+  Future<Map<String, dynamic>> put(String path, Map<String, dynamic> body) =>
+      _send(() => _client.put(Uri.parse('$base$path'), headers: _headers, body: jsonEncode(body)));
+
+  /// GET outside `/member`, e.g. `public/avatar-presets`.
+  Future<Map<String, dynamic>> getPublic(String path) =>
+      _send(() => _client.get(Uri.parse(base).resolve(path), headers: _headers));
+
+  /// Sends a multipart form with one file.
+  Future<Map<String, dynamic>> upload(
+    String path, {
+    required String field,
+    required List<int> bytes,
+    required String filename,
+    Map<String, String> fields = const {},
+  }) {
+    final request = http.MultipartRequest('POST', Uri.parse('$base$path'))
+      ..headers.addAll({'Accept': 'application/json', 'X-Public-Api-Key': ApiConstants.publicApiKey})
+      ..fields.addAll(fields)
+      ..files.add(http.MultipartFile.fromBytes(field, bytes, filename: filename));
+    return _send(() async => http.Response.fromStream(await _client.send(request).timeout(const Duration(minutes: 2))));
+  }
+
   Future<Map<String, dynamic>> delete(String path) =>
       _send(() => _client.delete(Uri.parse('$base$path'), headers: _headers));
 

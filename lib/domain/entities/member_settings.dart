@@ -1,3 +1,5 @@
+import 'member_avatar.dart';
+
 class MemberPreferences {
   final bool notifyPush;
   final bool notifyWhatsapp;
@@ -46,6 +48,7 @@ class FamilyMemberItem {
   final String relationship;
   final bool isPrimaryContact;
   final String fullName;
+  final String? avatarUrl;
 
   const FamilyMemberItem({
     required this.id,
@@ -53,6 +56,7 @@ class FamilyMemberItem {
     required this.relationship,
     this.isPrimaryContact = false,
     required this.fullName,
+    this.avatarUrl,
   });
 }
 
@@ -99,6 +103,7 @@ class MemberFullProfile {
   final double? churchLongitude;
   final MemberPreferences preferences;
   final MemberFamily? family;
+  final MemberAvatar avatar;
 
   const MemberFullProfile({
     required this.id,
@@ -127,5 +132,37 @@ class MemberFullProfile {
     this.churchLongitude,
     required this.preferences,
     this.family,
+    this.avatar = MemberAvatar.initials,
   });
+
+  /// The same profile with another picture.
+  MemberFullProfile withAvatar(MemberAvatar avatar) => MemberFullProfile(
+        id: id,
+        firstName: firstName,
+        lastName: lastName,
+        fullName: fullName,
+        documentType: documentType,
+        documentNumber: documentNumber,
+        email: email,
+        phone: phone,
+        address: address,
+        city: city,
+        birthDate: birthDate,
+        baptismDate: baptismDate,
+        gender: gender,
+        maritalStatus: maritalStatus,
+        occupation: occupation,
+        emergencyContact: emergencyContact,
+        emergencyContactPhone: emergencyContactPhone,
+        emergencyContactRelationship: emergencyContactRelationship,
+        churchId: churchId,
+        churchName: churchName,
+        churchAddress: churchAddress,
+        churchCity: churchCity,
+        churchLatitude: churchLatitude,
+        churchLongitude: churchLongitude,
+        preferences: preferences,
+        family: family,
+        avatar: avatar,
+      );
 }

@@ -1,14 +1,19 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'member_avatar/member_avatar_view.dart';
 
 class NavigationMemberMenuChip extends StatelessWidget {
   final String initials;
   final String firstName;
+  final String fullName;
+  final String? avatarUrl;
 
   const NavigationMemberMenuChip({
     super.key,
     required this.initials,
     required this.firstName,
+    required this.fullName,
+    this.avatarUrl,
   });
 
   @override
@@ -26,10 +31,12 @@ class NavigationMemberMenuChip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          CircleAvatar(
-            radius: 12,
-            backgroundColor: cs.primaryContainer,
-            child: Text(initials, style: TextStyle(color: cs.primary, fontSize: 10, fontWeight: FontWeight.bold)),
+          MemberAvatarView(
+            name: fullName.isNotEmpty ? fullName : initials,
+            url: avatarUrl,
+            size: 24,
+            background: cs.primaryContainer,
+            foreground: cs.primary,
           ),
           const SizedBox(width: 6),
           ConstrainedBox(

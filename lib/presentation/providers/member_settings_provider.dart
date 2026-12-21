@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 import '../../core/errors/failures.dart';
+import '../../domain/entities/member_avatar.dart';
 import '../../domain/entities/member_contact_field.dart';
 import '../../domain/entities/member_profile_changes.dart';
 import '../../domain/entities/member_settings.dart';
@@ -47,6 +48,14 @@ class MemberSettingsProvider extends ChangeNotifier {
   void clearActionError() {
     if (_actionError == null) return;
     _actionError = null;
+    notifyListeners();
+  }
+
+  /// Shows a picture the member just picked, without reloading the profile.
+  void applyAvatar(MemberAvatar avatar) {
+    final current = _profile;
+    if (current == null) return;
+    _profile = current.withAvatar(avatar);
     notifyListeners();
   }
 

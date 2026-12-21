@@ -10,6 +10,7 @@ class MemberBirthdayModel extends MemberBirthday {
     required super.birthDay,
     required super.birthDate,
     super.color,
+    super.avatarUrl,
   });
 
   factory MemberBirthdayModel.fromJson(Map<String, dynamic> json) {
@@ -22,6 +23,7 @@ class MemberBirthdayModel extends MemberBirthday {
       birthDay: (json['birth_day'] as num?)?.toInt() ?? 1,
       birthDate: json['birth_date'] as String? ?? '',
       color: json['color'] as String?,
+      avatarUrl: json['avatar_url'] as String?,
     );
   }
 }

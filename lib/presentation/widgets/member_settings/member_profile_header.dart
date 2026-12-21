@@ -1,20 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../domain/entities/member_settings.dart';
+import '../member_avatar/member_avatar_edit_button.dart';
 
-/// Avatar with initials, full name and identity document.
+/// Avatar (photo, pack avatar or initials), full name and identity document.
 class MemberProfileHeader extends StatelessWidget {
   final MemberFullProfile profile;
   const MemberProfileHeader({super.key, required this.profile});
-
-  String get _initials {
-    final first = profile.firstName.trim();
-    final last = profile.lastName.trim();
-    return [first, last]
-        .where((s) => s.isNotEmpty)
-        .map((s) => s.characters.first.toUpperCase())
-        .join();
-  }
 
   static String docTypeLabel(BuildContext context, String? raw) {
     return switch (raw) {
@@ -36,19 +28,8 @@ class MemberProfileHeader extends StatelessWidget {
         : '${profile.firstName} ${profile.lastName}'.trim();
     return Column(
       children: [
-        CircleAvatar(
-          radius: 44,
-          backgroundColor: cs.onSurface,
-          foregroundColor: cs.surface,
-          child: Text(
-            _initials,
-            style: text.headlineSmall?.copyWith(
-              color: cs.surface,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-        ),
-        const SizedBox(height: 16),
+        MemberAvatarEditButton(profile: profile, name: name),
+        const SizedBox(height: 8),
         Text(
           name,
           textAlign: TextAlign.center,
