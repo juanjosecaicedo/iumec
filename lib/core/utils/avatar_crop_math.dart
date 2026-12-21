@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
+import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 
 /// Size of the photo, turned [turns] quarter turns, scaled so it just covers
