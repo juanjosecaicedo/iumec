@@ -39,6 +39,7 @@ class AvatarCropController extends ChangeNotifier {
     if (side == _side) return;
     _side = side;
     _reset();
+    notifyListeners();
   }
 
   void zoomTo(double scale) {

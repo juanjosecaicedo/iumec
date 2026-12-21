@@ -57,6 +57,7 @@ class WorshipChatBubble extends StatelessWidget {
                     message.senderName,
                     size: _avatar,
                     color: color == null ? null : parseHexColor(color),
+                    avatarUrl: message.senderAvatarUrl,
                   ),
                   const SizedBox(width: _gap),
                 ],

@@ -7,6 +7,7 @@ import '../../../design_system.dart';
 import '../../providers/churches_provider.dart';
 import '../../providers/member_session_provider.dart';
 import '../../providers/my_appointments_provider.dart';
+import '../member_avatar/member_avatar_view.dart';
 import 'home_surface_card.dart';
 
 class HomeMemberWelcomeCard extends StatelessWidget {
@@ -30,17 +31,12 @@ class HomeMemberWelcomeCard extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       child: Row(
         children: [
-          CircleAvatar(
-            radius: 20,
-            backgroundColor: LuminaFaithDesignSystem.onPrimaryContainer,
-            child: Text(
-              memberInitials(member),
-              style: const TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
-                fontSize: 13,
-              ),
-            ),
+          MemberAvatarView(
+            name: member.fullName,
+            url: member.avatarUrl,
+            color: member.avatarColor,
+            background: LuminaFaithDesignSystem.onPrimaryContainer,
+            foreground: Colors.white,
           ),
           const SizedBox(width: 12),
           Expanded(

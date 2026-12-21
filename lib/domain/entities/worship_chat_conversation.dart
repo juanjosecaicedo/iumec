@@ -54,6 +54,9 @@ class WorshipChatConversation {
   /// The other member's own color in a one-to-one chat ("#3B82F6"), or null.
   final String? avatarColor;
 
+  /// The other member's photo or pack avatar in a one-to-one chat, or null.
+  final String? avatarUrl;
+
   const WorshipChatConversation({
     required this.id,
     required this.name,
@@ -66,6 +69,7 @@ class WorshipChatConversation {
     this.teamId,
     this.canManage = false,
     this.avatarColor,
+    this.avatarUrl,
   });
 
   bool get isChannel => type == 'channel';

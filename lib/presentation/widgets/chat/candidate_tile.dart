@@ -21,7 +21,7 @@ class CandidateTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final avatar = WorshipAvatar(person.name);
+    final avatar = WorshipAvatar(person.name, avatarUrl: person.avatarUrl);
     final church = person.churchName;
     final subtitle = church == null ? null : Text(church);
     if (single) {

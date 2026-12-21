@@ -57,7 +57,7 @@ class ChannelPeopleSection extends StatelessWidget {
       ),
       child: Row(
         children: [
-          WorshipAvatar(person.name),
+          WorshipAvatar(person.name, avatarUrl: person.avatarUrl),
           const SizedBox(width: 12),
           Expanded(
             child: Text(

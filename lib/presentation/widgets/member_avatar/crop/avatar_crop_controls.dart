@@ -9,12 +9,16 @@ class AvatarCropControls extends StatelessWidget {
   final VoidCallback onRotate;
   final VoidCallback onOtherPhoto;
 
+  /// Null while the photo loads or is being saved.
+  final VoidCallback? onSave;
+
   const AvatarCropControls({
     super.key,
     required this.zoom,
     required this.onZoom,
     required this.onRotate,
     required this.onOtherPhoto,
+    required this.onSave,
   });
 
   @override
@@ -70,6 +74,16 @@ class AvatarCropControls extends StatelessWidget {
               ),
             ),
           ],
+        ),
+        const SizedBox(height: 12),
+        SizedBox(
+          width: double.infinity,
+          child: FilledButton.icon(
+            style: FilledButton.styleFrom(minimumSize: const Size(0, 52)),
+            onPressed: onSave,
+            icon: const Icon(Icons.check),
+            label: Text(context.tr('Guardar foto')),
+          ),
         ),
       ],
     );
