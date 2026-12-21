@@ -79,11 +79,12 @@ class _HomeDailyVerseSectionState extends State<HomeDailyVerseSection> {
               ),
             ).then((_) {
               if (!mounted) return;
+              // The story already handed its counters to the provider: only
+              // renew the verse if the stored one is no longer fresh.
               dailyVerse.loadToday(
                 churchId: member?.churchId,
                 memberId: member?.id,
                 documentNumber: member?.documentNumber,
-                forceRefresh: true,
                 silent: true,
               );
             });

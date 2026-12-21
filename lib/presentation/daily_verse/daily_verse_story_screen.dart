@@ -11,6 +11,7 @@ import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:video_player/video_player.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
+import '../../core/utils/media_cache_key.dart';
 import '../../core/utils/daily_verse_formatters.dart';
 import '../../core/utils/url_launcher_util.dart';
 import '../../domain/entities/daily_verse.dart';
@@ -57,6 +58,9 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
   late final String _sessionKey;
   DailyVerseEngagementProvider? _engagement;
 
+  /// The home's verse provider, kept to hand it the story's counters on close.
+  DailyVerseProvider? _homeVerse;
+
   DailyVerse get _verse => widget.today.verse!;
   bool get _hasSummary => _verse.hasSummary;
   int get _storyCount => 1 + (_verse.hasVideo ? 1 : 0) + (_hasSummary ? 1 : 0);
@@ -95,6 +99,7 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
   @override
   void initState() {
     super.initState();
+    _homeVerse = _safeProvider();
     WidgetsBinding.instance.addObserver(this);
     _enableWakelock();
     final durationSec = math.max(
@@ -452,6 +457,7 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
     if (_onVideo && thumb != null && thumb.isNotEmpty) {
       return CachedNetworkImage(
         imageUrl: thumb,
+        cacheKey: stableMediaCacheKey(thumb),
         fit: BoxFit.cover,
         errorWidget: (_, _, _) => const ColoredBox(color: Colors.black),
       );
@@ -907,7 +913,12 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
     _flushVideoProgress();
     _story1Controller.dispose();
     _summaryController.dispose();
-    _engagement?.dispose();
+    final engagement = _engagement;
+    if (engagement != null) {
+      // The home shows the latest counters without fetching the verse again.
+      _homeVerse?.applyEngagement(engagement.summary);
+    }
+    engagement?.dispose();
     if (_videoController != null) {
       _videoController!.removeListener(_onVideoTick);
       _videoController!.dispose();
@@ -1420,6 +1431,7 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
               (controller == null || !controller.value.isInitialized))
             CachedNetworkImage(
               imageUrl: _verse.thumbnailUrl!,
+              cacheKey: stableMediaCacheKey(_verse.thumbnailUrl!),
               fit: BoxFit.cover,
               errorWidget: (_, _, _) => const SizedBox.shrink(),
             ),

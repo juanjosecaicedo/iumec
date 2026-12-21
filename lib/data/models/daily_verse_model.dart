@@ -167,9 +167,13 @@ class DailyVerseTodayModel extends DailyVerseToday {
     super.appConfig,
     super.verse,
     super.engagement,
+    super.fetchedAt,
   });
 
-  factory DailyVerseTodayModel.fromJson(Map<String, dynamic> json) {
+  factory DailyVerseTodayModel.fromJson(
+    Map<String, dynamic> json, {
+    DateTime? fetchedAt,
+  }) {
     final meta = (json['meta'] as Map<String, dynamic>?) ?? const {};
     final rawData = json['data'];
 
@@ -191,6 +195,7 @@ class DailyVerseTodayModel extends DailyVerseToday {
               meta['engagement'] as Map<String, dynamic>,
             )
           : null,
+      fetchedAt: fetchedAt,
     );
   }
 

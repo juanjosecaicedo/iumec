@@ -11,6 +11,7 @@ import 'package:iumec/core/errors/failures.dart';
 import 'package:iumec/data/models/daily_verse_engagement_model.dart';
 import 'package:iumec/data/models/daily_verse_model.dart';
 import 'package:iumec/data/repositories/daily_verse_repository_impl.dart';
+import 'package:iumec/data/sources/local/daily_verse_today_cache.dart';
 import 'package:iumec/data/sources/remote/daily_verse_content_remote_data_source.dart';
 import 'package:iumec/data/sources/remote/daily_verse_remote_data_source.dart';
 import 'package:iumec/data/sources/remote/daily_verse_video_uploader.dart';
@@ -19,6 +20,8 @@ import 'package:iumec/domain/entities/daily_verse_my_assignment.dart';
 import 'package:iumec/domain/entities/daily_verse_video.dart';
 import 'package:iumec/domain/repositories/daily_verse_repository.dart';
 import 'package:iumec/domain/repositories/daily_verse_video_cache.dart';
+import 'package:iumec/domain/entities/daily_verse_engagement.dart';
+import 'package:iumec/domain/usecases/cache_daily_verse_engagement_usecase.dart';
 import 'package:iumec/domain/usecases/get_cached_daily_verse_video_usecase.dart';
 import 'package:iumec/domain/usecases/get_today_daily_verse_usecase.dart';
 import 'package:iumec/domain/usecases/record_daily_verse_view_usecase.dart';
@@ -37,6 +40,7 @@ class _FakeDailyVerseRepository implements DailyVerseRepository {
     int? churchId,
     int? memberId,
     String? documentNumber,
+    bool forceRefresh = false,
   }) async {
     getTodayCalls++;
     return nextToday ??
@@ -45,6 +49,18 @@ class _FakeDailyVerseRepository implements DailyVerseRepository {
           source: 'none',
           date: '2026-11-10',
         );
+  }
+
+  DailyVerseEngagementSummary? cachedEngagement;
+
+  @override
+  Future<void> cacheEngagement({
+    int? churchId,
+    int? memberId,
+    String? documentNumber,
+    required DailyVerseEngagementSummary engagement,
+  }) async {
+    cachedEngagement = engagement;
   }
 
   @override
@@ -110,7 +126,12 @@ class _FakeDailyVerseRepository implements DailyVerseRepository {
 
 DailyVerseRepositoryImpl _repoFor(DailyVerseRemoteDataSource ds, http.Client client) {
   final content = DailyVerseContentRemoteDataSource(client);
-  return DailyVerseRepositoryImpl(ds, content, DailyVerseVideoUploader(client, content));
+  return DailyVerseRepositoryImpl(
+    ds,
+    content,
+    DailyVerseVideoUploader(client, content),
+    const DailyVerseTodayCache(),
+  );
 }
 
 class _FakeVideoCache implements DailyVerseVideoCache {
@@ -370,6 +391,7 @@ void main() {
           GetTodayDailyVerseUseCase(repo),
           RecordDailyVerseViewUseCase(repo),
           GetCachedDailyVerseVideoUseCase(_FakeVideoCache()),
+          CacheDailyVerseEngagementUseCase(repo),
         );
 
         await provider.loadToday(churchId: 1);
@@ -571,6 +593,7 @@ void main() {
           GetTodayDailyVerseUseCase(repo),
           RecordDailyVerseViewUseCase(repo),
           GetCachedDailyVerseVideoUseCase(_FakeVideoCache()),
+          CacheDailyVerseEngagementUseCase(repo),
         );
         await provider.loadToday(churchId: 9);
 
@@ -659,6 +682,7 @@ void main() {
           GetTodayDailyVerseUseCase(repo),
           RecordDailyVerseViewUseCase(repo),
           GetCachedDailyVerseVideoUseCase(videoCache),
+          CacheDailyVerseEngagementUseCase(repo),
         );
         await provider.loadToday(churchId: 5);
 

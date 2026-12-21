@@ -1,4 +1,5 @@
 import 'package:iumec/core/errors/failures.dart';
+import 'package:iumec/domain/entities/daily_verse_engagement.dart';
 import 'package:iumec/domain/entities/daily_verse.dart';
 import 'package:iumec/domain/entities/daily_verse_draft.dart';
 import 'package:iumec/domain/entities/daily_verse_my_assignment.dart';
@@ -46,8 +47,21 @@ class FakeAssignmentsRepository implements DailyVerseRepository {
   }
 
   @override
-  Future<DailyVerseToday> getToday({int? churchId, int? memberId, String? documentNumber}) async =>
+  Future<DailyVerseToday> getToday({
+    int? churchId,
+    int? memberId,
+    String? documentNumber,
+    bool forceRefresh = false,
+  }) async =>
       const DailyVerseToday(enabled: true, source: 'none', date: '2026-12-19');
+
+  @override
+  Future<void> cacheEngagement({
+    int? churchId,
+    int? memberId,
+    String? documentNumber,
+    required DailyVerseEngagementSummary engagement,
+  }) async {}
 
   @override
   Future<void> recordView(RecordDailyVerseViewParams params) async {}
