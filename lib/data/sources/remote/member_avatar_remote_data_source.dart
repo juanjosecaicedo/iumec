@@ -25,6 +25,15 @@ class MemberAvatarRemoteDataSource {
     return _avatar(body);
   }
 
+  Future<MemberAvatarModel> chooseInitials({required int memberId, required String color}) async {
+    final body = await _api.put('/profile/avatar', {
+      'member_id': memberId,
+      'avatar_type': 'initials',
+      'color': color,
+    });
+    return _avatar(body);
+  }
+
   Future<MemberAvatarModel> uploadPhoto({required int memberId, required AvatarPhoto photo}) async {
     final body = await _api.upload(
       '/profile/avatar/photo',

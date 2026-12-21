@@ -1,14 +1,19 @@
 import '../../domain/entities/member_avatar.dart';
 
 class MemberAvatarModel extends MemberAvatar {
-  const MemberAvatarModel({super.type, super.url, super.preset});
+  const MemberAvatarModel({super.type, super.url, super.preset, super.color});
 
   /// Reads `avatar_type`, `avatar_url` and `avatar_preset` from a member's attributes.
   factory MemberAvatarModel.fromAttributes(Map<String, dynamic> attrs) {
+    final type = MemberAvatarType.parse(attrs['avatar_type'] as String?);
+    // Only a color the member picked on purpose; every member has a default one.
+    final picked = type == MemberAvatarType.initials && attrs['avatar_updated_at'] != null;
+    final color = attrs['color'] as String?;
     return MemberAvatarModel(
-      type: MemberAvatarType.parse(attrs['avatar_type'] as String?),
+      type: type,
       url: attrs['avatar_url'] as String?,
       preset: attrs['avatar_preset'] as String?,
+      color: picked && color != MemberAvatar.neutralColor ? color : null,
     );
   }
 }

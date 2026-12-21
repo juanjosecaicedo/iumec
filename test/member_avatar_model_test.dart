@@ -24,6 +24,24 @@ void main() {
     });
   });
 
+  test('keeps an initials color only when the member picked it', () {
+    final picked = MemberAvatarModel.fromAttributes({
+      'avatar_type': 'initials',
+      'avatar_updated_at': '2026-12-21T12:00:00-05:00',
+      'color': '#10B981',
+    });
+    final defaulted = MemberAvatarModel.fromAttributes({'avatar_type': 'initials', 'color': '#3B82F6'});
+    final neutral = MemberAvatarModel.fromAttributes({
+      'avatar_type': 'initials',
+      'avatar_updated_at': '2026-12-21T12:00:00-05:00',
+      'color': MemberAvatar.neutralColor,
+    });
+
+    expect(picked.color, '#10B981');
+    expect(defaulted.color, isNull);
+    expect(neutral.color, isNull);
+  });
+
   test('AvatarPresetModel reads a JSON:API item', () {
     final preset = AvatarPresetModel.fromJson({
       'id': 'leon',

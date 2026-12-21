@@ -14,6 +14,7 @@ Future<void> showAvatarPickerSheet(
   required String name,
   required MemberAvatar current,
 }) {
+  final provider = sl<MemberAvatarProvider>()..loadPresets();
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
@@ -21,7 +22,7 @@ Future<void> showAvatarPickerSheet(
     showDragHandle: true,
     constraints: const BoxConstraints(maxWidth: 640),
     builder: (sheet) => ChangeNotifierProvider.value(
-      value: sl<MemberAvatarProvider>(),
+      value: provider,
       child: DraggableScrollableSheet(
         expand: false,
         initialChildSize: 0.85,

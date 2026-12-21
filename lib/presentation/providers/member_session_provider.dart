@@ -180,6 +180,7 @@ class MemberSessionProvider extends MemberLookupSession {
       churchLatitude: moved ? full.churchLatitude : current.churchLatitude,
       churchLongitude: moved ? full.churchLongitude : current.churchLongitude,
       avatarUrl: full.avatar.hasImage ? full.avatar.url : null,
+      avatarColor: full.avatar.color,
     );
     await _persistProfile(_profile!);
     notifyListeners();
@@ -203,6 +204,7 @@ class MemberSessionProvider extends MemberLookupSession {
       'church_latitude': p.churchLatitude,
       'church_longitude': p.churchLongitude,
       'avatar_url': p.avatarUrl,
+      'avatar_color': p.avatarColor,
     };
     await prefs.setString(_profileKey, jsonEncode(map));
     await prefs.setInt(_timestampKey, DateTime.now().millisecondsSinceEpoch);

@@ -78,6 +78,7 @@ class NavigationMemberMenu extends StatelessWidget {
         firstName: member.firstName,
         fullName: member.fullName,
         avatarUrl: member.avatarUrl,
+        avatarColor: member.avatarColor,
       ),
     );
   }

@@ -14,6 +14,7 @@ class MemberProfile {
   final double? churchLatitude;
   final double? churchLongitude;
   final String? avatarUrl;
+  final String? avatarColor;
 
   const MemberProfile({
     required this.id,
@@ -31,5 +32,6 @@ class MemberProfile {
     this.churchLatitude,
     this.churchLongitude,
     this.avatarUrl,
+    this.avatarColor,
   });
 }

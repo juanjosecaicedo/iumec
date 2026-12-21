@@ -36,7 +36,7 @@ class MemberAvatarEditButton extends StatelessWidget {
                 ),
                 child: Padding(
                   padding: const EdgeInsets.all(3),
-                  child: MemberAvatarView(name: name, url: profile.avatar.url, size: 104),
+                  child: MemberAvatarView(name: name, url: profile.avatar.url, color: profile.avatar.color, size: 104),
                 ),
               ),
               Positioned(

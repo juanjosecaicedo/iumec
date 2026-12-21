@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
+import '../../../core/utils/color_utils.dart';
 
 /// A member's picture: their photo or pack avatar, else their initials.
 /// Use it wherever a member appears so a new picture shows everywhere.
@@ -10,6 +11,9 @@ class MemberAvatarView extends StatelessWidget {
   final Color? background;
   final Color? foreground;
 
+  /// Initials color the member chose (hex); wins over [background]/[foreground].
+  final String? color;
+
   const MemberAvatarView({
     super.key,
     required this.name,
@@ -17,6 +21,7 @@ class MemberAvatarView extends StatelessWidget {
     this.size = 40,
     this.background,
     this.foreground,
+    this.color,
   });
 
   static String initialsOf(String name) => name
@@ -30,11 +35,12 @@ class MemberAvatarView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final tint = color == null ? null : parseHexColor(color);
     final fallback = _Initials(
       initials: initialsOf(name),
       size: size,
-      background: background ?? cs.onSurface,
-      foreground: foreground ?? cs.surface,
+      background: tint?.withValues(alpha: 0.18) ?? background ?? cs.onSurface,
+      foreground: tint == null ? foreground ?? cs.surface : Color.lerp(tint, cs.onSurface, 0.35)!,
     );
     final link = url;
     return Semantics(
