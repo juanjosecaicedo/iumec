@@ -1,13 +1,16 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Initials in a circle: neutral by default, or filled with the person's own
 /// [color] (chat avatars), with white or black initials, whichever reads better.
+/// With [avatarUrl] (the member's photo or pack avatar) the picture shows instead.
 class WorshipAvatar extends StatelessWidget {
   final String name;
   final double size;
   final Color? color;
+  final String? avatarUrl;
 
-  const WorshipAvatar(this.name, {super.key, this.size = 40, this.color});
+  const WorshipAvatar(this.name, {super.key, this.size = 40, this.color, this.avatarUrl});
 
   String get _initials {
     final parts = name
@@ -22,6 +25,21 @@ class WorshipAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final url = avatarUrl;
+    if (url == null || url.isEmpty) return _initialsCircle(context);
+    return ClipOval(
+      child: CachedNetworkImage(
+        imageUrl: url,
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+        placeholder: (context, _) => _initialsCircle(context),
+        errorWidget: (context, _, _) => _initialsCircle(context),
+      ),
+    );
+  }
+
+  Widget _initialsCircle(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final fill = color ?? cs.surfaceContainer;
     final ink = color == null

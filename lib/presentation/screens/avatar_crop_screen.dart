@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/l10n/app_strings.dart';
 import '../../domain/entities/member_avatar.dart';
 import '../widgets/member_avatar/avatar_photo_picking.dart';
+import '../widgets/member_avatar/crop/avatar_crop_app_bar.dart';
 import '../widgets/member_avatar/crop/avatar_crop_area.dart';
 import '../widgets/member_avatar/crop/avatar_crop_controller.dart';
 import '../widgets/member_avatar/crop/avatar_crop_controls.dart';
@@ -44,25 +45,7 @@ class _AvatarCropScreenState extends State<AvatarCropScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.black,
-      appBar: AppBar(
-        backgroundColor: Colors.black,
-        foregroundColor: Colors.white,
-        centerTitle: true,
-        automaticallyImplyLeading: false,
-        leadingWidth: 104,
-        leading: TextButton(
-          style: TextButton.styleFrom(foregroundColor: Colors.white),
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(context.tr('Cancelar')),
-        ),
-        title: Text(context.tr('Ajustar foto')),
-        actions: [
-          ListenableBuilder(
-            listenable: _crop,
-            builder: (_, _) => TextButton(onPressed: _crop.ready && !_saving ? _save : null, child: Text(context.tr('Guardar'))),
-          ),
-        ],
-      ),
+      appBar: AvatarCropAppBar(listenable: _crop, onSave: () => _crop.ready && !_saving ? _save : null),
       body: SafeArea(
         child: ListenableBuilder(
           listenable: _crop,
@@ -82,7 +65,13 @@ class _AvatarCropScreenState extends State<AvatarCropScreen> {
                 constraints: const BoxConstraints(maxWidth: 640),
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
-                  child: AvatarCropControls(zoom: _crop.zoom, onZoom: _crop.zoomTo, onRotate: _crop.rotate, onOtherPhoto: _otherPhoto),
+                  child: AvatarCropControls(
+                    zoom: _crop.zoom,
+                    onZoom: _crop.zoomTo,
+                    onRotate: _crop.rotate,
+                    onOtherPhoto: _otherPhoto,
+                    onSave: _crop.ready && !_saving ? _save : null,
+                  ),
                 ),
               ),
             ],

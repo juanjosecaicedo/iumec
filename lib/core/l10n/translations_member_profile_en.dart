@@ -79,4 +79,6 @@ const Map<String, String> memberProfileEn = {
       'Rotate',
   'Otra foto':
       'Another photo',
+  'Guardar foto':
+      'Save photo',
 };

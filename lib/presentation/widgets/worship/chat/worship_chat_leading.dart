@@ -27,6 +27,7 @@ class WorshipChatLeading extends StatelessWidget {
       name,
       size: 44,
       color: color == null ? null : parseHexColor(color),
+      avatarUrl: chat.avatarUrl,
     );
   }
 }

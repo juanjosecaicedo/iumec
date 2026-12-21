@@ -28,6 +28,7 @@ class ChannelPeopleModel {
           name: '${e['name'] ?? ''}',
           inTeam: e['in_team'] == true,
           churchName: e['church_name'] is String ? e['church_name'] as String : null,
+          avatarUrl: e['avatar'] is String ? e['avatar'] as String : null,
         ),
   ];
 

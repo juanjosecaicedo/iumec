@@ -10,12 +10,16 @@ class ChannelPerson {
   /// Their congregation, when the chat may reach other ones.
   final String? churchName;
 
+  /// Their photo or pack avatar, or null to show initials.
+  final String? avatarUrl;
+
   const ChannelPerson({
     required this.type,
     required this.id,
     required this.name,
     this.inTeam = false,
     this.churchName,
+    this.avatarUrl,
   });
 
   bool isMember(int memberId) => type == 'member' && id == memberId;
