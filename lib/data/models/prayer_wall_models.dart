@@ -21,6 +21,7 @@ class PrayerWallSettingsModel extends PrayerWallSettings {
     super.encouragementsEnabled,
     super.encouragementsRequireReview,
     super.encouragementMaxLength,
+    super.crossChurch,
   });
 
   factory PrayerWallSettingsModel.fromJson(Map<String, dynamic> json) {
@@ -34,6 +35,7 @@ class PrayerWallSettingsModel extends PrayerWallSettings {
       encouragementsEnabled: _bool(data['encouragements_enabled'], true),
       encouragementsRequireReview: _bool(data['encouragements_require_review'], false),
       encouragementMaxLength: _int(data['encouragement_max_length'], 280),
+      crossChurch: _bool(data['cross_church'], false),
     );
   }
 }

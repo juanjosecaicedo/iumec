@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../domain/entities/prayer_request.dart';
 import '../prayer_card_tags.dart';
+import '../prayer_church_label.dart';
 
 /// The request to pray for, in large type.
 class PrayNowRequestView extends StatelessWidget {
@@ -38,6 +39,7 @@ class PrayNowRequestView extends StatelessWidget {
           '$author · ${request.prayersCount} ${context.tr('personas orando')}',
           style: TextStyle(fontSize: 14, color: cs.onSurfaceVariant),
         ),
+        PrayerChurchLabel(request: request),
       ],
     );
   }
