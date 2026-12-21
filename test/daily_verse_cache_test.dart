@@ -78,10 +78,8 @@ void main() {
         fetchedAt: fetched,
         thumbnailUrl: _signed(_thumb, signedAt),
       );
-      expect(
-        today.freshUntil,
-        signedAt.add(const Duration(hours: 6)).subtract(const Duration(minutes: 15)),
-      );
+      final expected = signedAt.add(const Duration(hours: 6)).subtract(const Duration(minutes: 15));
+      expect(today.freshUntil!.isAtSameMomentAs(expected), isTrue);
     });
 
     test('a verse built in memory never expires', () {
@@ -102,7 +100,11 @@ void main() {
       final client = MockClient((req) async {
         calls++;
         if (offline) throw http.ClientException('offline');
-        return http.Response.bytes(utf8.encode(jsonEncode(nextBody)), 200);
+        return http.Response.bytes(
+          utf8.encode(jsonEncode(nextBody)),
+          200,
+          headers: {'content-type': 'application/json; charset=utf-8'},
+        );
       });
       final content = DailyVerseContentRemoteDataSource(client);
       return DailyVerseRepositoryImpl(
