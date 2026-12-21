@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
+import '../../../../core/utils/color_utils.dart';
 import '../../../../domain/entities/worship_chat_conversation.dart';
 import '../../chat/chat_subject_icon.dart';
 import '../common/worship_avatar.dart';
 
-/// Icon of the team or the service the chat belongs to; initials otherwise.
+/// Icon of the team or the service the chat belongs to; otherwise initials,
+/// in the other person's color in a one-to-one chat.
 class WorshipChatLeading extends StatelessWidget {
   final WorshipChatConversation chat;
   final String name;
@@ -20,6 +22,11 @@ class WorshipChatLeading extends StatelessWidget {
     if (subject != null && subject.isPlan) {
       return const ChatSubjectIcon(Icons.calendar_today_outlined);
     }
-    return WorshipAvatar(name, size: 44);
+    final color = chat.avatarColor;
+    return WorshipAvatar(
+      name,
+      size: 44,
+      color: color == null ? null : parseHexColor(color),
+    );
   }
 }

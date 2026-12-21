@@ -85,6 +85,7 @@ class WorshipChatConversationModel {
         ? json['data'] as Map<String, dynamic>
         : json;
     final latest = d['latest_message'];
+    final other = d['other_member'];
     return WorshipChatConversation(
       id: _int(d['id']) ?? 0,
       name: d['name'] as String?,
@@ -98,6 +99,7 @@ class WorshipChatConversationModel {
       type: _label(d['type']) ?? 'subject',
       teamId: _int(d['team_id']),
       canManage: d['can_manage'] == true,
+      avatarColor: other is Map ? _label(other['color']) : null,
     );
   }
 
