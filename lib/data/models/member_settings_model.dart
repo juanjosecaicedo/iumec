@@ -1,5 +1,6 @@
 import 'dart:convert';
 import '../../domain/entities/member_settings.dart';
+import 'member_avatar_model.dart';
 
 int _toInt(dynamic v) {
   if (v == null) return 0;
@@ -106,6 +107,7 @@ class FamilyMemberItemModel extends FamilyMemberItem {
     required super.relationship,
     super.isPrimaryContact,
     required super.fullName,
+    super.avatarUrl,
   });
 
   factory FamilyMemberItemModel.fromJson(Map<String, dynamic> json) {
@@ -121,6 +123,7 @@ class FamilyMemberItemModel extends FamilyMemberItem {
       relationship: _toStr(json['relationship']) ?? 'other',
       isPrimaryContact: _toBool(json['is_primary_contact'], false),
       fullName: full.isEmpty ? 'Miembro' : full,
+      avatarUrl: _toStr(m['avatar_url']),
     );
   }
 }
@@ -187,6 +190,7 @@ class MemberFullProfileModel extends MemberFullProfile {
     super.churchLongitude,
     required super.preferences,
     super.family,
+    super.avatar,
   });
 
   factory MemberFullProfileModel.fromJson(Map<String, dynamic> json) {
@@ -235,6 +239,7 @@ class MemberFullProfileModel extends MemberFullProfile {
       churchLongitude: _toDoubleOrNull(church['longitude']),
       preferences: MemberPreferencesModel.fromJson(prefs),
       family: rawFamily != null ? MemberFamilyModel.fromJson(rawFamily) : null,
+      avatar: MemberAvatarModel.fromAttributes(attrs),
     );
   }
 }

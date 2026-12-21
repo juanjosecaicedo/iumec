@@ -4,6 +4,7 @@ import '../../../core/l10n/app_strings.dart';
 import '../../../core/utils/birthday_utils.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/member_birthday.dart';
+import '../member_avatar/member_avatar_view.dart';
 
 /// Upcoming birthdays grouped by day ("Domingo, 20 de diciembre · en 5 días"),
 /// today's first with the cake in green. [selfId] marks the member's own.
@@ -67,13 +68,9 @@ class BirthdaysListCard extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Row(children: [
-                CircleAvatar(
-                  radius: 20,
-                  backgroundColor: d == today ? cs.primaryContainer : cs.surfaceContainer,
-                  child: d == today
-                      ? Icon(Icons.cake_outlined, size: 18, color: cs.primary)
-                      : Text(_initials(b), style: TextStyle(fontWeight: FontWeight.w700, color: cs.onSurface)),
-                ),
+                d == today
+                    ? CircleAvatar(radius: 20, backgroundColor: cs.primaryContainer, child: Icon(Icons.cake_outlined, size: 18, color: cs.primary))
+                    : MemberAvatarView(name: b.fullName, url: b.avatarUrl, background: cs.surfaceContainer, foreground: cs.onSurface),
                 const SizedBox(width: 12),
                 Expanded(child: Text(b.fullName, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500, color: cs.onSurface))),
                 if (b.id == selfId)
@@ -83,10 +80,5 @@ class BirthdaysListCard extends StatelessWidget {
         ],
       ]),
     );
-  }
-
-  static String _initials(MemberBirthday b) {
-    final f = b.firstName.trim(), l = b.lastName.trim();
-    return '${f.isEmpty ? '' : f[0]}${l.isEmpty ? '' : l[0]}'.toUpperCase();
   }
 }

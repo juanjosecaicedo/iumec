@@ -13,6 +13,7 @@ class MemberProfile {
   final String? churchCity;
   final double? churchLatitude;
   final double? churchLongitude;
+  final String? avatarUrl;
 
   const MemberProfile({
     required this.id,
@@ -29,5 +30,6 @@ class MemberProfile {
     this.churchCity,
     this.churchLatitude,
     this.churchLongitude,
+    this.avatarUrl,
   });
 }

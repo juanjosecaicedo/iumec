@@ -43,4 +43,28 @@ const Map<String, String> memberProfileEn = {
       'Your contact details were updated.',
   '¿A quién llamamos?': 'Who should we call?',
   '¿Cambiar tu iglesia?': 'Change your church?',
+  'Cambiar avatar':
+      'Change avatar',
+  'Cambiar foto o avatar':
+      'Change photo or avatar',
+  'Tomar una foto':
+      'Take a photo',
+  'Usa la cámara frontal':
+      'Use the front camera',
+  'JPG o PNG, hasta 5 MB':
+      'JPG or PNG, up to 5 MB',
+  'Tu foto solo la ven los miembros y líderes de tu iglesia. Puedes quitarla cuando quieras.':
+      'Only members and leaders of your church see your photo. You can remove it anytime.',
+  'Así te verán en la app y en el panel de tu iglesia.':
+      'This is how you will look in the app and in your church panel.',
+  'Avatares':
+      'Avatars',
+  'Mi foto':
+      'My photo',
+  'No hay avatares disponibles.':
+      'No avatars available.',
+  'Usar esta foto':
+      'Use this photo',
+  'Usar este avatar':
+      'Use this avatar',
 };

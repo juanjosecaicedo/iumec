@@ -73,7 +73,12 @@ class NavigationMemberMenu extends StatelessWidget {
           ),
         ),
       ],
-      child: NavigationMemberMenuChip(initials: initials, firstName: member.firstName),
+      child: NavigationMemberMenuChip(
+        initials: initials,
+        firstName: member.firstName,
+        fullName: member.fullName,
+        avatarUrl: member.avatarUrl,
+      ),
     );
   }
 }

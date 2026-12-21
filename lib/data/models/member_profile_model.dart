@@ -23,6 +23,7 @@ class MemberProfileModel extends MemberProfile {
     super.churchCity,
     super.churchLatitude,
     super.churchLongitude,
+    super.avatarUrl,
   });
 
   factory MemberProfileModel.fromJson(Map<String, dynamic> json) {
@@ -50,6 +51,7 @@ class MemberProfileModel extends MemberProfile {
       churchLatitude: _parseCoord(data['church_latitude'] ?? church?['latitude']),
       churchLongitude:
           _parseCoord(data['church_longitude'] ?? church?['longitude']),
+      avatarUrl: data['avatar_url'] as String?,
     );
   }
 
@@ -68,5 +70,6 @@ class MemberProfileModel extends MemberProfile {
         'church_city': churchCity,
         'church_latitude': churchLatitude,
         'church_longitude': churchLongitude,
+        'avatar_url': avatarUrl,
       };
 }

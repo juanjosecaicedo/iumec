@@ -7,6 +7,7 @@ class MemberBirthday {
   final int birthDay;
   final String birthDate;
   final String? color;
+  final String? avatarUrl;
 
   const MemberBirthday({
     required this.id,
@@ -17,5 +18,6 @@ class MemberBirthday {
     required this.birthDay,
     required this.birthDate,
     this.color,
+    this.avatarUrl,
   });
 }
