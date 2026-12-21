@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
+import '../../../../core/cache/avatar_cache_manager.dart';
 
 /// Initials in a circle: neutral by default, or filled with the person's own
 /// [color] (chat avatars), with white or black initials, whichever reads better.
@@ -30,6 +31,9 @@ class WorshipAvatar extends StatelessWidget {
     return ClipOval(
       child: CachedNetworkImage(
         imageUrl: url,
+        cacheKey: AvatarCacheManager.keyFor(url),
+        cacheManager: AvatarCacheManager.instance,
+        memCacheWidth: (size * MediaQuery.devicePixelRatioOf(context)).round(),
         width: size,
         height: size,
         fit: BoxFit.cover,

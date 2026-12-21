@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
+import '../../../core/cache/avatar_cache_manager.dart';
 import '../../../core/utils/color_utils.dart';
 
 /// A member's picture: their photo or pack avatar, else their initials.
@@ -53,6 +54,9 @@ class MemberAvatarView extends StatelessWidget {
               ? fallback
               : CachedNetworkImage(
                   imageUrl: link,
+                  cacheKey: AvatarCacheManager.keyFor(link),
+                  cacheManager: AvatarCacheManager.instance,
+                  memCacheWidth: (size * MediaQuery.devicePixelRatioOf(context)).round(),
                   fit: BoxFit.cover,
                   fadeInDuration: const Duration(milliseconds: 120),
                   placeholder: (_, _) => fallback,

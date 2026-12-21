@@ -847,6 +847,10 @@ import 'package:iumec/presentation/providers/member_avatar_provider.dart'
     as _i9997;
 import 'package:iumec/domain/usecases/choose_avatar_initials_usecase.dart'
     as _i9998;
+import 'package:iumec/domain/repositories/member_avatar_cache.dart'
+    as _i7700;
+import 'package:iumec/data/sources/local/member_avatar_cache_impl.dart'
+    as _i7703;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -2688,6 +2692,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i9983.RemoveKidPickupPersonUseCase>(),
       ),
     );
+    gh.lazySingleton<_i7700.MemberAvatarCache>(
+      () => const _i7703.MemberAvatarCacheImpl(),
+    );
     gh.lazySingleton<_i9990.MemberAvatarRemoteDataSource>(
       () => _i9990.MemberAvatarRemoteDataSource(gh<_i519.Client>()),
     );
@@ -2697,19 +2704,34 @@ extension GetItInjectableX on _i174.GetIt {
       ),
     );
     gh.lazySingleton<_i9993.GetAvatarPresetsUseCase>(
-      () => _i9993.GetAvatarPresetsUseCase(gh<_i9991.MemberAvatarRepository>()),
+      () => _i9993.GetAvatarPresetsUseCase(
+        gh<_i9991.MemberAvatarRepository>(),
+        gh<_i7700.MemberAvatarCache>(),
+      ),
     );
     gh.lazySingleton<_i9994.ChooseAvatarPresetUseCase>(
-      () => _i9994.ChooseAvatarPresetUseCase(gh<_i9991.MemberAvatarRepository>()),
+      () => _i9994.ChooseAvatarPresetUseCase(
+        gh<_i9991.MemberAvatarRepository>(),
+        gh<_i7700.MemberAvatarCache>(),
+      ),
     );
     gh.lazySingleton<_i9998.ChooseAvatarInitialsUseCase>(
-      () => _i9998.ChooseAvatarInitialsUseCase(gh<_i9991.MemberAvatarRepository>()),
+      () => _i9998.ChooseAvatarInitialsUseCase(
+        gh<_i9991.MemberAvatarRepository>(),
+        gh<_i7700.MemberAvatarCache>(),
+      ),
     );
     gh.lazySingleton<_i9995.UploadAvatarPhotoUseCase>(
-      () => _i9995.UploadAvatarPhotoUseCase(gh<_i9991.MemberAvatarRepository>()),
+      () => _i9995.UploadAvatarPhotoUseCase(
+        gh<_i9991.MemberAvatarRepository>(),
+        gh<_i7700.MemberAvatarCache>(),
+      ),
     );
     gh.lazySingleton<_i9996.RemoveMemberAvatarUseCase>(
-      () => _i9996.RemoveMemberAvatarUseCase(gh<_i9991.MemberAvatarRepository>()),
+      () => _i9996.RemoveMemberAvatarUseCase(
+        gh<_i9991.MemberAvatarRepository>(),
+        gh<_i7700.MemberAvatarCache>(),
+      ),
     );
     gh.lazySingleton<_i9997.MemberAvatarProvider>(
       () => _i9997.MemberAvatarProvider(
