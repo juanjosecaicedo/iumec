@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../domain/entities/testimony.dart';
+import 'testimony_church_label.dart';
 
 class TestimonyCard extends StatelessWidget {
   final Testimony testimony;
@@ -56,6 +57,7 @@ class TestimonyCard extends StatelessWidget {
                   ),
               ],
             ),
+            if (testimony.churchName != null) TestimonyChurchLabel(name: testimony.churchName!),
             const SizedBox(height: 8),
             Text(
               testimony.title,
