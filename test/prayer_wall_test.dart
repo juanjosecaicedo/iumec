@@ -63,6 +63,11 @@ void main() {
     });
     expect(settings.categories.single.label, 'Salud');
     expect(settings.encouragementMaxLength, 140);
+    expect(settings.crossChurch, isFalse);
+    expect(
+      PrayerWallSettingsModel.fromJson({'data': {'cross_church': true}}).crossChurch,
+      isTrue,
+    );
 
     final queue = PrayQueueModel.fromJson({
       'data': [_request(1, urgent: true), _request(2)],

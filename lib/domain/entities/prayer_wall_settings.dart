@@ -13,11 +13,15 @@ class PrayerWallSettings {
   final bool encouragementsRequireReview;
   final int encouragementMaxLength;
 
+  /// The wall also shows public requests from the other churches of the network.
+  final bool crossChurch;
+
   const PrayerWallSettings({
     this.categories = const [],
     this.encouragementsEnabled = true,
     this.encouragementsRequireReview = false,
     this.encouragementMaxLength = 280,
+    this.crossChurch = false,
   });
 
   String labelFor(String value) {

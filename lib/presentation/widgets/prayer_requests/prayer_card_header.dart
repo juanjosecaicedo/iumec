@@ -2,6 +2,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../domain/entities/prayer_request.dart';
+import 'prayer_church_label.dart';
 import 'prayer_status_badge.dart';
 
 class PrayerCardHeader extends StatelessWidget {
@@ -54,6 +55,7 @@ class PrayerCardHeader extends StatelessWidget {
             PrayerStatusBadge(request: request),
           ],
         ),
+        if (!isMineTab) PrayerChurchLabel(request: request),
         if (isMineTab && request.isPastoralOnly) ...[
           const SizedBox(height: 6),
           Row(
