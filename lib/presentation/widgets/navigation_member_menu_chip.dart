@@ -7,6 +7,7 @@ class NavigationMemberMenuChip extends StatelessWidget {
   final String firstName;
   final String fullName;
   final String? avatarUrl;
+  final String? avatarColor;
 
   const NavigationMemberMenuChip({
     super.key,
@@ -14,6 +15,7 @@ class NavigationMemberMenuChip extends StatelessWidget {
     required this.firstName,
     required this.fullName,
     this.avatarUrl,
+    this.avatarColor,
   });
 
   @override
@@ -34,6 +36,7 @@ class NavigationMemberMenuChip extends StatelessWidget {
           MemberAvatarView(
             name: fullName.isNotEmpty ? fullName : initials,
             url: avatarUrl,
+            color: avatarColor,
             size: 24,
             background: cs.primaryContainer,
             foreground: cs.primary,

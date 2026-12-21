@@ -8,8 +8,9 @@ class AvatarPickerPreview extends StatelessWidget {
   final String name;
   final String? url;
   final Uint8List? photo;
+  final String? color;
 
-  const AvatarPickerPreview({super.key, required this.name, this.url, this.photo});
+  const AvatarPickerPreview({super.key, required this.name, this.url, this.photo, this.color});
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +21,7 @@ class AvatarPickerPreview extends StatelessWidget {
       children: [
         bytes != null
             ? ClipOval(child: Image.memory(bytes, width: 72, height: 72, fit: BoxFit.cover))
-            : MemberAvatarView(name: name, url: url, size: 72),
+            : MemberAvatarView(name: name, url: url, color: color, size: 72),
         const SizedBox(width: 16),
         Expanded(
           child: Column(

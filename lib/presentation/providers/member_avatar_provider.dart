@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 import '../../core/errors/failures.dart';
 import '../../domain/entities/member_avatar.dart';
+import '../../domain/usecases/choose_avatar_initials_usecase.dart';
 import '../../domain/usecases/choose_avatar_preset_usecase.dart';
 import '../../domain/usecases/get_avatar_presets_usecase.dart';
 import '../../domain/usecases/remove_member_avatar_usecase.dart';
@@ -15,6 +16,7 @@ import 'member_settings_provider.dart';
 class MemberAvatarProvider extends ChangeNotifier {
   final GetAvatarPresetsUseCase _getPresets;
   final ChooseAvatarPresetUseCase _choosePreset;
+  final ChooseAvatarInitialsUseCase _chooseInitials;
   final UploadAvatarPhotoUseCase _uploadPhoto;
   final RemoveMemberAvatarUseCase _remove;
   final MemberSettingsProvider _settings;
@@ -23,6 +25,7 @@ class MemberAvatarProvider extends ChangeNotifier {
   MemberAvatarProvider(
     this._getPresets,
     this._choosePreset,
+    this._chooseInitials,
     this._uploadPhoto,
     this._remove,
     this._settings,
@@ -58,6 +61,9 @@ class MemberAvatarProvider extends ChangeNotifier {
 
   Future<bool> choosePreset(int memberId, String preset) =>
       _save(() => _choosePreset(memberId: memberId, preset: preset));
+
+  Future<bool> chooseInitials(int memberId, String color) =>
+      _save(() => _chooseInitials(memberId: memberId, color: color));
 
   Future<bool> uploadPhoto(int memberId, AvatarPhoto photo) =>
       _save(() => _uploadPhoto(memberId: memberId, photo: photo));

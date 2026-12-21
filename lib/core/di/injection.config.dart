@@ -845,6 +845,8 @@ import 'package:iumec/domain/usecases/remove_member_avatar_usecase.dart'
     as _i9996;
 import 'package:iumec/presentation/providers/member_avatar_provider.dart'
     as _i9997;
+import 'package:iumec/domain/usecases/choose_avatar_initials_usecase.dart'
+    as _i9998;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -2700,6 +2702,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i9994.ChooseAvatarPresetUseCase>(
       () => _i9994.ChooseAvatarPresetUseCase(gh<_i9991.MemberAvatarRepository>()),
     );
+    gh.lazySingleton<_i9998.ChooseAvatarInitialsUseCase>(
+      () => _i9998.ChooseAvatarInitialsUseCase(gh<_i9991.MemberAvatarRepository>()),
+    );
     gh.lazySingleton<_i9995.UploadAvatarPhotoUseCase>(
       () => _i9995.UploadAvatarPhotoUseCase(gh<_i9991.MemberAvatarRepository>()),
     );
@@ -2710,6 +2715,7 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i9997.MemberAvatarProvider(
         gh<_i9993.GetAvatarPresetsUseCase>(),
         gh<_i9994.ChooseAvatarPresetUseCase>(),
+        gh<_i9998.ChooseAvatarInitialsUseCase>(),
         gh<_i9995.UploadAvatarPhotoUseCase>(),
         gh<_i9996.RemoveMemberAvatarUseCase>(),
         gh<_i162.MemberSettingsProvider>(),

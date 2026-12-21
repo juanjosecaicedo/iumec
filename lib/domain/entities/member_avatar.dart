@@ -19,7 +19,15 @@ class MemberAvatar {
   final String? url;
   final String? preset;
 
-  const MemberAvatar({this.type = MemberAvatarType.initials, this.url, this.preset});
+  /// Hex color the member chose for their initials; null shows them in ink.
+  final String? color;
+
+  const MemberAvatar({this.type = MemberAvatarType.initials, this.url, this.preset, this.color});
+
+  /// Initials colors the member can pick, as the API's `AppColor` values.
+  /// Gray is the neutral one and shows in ink, like a member who chose nothing.
+  static const neutralColor = '#6B7280';
+  static const initialsColors = [neutralColor, '#10B981', '#3B82F6', '#F59E0B', '#EC4899', '#8B5CF6'];
 
   static const initials = MemberAvatar();
 

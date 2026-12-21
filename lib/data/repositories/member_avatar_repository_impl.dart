@@ -16,6 +16,10 @@ class MemberAvatarRepositoryImpl implements MemberAvatarRepository {
       _remote.choosePreset(memberId: memberId, preset: preset);
 
   @override
+  Future<MemberAvatar> chooseInitials({required int memberId, required String color}) =>
+      _remote.chooseInitials(memberId: memberId, color: color);
+
+  @override
   Future<MemberAvatar> uploadPhoto({required int memberId, required AvatarPhoto photo}) =>
       _remote.uploadPhoto(memberId: memberId, photo: photo);
 

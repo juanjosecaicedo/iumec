@@ -67,4 +67,16 @@ const Map<String, String> memberProfileEn = {
       'Use this photo',
   'Usar este avatar':
       'Use this avatar',
+  'Iniciales':
+      'Initials',
+  'Ajustar foto':
+      'Adjust photo',
+  'Arrastra y pellizca para centrar tu rostro en el círculo':
+      'Drag and pinch to center your face in the circle',
+  'Zoom':
+      'Zoom',
+  'Girar':
+      'Rotate',
+  'Otra foto':
+      'Another photo',
 };
