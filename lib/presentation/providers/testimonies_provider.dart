@@ -82,6 +82,8 @@ class TestimoniesProvider extends ChangeNotifier {
     try {
       final created = await _createTestimony(params);
       _mine = [created, ..._mine];
+      // Published at once when the church approves testimonies automatically.
+      if (created.status == 'approved') _wall = [created, ..._wall];
       return true;
     } on Failure catch (f) {
       _actionError = f.message;

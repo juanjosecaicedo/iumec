@@ -41,6 +41,7 @@ class TestimonyModel extends Testimony {
     super.hasEncouraged,
     super.isOwner,
     super.authorName,
+    super.churchName,
   });
 
   factory TestimonyModel.fromJson(Map<String, dynamic> json) {
@@ -63,6 +64,9 @@ class TestimonyModel extends Testimony {
       hasEncouraged: _toBool(attrs['has_encouraged'], false),
       isOwner: _toBool(attrs['is_owner'], false),
       authorName: _toStr(member?['full_name']),
+      churchName: attrs['church'] is Map<String, dynamic>
+          ? _toStr((attrs['church'] as Map<String, dynamic>)['name'])
+          : null,
     );
   }
 }

@@ -12,6 +12,9 @@ class Testimony {
   final bool isOwner;
   final String? authorName;
 
+  /// Church of the testimony; only sent when the wall shows every church.
+  final String? churchName;
+
   const Testimony({
     required this.id,
     required this.churchId,
@@ -25,6 +28,7 @@ class Testimony {
     this.hasEncouraged = false,
     this.isOwner = false,
     this.authorName,
+    this.churchName,
   });
 }
 
