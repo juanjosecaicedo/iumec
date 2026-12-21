@@ -23,6 +23,9 @@ class WorshipChatMessage {
   final String senderType;
   final int? senderId;
   final String senderName;
+
+  /// The sender's own color as the API sends it ("#3b82f6"), or null.
+  final String? senderColor;
   final String body;
   final bool hasAttachment;
   final DateTime createdAt;
@@ -50,6 +53,7 @@ class WorshipChatMessage {
     required this.senderType,
     required this.senderId,
     required this.senderName,
+    this.senderColor,
     required this.body,
     required this.hasAttachment,
     required this.createdAt,
@@ -91,6 +95,7 @@ class WorshipChatMessage {
     senderType: senderType,
     senderId: senderId,
     senderName: senderName,
+    senderColor: senderColor,
     body: deleted ? '' : body,
     hasAttachment: !deleted && hasAttachment,
     createdAt: createdAt,

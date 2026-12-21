@@ -32,6 +32,7 @@ class WorshipChatMessageModel {
       senderType: sender is Map ? '${sender['type']}' : '',
       senderId: sender is Map ? _int(sender['id']) : null,
       senderName: sender is Map ? '${sender['name'] ?? ''}' : '',
+      senderColor: sender is Map ? _label(sender['color']) : null,
       body: (json['body'] as String?) ?? '',
       hasAttachment: attachments is List && attachments.isNotEmpty,
       createdAt: _date(json['created_at']) ?? DateTime.now(),
