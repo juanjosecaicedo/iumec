@@ -486,6 +486,10 @@ import 'package:iumec/presentation/providers/word_search_game_provider.dart'
     as _i5006;
 import 'package:iumec/data/sources/local/word_search_ranking_cache.dart'
     as _i5007;
+import 'package:iumec/data/sources/local/daily_verse_today_cache.dart'
+    as _i7701;
+import 'package:iumec/domain/usecases/cache_daily_verse_engagement_usecase.dart'
+    as _i7702;
 import 'package:iumec/presentation/providers/word_search_ranking_provider.dart'
     as _i5008;
 import 'package:iumec/presentation/providers/daily_challenge_game_details_provider.dart'
@@ -1204,11 +1208,15 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i9920.DailyVerseContentRemoteDataSource>(),
       ),
     );
+    gh.lazySingleton<_i7701.DailyVerseTodayCache>(
+      () => const _i7701.DailyVerseTodayCache(),
+    );
     gh.lazySingleton<_i563.DailyVerseRepository>(
       () => _i150.DailyVerseRepositoryImpl(
         gh<_i178.DailyVerseRemoteDataSource>(),
         gh<_i9920.DailyVerseContentRemoteDataSource>(),
         gh<_i9921.DailyVerseVideoUploader>(),
+        gh<_i7701.DailyVerseTodayCache>(),
       ),
     );
     gh.lazySingleton<_i9922.DailyVerseAssignmentProvider>(
@@ -1993,6 +2001,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i964.GetTodayDailyVerseUseCase>(
       () => _i964.GetTodayDailyVerseUseCase(gh<_i563.DailyVerseRepository>()),
     );
+    gh.lazySingleton<_i7702.CacheDailyVerseEngagementUseCase>(
+      () => _i7702.CacheDailyVerseEngagementUseCase(
+        gh<_i563.DailyVerseRepository>(),
+      ),
+    );
     gh.lazySingleton<_i721.RecordDailyVerseViewUseCase>(
       () => _i721.RecordDailyVerseViewUseCase(gh<_i563.DailyVerseRepository>()),
     );
@@ -2281,6 +2294,7 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i964.GetTodayDailyVerseUseCase>(),
         gh<_i721.RecordDailyVerseViewUseCase>(),
         gh<_i87.GetCachedDailyVerseVideoUseCase>(),
+        gh<_i7702.CacheDailyVerseEngagementUseCase>(),
       ),
     );
     gh.lazySingleton<_i423.ApproveSmallGroupMemberUseCase>(

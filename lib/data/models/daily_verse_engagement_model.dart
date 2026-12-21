@@ -37,6 +37,14 @@ class DailyVerseEngagementSummaryModel {
       myReaction: json['my_reaction'] as String?,
     );
   }
+
+  static Map<String, dynamic> toJson(DailyVerseEngagementSummary s) => {
+        'reactions': s.reactions,
+        'reactions_total': s.reactionsTotal,
+        'comments_count': s.commentsCount,
+        'shares_count': s.sharesCount,
+        'my_reaction': s.myReaction,
+      };
 }
 
 class DailyVerseCommentModel {

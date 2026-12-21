@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:injectable/injectable.dart';
+import '../../../core/utils/media_cache_key.dart';
 import '../../../domain/repositories/daily_verse_video_cache.dart';
 
 @LazySingleton(as: DailyVerseVideoCache)
@@ -9,13 +10,7 @@ class DailyVerseVideoCacheImpl implements DailyVerseVideoCache {
 
   const DailyVerseVideoCacheImpl();
 
-  String _stableKey(String videoUrl) {
-    final uri = Uri.tryParse(videoUrl);
-    if (uri == null || !uri.hasScheme || uri.path.isEmpty) {
-      return videoUrl;
-    }
-    return '${uri.scheme}://${uri.host}${uri.path}';
-  }
+  String _stableKey(String videoUrl) => stableMediaCacheKey(videoUrl);
 
   @override
   Future<String?> getCachedVideoPath(String videoUrl) async {

@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
+import '../../../core/utils/media_cache_key.dart';
 import '../../../domain/entities/daily_verse.dart';
 
 class DailyVerseHomeCardFooter extends StatelessWidget {
@@ -25,6 +26,8 @@ class DailyVerseHomeCardFooter extends StatelessWidget {
               height: 34,
               child: CachedNetworkImage(
                 imageUrl: verse.thumbnailUrl!,
+                // Signed S3 link: same file, new signature on every response.
+                cacheKey: stableMediaCacheKey(verse.thumbnailUrl!),
                 fit: BoxFit.cover,
                 errorWidget: (_, _, _) => Container(
                   color: textColor.withValues(alpha: 0.15),

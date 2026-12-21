@@ -5,6 +5,9 @@ import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/errors/failures.dart';
 import '../../domain/entities/daily_verse.dart';
+import '../../domain/entities/daily_verse_engagement.dart';
+import '../../domain/entities/daily_verse_freshness.dart';
+import '../../domain/usecases/cache_daily_verse_engagement_usecase.dart';
 import '../../domain/usecases/get_cached_daily_verse_video_usecase.dart';
 import '../../domain/usecases/get_today_daily_verse_usecase.dart';
 import '../../domain/usecases/record_daily_verse_view_usecase.dart';
@@ -14,11 +17,13 @@ class DailyVerseProvider extends ChangeNotifier {
   final GetTodayDailyVerseUseCase _getTodayDailyVerse;
   final RecordDailyVerseViewUseCase _recordDailyVerseView;
   final GetCachedDailyVerseVideoUseCase _getCachedDailyVerseVideo;
+  final CacheDailyVerseEngagementUseCase _cacheEngagement;
 
   DailyVerseProvider(
     this._getTodayDailyVerse,
     this._recordDailyVerseView,
     this._getCachedDailyVerseVideo,
+    this._cacheEngagement,
   );
 
   static const _viewerIdPrefKey = 'daily_verse_viewer_id';
@@ -28,6 +33,7 @@ class DailyVerseProvider extends ChangeNotifier {
   String? _error;
   String? _viewerIdentifier;
   String? _lastContextSignature;
+  GetTodayDailyVerseParams _lastParams = const GetTodayDailyVerseParams();
   Future<void>? _pending;
 
 
@@ -77,10 +83,15 @@ class DailyVerseProvider extends ChangeNotifier {
     if (pending != null) return pending;
 
     final signature = '$churchId|$memberId|$documentNumber';
+    // The verse in memory is reused while it is fresh (same day, links not
+    // about to expire...); otherwise the repository decides whether its
+    // stored copy is enough or the server must be asked.
+    final current = _today;
     if (!forceRefresh &&
-        _today != null &&
+        current != null &&
         _error == null &&
-        _lastContextSignature == signature) {
+        _lastContextSignature == signature &&
+        current.isFreshAt(DateTime.now())) {
       return Future<void>.value();
     }
 
@@ -89,9 +100,11 @@ class DailyVerseProvider extends ChangeNotifier {
       churchId: churchId,
       memberId: memberId,
       documentNumber: documentNumber,
-      // A silent refresh (push, app resume) keeps the current verse on screen
-      // and only replaces it once the new one arrives.
-      quiet: silent && _today != null,
+      forceRefresh: forceRefresh,
+      // A silent refresh (push, app resume) or a renewal of a verse that is
+      // no longer fresh keeps the current one on screen and only replaces it
+      // once the new one arrives.
+      quiet: (silent || !forceRefresh) && _today != null,
     );
     _pending = request;
     return request.whenComplete(() => _pending = null);
@@ -101,6 +114,7 @@ class DailyVerseProvider extends ChangeNotifier {
     int? churchId,
     int? memberId,
     String? documentNumber,
+    required bool forceRefresh,
     required bool quiet,
   }) async {
     if (!quiet) {
@@ -110,11 +124,17 @@ class DailyVerseProvider extends ChangeNotifier {
     }
 
     try {
+      _lastParams = GetTodayDailyVerseParams(
+        churchId: churchId,
+        memberId: memberId,
+        documentNumber: documentNumber,
+      );
       _today = await _getTodayDailyVerse(
         GetTodayDailyVerseParams(
           churchId: churchId,
           memberId: memberId,
           documentNumber: documentNumber,
+          forceRefresh: forceRefresh,
         ),
       );
       _error = null;
@@ -132,6 +152,20 @@ class DailyVerseProvider extends ChangeNotifier {
       _loading = false;
       notifyListeners();
     }
+  }
+
+  /// Counters the viewer just saw in the story (their reaction, new
+  /// comments): shown on the home and stored with the cached verse, instead
+  /// of asking the server for the whole verse again when the story closes.
+  void applyEngagement(DailyVerseEngagementSummary engagement) {
+    final current = _today;
+    if (current == null) return;
+    _today = current.copyWith(engagement: engagement);
+    // May run while the story route is being removed: notify afterwards.
+    scheduleMicrotask(notifyListeners);
+    unawaited(
+      _cacheEngagement(_lastParams, engagement).catchError((_) {}),
+    );
   }
 
   Future<String?> resolveVideoPath(String videoUrl) {

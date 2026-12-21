@@ -25,6 +25,20 @@ class DailyVerseRemoteDataSource {
     int? memberId,
     String? documentNumber,
   }) async {
+    final body = await getTodayJson(
+      churchId: churchId,
+      memberId: memberId,
+      documentNumber: documentNumber,
+    );
+    return DailyVerseTodayModel.fromJson(body);
+  }
+
+  /// The raw `today` response, so it can be cached exactly as it came.
+  Future<Map<String, dynamic>> getTodayJson({
+    int? churchId,
+    int? memberId,
+    String? documentNumber,
+  }) async {
     try {
       final queryParams = <String, String>{};
       if (churchId != null) {
@@ -46,8 +60,7 @@ class DailyVerseRemoteDataSource {
           .timeout(const Duration(seconds: 15));
 
       if (response.statusCode == 200) {
-        final body = jsonDecode(response.body) as Map<String, dynamic>;
-        return DailyVerseTodayModel.fromJson(body);
+        return jsonDecode(response.body) as Map<String, dynamic>;
       }
 
       if (response.statusCode == 404) {

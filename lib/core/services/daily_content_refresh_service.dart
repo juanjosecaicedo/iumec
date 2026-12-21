@@ -11,7 +11,9 @@ import '../../presentation/providers/member_session_provider.dart';
 /// Keeps the daily verse and the daily challenge current without the member
 /// pulling to refresh: reloads them when a push about them arrives or is
 /// opened, and when the app comes back to the foreground after a while or on
-/// a new day. Refreshes are silent, so the screens keep showing the previous
+/// a new day. On resume the verse is only asked again if the copy stored on
+/// the device is no longer fresh (see `DailyVerseFreshness`); a push always
+/// asks. Refreshes are silent, so the screens keep showing the previous
 /// content until the new one arrives.
 @lazySingleton
 class DailyContentRefreshService {
@@ -56,21 +58,22 @@ class DailyContentRefreshService {
     final now = DateTime.now();
     final newDay = !DateUtils.isSameDay(now, _lastRefresh);
     if (!newDay && now.difference(_lastRefresh) < _resumeThreshold) return;
-    unawaited(refreshAll());
+    unawaited(Future.wait([refreshVerse(force: false), refreshChallenge()]));
   }
 
   Future<void> refreshAll() async {
     await Future.wait([refreshVerse(), refreshChallenge()]);
   }
 
-  Future<void> refreshVerse() async {
+  /// [force] skips the stored copy (a push announces a new verse).
+  Future<void> refreshVerse({bool force = true}) async {
     _lastRefresh = DateTime.now();
     final member = sl<MemberSessionProvider>().profile;
     await sl<DailyVerseProvider>().loadToday(
       churchId: member?.churchId,
       memberId: member?.id,
       documentNumber: member?.documentNumber,
-      forceRefresh: true,
+      forceRefresh: force,
       silent: true,
     );
   }

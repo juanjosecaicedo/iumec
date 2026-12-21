@@ -103,6 +103,10 @@ class DailyVerseToday {
   final DailyVerse? verse;
   final DailyVerseEngagementSummary? engagement;
 
+  /// When this response came from the server; null for one built in memory.
+  /// Decides how long it can be reused (see `DailyVerseFreshness`).
+  final DateTime? fetchedAt;
+
   const DailyVerseToday({
     required this.enabled,
     required this.source,
@@ -110,7 +114,20 @@ class DailyVerseToday {
     this.appConfig = const DailyVerseAppConfig(),
     this.verse,
     this.engagement,
+    this.fetchedAt,
   });
+
+  DailyVerseToday copyWith({DailyVerseEngagementSummary? engagement}) {
+    return DailyVerseToday(
+      enabled: enabled,
+      source: source,
+      date: date,
+      appConfig: appConfig,
+      verse: verse,
+      engagement: engagement ?? this.engagement,
+      fetchedAt: fetchedAt,
+    );
+  }
 
   /// Reactions/comments only apply to published member verses, not fallbacks.
   bool get supportsEngagement =>

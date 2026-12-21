@@ -1,12 +1,25 @@
 import '../entities/daily_verse.dart';
+import '../entities/daily_verse_engagement.dart';
 import '../entities/daily_verse_my_assignment.dart';
 import '../entities/daily_verse_video.dart';
 
 abstract class DailyVerseRepository {
+  /// Today's verse for this viewer. Reuses the copy stored on the device
+  /// while it is fresh (see `DailyVerseFreshness`) unless [forceRefresh].
   Future<DailyVerseToday> getToday({
     int? churchId,
     int? memberId,
     String? documentNumber,
+    bool forceRefresh = false,
+  });
+
+  /// Stores the counters the viewer just saw in the story into the cached
+  /// copy, so the home shows them without asking the server again.
+  Future<void> cacheEngagement({
+    int? churchId,
+    int? memberId,
+    String? documentNumber,
+    required DailyVerseEngagementSummary engagement,
   });
 
   Future<void> recordView(RecordDailyVerseViewParams params);
