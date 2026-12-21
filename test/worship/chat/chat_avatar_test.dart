@@ -3,6 +3,7 @@ import 'package:iumec/core/utils/color_utils.dart';
 import 'package:iumec/data/models/worship_chat_models.dart';
 import 'package:iumec/presentation/widgets/worship/chat/worship_chat_bubble.dart';
 import 'package:iumec/presentation/widgets/worship/chat/worship_chat_bubble_box.dart';
+import 'package:iumec/presentation/widgets/worship/chat/worship_chat_leading.dart';
 import 'package:iumec/presentation/widgets/worship/common/worship_avatar.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -49,5 +50,27 @@ void main() {
       tester.getTopLeft(find.byType(WorshipChatBubbleBox)).dx + 4,
       reason: 'the name lines up with the bubble, not the avatar',
     );
+  });
+
+  testWidgets('a one-to-one chat shows the other person in their color',
+      (tester) async {
+    final chat = WorshipChatConversationModel.fromJson({
+      'id': 9,
+      'type': 'member_direct',
+      'name': 'Karol Mina',
+      'other_member': {'id': 4, 'name': 'Karol Mina', 'color': '#F59E0B'},
+    });
+    expect(chat.avatarColor, '#F59E0B');
+    await tester.pumpWidget(
+      MaterialApp(home: WorshipChatLeading(chat, name: chat.name!)),
+    );
+    final box = tester.widget<Container>(
+      find.descendant(
+        of: find.byType(WorshipAvatar),
+        matching: find.byType(Container),
+      ),
+    );
+    expect((box.decoration! as BoxDecoration).color, const Color(0xFFF59E0B));
+    expect(tester.widget<Text>(find.text('KM')).style!.color, Colors.black);
   });
 }

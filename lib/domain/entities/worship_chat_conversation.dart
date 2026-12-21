@@ -51,6 +51,9 @@ class WorshipChatConversation {
   /// The member may rename the channel and choose its people.
   final bool canManage;
 
+  /// The other member's own color in a one-to-one chat ("#3B82F6"), or null.
+  final String? avatarColor;
+
   const WorshipChatConversation({
     required this.id,
     required this.name,
@@ -62,6 +65,7 @@ class WorshipChatConversation {
     this.type = 'subject',
     this.teamId,
     this.canManage = false,
+    this.avatarColor,
   });
 
   bool get isChannel => type == 'channel';
