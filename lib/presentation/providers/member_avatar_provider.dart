@@ -59,16 +59,19 @@ class MemberAvatarProvider extends ChangeNotifier {
     }
   }
 
+  /// The picture shown now, which the cache drops once a new one is saved.
+  String? get _previousUrl => _settings.profile?.avatar.url;
+
   Future<bool> choosePreset(int memberId, String preset) =>
-      _save(() => _choosePreset(memberId: memberId, preset: preset));
+      _save(() => _choosePreset(memberId: memberId, preset: preset, previousUrl: _previousUrl));
 
   Future<bool> chooseInitials(int memberId, String color) =>
-      _save(() => _chooseInitials(memberId: memberId, color: color));
+      _save(() => _chooseInitials(memberId: memberId, color: color, previousUrl: _previousUrl));
 
   Future<bool> uploadPhoto(int memberId, AvatarPhoto photo) =>
-      _save(() => _uploadPhoto(memberId: memberId, photo: photo));
+      _save(() => _uploadPhoto(memberId: memberId, photo: photo, previousUrl: _previousUrl));
 
-  Future<bool> remove(int memberId) => _save(() => _remove(memberId: memberId));
+  Future<bool> remove(int memberId) => _save(() => _remove(memberId: memberId, previousUrl: _previousUrl));
 
   Future<bool> _save(Future<MemberAvatar> Function() action) async {
     if (_saving) return false;
