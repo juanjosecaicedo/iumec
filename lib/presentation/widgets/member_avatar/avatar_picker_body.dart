@@ -29,7 +29,6 @@ class _AvatarPickerBodyState extends State<AvatarPickerBody> {
   late int _tab = widget.current.type == MemberAvatarType.photo ? 1 : 0;
   late AvatarSelection _sel = AvatarSelection.from(widget.current);
 
-  /// Pick, then frame it in "Ajustar foto"; nothing changes if they cancel.
   Future<void> _pick(ImageSource source) async {
     final picked = await pickAvatarPhotoOrWarn(context, source);
     if (picked == null || !mounted) return;
@@ -61,38 +60,41 @@ class _AvatarPickerBodyState extends State<AvatarPickerBody> {
   Widget build(BuildContext context) {
     final saving = context.watch<MemberAvatarProvider>().saving;
     final pack = _tab == 0;
-    return ListView(
-      controller: widget.scrollController,
-      padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
-      children: [
-        Text(widget.title, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600)),
-        const SizedBox(height: 16),
-        AvatarPickerPreview(
-          name: widget.name,
-          url: pack ? (_sel.initialsColor != null ? null : _sel.presetUrl ?? widget.current.url) : widget.current.url,
-          color: pack ? _sel.previewColor : widget.current.color,
-          photo: pack ? null : _sel.photo?.bytes,
+    return Column(children: [
+      Expanded(
+        child: ListView(
+          controller: widget.scrollController,
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+          children: [
+            Text(widget.title, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600)),
+            const SizedBox(height: 16),
+            AvatarPickerPreview(
+              name: widget.name,
+              url: pack ? (_sel.initialsColor != null ? null : _sel.presetUrl ?? widget.current.url) : widget.current.url,
+              color: pack ? _sel.previewColor : widget.current.color,
+              photo: pack ? null : _sel.photo?.bytes,
+            ),
+            const SizedBox(height: 16),
+            AvatarPickerTabs(value: _tab, onChanged: (v) => setState(() => _tab = v)),
+            const SizedBox(height: 16),
+            AvatarPickerContent(
+              tab: _tab,
+              name: widget.name,
+              selectedPreset: _sel.preset,
+              selectedInitials: _sel.initialsColor,
+              onPreset: (p) => setState(() => _sel = _sel.withPreset(p)),
+              onInitials: (c) => setState(() => _sel = _sel.withInitials(c)),
+              onPickPhoto: _pick,
+            ),
+          ],
         ),
-        const SizedBox(height: 16),
-        AvatarPickerTabs(value: _tab, onChanged: (v) => setState(() => _tab = v)),
-        const SizedBox(height: 16),
-        AvatarPickerContent(
-          tab: _tab,
-          name: widget.name,
-          selectedPreset: _sel.preset,
-          selectedInitials: _sel.initialsColor,
-          onPreset: (p) => setState(() => _sel = _sel.withPreset(p)),
-          onInitials: (c) => setState(() => _sel = _sel.withInitials(c)),
-          onPickPhoto: _pick,
-        ),
-        const SizedBox(height: 16),
-        AvatarPickerFooter(
-          confirmLabel: pack ? context.tr('Usar este avatar') : context.tr('Usar esta foto'),
-          saving: saving,
-          onConfirm: _confirm,
-          onRemove: widget.current.hasImage ? () => _run((p) => p.remove(widget.memberId)) : null,
-        ),
-      ],
-    );
+      ),
+      AvatarPickerFooter(
+        confirmLabel: pack ? context.tr('Usar este avatar') : context.tr('Usar esta foto'),
+        saving: saving,
+        onConfirm: _confirm,
+        onRemove: widget.current.hasImage ? () => _run((p) => p.remove(widget.memberId)) : null,
+      ),
+    ]);
   }
 }
