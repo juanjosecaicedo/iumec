@@ -50,6 +50,7 @@ abstract final class WordSearchRankingModel {
               church: item['church'] as String?,
               stars: (item['stars'] as num?)?.toInt() ?? 0,
               isMe: item['is_me'] == true,
+              avatarUrl: item['avatar_url'] as String?,
             ),
       ];
 
@@ -61,5 +62,6 @@ abstract final class WordSearchRankingModel {
         'church': e.church,
         'stars': e.stars,
         'is_me': e.isMe,
+        'avatar_url': e.avatarUrl,
       };
 }

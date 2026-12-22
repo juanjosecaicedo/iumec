@@ -11,6 +11,9 @@ class DailyChallengeRankingEntry {
   /// Only in the ranking of the whole network.
   final String? churchName;
 
+  /// The member's photo or pack avatar, or null to show initials.
+  final String? avatarUrl;
+
   String get initials {
     final parts = displayName.split(' ').where((p) => p.isNotEmpty).toList();
     if (parts.isEmpty) return '?';
@@ -25,6 +28,7 @@ class DailyChallengeRankingEntry {
     this.currentStreak = 0,
     this.isMe = false,
     this.churchName,
+    this.avatarUrl,
   });
 }
 

@@ -14,6 +14,9 @@ class WordSearchRankEntry {
   final int stars;
   final bool isMe;
 
+  /// The player's photo or pack avatar, or null to show initials.
+  final String? avatarUrl;
+
   const WordSearchRankEntry({
     required this.memberId,
     required this.rank,
@@ -22,6 +25,7 @@ class WordSearchRankEntry {
     this.church,
     required this.stars,
     required this.isMe,
+    this.avatarUrl,
   });
 }
 

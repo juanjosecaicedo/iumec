@@ -8,6 +8,9 @@ class ChallengeLeagueRow {
   final String? zone;
   final bool isMe;
 
+  /// Null for members who hide from the ranking, or with no picture.
+  final String? avatarUrl;
+
   const ChallengeLeagueRow({
     required this.rank,
     required this.displayName,
@@ -15,6 +18,7 @@ class ChallengeLeagueRow {
     required this.points,
     this.zone,
     required this.isMe,
+    this.avatarUrl,
   });
 }
 

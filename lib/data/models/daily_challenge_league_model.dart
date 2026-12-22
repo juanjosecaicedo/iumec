@@ -30,6 +30,7 @@ class ChallengeLeagueModel {
               points: jInt(r['points']) ?? 0,
               zone: jStr(r['zone']),
               isMe: jBool(r['is_me']),
+              avatarUrl: jStr(r['avatar_url']),
             ))
         .toList();
     final me = rows.where((r) => r.isMe).firstOrNull;
