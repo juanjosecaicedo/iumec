@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../domain/entities/word_search_ranking.dart';
 import '../ws_star_text.dart';
+import '../../member_avatar/member_avatar_view.dart';
 
 /// One player in the list: place, initials, name (and church when every
 /// church is compared) and stars. The member's own row is the green one and
@@ -37,11 +38,13 @@ class WsRankRow extends StatelessWidget {
             width: 44,
             child: Text('#${entry.rank}', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15, color: me ? cs.primary : cs.onSurfaceVariant)),
           ),
-          CircleAvatar(
-            radius: 16,
-            backgroundColor: cs.surfaceContainer,
-            foregroundColor: cs.onSurface,
-            child: Text(entry.initials, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+          MemberAvatarView(
+            name: entry.name,
+            initials: entry.initials,
+            url: entry.avatarUrl,
+            size: 32,
+            background: cs.surfaceContainer,
+            foreground: cs.onSurface,
           ),
           const SizedBox(width: 12),
           Expanded(

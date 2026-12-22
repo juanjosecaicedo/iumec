@@ -3,6 +3,7 @@ import '../../../../core/l10n/app_strings.dart';
 import '../../../../design_system.dart';
 import '../../../../domain/entities/word_search_ranking.dart';
 import '../ws_star_text.dart';
+import '../../member_avatar/member_avatar_view.dart';
 
 /// The first three places in gold, silver and bronze, second on the left and
 /// third on the right, each on a step as tall as its place deserves.
@@ -48,11 +49,16 @@ class _Step extends StatelessWidget {
     return Column(mainAxisSize: MainAxisSize.min, children: [
       if (e != null) ...[
         Container(
-          width: avatar,
-          height: avatar,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(color: tone.soft, shape: BoxShape.circle, border: Border.all(color: tone.ring, width: 2)),
-          child: Text(e.initials, style: TextStyle(color: tone.ink, fontWeight: FontWeight.w700, fontSize: 15)),
+          padding: const EdgeInsets.all(2),
+          decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: tone.ring, width: 2)),
+          child: MemberAvatarView(
+            name: e.name,
+            initials: e.initials,
+            url: e.avatarUrl,
+            size: avatar - 8,
+            background: tone.soft,
+            foreground: tone.ink,
+          ),
         ),
         const SizedBox(height: 4),
         Text(e.isMe ? context.tr('Tú') : e.name, maxLines: 1, overflow: TextOverflow.ellipsis,

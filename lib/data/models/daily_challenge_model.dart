@@ -201,6 +201,7 @@ class DailyChallengeRankingModel extends DailyChallengeRanking {
         currentStreak: _toInt(json['current_streak']) ?? 0,
         isMe: _toBool(json['is_me']),
         churchName: _toStr(json['church_name']),
+        avatarUrl: _toStr(json['avatar_url']),
       );
 
   factory DailyChallengeRankingModel.fromJson(Map<String, dynamic> json) {

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../domain/entities/daily_challenge_league.dart';
 import '../league/challenge_league_emblem.dart';
+import '../../member_avatar/member_avatar_view.dart';
 
 /// The league group's table with the promotion and demotion lines.
 class ChallengeLeagueTable extends StatelessWidget {
@@ -67,10 +68,12 @@ class ChallengeLeagueTable extends StatelessWidget {
       child: Row(
         children: [
           SizedBox(width: 28, child: Text('${row.rank}', style: const TextStyle(fontWeight: FontWeight.w700))),
-          CircleAvatar(
-            radius: 18,
-            backgroundColor: cs.surfaceContainer,
-            child: Text(name.isEmpty ? '?' : name.characters.first.toUpperCase(), style: TextStyle(fontWeight: FontWeight.w700, color: cs.onSurface)),
+          MemberAvatarView(
+            name: row.displayName,
+            url: row.avatarUrl,
+            size: 36,
+            background: cs.surfaceContainer,
+            foreground: cs.onSurface,
           ),
           const SizedBox(width: 12),
           Expanded(
