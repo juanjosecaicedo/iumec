@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../domain/entities/worship_chat_message.dart';
@@ -55,7 +54,12 @@ class WorshipChatQuoteBox extends StatelessWidget {
           ),
           if (sticker != null) ...[
             const SizedBox(width: 8),
-            CachedNetworkImage(imageUrl: sticker, width: 36, height: 36),
+            Image.network(
+              sticker,
+              width: 36,
+              height: 36,
+              errorBuilder: (_, _, _) => const SizedBox.square(dimension: 36),
+            ),
           ],
         ],
       ),

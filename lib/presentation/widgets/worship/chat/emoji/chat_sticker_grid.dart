@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../../../../core/l10n/app_strings.dart';
 import '../../../../../domain/entities/chat_sticker.dart';
@@ -62,7 +61,11 @@ class _ChatStickerGridState extends State<ChatStickerGrid> {
                       excludeSemantics: true,
                       child: Padding(
                         padding: const EdgeInsets.all(6),
-                        child: CachedNetworkImage(imageUrl: s.url, fit: BoxFit.contain),
+                        child: Image.network(
+                          s.url,
+                          fit: BoxFit.contain,
+                          errorBuilder: (_, _, _) => const Icon(Icons.broken_image_outlined),
+                        ),
                       ),
                     ),
                   ),

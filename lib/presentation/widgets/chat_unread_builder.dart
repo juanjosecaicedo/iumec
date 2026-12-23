@@ -37,8 +37,7 @@ class _ChatUnreadBuilderState extends State<ChatUnreadBuilder> {
 
   @override
   Widget build(BuildContext context) {
-    final session = context.watch<MemberSessionProvider?>();
-    final member = session?.profile?.id;
+    final member = context.watch<MemberSessionProvider>().profile?.id;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _follow(member);
     });
