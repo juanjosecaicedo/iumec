@@ -17,7 +17,7 @@ class NewsCommentsSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(context.tr('Comentarios'), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+        Text(context.tr('Comentarios'), style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontSize: 18)),
         const SizedBox(height: 12),
         if (p.loading && !p.loaded) const Center(child: CircularProgressIndicator()),
         if (error != null) ...[

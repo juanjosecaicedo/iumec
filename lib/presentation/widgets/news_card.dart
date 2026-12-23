@@ -47,7 +47,7 @@ class NewsCard extends StatelessWidget {
                         const SizedBox(height: 14),
                         Text(
                           news.title,
-                          style: const TextStyle(fontSize: 19, height: 1.3, fontWeight: FontWeight.w700),
+                          style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700, height: 1.3),
                         ),
                         if (text.isNotEmpty) ...[
                           const SizedBox(height: 6),
