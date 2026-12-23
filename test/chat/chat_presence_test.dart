@@ -58,7 +58,9 @@ void main() {
     expect(find.text('online'), findsOneWidget);
     online.add(false);
     await tester.pump();
-    expect(find.textContaining('last seen today at'), findsOneWidget);
+    await tester.pump();
+    final texts = tester.widgetList<Text>(find.byType(Text)).map((t) => t.data);
+    expect(texts.any((t) => t != null && t.startsWith('last seen today at')), isTrue, reason: '$texts');
     await online.close();
   });
 }
