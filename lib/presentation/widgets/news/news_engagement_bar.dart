@@ -52,48 +52,41 @@ class NewsEngagementBar extends StatelessWidget {
     );
   }
 
-  Widget _actions(BuildContext context, NewsEngagementProvider provider, NewsEngagement e) => LayoutBuilder(
-    builder: (context, box) {
-      final roomy = box.maxWidth >= MediaQuery.textScalerOf(context).scale(340);
-      final comment = NewsActionButton(
-        icon: Icons.chat_bubble_outline_rounded,
-        label: roomy ? context.tr('Comentar') : null,
-        tooltip: context.tr('Comentar'),
-        onPressed: onComment,
-      );
-      return Row(
-        children: [
-          Expanded(
-            child: Row(
-              children: [
-                Flexible(
-                  child: NewsActionButton(
-                    icon: e.isLiked ? Icons.favorite_rounded : Icons.favorite_border_rounded,
-                    label: context.tr('Me gusta'),
-                    tooltip: context.tr('Me gusta'),
-                    active: e.isLiked,
-                    onPressed: () => _run(context, provider.toggleLike(news)),
-                  ),
-                ),
-                if (roomy) Flexible(child: comment) else comment,
-                Builder(
-                  builder: (context) => NewsActionButton(
-                    icon: Icons.ios_share_rounded,
-                    tooltip: context.tr('Compartir'),
-                    onPressed: () => shareNews(context, news, provider),
-                  ),
-                ),
-              ],
+  Widget _actions(BuildContext context, NewsEngagementProvider provider, NewsEngagement e) => Row(
+    children: [
+      Expanded(
+        child: Row(
+          children: [
+            Flexible(
+              child: NewsActionButton(
+                icon: e.isLiked ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+                label: context.tr('Me gusta'),
+                tooltip: context.tr('Me gusta'),
+                active: e.isLiked,
+                onPressed: () => _run(context, provider.toggleLike(news)),
+              ),
             ),
-          ),
-          NewsActionButton(
-            icon: e.isSaved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
-            tooltip: context.tr(e.isSaved ? 'Quitar de guardadas' : 'Guardar'),
-            active: e.isSaved,
-            onPressed: () => _run(context, provider.toggleSave(news)),
-          ),
-        ],
-      );
-    },
+            NewsActionButton(
+              icon: Icons.chat_bubble_outline_rounded,
+              tooltip: context.tr('Comentar'),
+              onPressed: onComment,
+            ),
+            Builder(
+              builder: (context) => NewsActionButton(
+                icon: Icons.ios_share_rounded,
+                tooltip: context.tr('Compartir'),
+                onPressed: () => shareNews(context, news, provider),
+              ),
+            ),
+          ],
+        ),
+      ),
+      NewsActionButton(
+        icon: e.isSaved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
+        tooltip: context.tr(e.isSaved ? 'Quitar de guardadas' : 'Guardar'),
+        active: e.isSaved,
+        onPressed: () => _run(context, provider.toggleSave(news)),
+      ),
+    ],
   );
 }

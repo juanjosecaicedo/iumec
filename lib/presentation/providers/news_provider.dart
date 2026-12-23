@@ -37,8 +37,9 @@ class NewsProvider extends ChangeNotifier {
   static const allFilter = 'all';
   static const savedFilter = 'saved';
 
-  /// The API's category keys, plus "all" and what the member saved.
-  static const filters = [allFilter, 'announcement', 'event', 'campaign', 'testimony', savedFilter];
+  /// The API's category keys, after "all" and what the member saved,
+  /// which stay in sight on a phone.
+  static const filters = [allFilter, savedFilter, 'announcement', 'event', 'campaign', 'testimony'];
 
   Future<void> loadFirst({int? memberId, String? documentNumber}) async {
     if (_loading) return;

@@ -1,14 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
-import 'news_leave_dialog.dart';
 
 /// Title of the feed, which turns into a search box.
 class NewsListAppBar extends StatefulWidget implements PreferredSizeWidget {
   final String? memberName;
   final ValueChanged<String> onSearch;
-  final VoidCallback onLeave;
 
-  const NewsListAppBar({super.key, this.memberName, required this.onSearch, required this.onLeave});
+  const NewsListAppBar({super.key, this.memberName, required this.onSearch});
 
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
@@ -33,10 +31,6 @@ class _NewsListAppBarState extends State<NewsListAppBar> {
       widget.onSearch('');
     }
     setState(() => _searching = !_searching);
-  }
-
-  Future<void> _confirmLeave() async {
-    if (await showNewsLeaveDialog(context) && mounted) widget.onLeave();
   }
 
   @override
@@ -69,11 +63,6 @@ class _NewsListAppBarState extends State<NewsListAppBar> {
           tooltip: context.tr(_searching ? 'Cerrar búsqueda' : 'Buscar'),
           onPressed: _toggleSearch,
           icon: Icon(_searching ? Icons.close_rounded : Icons.search_rounded),
-        ),
-        IconButton(
-          tooltip: context.tr('Cambiar identificación'),
-          onPressed: _confirmLeave,
-          icon: const Icon(Icons.logout_outlined),
         ),
       ],
     );

@@ -52,11 +52,6 @@ class _NewsListViewState extends State<NewsListView> {
     ),
   );
 
-  void _leave() {
-    _news.reset();
-    context.read<MemberSessionProvider>().clearSession();
-  }
-
   @override
   Widget build(BuildContext context) {
     final selected = context.select<NewsProvider, String>((p) => p.selectedCategory);
@@ -64,7 +59,6 @@ class _NewsListViewState extends State<NewsListView> {
       appBar: NewsListAppBar(
         memberName: context.watch<MemberSessionProvider>().profile?.fullName,
         onSearch: _search,
-        onLeave: _leave,
       ),
       body: Column(
         children: [

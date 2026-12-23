@@ -64,7 +64,10 @@ class _NewsDetailBodyState extends State<NewsDetailBody> {
                   children: [
                     NewsAuthorRow(news: news),
                     const SizedBox(height: 16),
-                    Text(news.title, style: const TextStyle(fontSize: 24, height: 1.25, fontWeight: FontWeight.w700)),
+                    Text(
+                      news.title,
+                      style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w700),
+                    ),
                   ],
                 ),
               ),

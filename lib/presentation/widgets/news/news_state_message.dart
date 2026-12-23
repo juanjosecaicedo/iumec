@@ -25,7 +25,7 @@ class NewsStateMessage extends StatelessWidget {
             Text(
               title,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+              style: Theme.of(context).textTheme.headlineSmall,
             ),
             if (text != null) ...[
               const SizedBox(height: 6),
