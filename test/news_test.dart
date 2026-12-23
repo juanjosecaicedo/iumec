@@ -18,6 +18,7 @@ class MockNewsRepository implements NewsRepository {
     String? search,
     String? sortBy,
     String? sortOrder,
+    bool saved = false,
   }) async {
     return NewsPage(
       items: [

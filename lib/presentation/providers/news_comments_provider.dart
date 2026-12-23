@@ -1,0 +1,101 @@
+import 'package:flutter/foundation.dart';
+import 'package:injectable/injectable.dart';
+import '../../core/errors/failures.dart';
+import '../../domain/entities/news_comment.dart';
+import '../../domain/usecases/delete_news_comment_usecase.dart';
+import '../../domain/usecases/get_news_comments_usecase.dart';
+import '../../domain/usecases/post_news_comment_usecase.dart';
+import '../../domain/usecases/set_news_comment_liked_usecase.dart';
+import 'safe_notifier_mixin.dart';
+
+/// Comments of one news entry and who is being answered.
+@injectable
+class NewsCommentsProvider extends ChangeNotifier with SafeNotifierMixin {
+  final GetNewsCommentsUseCase _get;
+  final PostNewsCommentUseCase _post;
+  final DeleteNewsCommentUseCase _delete;
+  final SetNewsCommentLikedUseCase _setLiked;
+
+  NewsCommentsProvider(this._get, this._post, this._delete, this._setLiked);
+
+  int _newsId = 0;
+  List<NewsComment> _items = [];
+  int _page = 0;
+  int _lastPage = 1;
+  bool _loading = false;
+  bool _sending = false;
+  bool _enabled = true;
+  String? _error;
+  NewsComment? _replyTo;
+
+  List<NewsComment> get items => _items;
+  bool get loading => _loading;
+  bool get sending => _sending;
+  bool get enabled => _enabled;
+  bool get loaded => _page > 0;
+  bool get hasMore => _page < _lastPage;
+  String? get error => _error;
+  NewsComment? get replyTo => _replyTo;
+
+  Future<void> open(int newsId) {
+    _newsId = newsId;
+    return refresh();
+  }
+
+  Future<void> refresh() => _load(1);
+
+  Future<void> loadMore() async {
+    if (hasMore) await _load(_page + 1);
+  }
+
+  Future<void> _load(int page) async {
+    if (_loading) return;
+    _loading = true;
+    _error = null;
+    notifyListeners();
+    try {
+      final result = await _get(_newsId, page: page);
+      _items = page == 1 ? result.items : [..._items, ...result.items];
+      _page = result.currentPage;
+      _lastPage = result.lastPage;
+      _enabled = result.commentsEnabled;
+    } on Failure catch (f) {
+      _error = f.message;
+    }
+    _loading = false;
+    notifyListeners();
+  }
+
+  void setReplyTo(NewsComment? comment) {
+    _replyTo = comment;
+    notifyListeners();
+  }
+
+  /// Returns an error message, or null when posted.
+  Future<String?> send(String body) => _run(() async {
+    await _post(_newsId, body: body.trim(), parentId: _replyTo?.id);
+    _replyTo = null;
+  });
+
+  Future<String?> remove(NewsComment comment) => _run(() => _delete(_newsId, comment.id));
+
+  Future<String?> toggleLike(NewsComment comment) =>
+      _run(() => _setLiked(_newsId, comment.id, liked: !comment.isLiked));
+
+  /// Runs a change and reloads the first page, so order and totals stay right.
+  Future<String?> _run(Future<void> Function() action) async {
+    if (_sending) return null;
+    _sending = true;
+    notifyListeners();
+    String? message;
+    try {
+      await action();
+    } on Failure catch (f) {
+      message = f.message;
+    }
+    _sending = false;
+    notifyListeners();
+    if (message == null) await refresh();
+    return message;
+  }
+}

@@ -1,4 +1,6 @@
 import '../../domain/entities/news.dart';
+import 'json_readers.dart';
+import 'news_engagement_model.dart';
 
 class NewsModel extends News {
   const NewsModel({
@@ -16,6 +18,11 @@ class NewsModel extends News {
     super.imageUrl,
     super.createdAt,
     super.updatedAt,
+    super.authorName,
+    super.authorAvatarUrl,
+    super.commentsEnabled,
+    super.publicUrl,
+    super.engagement,
   });
 
   static DateTime? _parseDate(dynamic raw) {
@@ -72,6 +79,8 @@ class NewsModel extends News {
       }
     }
 
+    final author = readMap(attrs['author']) ?? const {};
+
     return NewsModel(
       id: int.tryParse(json['id']?.toString() ?? '') ??
           (attrs['id'] as num?)?.toInt() ??
@@ -89,6 +98,11 @@ class NewsModel extends News {
       imageUrl: imageUrl,
       createdAt: _parseDate(attrs['created_at']),
       updatedAt: _parseDate(attrs['updated_at']),
+      authorName: readStr(author['name']),
+      authorAvatarUrl: readStr(author['avatar']),
+      commentsEnabled: readBool(attrs['comments_enabled'], true),
+      publicUrl: readStr(attrs['public_url']),
+      engagement: NewsEngagementModel.fromJson(attrs),
     );
   }
 

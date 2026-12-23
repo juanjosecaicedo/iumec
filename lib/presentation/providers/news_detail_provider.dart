@@ -3,9 +3,10 @@ import 'package:injectable/injectable.dart';
 import '../../core/errors/failures.dart';
 import '../../domain/entities/news.dart';
 import '../../domain/usecases/get_news_detail_usecase.dart';
+import 'safe_notifier_mixin.dart';
 
 @injectable
-class NewsDetailProvider extends ChangeNotifier {
+class NewsDetailProvider extends ChangeNotifier with SafeNotifierMixin {
   final GetNewsDetailUseCase _getNewsDetail;
 
   NewsDetailProvider(this._getNewsDetail);

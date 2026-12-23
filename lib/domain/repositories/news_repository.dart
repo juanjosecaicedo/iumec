@@ -11,6 +11,7 @@ abstract class NewsRepository {
     String? search,
     String? sortBy,
     String? sortOrder,
+    bool saved = false,
   });
 
   Future<News> getNewsDetail({

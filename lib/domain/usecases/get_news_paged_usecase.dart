@@ -11,6 +11,7 @@ class GetNewsPagedParams {
   final String? search;
   final String? sortBy;
   final String? sortOrder;
+  final bool saved;
 
   const GetNewsPagedParams({
     this.memberId,
@@ -21,6 +22,7 @@ class GetNewsPagedParams {
     this.search,
     this.sortBy,
     this.sortOrder,
+    this.saved = false,
   });
 }
 
@@ -40,6 +42,7 @@ class GetNewsPagedUseCase {
       search: params.search,
       sortBy: params.sortBy,
       sortOrder: params.sortOrder,
+      saved: params.saved,
     );
   }
 }

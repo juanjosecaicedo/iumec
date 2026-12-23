@@ -28,6 +28,7 @@ import 'translations_worship_songs_en.dart';
 import 'translations_worship_templates_en.dart';
 import 'translations_kids_checkin_en.dart';
 import 'translations_prayer_wall_en.dart';
+import 'translations_news_en.dart';
 
 const Map<String, String> enTranslations = {
   ...churchesEn,
@@ -59,6 +60,7 @@ const Map<String, String> enTranslations = {
   ...worshipTemplatesEn,
   ...metronomeEn,
   ...prayerWallEn,
+  ...newsEn,
   ...kidsCheckinEn,
   '+Palabra +Fe +Acción': '+Word +Faith +Action',
   'Abrir Enlace de Reunión (Zoom / Teams)': 'Open Meeting Link (Zoom / Teams)',
@@ -130,7 +132,6 @@ const Map<String, String> enTranslations = {
   'Cómo llegar': 'Directions',
   'Decisiones': 'Decisions',
   'Descripción': 'Description',
-  'Detalle de Noticia': 'News Detail',
   'Detalle de asistencia': 'Attendance Detail',
   'Detalle de cita': 'Appointment Detail',
   'Detalle de oportunidad': 'Opportunity Detail',

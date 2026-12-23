@@ -14,6 +14,7 @@ import '../../presentation/screens/daily_challenge/daily_challenge_routes.dart';
 import '../../presentation/screens/daily_challenge/daily_challenge_shell_screen.dart';
 import '../../presentation/screens/daily_challenge/friends/friends_challenge_screen.dart';
 import '../../presentation/screens/kids/kids_shell_screen.dart';
+import '../../presentation/screens/news/news_detail_screen.dart';
 import '../../presentation/screens/prayer_requests_shell_screen.dart';
 
 @lazySingleton
@@ -78,6 +79,11 @@ class NotificationNavigationService {
     } else if (type != null && type.startsWith('prayer_')) {
       // Someone prayed, encouraged, an urgent request or a renewal reminder.
       await _openPrayerWall();
+    } else if (type == 'news_published' || type == 'news_comment_reply') {
+      final newsId = int.tryParse('${data['news_id'] ?? ''}');
+      if (newsId != null) {
+        await _push((_) => NewsDetailScreen.page(newsId: newsId, openComments: type == 'news_comment_reply'));
+      }
     }
   }
 

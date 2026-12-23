@@ -1,3 +1,5 @@
+import 'news_engagement.dart';
+
 class News {
   final int id;
   final String title;
@@ -13,6 +15,13 @@ class News {
   final String? imageUrl;
   final DateTime? createdAt;
   final DateTime? updatedAt;
+  final String? authorName;
+  final String? authorAvatarUrl;
+  final bool commentsEnabled;
+
+  /// Page anyone can open; null when the entry is only for some members.
+  final String? publicUrl;
+  final NewsEngagement engagement;
 
   const News({
     required this.id,
@@ -29,5 +38,10 @@ class News {
     this.imageUrl,
     this.createdAt,
     this.updatedAt,
+    this.authorName,
+    this.authorAvatarUrl,
+    this.commentsEnabled = true,
+    this.publicUrl,
+    this.engagement = const NewsEngagement(),
   });
 }
