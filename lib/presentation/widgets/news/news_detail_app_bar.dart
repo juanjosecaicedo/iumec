@@ -13,7 +13,7 @@ class NewsDetailAppBar extends StatelessWidget implements PreferredSizeWidget {
     final cs = Theme.of(context).colorScheme;
     return AppBar(
       toolbarHeight: 60,
-      titleSpacing: 0,
+      titleSpacing: Navigator.canPop(context) ? 0 : 16,
       shape: Border(bottom: BorderSide(color: cs.outlineVariant)),
       title: Text(
         context.tr('Noticia'),

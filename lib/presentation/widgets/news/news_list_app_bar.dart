@@ -40,7 +40,7 @@ class _NewsListAppBarState extends State<NewsListAppBar> {
     final name = widget.memberName;
     return AppBar(
       toolbarHeight: 60,
-      titleSpacing: 0,
+      titleSpacing: Navigator.canPop(context) ? 0 : 16,
       shape: Border(bottom: BorderSide(color: cs.outlineVariant)),
       title: _searching
           ? TextField(
