@@ -10,10 +10,12 @@ const _changes = {
   'pusher_internal:subscription_succeeded',
   'message.sent',
   'message.read',
+  'message.edited',
   'message.deleted',
   r'App\Events\ChatMessageSent',
   r'App\Events\ChatMessageRead',
   r'App\Events\ChatMessageDeleted',
+  r'App\Events\ChatMessageEdited',
 };
 
 @LazySingleton(as: ChatRealtimeRepository)

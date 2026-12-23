@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../providers/worship_conversation_provider.dart';
-import 'worship_chat_message_actions.dart';
+import 'worship_chat_message_menu.dart';
 import 'worship_chat_message_list.dart';
 
 /// The messages of an open conversation, or a hint while there are none.
@@ -28,7 +28,12 @@ class WorshipConversationMessages extends StatelessWidget {
       loadingOlder: provider.loadingOlder,
       onNearTop: provider.loadOlder,
       onRetry: provider.retry,
-      onActions: (m) => deleteWorshipChatMessage(context, provider, m),
+      onActions: (m) => openWorshipChatMessageMenu(
+        context,
+        provider,
+        m,
+        memberId: memberId,
+      ),
     );
   }
 }

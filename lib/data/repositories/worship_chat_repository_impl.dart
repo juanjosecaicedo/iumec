@@ -34,6 +34,13 @@ class WorshipChatRepositoryImpl implements WorshipChatRepository {
   }) => _remote.sendMessage(conversationId, body, files: files);
 
   @override
+  Future<WorshipChatMessage> editMessage(
+    int conversationId,
+    int messageId,
+    String body,
+  ) => _remote.editMessage(conversationId, messageId, body);
+
+  @override
   Future<void> deleteMessage(
     int conversationId,
     int messageId, {

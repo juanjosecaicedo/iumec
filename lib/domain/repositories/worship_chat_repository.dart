@@ -22,6 +22,13 @@ abstract class WorshipChatRepository {
     List<WorshipUpload> files = const [],
   });
 
+  /// Changes the text of the member's own message; returns it as saved.
+  Future<WorshipChatMessage> editMessage(
+    int conversationId,
+    int messageId,
+    String body,
+  );
+
   Future<void> deleteMessage(
     int conversationId,
     int messageId, {

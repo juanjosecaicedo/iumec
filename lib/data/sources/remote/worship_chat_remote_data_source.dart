@@ -57,6 +57,24 @@ class WorshipChatRemoteDataSource {
     return message;
   }
 
+  /// Only the member's own text messages, for 15 minutes after sending.
+  Future<WorshipChatMessage> editMessage(
+    int conversationId,
+    int messageId,
+    String body,
+  ) async {
+    final json = await _api.patch(
+      'chat/conversations/$conversationId/messages/$messageId',
+      body: {'body': body},
+    );
+    final data = json['data'];
+    final message = data is Map<String, dynamic>
+        ? WorshipChatMessageModel.tryFromJson(data)
+        : null;
+    if (message == null) throw StateError('Invalid message response');
+    return message;
+  }
+
   /// [forEveryone] only works on the member's own messages, for 48 hours.
   Future<void> deleteMessage(
     int conversationId,

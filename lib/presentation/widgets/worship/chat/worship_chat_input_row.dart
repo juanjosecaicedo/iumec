@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../core/utils/chat_file_picker.dart';
+import '../../../../domain/entities/worship_chat_message.dart';
 import '../../../../domain/entities/worship_upload.dart';
 import 'worship_chat_attach_button.dart';
+import 'worship_chat_edit_banner.dart';
 import 'worship_chat_text_field.dart';
 
 /// Attach button, message field (with the emoji button inside) and send button.
@@ -15,6 +17,10 @@ class WorshipChatInputRow extends StatelessWidget {
   final VoidCallback onFieldTap;
   final Widget emojiButton;
 
+  /// While a message is edited: its banner above, no files, a check to save.
+  final WorshipChatMessage? editing;
+  final VoidCallback? onCancelEdit;
+
   const WorshipChatInputRow({
     super.key,
     required this.controller,
@@ -24,18 +30,21 @@ class WorshipChatInputRow extends StatelessWidget {
     required this.onSubmit,
     required this.onFieldTap,
     required this.emojiButton,
+    this.editing,
+    this.onCancelEdit,
   });
 
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    return Padding(
+    final edit = editing;
+    final row = Padding(
       padding: const EdgeInsets.fromLTRB(4, 8, 12, 8),
       child: Row(
         children: [
           WorshipChatAttachButton(
             onPicked: onPicked,
-            enabled: fileCount < chatMaxFiles,
+            enabled: edit == null && fileCount < chatMaxFiles,
           ),
           Expanded(
             child: Stack(
@@ -54,17 +63,25 @@ class WorshipChatInputRow extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           IconButton(
-            tooltip: context.tr('Enviar'),
+            tooltip: context.tr(edit == null ? 'Enviar' : 'Guardar'),
             onPressed: onSubmit,
             style: IconButton.styleFrom(
               minimumSize: const Size(44, 44),
               backgroundColor: cs.primaryContainer,
               foregroundColor: cs.onPrimaryContainer,
             ),
-            icon: const Icon(Icons.send_outlined),
+            icon: Icon(edit == null ? Icons.send_outlined : Icons.check),
           ),
         ],
       ),
+    );
+    if (edit == null) return row;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        WorshipChatEditBanner(message: edit, onCancel: onCancelEdit ?? () {}),
+        row,
+      ],
     );
   }
 }

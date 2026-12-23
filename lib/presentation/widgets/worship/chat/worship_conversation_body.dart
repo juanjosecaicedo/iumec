@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../../../core/l10n/app_strings.dart';
 import '../../../providers/worship_conversation_provider.dart';
 import 'worship_chat_composer.dart';
 import 'worship_chat_typing_line.dart';
@@ -32,6 +33,15 @@ class WorshipConversationBody extends StatelessWidget {
         WorshipChatTypingLine(typers: provider.typers),
         WorshipChatComposer(
           onTextChanged: onTextChanged,
+          editing: provider.editing,
+          onCancelEdit: provider.cancelEdit,
+          onEdit: (text) async {
+            final error = await provider.saveEdit(text);
+            if (error == null || !context.mounted) return;
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(context.tr(error))),
+            );
+          },
           onSend: (t, files) =>
               provider.send(t, memberId: memberId, name: name, files: files),
         ),

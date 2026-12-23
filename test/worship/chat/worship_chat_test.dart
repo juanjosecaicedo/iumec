@@ -11,6 +11,7 @@ import 'package:iumec/domain/entities/chat_realtime.dart';
 import 'package:iumec/domain/repositories/chat_realtime_repository.dart';
 import 'package:iumec/domain/repositories/worship_chat_repository.dart';
 import 'package:iumec/domain/usecases/delete_worship_chat_message_usecase.dart';
+import 'package:iumec/domain/usecases/edit_worship_chat_message_usecase.dart';
 import 'package:iumec/domain/usecases/get_worship_chat_messages_usecase.dart';
 import 'package:iumec/domain/usecases/get_worship_chats_usecase.dart';
 import 'package:iumec/domain/usecases/mark_worship_chat_read_usecase.dart';
@@ -113,6 +114,19 @@ class FakeRepo implements WorshipChatRepository {
     );
   }
 
+  final edits = <String>[];
+
+  @override
+  Future<WorshipChatMessage> editMessage(int c, int messageId, String body) async {
+    if (failSend) throw const ForbiddenFailure('No se puede editar');
+    edits.add(body);
+    return WorshipChatMessageModel.tryFromJson({
+      ...msgJson(messageId, body),
+      'edited_at': '2026-12-22T21:00:00Z',
+      'can_edit': true,
+    })!;
+  }
+
   @override
   Future<void> deleteMessage(
     int c,
@@ -176,6 +190,7 @@ WorshipConversationProvider build(FakeRepo r, [FakeRealtime? live]) =>
       DeleteWorshipChatMessageUseCase(r),
       WatchChatConversationUseCase(live ?? FakeRealtime()),
       SendChatTypingUseCase(live ?? FakeRealtime()),
+      EditWorshipChatMessageUseCase(r),
     );
 
 WorshipChatsProvider chatsProvider(FakeRepo r, [FakeRealtime? live]) =>
