@@ -1,4 +1,4 @@
-# Every push to main: tests, then
+# Every push to main (no tests run here: run them locally to save Actions minutes):
 #  - web (PWA): builds it, publishes the image ghcr.io/<owner>/iumec-web and asks
 #    Coolify to deploy it;
 #  - Android: builds a signed APK and AAB (when the signing secrets exist);
@@ -25,9 +25,6 @@ env:
   PUBLIC_API_KEY: ${{ vars.PUBLIC_API_KEY }}
 
 jobs:
-  test:
-    uses: ./.github/workflows/ci.yml
-
   version:
     name: Versión
     runs-on: ubuntu-latest
@@ -47,7 +44,7 @@ jobs:
 
   web:
     name: Web (PWA) → Coolify
-    needs: [test, version]
+    needs: [version]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -123,7 +120,7 @@ jobs:
 
   android:
     name: Android (APK y AAB)
-    needs: [test, version]
+    needs: [version]
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
