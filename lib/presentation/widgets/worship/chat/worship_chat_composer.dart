@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../../core/utils/chat_file_picker.dart';
 import '../../../../design_system.dart';
+import '../../../../domain/entities/worship_chat_message.dart';
 import '../../../../domain/entities/worship_upload.dart';
 import '../../../providers/emoji_picker_provider.dart';
 import 'emoji/chat_emoji_host.dart';
+import 'worship_chat_edit_host.dart';
 import 'worship_chat_input_row.dart';
 import 'worship_chat_pending_files.dart';
 
@@ -13,12 +15,18 @@ class WorshipChatComposer extends StatefulWidget {
 
   /// Every change of the text, typed or not; used to tell others one writes.
   final ValueChanged<String>? onTextChanged;
+  final WorshipChatMessage? editing; // sending then calls [onEdit]
+  final ValueChanged<String>? onEdit;
+  final VoidCallback? onCancelEdit;
 
   const WorshipChatComposer({
     super.key,
     required this.onSend,
     this.emojiPicker,
     this.onTextChanged,
+    this.editing,
+    this.onEdit,
+    this.onCancelEdit,
   });
 
   @override
@@ -26,7 +34,7 @@ class WorshipChatComposer extends StatefulWidget {
 }
 
 class _WorshipChatComposerState extends State<WorshipChatComposer>
-    with ChatEmojiHost {
+    with ChatEmojiHost, ChatEditHost {
   final _controller = TextEditingController();
   final _focus = FocusNode();
   List<WorshipUpload> _files = [];
@@ -57,6 +65,7 @@ class _WorshipChatComposerState extends State<WorshipChatComposer>
   );
 
   void _submit() {
+    if (submitEdit()) return;
     final text = _controller.text.trim();
     if (text.isEmpty && _files.isEmpty) return;
     final files = _files;
@@ -82,6 +91,8 @@ class _WorshipChatComposerState extends State<WorshipChatComposer>
         onPicked: _add,
         onSubmit: _submit,
         onFieldTap: () => closeEmojisOnFieldTap(compact),
+        editing: widget.editing,
+        onCancelEdit: widget.onCancelEdit,
         emojiButton: parts.button(),
       ),
     ]);

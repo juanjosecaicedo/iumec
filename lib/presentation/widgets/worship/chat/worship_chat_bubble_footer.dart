@@ -31,12 +31,15 @@ class WorshipChatBubbleFooter extends StatelessWidget {
       );
     }
     final sending = message.status == WorshipChatMessageStatus.sending;
+    final hour = worshipChatHour(message.createdAt, locale);
     return Padding(
       padding: const EdgeInsets.only(top: 2, left: 4, right: 4),
       child: Text(
         sending
             ? context.tr('Enviando…')
-            : worshipChatHour(message.createdAt, locale),
+            : message.editedAt != null
+            ? '${context.tr('Editado')} · $hour'
+            : hour,
         style: TextStyle(fontSize: 11, color: cs.onSurfaceVariant),
       ),
     );

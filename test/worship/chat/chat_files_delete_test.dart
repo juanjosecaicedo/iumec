@@ -114,6 +114,10 @@ void main() {
     expect(find.byTooltip('Attach'), findsOneWidget);
     await tester.longPress(find.text('Me equivoqué'));
     await tester.pumpAndSettle();
+    expect(find.text('Copy'), findsOneWidget);
+    expect(find.text('Edit'), findsNothing, reason: 'sent more than 15 minutes ago');
+    await tester.tap(find.text('Delete'));
+    await tester.pumpAndSettle();
     expect(find.text('Delete for me'), findsOneWidget);
     await tester.tap(find.text('Delete for everyone'));
     await tester.pumpAndSettle();

@@ -51,6 +51,15 @@ class WorshipChatMessage {
   /// The member sent it less than 48 hours ago.
   final bool canDeleteForEveryone;
 
+  /// When its sender last changed the text, to show "Edited"; null if never.
+  final DateTime? editedAt;
+
+  /// The API lets the member change its text (theirs, with text, recent).
+  final bool canEdit;
+
+  /// How long its sender may still change the text, as in WhatsApp.
+  static const editWindow = Duration(minutes: 15);
+
   const WorshipChatMessage({
     required this.id,
     required this.senderType,
@@ -69,7 +78,13 @@ class WorshipChatMessage {
     this.pendingFiles = const [],
     this.isDeleted = false,
     this.canDeleteForEveryone = false,
+    this.editedAt,
+    this.canEdit = false,
   });
+
+  /// Whether the member may still change the text right now.
+  bool editableAt(DateTime now) =>
+      canEdit && !isDeleted && now.difference(createdAt) < editWindow;
 
   bool isMine(int memberId) =>
       !isSystem && senderType == 'member' && senderId == memberId;
@@ -90,10 +105,26 @@ class WorshipChatMessage {
     ),
   );
 
+  /// The same message with the text its sender just wrote.
+  WorshipChatMessage edited(String newBody, DateTime at) =>
+      _copy(body: newBody, editedAt: at);
+
+  /// Its quote, once the quoted message got a new text.
+  WorshipChatMessage withQuoteBody(String newBody) => _copy(
+    quote: WorshipChatQuote(
+      id: quote?.id,
+      senderName: quote?.senderName ?? '',
+      body: newBody,
+      isDeleted: quote?.isDeleted ?? false,
+    ),
+  );
+
   WorshipChatMessage _copy({
     WorshipChatMessageStatus? status,
     WorshipChatQuote? quote,
     bool deleted = false,
+    String? body,
+    DateTime? editedAt,
   }) => WorshipChatMessage(
     id: id,
     senderType: senderType,
@@ -101,7 +132,7 @@ class WorshipChatMessage {
     senderName: senderName,
     senderColor: senderColor,
     senderAvatarUrl: senderAvatarUrl,
-    body: deleted ? '' : body,
+    body: deleted ? '' : (body ?? this.body),
     hasAttachment: !deleted && hasAttachment,
     createdAt: createdAt,
     status: status ?? this.status,
@@ -112,6 +143,8 @@ class WorshipChatMessage {
     pendingFiles: deleted ? const [] : pendingFiles,
     isDeleted: deleted || isDeleted,
     canDeleteForEveryone: !deleted && canDeleteForEveryone,
+    editedAt: deleted ? null : (editedAt ?? this.editedAt),
+    canEdit: !deleted && canEdit,
   );
 }
 

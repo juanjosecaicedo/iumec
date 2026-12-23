@@ -26,6 +26,8 @@ import 'package:iumec/domain/usecases/watch_chat_conversation_usecase.dart'
     as _i9884;
 import 'package:iumec/domain/usecases/watch_chat_inbox_usecase.dart' as _i9885;
 import 'package:iumec/domain/usecases/send_chat_typing_usecase.dart' as _i9886;
+import 'package:iumec/domain/usecases/edit_worship_chat_message_usecase.dart'
+    as _i9895;
 import 'package:iumec/data/repositories/emoji_repository_impl.dart' as _i9931;
 import 'package:iumec/data/sources/local/emoji_local_data_source.dart' as _i9932;
 import 'package:iumec/domain/repositories/emoji_repository.dart' as _i9933;
@@ -1841,6 +1843,11 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i28.WorshipChatRepository>(),
       ),
     );
+    gh.lazySingleton<_i9895.EditWorshipChatMessageUseCase>(
+      () => _i9895.EditWorshipChatMessageUseCase(
+        gh<_i28.WorshipChatRepository>(),
+      ),
+    );
     gh.factory<_i373.WorshipConversationProvider>(
       () => _i373.WorshipConversationProvider(
         gh<_i814.GetWorshipChatMessagesUseCase>(),
@@ -1849,6 +1856,7 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i9210.DeleteWorshipChatMessageUseCase>(),
         gh<_i9884.WatchChatConversationUseCase>(),
         gh<_i9886.SendChatTypingUseCase>(),
+        gh<_i9895.EditWorshipChatMessageUseCase>(),
       ),
     );
     gh.lazySingleton<_i453.CreateWorshipUnavailabilityUseCase>(

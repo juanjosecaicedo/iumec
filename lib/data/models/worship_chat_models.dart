@@ -43,6 +43,8 @@ class WorshipChatMessageModel {
       attachments: _attachments(attachments),
       isDeleted: json['is_deleted'] == true,
       canDeleteForEveryone: json['can_delete_for_everyone'] == true,
+      editedAt: _date(json['edited_at']),
+      canEdit: json['can_edit'] == true,
     );
   }
 

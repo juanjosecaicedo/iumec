@@ -6,6 +6,7 @@ import '../../domain/entities/chat_realtime.dart';
 import '../../domain/entities/worship_chat_message.dart';
 import '../../domain/entities/worship_upload.dart';
 import '../../domain/usecases/delete_worship_chat_message_usecase.dart';
+import '../../domain/usecases/edit_worship_chat_message_usecase.dart';
 import '../../domain/usecases/get_worship_chat_messages_usecase.dart';
 import '../../domain/usecases/mark_worship_chat_read_usecase.dart';
 import '../../domain/usecases/send_chat_typing_usecase.dart';
@@ -23,6 +24,7 @@ class WorshipConversationProvider extends ChangeNotifier
   final DeleteWorshipChatMessageUseCase _delete;
   final WatchChatConversationUseCase _watch;
   final SendChatTypingUseCase _sendTyping;
+  final EditWorshipChatMessageUseCase _edit;
   WorshipConversationProvider(
     this._getMessages,
     this._send,
@@ -30,6 +32,7 @@ class WorshipConversationProvider extends ChangeNotifier
     this._delete,
     this._watch,
     this._sendTyping,
+    this._edit,
   );
 
   static const typingFor = Duration(seconds: 6);
@@ -47,6 +50,7 @@ class WorshipConversationProvider extends ChangeNotifier
   final Map<String, Timer> _typerTimers = {};
   bool _polling = false;
   bool _pollAgain = false;
+  WorshipChatMessage? _editing;
 
   int get conversationId => _conversationId;
   List<WorshipChatMessage> get messages => _messages;
@@ -55,6 +59,9 @@ class WorshipConversationProvider extends ChangeNotifier
   bool get hasMore => _hasMore;
   String? get error => _error;
   String? get sendError => _sendError;
+
+  /// The message whose text the member is changing in the message bar.
+  WorshipChatMessage? get editing => _editing;
 
   /// Who is writing now (a name, or null when the name is unknown).
   List<String?> get typers => _typers.values.toList();
@@ -138,9 +145,20 @@ class WorshipConversationProvider extends ChangeNotifier
           .map((m) => m.id)
           .where((id) => _messages.any((m) => m.id == id && !m.isDeleted))
           .toSet();
-      if (fresh.isEmpty && deleted.isEmpty) return;
+      final mine = {for (final m in _messages) m.id: m};
+      final edited = page.items.where((m) {
+        final here = mine[m.id];
+        return here != null &&
+            !m.isDeleted &&
+            m.editedAt != null &&
+            (m.body != here.body || m.editedAt != here.editedAt);
+      }).toList();
+      if (fresh.isEmpty && deleted.isEmpty && edited.isEmpty) return;
       for (final id in deleted) {
         _markDeleted(id);
+      }
+      for (final m in edited) {
+        _applyEdit(m.id, m.body, m.editedAt!);
       }
       if (fresh.isNotEmpty) {
         final pending = _messages.where((m) => m.id < 0).toList();
@@ -271,6 +289,70 @@ class WorshipConversationProvider extends ChangeNotifier
     }
     notifyListeners();
     return null;
+  }
+
+  void startEdit(WorshipChatMessage message) {
+    if (!message.editableAt(DateTime.now())) return;
+    _editing = message;
+    notifyListeners();
+  }
+
+  void cancelEdit() {
+    if (_editing == null) return;
+    _editing = null;
+    notifyListeners();
+  }
+
+  /// Saves the new text of [editing]: shown at once, put back if the API
+  /// refuses. Returns what went wrong, or null.
+  Future<String?> saveEdit(String text) async {
+    final original = _editing;
+    final body = text.trim();
+    if (original == null) return null;
+    if (body.isEmpty) return 'El mensaje no puede quedar vacío.';
+    _editing = null;
+    if (body == original.body) {
+      notifyListeners();
+      return null;
+    }
+    _applyEdit(original.id, body, DateTime.now());
+    notifyListeners();
+    try {
+      final saved = await _edit(_conversationId, original.id, body);
+      _applyEdit(original.id, saved.body, saved.editedAt ?? DateTime.now());
+      notifyListeners();
+      return null;
+    } on Failure catch (f) {
+      _restore(original);
+      return f.message;
+    } catch (_) {
+      _restore(original);
+      return 'No se pudo editar el mensaje.';
+    }
+  }
+
+  void _restore(WorshipChatMessage original) {
+    _messages = [
+      for (final m in _messages)
+        m.id == original.id
+            ? original
+            : m.quote?.id == original.id
+            ? m.withQuoteBody(original.body)
+            : m,
+    ];
+    notifyListeners();
+  }
+
+  /// The new text, on the message and on the quotes of it.
+  void _applyEdit(int id, String body, DateTime at) {
+    _messages = [
+      for (final m in _messages)
+        m.id == id
+            ? m.edited(body, at)
+            : m.quote?.id == id
+            ? m.withQuoteBody(body)
+            : m,
+    ];
   }
 
   /// Leaves the notice and marks the quotes of it as deleted.
