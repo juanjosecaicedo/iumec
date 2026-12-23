@@ -2,10 +2,11 @@
 
 Cada push a `main` ejecuta `.github/workflows/release.yml`:
 
-1. **Pruebas**: `flutter analyze` y `flutter test` (lo mismo que corre en cada PR con `ci.yml`). Si fallan, no se publica nada.
-2. **Web (PWA)**: `flutter build web`, imagen Docker `ghcr.io/juanjosecaicedo/iumec-web` (etiquetas `latest`, `X.Y.Z-N` y `sha-…`) y aviso a Coolify para desplegarla.
-3. **Android**: APK y AAB firmados (si están los secretos de firma).
-4. **Release en GitHub** `vX.Y.Z+N` con el APK y un zip de la web. El APK se puede instalar directo en Android, sin tienda.
+1. **Web (PWA)**: `flutter build web`, imagen Docker `ghcr.io/juanjosecaicedo/iumec-web` (etiquetas `latest`, `X.Y.Z-N` y `sha-…`) y aviso a Coolify para desplegarla.
+2. **Android**: APK y AAB firmados (si están los secretos de firma).
+3. **Release en GitHub** `vX.Y.Z+N` con el APK y un zip de la web. El APK se puede instalar directo en Android, sin tienda.
+
+Las pruebas no corren en GitHub, para ahorrar minutos de Actions: corre `flutter analyze` y `flutter test` en tu equipo antes de fusionar a `main`.
 
 También se puede lanzar a mano en GitHub → Actions → Release → *Run workflow*.
 
