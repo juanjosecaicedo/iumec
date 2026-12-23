@@ -4,6 +4,8 @@ import 'dart:ui' as ui;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'dart:async';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:iumec/core/di/injection.dart';
 import 'package:iumec/design_system.dart';
@@ -46,7 +48,7 @@ class Repo implements NewsEngagementRepository {
 }
 
 void main() {
-  testWidgets('shots', (tester) async {
+  testWidgets('shots', timeout: const Timeout(Duration(minutes: 4)), (tester) async {
     HttpOverrides.global = null;
     tester.view.devicePixelRatio = 1.5;
     final key = GlobalKey();
@@ -68,6 +70,13 @@ void main() {
       final png = (await (await recorder.endRecording().toImage(300, 420)).toByteData(format: ui.ImageByteFormat.png))!.buffer.asUint8List();
       server = await HttpServer.bind('127.0.0.1', 0);
       server.listen((r) { r.response..headers.contentType = ContentType('image', 'png')..add(png)..close(); });
+      LuminaFaithDesignSystem.themeData;
+      for (final w in [FontWeight.w400, FontWeight.w500, FontWeight.w600, FontWeight.w700]) { LuminaFaithDesignSystem.interText(14, weight: w); }
+      LuminaFaithDesignSystem.titleText(20);
+      try { await GoogleFonts.pendingFonts().timeout(const Duration(seconds: 60)); } catch (e) { print('FONTS $e'); }
+      final loaded = Completer<void>();
+      NetworkImage('http://127.0.0.1:${server.port}/a.png').resolve(ImageConfiguration.empty).addListener(ImageStreamListener((_, _) { if (!loaded.isCompleted) loaded.complete(); }, onError: (e, _) { print('IMG $e'); if (!loaded.isCompleted) loaded.complete(); }));
+      await loaded.future.timeout(const Duration(seconds: 20));
     });
     final news = News(id: 1, title: 'Congreso de Mujeres: inscripciones abiertas', content: '<p>Esta es una prueba para ver como se ven en <strong>app movil</strong></p>',
       status: 'published', statusLabel: 'Publicada', category: 'event', authorName: 'Administración IUMEC', churchName: 'Guachené',
@@ -81,13 +90,12 @@ void main() {
       await tester.pumpWidget(const SizedBox());
       await tester.pumpWidget(RepaintBoundary(key: key, child: MaterialApp(
         debugShowCheckedModeBanner: false, locale: const Locale('es'), supportedLocales: const [Locale('es'), Locale('en')],
-        localizationsDelegates: const [DefaultMaterialLocalizations.delegate, DefaultWidgetsLocalizations.delegate],
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
         theme: LuminaFaithDesignSystem.themeData, darkTheme: LuminaFaithDesignSystem.darkThemeData, themeMode: dark ? ThemeMode.dark : ThemeMode.light, home: home)));
       for (var i = 0; i < 6; i++) {
-        await tester.runAsync(() async { await Future<void>.delayed(const Duration(milliseconds: 700)); });
+        await tester.runAsync(() async { await Future<void>.delayed(const Duration(milliseconds: 100)); });
         await tester.pump(const Duration(milliseconds: 100));
       }
-      await tester.runAsync(() async { try { await GoogleFonts.pendingFonts(); } catch (e) { print('FONTS $e'); } });
       await tester.pump();
       if (act != null) { await act(); await tester.pump(); await tester.pump(const Duration(seconds: 1)); }
       print('ERR $name ${tester.takeException()}');

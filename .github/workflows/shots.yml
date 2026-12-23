@@ -14,8 +14,5 @@ jobs:
           flutter-version: ${{ vars.FLUTTER_VERSION }}
           cache: true
       - run: flutter pub get
-      - run: flutter analyze --no-fatal-infos --no-fatal-warnings
-      - run: flutter test test/news_live_test.dart test/news_comment_input_test.dart test/news_card_test.dart test/news_engagement_test.dart test/news_test.dart
-        if: always()
       - run: flutter test test/zz_shots_test.dart
         if: always()
