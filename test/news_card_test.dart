@@ -88,6 +88,7 @@ void main() {
       // Saving sits at the right edge: border, padding and half of its 48 px target.
       expect(tester.getCenter(find.byIcon(Icons.bookmark_border_rounded)).dx, closeTo(width - 17 - 24, 4));
 
+      await tester.ensureVisible(find.byIcon(Icons.bookmark_border_rounded));
       await tester.tap(find.byIcon(Icons.bookmark_border_rounded));
       await tester.pumpAndSettle();
       expect(find.byIcon(Icons.bookmark_rounded), findsOneWidget);
