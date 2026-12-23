@@ -4,7 +4,6 @@ import '../../../../core/utils/chat_file_picker.dart';
 import '../../../../domain/entities/worship_chat_message.dart';
 import '../../../../domain/entities/worship_upload.dart';
 import 'worship_chat_attach_button.dart';
-import 'worship_chat_edit_banner.dart';
 import 'worship_chat_text_field.dart';
 
 /// Attach button, message field (with the emoji button inside) and send button.
@@ -17,9 +16,11 @@ class WorshipChatInputRow extends StatelessWidget {
   final VoidCallback onFieldTap;
   final Widget emojiButton;
 
-  /// While a message is edited: its banner above, no files, a check to save.
+  /// While a message is edited: no files, and a check to save.
   final WorshipChatMessage? editing;
-  final VoidCallback? onCancelEdit;
+
+  /// Over the field: the message being answered or edited.
+  final Widget? banner;
 
   const WorshipChatInputRow({
     super.key,
@@ -31,7 +32,7 @@ class WorshipChatInputRow extends StatelessWidget {
     required this.onFieldTap,
     required this.emojiButton,
     this.editing,
-    this.onCancelEdit,
+    this.banner,
   });
 
   @override
@@ -75,13 +76,8 @@ class WorshipChatInputRow extends StatelessWidget {
         ],
       ),
     );
-    if (edit == null) return row;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        WorshipChatEditBanner(message: edit, onCancel: onCancelEdit ?? () {}),
-        row,
-      ],
-    );
+    final top = banner;
+    if (top == null) return row;
+    return Column(mainAxisSize: MainAxisSize.min, children: [top, row]);
   }
 }

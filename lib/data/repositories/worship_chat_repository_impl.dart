@@ -31,7 +31,13 @@ class WorshipChatRepositoryImpl implements WorshipChatRepository {
     int conversationId,
     String body, {
     List<WorshipUpload> files = const [],
-  }) => _remote.sendMessage(conversationId, body, files: files);
+    int? replyToId,
+  }) => _remote.sendMessage(
+    conversationId,
+    body,
+    files: files,
+    replyToId: replyToId,
+  );
 
   @override
   Future<WorshipChatMessage> editMessage(

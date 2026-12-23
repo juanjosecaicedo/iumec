@@ -4,6 +4,7 @@ import 'worship_chat_bubble.dart';
 import 'worship_chat_deleted_bubble.dart';
 import 'worship_chat_day_separator.dart';
 import 'worship_chat_items.dart';
+import 'worship_chat_swipe_reply.dart';
 import 'worship_chat_system_message.dart';
 
 class WorshipChatMessageList extends StatefulWidget {
@@ -16,6 +17,9 @@ class WorshipChatMessageList extends StatefulWidget {
   /// Long press or right click on a sent message.
   final void Function(WorshipChatMessage) onActions;
 
+  /// Swipe a message to the right to answer it.
+  final void Function(WorshipChatMessage) onReply;
+
   const WorshipChatMessageList({
     super.key,
     required this.messages,
@@ -24,6 +28,7 @@ class WorshipChatMessageList extends StatefulWidget {
     required this.onNearTop,
     required this.onRetry,
     required this.onActions,
+    required this.onReply,
   });
 
   @override
@@ -74,12 +79,14 @@ class _WorshipChatMessageListState extends State<WorshipChatMessageList> {
                 onRetry: () => widget.onRetry(m),
               );
         if (m.id < 0) return bubble;
-        return GestureDetector(
+        final menu = GestureDetector(
           behavior: HitTestBehavior.opaque,
           onLongPress: () => widget.onActions(m),
           onSecondaryTap: () => widget.onActions(m),
           child: bubble,
         );
+        if (m.isDeleted) return menu;
+        return WorshipChatSwipeReply(onReply: () => widget.onReply(m), child: menu);
       },
     );
   }

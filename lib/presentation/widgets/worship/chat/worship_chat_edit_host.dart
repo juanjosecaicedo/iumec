@@ -20,6 +20,8 @@ mixin ChatEditHost
       emojiFocus.requestFocus();
     } else if (message == null && old.editing != null) {
       emojiController.clear();
+    } else if (widget.banner != null && old.banner == null) {
+      emojiFocus.requestFocus(); // answering: straight to the keyboard
     }
   }
 
