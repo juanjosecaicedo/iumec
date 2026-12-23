@@ -20,6 +20,7 @@ class NewsRepositoryImpl implements NewsRepository {
     String? search,
     String? sortBy,
     String? sortOrder,
+    bool saved = false,
   }) {
     return _remote.getNewsPaged(
       memberId: memberId,
@@ -30,6 +31,7 @@ class NewsRepositoryImpl implements NewsRepository {
       search: search,
       sortBy: sortBy,
       sortOrder: sortOrder,
+      saved: saved,
     );
   }
 

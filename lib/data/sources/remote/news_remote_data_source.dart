@@ -28,6 +28,7 @@ class NewsRemoteDataSource {
     String? search,
     String? sortBy,
     String? sortOrder,
+    bool saved = false,
   }) async {
     try {
       final queryParams = <String, String>{
@@ -42,11 +43,14 @@ class NewsRemoteDataSource {
       if (documentNumber != null && documentNumber.isNotEmpty) {
         queryParams['document_number'] = documentNumber;
       }
-      if (category != null && category.isNotEmpty && category != 'Todos') {
+      if (category != null && category.isNotEmpty) {
         queryParams['category'] = category;
       }
       if (search != null && search.trim().isNotEmpty) {
         queryParams['search'] = search.trim();
+      }
+      if (saved) {
+        queryParams['saved'] = '1';
       }
       if (sortBy != null && sortBy.isNotEmpty) {
         queryParams['sort_by'] = sortBy;

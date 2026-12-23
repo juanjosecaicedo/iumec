@@ -19,7 +19,7 @@ class NewsProvider extends ChangeNotifier {
   String? _error;
 
   String _searchQuery = '';
-  String _selectedCategory = 'Todos';
+  String _selectedCategory = allFilter;
 
   List<News> get items => _items;
   int get currentPage => _currentPage;
@@ -32,15 +32,13 @@ class NewsProvider extends ChangeNotifier {
   bool get isEmpty => !_loading && _error == null && _items.isEmpty;
   String get searchQuery => _searchQuery;
   String get selectedCategory => _selectedCategory;
+  bool get _isCategory => _selectedCategory != allFilter && _selectedCategory != savedFilter;
 
-  final List<String> categories = const [
-    'Todos',
-    'General',
-    'Anuncios',
-    'Eventos',
-    'Ministerio',
-    'Comunidad',
-  ];
+  static const allFilter = 'all';
+  static const savedFilter = 'saved';
+
+  /// The API's category keys, plus "all" and what the member saved.
+  static const filters = [allFilter, 'announcement', 'event', 'campaign', 'testimony', savedFilter];
 
   Future<void> loadFirst({int? memberId, String? documentNumber}) async {
     if (_loading) return;
@@ -59,7 +57,8 @@ class NewsProvider extends ChangeNotifier {
           page: 1,
           perPage: 15,
           search: _searchQuery.isNotEmpty ? _searchQuery : null,
-          category: _selectedCategory != 'Todos' ? _selectedCategory : null,
+          category: _isCategory ? _selectedCategory : null,
+          saved: _selectedCategory == savedFilter,
           sortBy: 'published_at',
           sortOrder: 'desc',
         ),
@@ -91,7 +90,8 @@ class NewsProvider extends ChangeNotifier {
           page: _currentPage + 1,
           perPage: 15,
           search: _searchQuery.isNotEmpty ? _searchQuery : null,
-          category: _selectedCategory != 'Todos' ? _selectedCategory : null,
+          category: _isCategory ? _selectedCategory : null,
+          saved: _selectedCategory == savedFilter,
           sortBy: 'published_at',
           sortOrder: 'desc',
         ),
@@ -142,7 +142,7 @@ class NewsProvider extends ChangeNotifier {
     _loadingMore = false;
     _error = null;
     _searchQuery = '';
-    _selectedCategory = 'Todos';
+    _selectedCategory = allFilter;
     notifyListeners();
   }
 }

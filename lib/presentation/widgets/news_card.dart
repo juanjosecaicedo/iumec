@@ -1,249 +1,76 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:intl/intl.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../core/utils/home_formatters.dart';
 import '../../design_system.dart';
 import '../../domain/entities/news.dart';
+import 'news/news_author_row.dart';
+import 'news/news_engagement_bar.dart';
+import 'news/news_image.dart';
 
-import '../../core/l10n/app_strings.dart';
+/// A news entry in the feed.
 class NewsCard extends StatelessWidget {
   final News news;
   final VoidCallback onTap;
+  final VoidCallback onComment;
 
-  const NewsCard({super.key, required this.news, required this.onTap});
-
-  static String _formatDate(DateTime? dt) {
-    if (dt == null) return '';
-    try {
-      return DateFormat('d MMM yyyy, h:mm a', 'es_CO').format(dt);
-    } catch (_) {
-      return '${dt.day}/${dt.month}/${dt.year}';
-    }
-  }
-
-  static String _extractPlainText(String htmlOrText) {
-    if (htmlOrText.isEmpty) return '';
-    var text = htmlOrText;
-    if (text.contains('&amp;lt;') || text.contains('&amp;gt;')) {
-      text = text.replaceAll('&amp;', '&');
-    }
-    text = text
-        .replaceAll('&lt;', '<')
-        .replaceAll('&gt;', '>')
-        .replaceAll('&quot;', '"')
-        .replaceAll('&#39;', "'")
-        .replaceAll('&amp;', '&')
-        .replaceAll('&nbsp;', ' ');
-    text = text.replaceAll(RegExp(r'<[^>]*>'), ' ');
-    return text.replaceAll(RegExp(r'\s+'), ' ').trim();
-  }
+  const NewsCard({super.key, required this.news, required this.onTap, required this.onComment});
 
   @override
   Widget build(BuildContext context) {
-    final catColor = Theme.of(context).colorScheme.onSurface;
-    final hasImage = news.imageUrl != null && news.imageUrl!.isNotEmpty;
-    final plainContent = _extractPlainText(news.content);
+    final cs = Theme.of(context).colorScheme;
+    final text = extractPlainText(news.content);
+    final image = news.imageUrl;
 
     return Container(
-      margin: const EdgeInsets.only(bottom: LuminaFaithDesignSystem.spaceSm),
+      margin: const EdgeInsets.only(bottom: 16),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceContainerLowest,
+        color: cs.surface,
         borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusLg),
-        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.04),
-            blurRadius: 10,
-            offset: const Offset(0, 3),
-          ),
-        ],
+        border: Border.all(color: cs.outlineVariant),
       ),
       clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
+      child: Material(
+        type: MaterialType.transparency,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (hasImage)
-              SizedBox(
-                height: 180,
-                width: double.infinity,
-                child: Image.network(
-                  news.imageUrl!,
-                  fit: BoxFit.cover,
-                  loadingBuilder: (context, child, loadingProgress) {
-                    if (loadingProgress == null) return child;
-                    return Container(
-                      color: Theme.of(context).colorScheme.surfaceContainerLow,
-                      child: const Center(
-                        child: SizedBox(
-                          width: 24,
-                          height: 24,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        ),
-                      ),
-                    );
-                  },
-                  errorBuilder: (context, error, stackTrace) =>
-                      _buildFallbackHeader(catColor),
-                ),
-              )
-            else
-              _buildFallbackHeader(catColor),
-            Padding(
-              padding: const EdgeInsets.all(LuminaFaithDesignSystem.spaceSm),
+            InkWell(
+              onTap: onTap,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    children: [
-                      if (news.category != null &&
-                          news.category!.isNotEmpty) ...[
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 4,
-                          ),
-                          decoration: BoxDecoration(
-                            color: catColor.withValues(alpha: 0.12),
-                            borderRadius: BorderRadius.circular(
-                              LuminaFaithDesignSystem.radiusFull,
-                            ),
-                          ),
-                          child: Text(
-                            news.category!,
-                            style: Theme.of(context).textTheme.labelMedium!.copyWith(
-                              color: catColor,
-                              fontWeight: FontWeight.w700,
-                              fontSize: 11,
-                            ),
-                          ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        NewsAuthorRow(news: news),
+                        const SizedBox(height: 14),
+                        Text(
+                          news.title,
+                          style: const TextStyle(fontSize: 19, height: 1.3, fontWeight: FontWeight.w700),
                         ),
-                        const SizedBox(width: 8),
-                      ],
-                      if (news.churchName != null &&
-                          news.churchName!.isNotEmpty) ...[
-                        Expanded(
-                          child: Row(
-                            children: [
-                              Icon(
-                                LucideIcons.church,
-                                size: 13,
-                                color: Theme.of(context).colorScheme.onSurfaceVariant,
-                              ),
-                              const SizedBox(width: 4),
-                              Expanded(
-                                child: Text(
-                                  news.churchName!,
-                                  style: Theme.of(context).textTheme.bodySmall!
-                                      .copyWith(
-                                        color:
-                                            Theme.of(context).colorScheme.onSurfaceVariant,
-                                        fontSize: 12,
-                                      ),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  Text(
-                    news.title,
-                    style: Theme.of(context).textTheme.headlineSmall!.copyWith(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: Theme.of(context).colorScheme.onSurface,
-                      height: 1.25,
-                    ),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  if (plainContent.isNotEmpty) ...[
-                    const SizedBox(height: 6),
-                    Text(
-                      plainContent,
-                      style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
-                        fontSize: 13.5,
-                        height: 1.4,
-                      ),
-                      maxLines: 3,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ],
-                  const SizedBox(height: 12),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Row(
-                        children: [
-                          Icon(
-                            Icons.access_time_outlined,
-                            size: 14,
-                            color: Theme.of(context).colorScheme.onSurfaceVariant,
-                          ),
-                          const SizedBox(width: 4),
+                        if (text.isNotEmpty) ...[
+                          const SizedBox(height: 6),
                           Text(
-                            _formatDate(news.publishedAt ?? news.createdAt),
-                            style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                              color: Theme.of(context).colorScheme.onSurfaceVariant,
-                              fontSize: 12,
-                            ),
+                            text,
+                            maxLines: 4,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(fontSize: 15, height: 1.5),
                           ),
                         ],
-                      ),
-                      Row(
-                        children: [
-                          Text(
-                            context.tr('Leer más'),
-                            style: Theme.of(context).textTheme.labelMedium!.copyWith(
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          const SizedBox(width: 2),
-                          const Icon(
-                            Icons.arrow_forward_ios_rounded,
-                            size: 12,
-                          ),
-                        ],
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
+                  if (image != null && image.isNotEmpty) NewsImage(url: image),
                 ],
               ),
             ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+              child: NewsEngagementBar(news: news, onComment: onComment),
+            ),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget _buildFallbackHeader(Color accentColor) {
-    return Container(
-      height: 90,
-      width: double.infinity,
-      decoration: BoxDecoration(
-        color: accentColor.withValues(alpha: 0.06),
-      ),
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Icon(
-            LucideIcons.newspaper,
-            size: 38,
-            color: accentColor.withValues(alpha: 0.7),
-          ),
-          Icon(
-            Icons.church_outlined,
-            size: 28,
-            color: accentColor.withValues(alpha: 0.3),
-          ),
-        ],
       ),
     );
   }

@@ -137,6 +137,30 @@ import 'package:iumec/data/repositories/member_community_repository_impl.dart'
 import 'package:iumec/data/repositories/member_repository_impl.dart' as _i165;
 import 'package:iumec/data/repositories/member_settings_repository_impl.dart'
     as _i1033;
+import 'package:iumec/data/repositories/news_engagement_repository_impl.dart'
+    as _i7101;
+import 'package:iumec/data/sources/remote/news_engagement_remote_data_source.dart'
+    as _i7102;
+import 'package:iumec/domain/repositories/news_engagement_repository.dart'
+    as _i7103;
+import 'package:iumec/domain/usecases/set_news_liked_usecase.dart'
+    as _i7104;
+import 'package:iumec/domain/usecases/set_news_saved_usecase.dart'
+    as _i7105;
+import 'package:iumec/domain/usecases/share_news_usecase.dart'
+    as _i7106;
+import 'package:iumec/domain/usecases/get_news_comments_usecase.dart'
+    as _i7107;
+import 'package:iumec/domain/usecases/post_news_comment_usecase.dart'
+    as _i7108;
+import 'package:iumec/domain/usecases/delete_news_comment_usecase.dart'
+    as _i7109;
+import 'package:iumec/domain/usecases/set_news_comment_liked_usecase.dart'
+    as _i7110;
+import 'package:iumec/presentation/providers/news_engagement_provider.dart'
+    as _i7111;
+import 'package:iumec/presentation/providers/news_comments_provider.dart'
+    as _i7112;
 import 'package:iumec/data/repositories/news_repository_impl.dart' as _i348;
 import 'package:iumec/data/repositories/offering_repository_impl.dart' as _i64;
 import 'package:iumec/data/repositories/pastoral_visit_repository_impl.dart'
@@ -1308,6 +1332,50 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i74.GetPastoralVisitsUseCase>(
       () => _i74.GetPastoralVisitsUseCase(gh<_i136.PastoralVisitRepository>()),
+    );
+    gh.lazySingleton<_i7102.NewsEngagementRemoteDataSource>(
+      () => _i7102.NewsEngagementRemoteDataSource(gh<_i519.Client>()),
+    );
+    gh.lazySingleton<_i7103.NewsEngagementRepository>(
+      () => _i7101.NewsEngagementRepositoryImpl(
+        gh<_i7102.NewsEngagementRemoteDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i7104.SetNewsLikedUseCase>(
+      () => _i7104.SetNewsLikedUseCase(gh<_i7103.NewsEngagementRepository>()),
+    );
+    gh.lazySingleton<_i7105.SetNewsSavedUseCase>(
+      () => _i7105.SetNewsSavedUseCase(gh<_i7103.NewsEngagementRepository>()),
+    );
+    gh.lazySingleton<_i7106.ShareNewsUseCase>(
+      () => _i7106.ShareNewsUseCase(gh<_i7103.NewsEngagementRepository>()),
+    );
+    gh.lazySingleton<_i7107.GetNewsCommentsUseCase>(
+      () => _i7107.GetNewsCommentsUseCase(gh<_i7103.NewsEngagementRepository>()),
+    );
+    gh.lazySingleton<_i7108.PostNewsCommentUseCase>(
+      () => _i7108.PostNewsCommentUseCase(gh<_i7103.NewsEngagementRepository>()),
+    );
+    gh.lazySingleton<_i7109.DeleteNewsCommentUseCase>(
+      () => _i7109.DeleteNewsCommentUseCase(gh<_i7103.NewsEngagementRepository>()),
+    );
+    gh.lazySingleton<_i7110.SetNewsCommentLikedUseCase>(
+      () => _i7110.SetNewsCommentLikedUseCase(gh<_i7103.NewsEngagementRepository>()),
+    );
+    gh.lazySingleton<_i7111.NewsEngagementProvider>(
+      () => _i7111.NewsEngagementProvider(
+        gh<_i7104.SetNewsLikedUseCase>(),
+        gh<_i7105.SetNewsSavedUseCase>(),
+        gh<_i7106.ShareNewsUseCase>(),
+      ),
+    );
+    gh.factory<_i7112.NewsCommentsProvider>(
+      () => _i7112.NewsCommentsProvider(
+        gh<_i7107.GetNewsCommentsUseCase>(),
+        gh<_i7108.PostNewsCommentUseCase>(),
+        gh<_i7109.DeleteNewsCommentUseCase>(),
+        gh<_i7110.SetNewsCommentLikedUseCase>(),
+      ),
     );
     gh.lazySingleton<_i238.GetNewsDetailUseCase>(
       () => _i238.GetNewsDetailUseCase(gh<_i1039.NewsRepository>()),

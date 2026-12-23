@@ -1,10 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:provider/provider.dart';
-import '../../../core/di/injection.dart';
 import '../../../core/utils/home_formatters.dart';
 import '../../../domain/entities/news.dart';
-import '../../providers/news_detail_provider.dart';
 import '../../screens/news/news_detail_screen.dart';
+import '../news/news_labels.dart';
 import 'home_featured_news_banner.dart';
 
 class HomeFeaturedNewsCard extends StatelessWidget {
@@ -19,10 +17,7 @@ class HomeFeaturedNewsCard extends StatelessWidget {
       onTap: () => Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (_) => ChangeNotifierProvider(
-            create: (_) => sl<NewsDetailProvider>(),
-            child: NewsDetailScreen(newsId: news.id, initialNews: news),
-          ),
+          builder: (_) => NewsDetailScreen.page(newsId: news.id, initialNews: news),
         ),
       ),
       borderRadius: BorderRadius.circular(18),
@@ -44,7 +39,7 @@ class HomeFeaturedNewsCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             HomeFeaturedNewsBanner(
-              category: news.category,
+              category: NewsLabels.category(context, news.category),
               publishedAt: news.publishedAt,
             ),
             Padding(
