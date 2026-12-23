@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:injectable/injectable.dart';
 import '../../domain/entities/chat_realtime.dart';
 import '../../domain/repositories/chat_realtime_repository.dart';
@@ -26,15 +27,63 @@ class ChatRealtimeRepositoryImpl implements ChatRealtimeRepository {
   @override
   bool get isLive => _remote.isLive;
 
+  /// The conversation's events. Meanwhile the app also sits in its viewers'
+  /// presence channel, so its member gets no push for it, as in WhatsApp.
   @override
-  Stream<ChatLiveEvent> watchConversation(int conversationId) => _remote
-      .channel('chat.conversation.$conversationId')
-      .map<ChatLiveEvent?>((m) {
-        if (m.event == 'client-typing') return _typing(m.data);
-        return _changes.contains(m.event) ? const ChatChanged() : null;
-      })
-      .where((e) => e != null)
-      .cast<ChatLiveEvent>();
+  Stream<ChatLiveEvent> watchConversation(int conversationId) {
+    late final StreamController<ChatLiveEvent> out;
+    StreamSubscription<Object?>? events, viewers;
+    out = StreamController<ChatLiveEvent>(
+      onListen: () {
+        viewers = _remote.presence('chat.viewers.$conversationId').listen(
+          (_) {},
+          onError: (_) {},
+        );
+        events = _remote
+            .channel('chat.conversation.$conversationId')
+            .map<ChatLiveEvent?>((m) {
+              if (m.event == 'client-typing') return _typing(m.data);
+              return _changes.contains(m.event) ? const ChatChanged() : null;
+            })
+            .where((e) => e != null)
+            .cast<ChatLiveEvent>()
+            .listen(out.add, onError: out.addError);
+      },
+      onCancel: () async {
+        await events?.cancel();
+        await viewers?.cancel();
+      },
+    );
+    return out.stream;
+  }
+
+  @override
+  Stream<bool> watchOnline(int memberId) {
+    final me = '$memberId';
+    return _remote
+        .presence('member.online.$memberId')
+        .map<bool?>((m) {
+          final data = m.data is Map ? m.data as Map : const {};
+          switch (m.event) {
+            case 'pusher_internal:subscription_succeeded':
+              final presence = data['presence'];
+              final ids = presence is Map ? presence['ids'] : null;
+              return ids is List && ids.map((id) => '$id').contains(me);
+            case 'pusher_internal:member_added':
+              return '${data['user_id']}' == me ? true : null;
+            case 'pusher_internal:member_removed':
+              return '${data['user_id']}' == me ? false : null;
+          }
+          return null;
+        })
+        .where((online) => online != null)
+        .cast<bool>()
+        .distinct();
+  }
+
+  @override
+  Stream<void> stayOnline(int memberId) =>
+      _remote.presence('member.online.$memberId').map((_) {});
 
   ChatTyping? _typing(Object? data) {
     if (data is! Map) return null;

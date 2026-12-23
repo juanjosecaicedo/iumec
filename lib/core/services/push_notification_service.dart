@@ -312,7 +312,10 @@ class PushNotificationService {
     final notification = message.notification;
     if (notification == null) return;
 
-    const androidDetails = AndroidNotificationDetails(
+    // One notification per chat, as in WhatsApp: the same tag the server's
+    // pushes carry, so this one replaces the last one of the chat.
+    final chat = chatNotificationTag(message.data);
+    final androidDetails = AndroidNotificationDetails(
       _androidChannelId,
       _androidChannelName,
       channelDescription: _androidChannelDescription,
@@ -320,19 +323,30 @@ class PushNotificationService {
       priority: Priority.high,
       icon: _androidIcon,
       color: LuminaFaithDesignSystem.primary,
+      tag: chat,
     );
-    const details = NotificationDetails(
+    final details = NotificationDetails(
       android: androidDetails,
-      iOS: DarwinNotificationDetails(),
+      iOS: DarwinNotificationDetails(threadIdentifier: chat),
     );
 
     await _localNotifications.show(
-      id: notification.hashCode,
+      id: chat == null ? notification.hashCode : 0,
       title: notification.title,
       body: notification.body,
       notificationDetails: details,
       payload: message.data.isNotEmpty ? jsonEncode(message.data) : null,
     );
+  }
+
+  /// Removes the notification of a chat once it is opened, as in WhatsApp.
+  Future<void> clearChat(int conversationId) async {
+    if (kIsWeb || !_supported) return;
+    try {
+      await _localNotifications.cancel(id: 0, tag: 'chat-$conversationId');
+    } catch (e) {
+      debugPrint('[Push] clearChat error: $e');
+    }
   }
 
   Future<void> showLocalNotification({

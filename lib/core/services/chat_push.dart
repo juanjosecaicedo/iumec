@@ -2,6 +2,13 @@ import 'dart:async';
 import '../di/injection.dart';
 import 'push_notification_service.dart';
 
+/// The tag of a chat's notification (the server sends the same one), or null
+/// for other pushes.
+String? chatNotificationTag(Map<String, dynamic> data) =>
+    data['type'] == 'chat_message' && data['conversation_id'] != null
+    ? 'chat-${data['conversation_id']}'
+    : null;
+
 /// The chat on screen, so its own pushes are not shown as a notification.
 abstract final class OpenChat {
   static int? current;
@@ -32,6 +39,10 @@ class OpenChatWatch {
 
   OpenChatWatch(this.conversationId, void Function() onPush) {
     OpenChat.current = conversationId;
+    // What it said is on screen now: its notification goes, as in WhatsApp.
+    if (sl.isRegistered<PushNotificationService>()) {
+      sl<PushNotificationService>().clearChat(conversationId);
+    }
     _pushes = listenChatPushes((id) {
       if (id == conversationId) onPush();
     });

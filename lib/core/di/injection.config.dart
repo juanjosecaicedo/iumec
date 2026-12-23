@@ -26,6 +26,10 @@ import 'package:iumec/domain/usecases/watch_chat_conversation_usecase.dart'
     as _i9884;
 import 'package:iumec/domain/usecases/watch_chat_inbox_usecase.dart' as _i9885;
 import 'package:iumec/domain/usecases/send_chat_typing_usecase.dart' as _i9886;
+import 'package:iumec/domain/usecases/watch_member_online_usecase.dart'
+    as _i9896;
+import 'package:iumec/presentation/providers/member_online_presence.dart'
+    as _i9897;
 import 'package:iumec/domain/usecases/edit_worship_chat_message_usecase.dart'
     as _i9895;
 import 'package:iumec/data/repositories/emoji_repository_impl.dart' as _i9931;
@@ -1184,6 +1188,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i9885.WatchChatInboxUseCase>(
       () => _i9885.WatchChatInboxUseCase(gh<_i9883.ChatRealtimeRepository>()),
+    );
+    gh.lazySingleton<_i9896.WatchMemberOnlineUseCase>(
+      () => _i9896.WatchMemberOnlineUseCase(gh<_i9883.ChatRealtimeRepository>()),
+    );
+    gh.lazySingleton<_i9897.MemberOnlinePresence>(
+      () => _i9897.MemberOnlinePresence(gh<_i9896.WatchMemberOnlineUseCase>()),
     );
     gh.lazySingleton<_i9886.SendChatTypingUseCase>(
       () => _i9886.SendChatTypingUseCase(gh<_i9883.ChatRealtimeRepository>()),

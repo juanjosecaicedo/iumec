@@ -103,6 +103,8 @@ class WorshipChatConversationModel {
       teamId: _int(d['team_id']),
       canManage: d['can_manage'] == true,
       avatarColor: other is Map ? _label(other['color']) : null,
+      otherMemberId: other is Map ? _int(other['id']) : null,
+      otherLastSeenAt: other is Map ? _date(other['last_seen_at']) : null,
       avatarUrl: other is Map ? _label(other['avatar']) : null,
     );
   }

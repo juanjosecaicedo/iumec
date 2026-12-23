@@ -85,7 +85,11 @@ void main() {
         );
       }
       final body = jsonDecode(req.body) as Map;
-      expect(body, {'socket_id': '1.2', 'channel_name': 'private-chat.conversation.5'});
+      expect(body['socket_id'], '1.2');
+      if ('${body['channel_name']}'.startsWith('presence-')) {
+        return http.Response(jsonEncode({'auth': 'k:p', 'channel_data': '{"user_id":7}'}), 200);
+      }
+      expect(body['channel_name'], 'private-chat.conversation.5');
       return http.Response(jsonEncode({'auth': 'k:sig'}), 200);
     });
     final ws = FakeWs();
@@ -109,10 +113,12 @@ void main() {
     ws.say('pusher:connection_established', {'socket_id': '1.2'});
     await settle();
     expect(asked.last, endsWith('broadcasting/auth'));
-    expect(ws.sink.sent.last, {
-      'event': 'pusher:subscribe',
-      'data': {'auth': 'k:sig', 'channel': 'private-chat.conversation.5'},
-    });
+    final subscribes = ws.sink.sent.where((m) => m['event'] == 'pusher:subscribe');
+    expect(subscribes.map((m) => m['data']), containsAll([
+      {'auth': 'k:sig', 'channel': 'private-chat.conversation.5'},
+      // Sitting among its viewers: no push for this chat while it is open.
+      {'auth': 'k:p', 'channel': 'presence-chat.viewers.5', 'channel_data': '{"user_id":7}'},
+    ]));
     expect(repo.isLive, isTrue);
 
     const channel = 'private-chat.conversation.5';
@@ -179,5 +185,33 @@ void main() {
     signal.changed('a');
     await Future<void>.delayed(const Duration(milliseconds: 200));
     expect(sent, [true, true, false, true, false]);
+  });
+
+  test('someone is online while their app sits in their presence channel', () async {
+    final client = MockClient((req) async {
+      if (req.url.path.endsWith('chat/settings')) {
+        return http.Response(jsonEncode({
+          'data': {'realtime': {'key': 'k', 'host': 'ws.example.com', 'port': 443, 'scheme': 'https'}},
+        }), 200);
+      }
+      return http.Response(jsonEncode({'auth': 'k:p', 'channel_data': '{"user_id":8}'}), 200);
+    });
+    final ws = FakeWs();
+    final api = WorshipApi(client);
+    final repo = ChatRealtimeRepositoryImpl(
+      ChatRealtimeRemoteDataSource(api, MemberChatRemoteDataSource(api), PusherSocket.test((_) => ws)),
+    );
+    final seen = <bool>[];
+    repo.watchOnline(4).listen(seen.add);
+    await settle();
+    ws.say('pusher:connection_established', {'socket_id': '1.2'});
+    await settle();
+    const channel = 'presence-member.online.4';
+    ws.say('pusher_internal:subscription_succeeded', {'presence': {'ids': ['8'], 'count': 1}}, channel: channel);
+    ws.say('pusher_internal:member_added', {'user_id': 4}, channel: channel);
+    ws.say('pusher_internal:member_added', {'user_id': 9}, channel: channel);
+    ws.say('pusher_internal:member_removed', {'user_id': '4'}, channel: channel);
+    await settle();
+    expect(seen, [false, true, false]);
   });
 }

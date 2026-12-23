@@ -67,12 +67,8 @@ class _WorshipChatsTabState extends State<WorshipChatsTab> {
     if (mounted) _provider.load();
   }
 
-  Widget _chatScreen(WorshipChatConversation chat) => WorshipChatScreen(
-    conversationId: chat.id,
-    title: chat.name,
-    subject: chat.subject,
-    channel: chat.isChannel ? chat : null,
-  );
+  Widget _chatScreen(WorshipChatConversation chat) =>
+      WorshipChatScreen.forChat(chat);
 
   @override
   Widget build(BuildContext context) {

@@ -10,6 +10,9 @@ class MemberChatRemoteDataSource {
   final WorshipApi _api;
   const MemberChatRemoteDataSource(this._api);
 
+  /// The app goes to the background: the member was last seen now.
+  Future<void> markSeen() => _api.post('chat/presence', body: const {});
+
   Future<MemberChatSettings> getSettings() async {
     final json = await _api.get('chat/settings');
     final d = json['data'] is Map ? json['data'] as Map : json;
