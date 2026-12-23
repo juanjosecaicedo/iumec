@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:iumec/data/models/worship_chat_models.dart';
 import 'package:iumec/domain/entities/chat_realtime.dart';
 import 'package:iumec/domain/entities/worship_chat_message.dart';
+import 'package:iumec/presentation/widgets/worship/chat/worship_chat_bar_banner.dart';
 import 'package:iumec/presentation/widgets/worship/chat/worship_chat_bubble_footer.dart';
 import 'package:iumec/presentation/widgets/worship/chat/worship_chat_composer.dart';
 import 'package:material_ui/material_ui.dart';
@@ -80,7 +81,15 @@ void main() {
             onSend: (text, files) {},
             editing: editing,
             onEdit: saved.add,
-            onCancelEdit: () => cancelled = true,
+            banner: editing == null
+                ? null
+                : WorshipChatBarBanner(
+                    icon: Icons.edit_outlined,
+                    title: 'Edit message',
+                    text: editing.body,
+                    cancelTooltip: 'Cancelar edición',
+                    onCancel: () => cancelled = true,
+                  ),
           ),
         ),
       ),

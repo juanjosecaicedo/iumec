@@ -40,13 +40,18 @@ class WorshipChatRemoteDataSource {
     int conversationId,
     String body, {
     List<WorshipUpload> files = const [],
+    int? replyToId,
   }) async {
     final path = 'chat/conversations/$conversationId/messages';
+    final reply = {if (replyToId != null) 'reply_to_id': '$replyToId'};
     final json = files.isEmpty
-        ? await _api.post(path, body: {'body': body})
+        ? await _api.post(
+            path,
+            body: {'body': body, if (replyToId != null) 'reply_to_id': replyToId},
+          )
         : await _api.upload(
             path,
-            fields: {if (body.isNotEmpty) 'body': body},
+            fields: {if (body.isNotEmpty) 'body': body, ...reply},
             files: [for (final f in files) ('attachments[]', f.name, f.bytes)],
           );
     final data = json['data'];

@@ -5,10 +5,10 @@ import '../../../../domain/entities/worship_chat_message.dart';
 import '../../../providers/worship_conversation_provider.dart';
 import 'worship_chat_message_actions.dart';
 
-enum _Action { edit, copy, delete }
+enum _Action { reply, edit, copy, delete }
 
 /// What a long press (or right click) on a message offers, as in WhatsApp:
-/// edit it (one's own, for 15 minutes), copy its text, or delete it.
+/// answer it, edit it (one's own, for 15 minutes), copy its text, or delete it.
 Future<void> openWorshipChatMessageMenu(
   BuildContext context,
   WorshipConversationProvider provider,
@@ -17,7 +17,8 @@ Future<void> openWorshipChatMessageMenu(
 }) async {
   final edit = message.isMine(memberId) && message.editableAt(DateTime.now());
   final copy = !message.isDeleted && message.body.trim().isNotEmpty;
-  if (!edit && !copy) return deleteWorshipChatMessage(context, provider, message);
+  final reply = !message.isDeleted;
+  if (!reply) return deleteWorshipChatMessage(context, provider, message);
   final action = await showModalBottomSheet<_Action>(
     context: context,
     showDragHandle: true,
@@ -25,6 +26,7 @@ Future<void> openWorshipChatMessageMenu(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
+          _item(sheet, _Action.reply, Icons.reply, 'Responder'),
           if (edit) _item(sheet, _Action.edit, Icons.edit_outlined, 'Editar'),
           if (copy) _item(sheet, _Action.copy, Icons.copy_outlined, 'Copiar'),
           _item(sheet, _Action.delete, Icons.delete_outline, 'Eliminar'),
@@ -35,6 +37,8 @@ Future<void> openWorshipChatMessageMenu(
   );
   if (action == null || !context.mounted) return;
   switch (action) {
+    case _Action.reply:
+      provider.startReply(message);
     case _Action.edit:
       provider.startEdit(message);
     case _Action.copy:

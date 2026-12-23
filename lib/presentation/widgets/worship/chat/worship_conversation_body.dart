@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../providers/worship_conversation_provider.dart';
+import 'worship_chat_banner_for.dart';
 import 'worship_chat_composer.dart';
 import 'worship_chat_typing_line.dart';
 import 'worship_conversation_messages.dart';
@@ -34,7 +35,7 @@ class WorshipConversationBody extends StatelessWidget {
         WorshipChatComposer(
           onTextChanged: onTextChanged,
           editing: provider.editing,
-          onCancelEdit: provider.cancelEdit,
+          banner: worshipChatBannerFor(context, provider, memberId),
           onEdit: (text) async {
             final error = await provider.saveEdit(text);
             if (error == null || !context.mounted) return;

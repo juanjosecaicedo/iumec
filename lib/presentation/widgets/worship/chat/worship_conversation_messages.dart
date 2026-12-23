@@ -28,6 +28,7 @@ class WorshipConversationMessages extends StatelessWidget {
       loadingOlder: provider.loadingOlder,
       onNearTop: provider.loadOlder,
       onRetry: provider.retry,
+      onReply: provider.startReply,
       onActions: (m) => openWorshipChatMessageMenu(
         context,
         provider,

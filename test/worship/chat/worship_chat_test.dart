@@ -94,14 +94,18 @@ class FakeRepo implements WorshipChatRepository {
   List<int> deleted = [];
   List<WorshipUpload> sentFiles = [];
 
+  int? repliedTo;
+
   @override
   Future<WorshipChatMessage> sendMessage(
     int c,
     String body, {
     List<WorshipUpload> files = const [],
+    int? replyToId,
   }) async {
     sends++;
     sentFiles = files;
+    repliedTo = replyToId;
     if (failSend) throw const NetworkFailure();
     return WorshipChatMessage(
       id: 100 + sends,

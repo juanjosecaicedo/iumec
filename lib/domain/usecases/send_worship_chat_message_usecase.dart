@@ -12,5 +12,11 @@ class SendWorshipChatMessageUseCase {
     int conversationId,
     String body, {
     List<WorshipUpload> files = const [],
-  }) => _repository.sendMessage(conversationId, body, files: files);
+    int? replyToId,
+  }) => _repository.sendMessage(
+    conversationId,
+    body,
+    files: files,
+    replyToId: replyToId,
+  );
 }

@@ -51,6 +51,7 @@ class WorshipConversationProvider extends ChangeNotifier
   bool _polling = false;
   bool _pollAgain = false;
   WorshipChatMessage? _editing;
+  WorshipChatMessage? _replyingTo;
 
   int get conversationId => _conversationId;
   List<WorshipChatMessage> get messages => _messages;
@@ -59,6 +60,23 @@ class WorshipConversationProvider extends ChangeNotifier
   bool get hasMore => _hasMore;
   String? get error => _error;
   String? get sendError => _sendError;
+
+  /// The message the next one answers, quoted over the message bar.
+  WorshipChatMessage? get replyingTo => _replyingTo;
+
+  /// Answers [message]: one either answers or edits, never both.
+  void startReply(WorshipChatMessage message) {
+    if (message.isDeleted || message.isSystem || message.id < 0) return;
+    _editing = null;
+    _replyingTo = message;
+    notifyListeners();
+  }
+
+  void cancelReply() {
+    if (_replyingTo == null) return;
+    _replyingTo = null;
+    notifyListeners();
+  }
 
   /// The message whose text the member is changing in the message bar.
   WorshipChatMessage? get editing => _editing;
@@ -225,6 +243,8 @@ class WorshipConversationProvider extends ChangeNotifier
   }) async {
     final body = text.trim();
     if (body.isEmpty && files.isEmpty) return;
+    final reply = _replyingTo;
+    _replyingTo = null;
     final local = WorshipChatMessage(
       id: -(++_localId),
       senderType: 'member',
@@ -235,6 +255,11 @@ class WorshipConversationProvider extends ChangeNotifier
       createdAt: DateTime.now(),
       status: WorshipChatMessageStatus.sending,
       pendingFiles: files,
+      quote: reply == null ? null : WorshipChatQuote(
+        id: reply.id,
+        senderName: reply.senderName,
+        body: reply.body,
+      ),
     );
     _messages = [..._messages, local];
     notifyListeners();
@@ -254,6 +279,7 @@ class WorshipConversationProvider extends ChangeNotifier
         _conversationId,
         local.body,
         files: local.pendingFiles,
+        replyToId: local.quote?.id,
       );
       final exists = _messages.any((m) => m.id == sent.id);
       if (exists) {
@@ -293,6 +319,7 @@ class WorshipConversationProvider extends ChangeNotifier
 
   void startEdit(WorshipChatMessage message) {
     if (!message.editableAt(DateTime.now())) return;
+    _replyingTo = null;
     _editing = message;
     notifyListeners();
   }

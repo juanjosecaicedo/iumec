@@ -17,7 +17,7 @@ class WorshipChatComposer extends StatefulWidget {
   final ValueChanged<String>? onTextChanged;
   final WorshipChatMessage? editing; // sending then calls [onEdit]
   final ValueChanged<String>? onEdit;
-  final VoidCallback? onCancelEdit;
+  final Widget? banner; // what is being answered or edited
 
   const WorshipChatComposer({
     super.key,
@@ -26,7 +26,7 @@ class WorshipChatComposer extends StatefulWidget {
     this.onTextChanged,
     this.editing,
     this.onEdit,
-    this.onCancelEdit,
+    this.banner,
   });
 
   @override
@@ -92,7 +92,7 @@ class _WorshipChatComposerState extends State<WorshipChatComposer>
         onSubmit: _submit,
         onFieldTap: () => closeEmojisOnFieldTap(compact),
         editing: widget.editing,
-        onCancelEdit: widget.onCancelEdit,
+        banner: widget.banner,
         emojiButton: parts.button(),
       ),
     ]);

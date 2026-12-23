@@ -16,10 +16,12 @@ abstract class WorshipChatRepository {
     int perPage = 30,
   });
 
+  /// [replyToId] quotes an earlier message of the same conversation.
   Future<WorshipChatMessage> sendMessage(
     int conversationId,
     String body, {
     List<WorshipUpload> files = const [],
+    int? replyToId,
   });
 
   /// Changes the text of the member's own message; returns it as saved.
