@@ -85,12 +85,12 @@ void main() {
 
       expect(tester.takeException(), isNull);
       expect(find.text('Congreso de Mujeres: inscripciones abiertas'), findsOneWidget);
-      // Saving sits at the right edge, inside the 16 px padding and the border.
-      expect(tester.getTopRight(find.byTooltip('Guardar')).dx, closeTo(width - 17, 6));
+      // Saving sits at the right edge: border, padding and half of its 48 px target.
+      expect(tester.getCenter(find.byIcon(Icons.bookmark_border_rounded)).dx, closeTo(width - 17 - 24, 4));
 
-      await tester.tap(find.byTooltip('Guardar'));
+      await tester.tap(find.byIcon(Icons.bookmark_border_rounded));
       await tester.pumpAndSettle();
-      expect(find.byTooltip('Quitar de guardadas'), findsOneWidget);
+      expect(find.byIcon(Icons.bookmark_rounded), findsOneWidget);
     });
   }
 }
