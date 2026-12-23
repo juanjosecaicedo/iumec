@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/di/injection.dart';
 import '../../../core/l10n/app_strings.dart';
+import '../../../design_system.dart';
 import '../../../domain/entities/news.dart';
 import '../../../domain/entities/news_engagement.dart';
 import '../../providers/news_engagement_provider.dart';
@@ -15,17 +16,17 @@ class NewsEngagementBar extends StatelessWidget {
 
   const NewsEngagementBar({super.key, required this.news, required this.onComment});
 
-  Future<void> _run(BuildContext context, Future<String?> action) async {
+  Future<void> _run(BuildContext context, Future<String?> action, {String? done}) async {
     final messenger = ScaffoldMessenger.of(context);
-    final error = await action;
-    if (error != null) messenger.showSnackBar(SnackBar(content: Text(error)));
+    final message = await action ?? done;
+    if (message != null) messenger.showSnackBar(SnackBar(content: Text(message)));
   }
 
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final provider = sl<NewsEngagementProvider>();
-    final muted = TextStyle(fontSize: 13, color: cs.onSurfaceVariant);
+    final muted = LuminaFaithDesignSystem.interText(13, color: cs.onSurfaceVariant);
 
     return ListenableBuilder(
       listenable: provider,
@@ -35,7 +36,7 @@ class NewsEngagementBar extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Wrap(
-              spacing: 12,
+              spacing: 14,
               runSpacing: 2,
               children: [
                 Text(NewsLabels.likes(context, e), style: muted),
@@ -85,7 +86,11 @@ class NewsEngagementBar extends StatelessWidget {
         icon: e.isSaved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
         tooltip: context.tr(e.isSaved ? 'Quitar de guardadas' : 'Guardar'),
         active: e.isSaved,
-        onPressed: () => _run(context, provider.toggleSave(news)),
+        onPressed: () => _run(
+          context,
+          provider.toggleSave(news),
+          done: context.tr(e.isSaved ? 'Quitada de guardadas' : 'Guardada'),
+        ),
       ),
     ],
   );

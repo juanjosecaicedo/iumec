@@ -231,6 +231,25 @@ class LuminaFaithDesignSystem {
     color: onBackground,
   );
 
+  /// Inter at an exact size and weight. Use it when a text leaves the sizes of
+  /// the theme: a bare `TextStyle(fontWeight: …)` keeps the regular font file,
+  /// so bold comes out faked, and inherits Material's letter spacing.
+  static TextStyle interText(
+    double size, {
+    FontWeight weight = FontWeight.w400,
+    double height = 1.5,
+    Color? color,
+  }) => GoogleFonts.inter(fontSize: size, fontWeight: weight, height: height, letterSpacing: 0, color: color);
+
+  /// Plus Jakarta Sans in bold, for titles at an exact size.
+  static TextStyle titleText(double size, {double height = 1.3, Color? color}) => GoogleFonts.plusJakartaSans(
+    fontSize: size,
+    fontWeight: FontWeight.w700,
+    height: height,
+    letterSpacing: 0,
+    color: color,
+  );
+
   /// Returns [lightColor] in light mode and a readable counterpart in dark
   /// mode (ink tokens flip to light ink; other colors are lightened).
   static Color adaptiveAccent(BuildContext context, Color lightColor) {

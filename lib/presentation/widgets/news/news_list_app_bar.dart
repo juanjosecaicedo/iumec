@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
+import '../../../design_system.dart';
 
 /// Title of the feed, which turns into a search box.
 class NewsListAppBar extends StatefulWidget implements PreferredSizeWidget {
@@ -9,7 +10,7 @@ class NewsListAppBar extends StatefulWidget implements PreferredSizeWidget {
   const NewsListAppBar({super.key, this.memberName, required this.onSearch});
 
   @override
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+  Size get preferredSize => const Size.fromHeight(60);
 
   @override
   State<NewsListAppBar> createState() => _NewsListAppBarState();
@@ -38,23 +39,31 @@ class _NewsListAppBarState extends State<NewsListAppBar> {
     final cs = Theme.of(context).colorScheme;
     final name = widget.memberName;
     return AppBar(
+      toolbarHeight: 60,
+      titleSpacing: 0,
+      shape: Border(bottom: BorderSide(color: cs.outlineVariant)),
       title: _searching
           ? TextField(
               controller: _controller,
               autofocus: true,
+              style: LuminaFaithDesignSystem.interText(16),
               textInputAction: TextInputAction.search,
-              decoration: InputDecoration(hintText: context.tr('Buscar noticias...'), border: InputBorder.none),
+              decoration: InputDecoration(
+                hintText: context.tr('Buscar noticias'),
+                hintStyle: LuminaFaithDesignSystem.interText(16, color: cs.onSurfaceVariant),
+                contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              ),
               onSubmitted: widget.onSearch,
             )
           : Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(context.tr('Noticias')),
+                Text(context.tr('Noticias'), style: LuminaFaithDesignSystem.titleText(20, height: 1.25, color: cs.onSurface)),
                 if (name != null)
                   Text(
                     name,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 13, color: cs.onSurfaceVariant),
+                    style: LuminaFaithDesignSystem.interText(13, height: 1.3, color: cs.onSurfaceVariant),
                   ),
               ],
             ),

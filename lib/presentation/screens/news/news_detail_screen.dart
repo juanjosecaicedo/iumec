@@ -1,14 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/di/injection.dart';
-import '../../../core/l10n/app_strings.dart';
 import '../../../domain/entities/news.dart';
+import '../../../domain/entities/news_live_event.dart';
 import '../../providers/member_session_provider.dart';
 import '../../providers/news_comments_provider.dart';
 import '../../providers/news_detail_provider.dart';
 import '../../providers/news_engagement_provider.dart';
 import '../../widgets/news/news_comment_composer.dart';
+import '../../widgets/news/news_detail_app_bar.dart';
 import '../../widgets/news/news_detail_body.dart';
+import '../../widgets/news/news_live_mixin.dart';
 import '../../widgets/news/news_state_message.dart';
 
 /// A news entry with its comments. Build it with [page].
@@ -32,7 +34,7 @@ class NewsDetailScreen extends StatefulWidget {
   State<NewsDetailScreen> createState() => _NewsDetailScreenState();
 }
 
-class _NewsDetailScreenState extends State<NewsDetailScreen> {
+class _NewsDetailScreenState extends State<NewsDetailScreen> with NewsLiveMixin {
   @override
   void initState() {
     super.initState();
@@ -49,6 +51,22 @@ class _NewsDetailScreenState extends State<NewsDetailScreen> {
     if (news != null && detail.error == null) sl<NewsEngagementProvider>().sync(news);
   }
 
+  @override
+  void onNewsLive(NewsLiveEvent event) {
+    if (event.change == NewsLiveChange.connected) return settle(_refreshLive);
+    if (event.newsId != widget.newsId) return;
+    final news = context.read<NewsDetailProvider>().news ?? widget.initialNews;
+    if (news != null) {
+      sl<NewsEngagementProvider>().applyLive(news, event, memberId: sl<MemberSessionProvider>().profile?.id);
+    }
+    if (event.change != NewsLiveChange.engagement) settle(_refreshLive);
+  }
+
+  void _refreshLive() {
+    _load();
+    context.read<NewsCommentsProvider>().refreshLive();
+  }
+
   Future<void> _refresh() => Future.wait([_load(), context.read<NewsCommentsProvider>().refresh()]);
 
   @override
@@ -58,7 +76,7 @@ class _NewsDetailScreenState extends State<NewsDetailScreen> {
     final error = detail.error;
 
     return Scaffold(
-      appBar: AppBar(title: Text(context.tr('Noticia'))),
+      appBar: const NewsDetailAppBar(),
       body: switch (news) {
         final News item => Column(
           children: [

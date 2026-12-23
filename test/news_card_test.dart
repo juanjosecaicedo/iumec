@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:iumec/core/di/injection.dart';
 import 'package:iumec/domain/entities/news.dart';
 import 'package:iumec/domain/entities/news_comment.dart';
@@ -36,6 +37,8 @@ class _Repository implements NewsEngagementRepository {
 }
 
 void main() {
+  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
+
   const news = News(
     id: 1,
     title: 'Congreso de Mujeres: inscripciones abiertas',

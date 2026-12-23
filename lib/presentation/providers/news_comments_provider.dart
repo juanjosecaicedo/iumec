@@ -25,6 +25,7 @@ class NewsCommentsProvider extends ChangeNotifier with SafeNotifierMixin {
   bool _loading = false;
   bool _sending = false;
   bool _enabled = true;
+  bool _stale = false;
   String? _error;
   NewsComment? _replyTo;
 
@@ -62,8 +63,41 @@ class NewsCommentsProvider extends ChangeNotifier with SafeNotifierMixin {
     } on Failure catch (f) {
       _error = f.message;
     }
+    _finishLoading();
+  }
+
+  /// Reads again every page already on screen, without a spinner: someone else
+  /// commented. Asked while loading, it runs right after.
+  Future<void> refreshLive() async {
+    if (_loading) {
+      _stale = true;
+      return;
+    }
+    _loading = true;
+    _stale = false;
+    try {
+      final items = <NewsComment>[];
+      final wanted = _page < 1 ? 1 : _page;
+      for (var page = 1; page <= wanted; page++) {
+        final result = await _get(_newsId, page: page);
+        items.addAll(result.items);
+        _page = result.currentPage;
+        _lastPage = result.lastPage;
+        _enabled = result.commentsEnabled;
+        if (page >= result.lastPage) break;
+      }
+      _items = items;
+      _error = null;
+    } on Failure catch (_) {
+      // What is on screen still holds.
+    }
+    _finishLoading();
+  }
+
+  void _finishLoading() {
     _loading = false;
     notifyListeners();
+    if (_stale) refreshLive();
   }
 
   void setReplyTo(NewsComment? comment) {
@@ -82,7 +116,7 @@ class NewsCommentsProvider extends ChangeNotifier with SafeNotifierMixin {
   Future<String?> toggleLike(NewsComment comment) =>
       _run(() => _setLiked(_newsId, comment.id, liked: !comment.isLiked));
 
-  /// Runs a change and reloads the first page, so order and totals stay right.
+  /// Runs a change and reads the comments again, so order and totals stay right.
   Future<String?> _run(Future<void> Function() action) async {
     if (_sending) return null;
     _sending = true;
@@ -95,7 +129,7 @@ class NewsCommentsProvider extends ChangeNotifier with SafeNotifierMixin {
     }
     _sending = false;
     notifyListeners();
-    if (message == null) await refresh();
+    if (message == null) await refreshLive();
     return message;
   }
 }

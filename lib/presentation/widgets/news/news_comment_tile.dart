@@ -17,7 +17,7 @@ class NewsCommentTile extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     final author = comment.author;
     return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.only(bottom: 6),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -26,7 +26,7 @@ class NewsCommentTile extends StatelessWidget {
             initials: author.initials.isEmpty ? null : author.initials,
             url: author.avatarUrl,
             size: 34,
-            background: author.isStaff ? cs.primaryContainer : cs.surfaceContainerHigh,
+            background: author.isStaff ? cs.primaryContainer : cs.surfaceContainer,
             foreground: author.isStaff ? cs.primary : cs.onSurface,
           ),
           const SizedBox(width: 10),
@@ -35,6 +35,7 @@ class NewsCommentTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Container(
+                  width: double.infinity,
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                   decoration: BoxDecoration(
                     color: cs.surfaceContainer,
@@ -51,10 +52,9 @@ class NewsCommentTile extends StatelessWidget {
                               TextSpan(text: ' · ${context.tr('Equipo')}', style: TextStyle(color: cs.primary)),
                           ],
                         ),
-                        style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+                        style: LuminaFaithDesignSystem.interText(14, weight: FontWeight.w600),
                       ),
-                      const SizedBox(height: 2),
-                      Text(comment.body, style: const TextStyle(fontSize: 15, height: 1.4)),
+                      Text(comment.body, style: LuminaFaithDesignSystem.interText(15)),
                     ],
                   ),
                 ),

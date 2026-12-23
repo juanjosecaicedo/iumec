@@ -1,3 +1,5 @@
+import 'news_live_event.dart';
+
 /// Reactions to a news entry, and what the member did with it.
 class NewsEngagement {
   final int likesCount;
@@ -23,6 +25,22 @@ class NewsEngagement {
       : _copy(isLiked: liked, likesCount: likesCount + (liked ? 1 : -1));
 
   NewsEngagement withSaved(bool saved) => _copy(isSaved: saved);
+
+  /// The totals that came over the WebSocket, as the member [memberId] sees them.
+  NewsEngagement withLive(NewsLiveEvent event, {int? memberId}) {
+    final likes = event.likesCount ?? likesCount;
+    final others = likes - (isLiked ? 1 : 0);
+    final names =
+        event.likers?.where((l) => l.memberId == null || l.memberId != memberId).map((l) => l.name) ?? likedBy;
+    return NewsEngagement(
+      likesCount: likes,
+      commentsCount: event.commentsCount ?? commentsCount,
+      sharesCount: event.sharesCount ?? sharesCount,
+      isLiked: isLiked,
+      isSaved: isSaved,
+      likedBy: names.take(others.clamp(0, 2)).toList(),
+    );
+  }
 
   NewsEngagement _copy({int? likesCount, bool? isLiked, bool? isSaved}) => NewsEngagement(
     likesCount: likesCount ?? this.likesCount,
