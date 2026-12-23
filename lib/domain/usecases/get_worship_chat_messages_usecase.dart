@@ -7,6 +7,14 @@ class GetWorshipChatMessagesUseCase {
   final WorshipChatRepository _repository;
   const GetWorshipChatMessagesUseCase(this._repository);
 
-  Future<WorshipChatMessagesPage> call(int conversationId, {int? beforeId}) =>
-      _repository.getMessages(conversationId, beforeId: beforeId);
+  /// With [fromId], every message from it up to [beforeId]: to reach a quote.
+  Future<WorshipChatMessagesPage> call(
+    int conversationId, {
+    int? beforeId,
+    int? fromId,
+  }) => _repository.getMessages(
+    conversationId,
+    beforeId: beforeId,
+    fromId: fromId,
+  );
 }

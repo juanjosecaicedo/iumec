@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../providers/worship_conversation_provider.dart';
+import '../../../screens/chat/chat_member_profile_screen.dart';
 import 'worship_chat_message_menu.dart';
 import 'worship_chat_message_list.dart';
 
@@ -29,6 +30,12 @@ class WorshipConversationMessages extends StatelessWidget {
       onNearTop: provider.loadOlder,
       onRetry: provider.retry,
       onReply: provider.startReply,
+      onLoadUntil: provider.loadUntil,
+      onOpenProfile: (id) => openChatMemberProfile(
+        context,
+        conversationId: provider.conversationId,
+        memberId: id,
+      ),
       onActions: (m) => openWorshipChatMessageMenu(
         context,
         provider,

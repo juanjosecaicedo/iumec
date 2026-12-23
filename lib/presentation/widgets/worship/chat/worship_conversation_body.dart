@@ -3,6 +3,7 @@ import '../../../../core/l10n/app_strings.dart';
 import '../../../providers/worship_conversation_provider.dart';
 import 'worship_chat_banner_for.dart';
 import 'worship_chat_composer.dart';
+import 'worship_chat_scope.dart';
 import 'worship_chat_typing_line.dart';
 import 'worship_conversation_messages.dart';
 
@@ -32,7 +33,10 @@ class WorshipConversationBody extends StatelessWidget {
           ),
         ),
         WorshipChatTypingLine(typers: provider.typers),
-        WorshipChatComposer(
+        WorshipChatScope(
+          onSticker: (s) =>
+              provider.sendSticker(s, memberId: memberId, name: name),
+          child: WorshipChatComposer(
           onTextChanged: onTextChanged,
           editing: provider.editing,
           banner: worshipChatBannerFor(context, provider, memberId),
@@ -45,6 +49,7 @@ class WorshipConversationBody extends StatelessWidget {
           },
           onSend: (t, files) =>
               provider.send(t, memberId: memberId, name: name, files: files),
+          ),
         ),
       ],
     );

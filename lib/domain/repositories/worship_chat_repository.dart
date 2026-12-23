@@ -14,14 +14,17 @@ abstract class WorshipChatRepository {
     int conversationId, {
     int? beforeId,
     int perPage = 30,
+    int? fromId,
   });
 
   /// [replyToId] quotes an earlier message of the same conversation.
+  /// [stickerId] sends that sticker alone, with no text or files.
   Future<WorshipChatMessage> sendMessage(
     int conversationId,
     String body, {
     List<WorshipUpload> files = const [],
     int? replyToId,
+    int? stickerId,
   });
 
   /// Changes the text of the member's own message; returns it as saved.

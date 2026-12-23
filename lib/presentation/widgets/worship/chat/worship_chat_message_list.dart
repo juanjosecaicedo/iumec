@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../../domain/entities/worship_chat_message.dart';
-import 'worship_chat_bubble.dart';
-import 'worship_chat_deleted_bubble.dart';
 import 'worship_chat_day_separator.dart';
 import 'worship_chat_items.dart';
-import 'worship_chat_swipe_reply.dart';
-import 'worship_chat_system_message.dart';
+import 'worship_chat_jump_host.dart';
+import 'worship_chat_message_row.dart';
+import 'worship_chat_scope.dart';
+import 'worship_chat_to_bottom.dart';
 
 class WorshipChatMessageList extends StatefulWidget {
   final List<WorshipChatMessage> messages; // oldest first
@@ -13,12 +13,11 @@ class WorshipChatMessageList extends StatefulWidget {
   final bool loadingOlder;
   final VoidCallback onNearTop;
   final void Function(WorshipChatMessage) onRetry;
-
-  /// Long press or right click on a sent message.
-  final void Function(WorshipChatMessage) onActions;
-
-  /// Swipe a message to the right to answer it.
-  final void Function(WorshipChatMessage) onReply;
+  final void Function(WorshipChatMessage) onActions; // long press or right click
+  final void Function(WorshipChatMessage) onReply; // swipe to the right
+  /// Brings a quoted message that is not loaded; returns whether it is there.
+  final Future<bool> Function(int id)? onLoadUntil;
+  final ValueChanged<int>? onOpenProfile;
 
   const WorshipChatMessageList({
     super.key,
@@ -29,65 +28,69 @@ class WorshipChatMessageList extends StatefulWidget {
     required this.onRetry,
     required this.onActions,
     required this.onReply,
+    this.onLoadUntil,
+    this.onOpenProfile,
   });
 
   @override
   State<WorshipChatMessageList> createState() => _WorshipChatMessageListState();
 }
 
-class _WorshipChatMessageListState extends State<WorshipChatMessageList> {
-  final _scroll = ScrollController();
-
+class _WorshipChatMessageListState extends State<WorshipChatMessageList>
+    with WorshipChatJumpHost {
   @override
   void initState() {
     super.initState();
-    _scroll.addListener(() {
-      if (_scroll.position.extentAfter < 200) widget.onNearTop();
+    scroll.addListener(() {
+      if (scroll.position.extentAfter < 200) widget.onNearTop();
     });
   }
 
   @override
   void dispose() {
-    _scroll.dispose();
+    disposeJumps();
     super.dispose();
+  }
+
+  Widget _item(BuildContext context, Object item) {
+    if (item is DateTime) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: WorshipChatDaySeparator(item),
+      );
+    }
+    final m = item as WorshipChatMessage;
+    return WorshipChatMessageRow(
+      key: m.id > 0 ? jumper.keyFor(m.id) : null,
+      message: m,
+      memberId: widget.memberId,
+      highlighted: highlighted == m.id,
+      onRetry: () => widget.onRetry(m),
+      onActions: () => widget.onActions(m),
+      onReply: () => widget.onReply(m),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final items = buildWorshipChatItems(widget.messages);
-    final extra = widget.loadingOlder ? 1 : 0;
-    return ListView.separated(
-      controller: _scroll,
-      reverse: true,
-      padding: const EdgeInsets.all(16),
-      itemCount: items.length + extra,
-      separatorBuilder: (_, _) => const SizedBox(height: 12),
-      itemBuilder: (context, i) {
-        if (i >= items.length) {
-          return const Center(child: CircularProgressIndicator(strokeWidth: 2));
-        }
-        final item = items[i];
-        if (item is DateTime) return WorshipChatDaySeparator(item);
-        final m = item as WorshipChatMessage;
-        if (m.isSystem) return WorshipChatSystemMessage(m.body);
-        final mine = m.isMine(widget.memberId);
-        final bubble = m.isDeleted
-            ? WorshipChatDeletedBubble(message: m, mine: mine)
-            : WorshipChatBubble(
-                message: m,
-                mine: mine,
-                onRetry: () => widget.onRetry(m),
-              );
-        if (m.id < 0) return bubble;
-        final menu = GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onLongPress: () => widget.onActions(m),
-          onSecondaryTap: () => widget.onActions(m),
-          child: bubble,
-        );
-        if (m.isDeleted) return menu;
-        return WorshipChatSwipeReply(onReply: () => widget.onReply(m), child: menu);
-      },
+    jumper.keep(widget.messages.map((m) => m.id));
+    return WorshipChatScope(
+      onJumpTo: jumpTo,
+      onOpenProfile: widget.onOpenProfile,
+      child: Stack(children: [
+        ListView.separated(
+          controller: scroll,
+          reverse: true,
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          itemCount: items.length + (widget.loadingOlder ? 1 : 0),
+          separatorBuilder: (_, _) => const SizedBox(height: 6),
+          itemBuilder: (context, i) => i >= items.length
+              ? const Center(child: CircularProgressIndicator(strokeWidth: 2))
+              : _item(context, items[i]),
+        ),
+        WorshipChatToBottom(scroll: scroll),
+      ]),
     );
   }
 }

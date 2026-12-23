@@ -4,6 +4,7 @@ import '../../../../domain/entities/worship_chat_message.dart';
 import '../common/worship_avatar.dart';
 import 'worship_chat_bubble_box.dart';
 import 'worship_chat_bubble_footer.dart';
+import 'worship_chat_profile_tap.dart';
 import 'worship_chat_sender_label.dart';
 
 /// One message. Others' messages carry the sender's avatar, in the sender's
@@ -22,6 +23,9 @@ class WorshipChatBubble extends StatelessWidget {
     required this.mine,
     this.onRetry,
   });
+
+  int? get _memberId =>
+      message.senderType == 'member' ? message.senderId : null;
 
   @override
   Widget build(BuildContext context) {
@@ -43,9 +47,13 @@ class WorshipChatBubble extends StatelessWidget {
             if (!mine)
               Padding(
                 padding: indent,
-                child: WorshipChatSender(
+                child: WorshipChatProfileTap(
+                  memberId: _memberId,
                   name: message.senderName,
-                  label: message.senderLabel,
+                  child: WorshipChatSender(
+                    name: message.senderName,
+                    label: message.senderLabel,
+                  ),
                 ),
               ),
             Row(
@@ -53,11 +61,15 @@ class WorshipChatBubble extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 if (!mine) ...[
-                  WorshipAvatar(
-                    message.senderName,
-                    size: _avatar,
-                    color: color == null ? null : parseHexColor(color),
-                    avatarUrl: message.senderAvatarUrl,
+                  WorshipChatProfileTap(
+                    memberId: _memberId,
+                    name: message.senderName,
+                    child: WorshipAvatar(
+                      message.senderName,
+                      size: _avatar,
+                      color: color == null ? null : parseHexColor(color),
+                      avatarUrl: message.senderAvatarUrl,
+                    ),
                   ),
                   const SizedBox(width: _gap),
                 ],

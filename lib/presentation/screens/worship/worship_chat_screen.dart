@@ -6,17 +6,15 @@ import '../../widgets/worship/chat/worship_chat_app_bar.dart';
 import '../../widgets/worship/chat/worship_conversation_view.dart';
 import '../../widgets/worship/common/worship_responsive.dart';
 import '../chat/open_chat_people.dart';
+import 'worship_chat_people_target.dart';
 
 class WorshipChatScreen extends StatefulWidget {
   final int conversationId;
   final String? title;
   final WorshipChatSubject? subject;
-
-  /// Set for a channel: who manages it and whether it is a team's.
-  final WorshipChatConversation? channel;
-
-  /// Set for a one to one chat among members: who the other one is.
-  final WorshipChatConversation? direct;
+  final WorshipChatConversation? channel; // who manages it, whose team
+  final WorshipChatConversation? direct; // one to one: who the other one is
+  final WorshipChatConversation? chat; // as listed: its photo, who changes it
 
   /// Off when the plan itself opened this chat.
   final bool showPlanLink;
@@ -29,6 +27,7 @@ class WorshipChatScreen extends StatefulWidget {
     this.subject,
     this.channel,
     this.direct,
+    this.chat,
     this.showPlanLink = true,
     this.provider,
   });
@@ -40,6 +39,7 @@ class WorshipChatScreen extends StatefulWidget {
       subject = chat.subject,
       channel = chat.isChannel ? chat : null,
       direct = chat.isMemberDirect ? chat : null,
+      chat = chat,
       showPlanLink = true,
       provider = null;
 
@@ -59,6 +59,8 @@ class _WorshipChatScreenState extends State<WorshipChatScreen> {
         name: _title ?? '',
         churchName: churchName,
         editablePeople: widget.channel?.teamId == null,
+        photoUrl: widget.chat?.photoUrl,
+        canChangePhoto: widget.chat?.canChangePhoto ?? false,
         onRenamed: (name) => setState(() => _title = name),
         onCountChanged: (n) {
           if (mounted) setState(() => _peopleCount = n);
@@ -66,17 +68,13 @@ class _WorshipChatScreenState extends State<WorshipChatScreen> {
       );
 
   VoidCallback? get _peopleAction {
-    final subject = widget.subject;
-    if (subject != null && subject.isTeam) {
-      return () => _openPeople(
-        ChatPeopleTarget.team(subject.id),
-        churchName: subject.meta?.churchName,
-      );
-    }
-    if (widget.channel != null) {
-      return () => _openPeople(ChatPeopleTarget.channel(widget.conversationId));
-    }
-    return null;
+    final people = worshipChatPeopleTarget(
+      widget.subject,
+      isChannel: widget.channel != null,
+      conversationId: widget.conversationId,
+    );
+    if (people == null) return null;
+    return () => _openPeople(people.target, churchName: people.churchName);
   }
 
   @override

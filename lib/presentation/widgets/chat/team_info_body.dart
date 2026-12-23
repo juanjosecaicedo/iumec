@@ -17,6 +17,7 @@ class TeamInfoBody extends StatelessWidget {
   final VoidCallback onRetry;
   final VoidCallback onAdd;
   final ValueChanged<ChannelPerson> onRemove;
+  final Widget? photo;
 
   const TeamInfoBody({
     super.key,
@@ -28,6 +29,7 @@ class TeamInfoBody extends StatelessWidget {
     required this.onRetry,
     required this.onAdd,
     required this.onRemove,
+    this.photo,
   });
 
   @override
@@ -58,6 +60,7 @@ class TeamInfoBody extends StatelessWidget {
               count: people.count,
               notice: notice,
               onAdd: people.canManage && editablePeople ? onAdd : null,
+              photo: photo,
             ),
             ChannelPeopleSection(
               title: context.tr('Líderes'),

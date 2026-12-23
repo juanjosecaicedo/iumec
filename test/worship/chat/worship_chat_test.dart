@@ -83,10 +83,13 @@ class FakeRepo implements WorshipChatRepository {
     int c, {
     int? beforeId,
     int perPage = 30,
+    int? fromId,
   }) async {
+    fromIds.add(fromId);
     final list = newestFirst
         .where((m) => beforeId == null || m.id < beforeId)
-        .take(2)
+        .where((m) => fromId == null || m.id >= fromId)
+        .take(fromId == null ? 2 : 300)
         .toList();
     return WorshipChatMessagesPage(list, hasMore: list.length == 2);
   }
@@ -95,6 +98,8 @@ class FakeRepo implements WorshipChatRepository {
   List<WorshipUpload> sentFiles = [];
 
   int? repliedTo;
+  int? sentSticker;
+  final fromIds = <int?>[];
 
   @override
   Future<WorshipChatMessage> sendMessage(
@@ -102,10 +107,12 @@ class FakeRepo implements WorshipChatRepository {
     String body, {
     List<WorshipUpload> files = const [],
     int? replyToId,
+    int? stickerId,
   }) async {
     sends++;
     sentFiles = files;
     repliedTo = replyToId;
+    sentSticker = stickerId;
     if (failSend) throw const NetworkFailure();
     return WorshipChatMessage(
       id: 100 + sends,

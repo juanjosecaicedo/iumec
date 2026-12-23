@@ -15,6 +15,8 @@ class WorshipChatLeading extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final subject = chat.subject;
+    final photo = chat.photoUrl;
+    if (photo != null) return WorshipAvatar(name, size: 44, avatarUrl: photo);
     if (subject != null && subject.isTeam) {
       return const ChatSubjectIcon(Icons.groups_outlined);
     }

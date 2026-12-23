@@ -22,6 +22,7 @@ List<AppSidebarItemConfig> buildQuickActionSidebarItems({
     _item('churches', 'Sedes', Icons.home_work_outlined, NavigationTabIndex.churches),
     _item('events', 'Eventos', Icons.calendar_month_outlined, NavigationTabIndex.events),
     _item('appointments', 'Citas', Icons.access_time_outlined, NavigationTabIndex.appointments),
+    _item('attendance', 'Asistencia', Icons.event_available_outlined, NavigationTabIndex.attendance),
     _item(
       volunteeringEnabled ? 'serve' : 'register',
       volunteeringEnabled ? 'Servir' : 'Registro',

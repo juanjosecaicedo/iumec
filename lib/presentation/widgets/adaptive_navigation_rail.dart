@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../core/l10n/app_strings.dart';
+import 'chat_unread_builder.dart';
+import 'navigation_tab_indices.dart';
 
 /// Medium-screen (tablet 600–839px) vertical [NavigationRail] replacing
 /// [BottomNavBar] per Flutter adaptive design guidelines.
@@ -13,8 +15,10 @@ class AdaptiveNavigationRail extends StatelessWidget {
     required this.onTap,
   });
 
-  int? get _selectedIndex =>
-      (currentIndex >= 0 && currentIndex <= 4) ? currentIndex : null;
+  /// The fifth destination is the chats, which live outside the first tabs.
+  int? get _selectedIndex => currentIndex == NavigationTabIndex.chats
+      ? 4
+      : (currentIndex >= 0 && currentIndex < 4) ? currentIndex : null;
 
   @override
   Widget build(BuildContext context) {
@@ -27,9 +31,9 @@ class AdaptiveNavigationRail extends StatelessWidget {
       ),
       child: SafeArea(
         right: false,
-        child: NavigationRail(
+        child: ChatUnreadBuilder(builder: (context, unread) => NavigationRail(
           selectedIndex: _selectedIndex,
-          onDestinationSelected: onTap,
+          onDestinationSelected: (i) => onTap(i == 4 ? NavigationTabIndex.chats : i),
           labelType: NavigationRailLabelType.all,
           backgroundColor: Colors.transparent,
           destinations: [
@@ -54,12 +58,12 @@ class AdaptiveNavigationRail extends StatelessWidget {
               label: Text(context.tr('Citas')),
             ),
             NavigationRailDestination(
-              icon: const Icon(Icons.event_available_outlined),
-              selectedIcon: const Icon(Icons.event_available),
-              label: Text(context.tr('Asistencia')),
+              icon: Badge.count(count: unread, isLabelVisible: unread > 0, child: const Icon(Icons.chat_bubble_outline)),
+              selectedIcon: Badge.count(count: unread, isLabelVisible: unread > 0, child: const Icon(Icons.chat_bubble)),
+              label: Text(context.tr('Chat')),
             ),
           ],
-        ),
+        )),
       ),
     );
   }

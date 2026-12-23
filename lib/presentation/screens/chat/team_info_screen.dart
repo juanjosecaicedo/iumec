@@ -20,6 +20,7 @@ class TeamInfoScreen extends StatefulWidget {
   final bool editablePeople;
   final ValueChanged<String>? onRenamed;
   final TeamPeopleProvider? provider;
+  final Widget? photo; // the group's, with its camera for whoever manages it
 
   const TeamInfoScreen({
     super.key,
@@ -31,6 +32,7 @@ class TeamInfoScreen extends StatefulWidget {
     this.editablePeople = true,
     this.onRenamed,
     this.provider,
+    this.photo,
   });
 
   @override
@@ -91,6 +93,7 @@ class _TeamInfoScreenState extends State<TeamInfoScreen>
         onRetry: loadPeople,
         onAdd: addPeople,
         onRemove: removePerson,
+        photo: widget.photo,
       ),
     );
   }
