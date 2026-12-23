@@ -12,6 +12,14 @@ abstract class ChatRealtimeRepository {
   /// Ticks when a message reaches any chat of the member.
   Stream<void> watchInbox(int memberId);
 
+  /// Whether the member [memberId] has the app open now, as it changes. Only
+  /// for whoever talks with them one to one; empty with no WebSocket.
+  Stream<bool> watchOnline(int memberId);
+
+  /// Keeps the member "online" for their contacts while listened to (the app
+  /// is open; the socket closes in the background).
+  Stream<void> stayOnline(int memberId);
+
   /// Tells the others in the conversation that the member writes or stopped.
   void sendTyping(
     int conversationId, {

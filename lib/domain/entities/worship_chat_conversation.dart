@@ -54,6 +54,10 @@ class WorshipChatConversation {
   /// The other member's own color in a one-to-one chat ("#3B82F6"), or null.
   final String? avatarColor;
 
+  /// The other member of a one to one chat, and when they last had the app open.
+  final int? otherMemberId;
+  final DateTime? otherLastSeenAt;
+
   /// The other member's photo or pack avatar in a one-to-one chat, or null.
   final String? avatarUrl;
 
@@ -69,6 +73,8 @@ class WorshipChatConversation {
     this.teamId,
     this.canManage = false,
     this.avatarColor,
+    this.otherMemberId,
+    this.otherLastSeenAt,
     this.avatarUrl,
   });
 

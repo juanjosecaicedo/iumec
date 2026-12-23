@@ -6,9 +6,10 @@ import 'member_chat_remote_data_source.dart';
 import 'pusher_socket.dart';
 import 'worship_api.dart';
 
-/// The chat's private channels on Reverb. The socket opens while somebody
-/// listens and the app is in front, and closes a little after the last one
-/// leaves. Channels are authorised by the API with the member's token.
+/// The chat's private and presence channels on Reverb. The socket opens while
+/// somebody listens and the app is in front, and closes a little after the
+/// last one leaves (presence channels then see the member go). Channels are
+/// authorised by the API with the member's token; keys are full channel names.
 @lazySingleton
 class ChatRealtimeRemoteDataSource {
   final WorshipApi _api;
@@ -35,14 +36,18 @@ class ChatRealtimeRemoteDataSource {
   bool get isLive => _known != null && _socket.socketId != null;
 
   /// Messages of the private channel [name] (without the "private-" prefix).
-  Stream<PusherMessage> channel(String name) {
+  Stream<PusherMessage> channel(String name) => _watch('private-$name');
+
+  /// Joins the presence channel [name] (without "presence-") while listened
+  /// to: the others there see the member, and its events say who comes and goes.
+  Stream<PusherMessage> presence(String name) => _watch('presence-$name');
+
+  Stream<PusherMessage> _watch(String name) {
     late final StreamController<PusherMessage> out;
     StreamSubscription<PusherMessage>? sub;
     out = StreamController<PusherMessage>(
       onListen: () {
-        sub = _socket.messages
-            .where((m) => m.channel == 'private-$name')
-            .listen(out.add);
+        sub = _socket.messages.where((m) => m.channel == name).listen(out.add);
         _retain(name);
       },
       onCancel: () {
@@ -55,8 +60,9 @@ class ChatRealtimeRemoteDataSource {
 
   /// A client event ("whisper") to the others on the channel.
   void whisper(String name, String event, Map<String, Object?> data) {
-    if (_socket.socketId == null || !_refs.containsKey(name)) return;
-    _socket.send('client-$event', data, channel: 'private-$name');
+    final full = 'private-$name';
+    if (_socket.socketId == null || !_refs.containsKey(full)) return;
+    _socket.send('client-$event', data, channel: full);
   }
 
   void _retain(String name) {
@@ -73,7 +79,7 @@ class ChatRealtimeRemoteDataSource {
       return;
     }
     _refs.remove(name);
-    _socket.send('pusher:unsubscribe', {'channel': 'private-$name'});
+    _socket.send('pusher:unsubscribe', {'channel': name});
     if (_refs.isEmpty) {
       _idle = Timer(const Duration(seconds: 20), _socket.close);
     }
@@ -98,14 +104,16 @@ class ChatRealtimeRemoteDataSource {
     try {
       final json = await _api.post(
         'broadcasting/auth',
-        body: {'socket_id': socketId, 'channel_name': 'private-$name'},
+        body: {'socket_id': socketId, 'channel_name': name},
       );
       final auth = json['auth'];
       if (auth is! String || socketId != _socket.socketId) return;
       if (!_refs.containsKey(name)) return;
+      final data = json['channel_data'];
       _socket.send('pusher:subscribe', {
         'auth': auth,
-        'channel': 'private-$name',
+        'channel': name,
+        if (data is String) 'channel_data': data,
       });
     } catch (_) {
       // Not allowed or offline: polling still brings the messages.
@@ -118,6 +126,8 @@ class ChatRealtimeRemoteDataSource {
       _open();
     } else if (state == AppLifecycleState.paused) {
       _socket.close();
+      // "Last seen" for whoever chats with the member one to one.
+      if (_known != null) _chats.markSeen().catchError((_) {});
     }
   }
 }

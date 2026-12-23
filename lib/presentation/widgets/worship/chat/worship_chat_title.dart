@@ -9,7 +9,16 @@ class WorshipChatTitle extends StatelessWidget {
   final WorshipChatSubjectMeta? meta;
   final VoidCallback? onTap;
 
-  const WorshipChatTitle({super.key, this.title, this.meta, this.onTap});
+  /// A line under the name instead of [meta] (en línea, última vez).
+  final Widget? status;
+
+  const WorshipChatTitle({
+    super.key,
+    this.title,
+    this.meta,
+    this.onTap,
+    this.status,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +33,8 @@ class WorshipChatTitle extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
-        if (meta != null) WorshipChatMetaLine(meta),
+        if (status != null) status!,
+        if (meta != null && status == null) WorshipChatMetaLine(meta),
       ],
     );
     if (onTap == null) return texts;

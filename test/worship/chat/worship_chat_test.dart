@@ -177,6 +177,18 @@ class FakeRealtime implements ChatRealtimeRepository {
   @override
   Stream<void> watchInbox(int memberId) => inbox.stream;
 
+  final online = StreamController<bool>.broadcast();
+  final stayed = <int>[];
+
+  @override
+  Stream<bool> watchOnline(int memberId) => online.stream;
+
+  @override
+  Stream<void> stayOnline(int memberId) {
+    stayed.add(memberId);
+    return const Stream.empty();
+  }
+
   @override
   void sendTyping(
     int conversationId, {
