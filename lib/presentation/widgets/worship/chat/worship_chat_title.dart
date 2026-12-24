@@ -12,19 +12,23 @@ class WorshipChatTitle extends StatelessWidget {
   /// A line under the name instead of [meta] (en línea, última vez).
   final Widget? status;
 
+  /// The chat's photo or initials before the name.
+  final Widget? leading;
+
   const WorshipChatTitle({
     super.key,
     this.title,
     this.meta,
     this.onTap,
     this.status,
+    this.leading,
   });
 
   @override
   Widget build(BuildContext context) {
     final title = this.title;
     final meta = this.meta;
-    final texts = Column(
+    final column = Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -37,6 +41,16 @@ class WorshipChatTitle extends StatelessWidget {
         if (meta != null && status == null) WorshipChatMetaLine(meta),
       ],
     );
+    final lead = leading;
+    final texts = lead == null
+        ? column
+        : Row(
+            children: [
+              lead,
+              const SizedBox(width: 12),
+              Flexible(child: column),
+            ],
+          );
     if (onTap == null) return texts;
     return InkWell(
       onTap: onTap,
