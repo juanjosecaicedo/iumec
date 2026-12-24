@@ -30,6 +30,8 @@ class ChatRealtimeRemoteDataSource {
   ChatRealtimeConfig? _known;
   Timer? _idle;
   bool _inFront = true;
+  DateTime? _lastSeenSent;
+  Timer? _beat;
   // ignore: unused_field
   late final AppLifecycleListener _lifecycle;
 
@@ -96,6 +98,24 @@ class ChatRealtimeRemoteDataSource {
     }
     final config = _known;
     if (config != null && _inFront && _refs.isNotEmpty) _socket.open(config.uri);
+    _seen();
+    // While the app is in front the member counts as seen now, so "últ. vez"
+    // stays right even when the app closes without a pause (web tabs,
+    // killed apps).
+    _beat ??= Timer.periodic(const Duration(minutes: 2), (_) => _seen());
+  }
+
+  /// Tells the API the member was seen now, at most twice a minute; only
+  /// when the chat is on for them.
+  void _seen() {
+    if (_known == null) return;
+    final now = DateTime.now();
+    final last = _lastSeenSent;
+    if (last != null && now.difference(last) < const Duration(seconds: 30)) {
+      return;
+    }
+    _lastSeenSent = now;
+    _chats.markSeen().catchError((_) {});
   }
 
   Future<void> _subscribe(String name) async {
@@ -124,10 +144,15 @@ class ChatRealtimeRemoteDataSource {
     _inFront = state == AppLifecycleState.resumed;
     if (_inFront) {
       _open();
-    } else if (state == AppLifecycleState.paused) {
+    } else if (state == AppLifecycleState.hidden ||
+        state == AppLifecycleState.paused) {
+      // Web tabs go hidden and may never pause.
+      _beat?.cancel();
+      _beat = null;
       _socket.close();
       // "Last seen" for whoever chats with the member one to one.
-      if (_known != null) _chats.markSeen().catchError((_) {});
+      _lastSeenSent = null;
+      _seen();
     }
   }
 }
