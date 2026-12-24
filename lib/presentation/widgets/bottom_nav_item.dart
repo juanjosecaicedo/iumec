@@ -45,6 +45,8 @@ class BottomNavItem extends StatelessWidget {
                 duration: const Duration(milliseconds: 180),
                 width: 56,
                 height: 30,
+                // Centered so the badge wraps the icon, not the whole pill.
+                alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: isSelected ? cs.primaryContainer : Colors.transparent,
                   borderRadius: BorderRadius.circular(15),
