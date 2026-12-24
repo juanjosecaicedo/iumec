@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/utils/color_utils.dart';
 import '../../../../domain/entities/worship_chat_message.dart';
 import '../common/worship_avatar.dart';
+import 'reactions/chat_bubble_reactions.dart';
 import 'worship_chat_bubble_box.dart';
 import 'worship_chat_bubble_footer.dart';
 import 'worship_chat_profile_tap.dart';
@@ -74,7 +75,11 @@ class WorshipChatBubble extends StatelessWidget {
                   const SizedBox(width: _gap),
                 ],
                 Flexible(
-                  child: WorshipChatBubbleBox(message: message, mine: mine),
+                  child: ChatBubbleReactions(
+                    message: message,
+                    mine: mine,
+                    child: WorshipChatBubbleBox(message: message, mine: mine),
+                  ),
                 ),
               ],
             ),

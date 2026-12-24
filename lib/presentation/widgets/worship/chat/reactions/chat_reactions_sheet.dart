@@ -3,6 +3,7 @@ import '../../../../../core/l10n/app_strings.dart';
 import '../../../../../domain/entities/chat_reaction.dart';
 import '../../../../../domain/entities/worship_chat_message.dart';
 import 'chat_reactions_list.dart';
+import 'chat_emoji_style.dart';
 
 /// Who reacted, one tab per emoji. The member's own row takes it back.
 Future<void> openChatReactions(
@@ -58,8 +59,8 @@ class _ChatReactionsSheetState extends State<_ChatReactionsSheet> {
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
                 children: [
-                  _chip(context.tr('Todas {count}').replaceAll('{count}', '$total'), null),
-                  for (final g in groups) _chip('${g.emoji} ${g.count}', g.emoji),
+                  _chip(Text(context.tr('Todas {count}').replaceAll('{count}', '$total')), null),
+                  for (final g in groups) _chip(Text.rich(TextSpan(children: [TextSpan(text: g.emoji, style: chatEmojiStyle(15)), TextSpan(text: ' ${g.count}')])), g.emoji),
                 ],
               ),
             ),
@@ -80,10 +81,10 @@ class _ChatReactionsSheetState extends State<_ChatReactionsSheet> {
     );
   }
 
-  Widget _chip(String label, String? tab) => Padding(
+  Widget _chip(Widget label, String? tab) => Padding(
     padding: const EdgeInsets.only(right: 6),
     child: ChoiceChip(
-      label: Text(label),
+      label: label,
       selected: _tab == tab,
       showCheckmark: false,
       onSelected: (_) => setState(() => _tab = tab),

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../../../core/l10n/app_strings.dart';
 import '../../../../../domain/entities/chat_reaction.dart';
+import 'chat_emoji_style.dart';
 
 /// The 6 quick reactions and «+»; the member's own one is tinted.
 class ChatReactionBar extends StatelessWidget {
@@ -33,7 +34,7 @@ class ChatReactionBar extends StatelessWidget {
                     minimumSize: const Size(44, 44),
                     backgroundColor: emoji == mine ? cs.primaryContainer : null,
                   ),
-                  icon: Text(emoji, style: const TextStyle(fontSize: 26, height: 1)),
+                  icon: Text(emoji, textScaler: TextScaler.noScaling, style: chatEmojiStyle(24)),
                 ),
               ),
             IconButton(

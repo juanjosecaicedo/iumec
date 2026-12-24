@@ -88,6 +88,7 @@ class _WorshipChatScreenState extends State<WorshipChatScreen> {
       onPeople: _peopleAction,
       direct: widget.direct,
       showPlanLink: widget.showPlanLink,
+      chat: widget.chat,
     ),
     body: WorshipConversationView(
       conversationId: widget.conversationId,

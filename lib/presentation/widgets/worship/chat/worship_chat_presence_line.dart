@@ -11,12 +11,14 @@ class WorshipChatPresenceLine extends StatefulWidget {
   final int memberId;
   final DateTime? lastSeenAt;
   final Stream<bool> Function(int memberId)? watch; // tests
+  final Color? color; // the chat bar paints it green
 
   const WorshipChatPresenceLine({
     super.key,
     required this.memberId,
     this.lastSeenAt,
     this.watch,
+    this.color,
   });
 
   @override
@@ -79,7 +81,7 @@ class _State extends State<WorshipChatPresenceLine> {
         text,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
+        style: TextStyle(fontSize: 12, color: widget.color ?? cs.onSurfaceVariant),
       ),
     );
   }

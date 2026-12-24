@@ -3,6 +3,7 @@ import '../../../../core/l10n/app_strings.dart';
 import '../../../../domain/entities/worship_chat_conversation.dart';
 import '../../../screens/chat/chat_member_profile_screen.dart';
 import 'plan_link_button.dart';
+import 'worship_chat_bar_avatar.dart';
 import 'worship_chat_presence_line.dart';
 import 'worship_chat_title.dart';
 
@@ -16,12 +17,15 @@ PreferredSizeWidget worshipChatAppBar(
   required VoidCallback? onPeople,
   required WorshipChatConversation? direct,
   required bool showPlanLink,
+  WorshipChatConversation? chat,
 }) {
   final other = direct?.otherMemberId;
   return AppBar(
     scrolledUnderElevation: 0,
+    titleSpacing: 0,
     title: WorshipChatTitle(
       title: title,
+      leading: WorshipChatBarAvatar(chat: chat, name: title ?? ''),
       meta: subject?.meta?.withPeople(peopleCount),
       onTap: onPeople ??
           (other == null
@@ -36,6 +40,7 @@ PreferredSizeWidget worshipChatAppBar(
           : WorshipChatPresenceLine(
               memberId: other,
               lastSeenAt: direct?.otherLastSeenAt,
+              color: Theme.of(context).colorScheme.primary,
             ),
     ),
     actions: [

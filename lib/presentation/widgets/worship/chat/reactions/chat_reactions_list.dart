@@ -3,6 +3,7 @@ import '../../../../../core/l10n/app_strings.dart';
 import '../../../../../core/utils/color_utils.dart';
 import '../../../../../domain/entities/chat_reaction.dart';
 import '../../common/worship_avatar.dart';
+import 'chat_emoji_style.dart';
 
 /// The people who reacted; the member's own row first, to take it back.
 class ChatReactionsList extends StatelessWidget {
@@ -33,7 +34,7 @@ class ChatReactionsList extends StatelessWidget {
             subtitle: r.isBy(memberId)
                 ? Text(context.tr('Toca para quitar tu reacción'), style: TextStyle(color: cs.onSurfaceVariant))
                 : null,
-            trailing: Text(r.emoji, style: const TextStyle(fontSize: 24)),
+            trailing: Text(r.emoji, style: chatEmojiStyle(24)),
           ),
       ],
     );

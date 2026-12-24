@@ -2,8 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../core/utils/worship_chat_time.dart';
 import '../../../../domain/entities/worship_chat_message.dart';
-import 'reactions/chat_reaction_chips.dart';
-import 'worship_chat_scope.dart';
 
 class WorshipChatBubbleFooter extends StatelessWidget {
   final WorshipChatMessage message;
@@ -47,14 +45,6 @@ class WorshipChatBubbleFooter extends StatelessWidget {
         style: TextStyle(fontSize: 11, color: cs.onSurfaceVariant),
       ),
     );
-    if (message.reactions.isEmpty) return time;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: mine ? CrossAxisAlignment.end : CrossAxisAlignment.start,
-      children: [
-        ChatReactionChips(message: message, memberId: WorshipChatScope.maybeOf(context)?.memberId),
-        time,
-      ],
-    );
+    return time;
   }
 }
