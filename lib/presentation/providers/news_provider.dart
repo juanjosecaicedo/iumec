@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 import '../../core/errors/failures.dart';
 import '../../domain/entities/news.dart';
+import '../../domain/entities/news_page.dart';
 import '../../domain/usecases/get_news_paged_usecase.dart';
 
 @lazySingleton
@@ -41,6 +42,20 @@ class NewsProvider extends ChangeNotifier {
   /// which stay in sight on a phone.
   static const filters = [allFilter, savedFilter, 'announcement', 'event', 'campaign', 'testimony'];
 
+  Future<NewsPage> _fetch(int page, int? memberId, String? documentNumber) => _getNewsPaged(
+    GetNewsPagedParams(
+      memberId: memberId,
+      documentNumber: documentNumber,
+      page: page,
+      perPage: 15,
+      search: _searchQuery.isNotEmpty ? _searchQuery : null,
+      category: _isCategory ? _selectedCategory : null,
+      saved: _selectedCategory == savedFilter,
+      sortBy: 'published_at',
+      sortOrder: 'desc',
+    ),
+  );
+
   Future<void> loadFirst({int? memberId, String? documentNumber}) async {
     if (_loading) return;
     _loading = true;
@@ -51,19 +66,7 @@ class NewsProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      final page = await _getNewsPaged(
-        GetNewsPagedParams(
-          memberId: memberId,
-          documentNumber: documentNumber,
-          page: 1,
-          perPage: 15,
-          search: _searchQuery.isNotEmpty ? _searchQuery : null,
-          category: _isCategory ? _selectedCategory : null,
-          saved: _selectedCategory == savedFilter,
-          sortBy: 'published_at',
-          sortOrder: 'desc',
-        ),
-      );
+      final page = await _fetch(1, memberId, documentNumber);
       _items = page.items;
       _currentPage = page.currentPage;
       _lastPage = page.lastPage;
@@ -84,19 +87,7 @@ class NewsProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      final page = await _getNewsPaged(
-        GetNewsPagedParams(
-          memberId: memberId,
-          documentNumber: documentNumber,
-          page: _currentPage + 1,
-          perPage: 15,
-          search: _searchQuery.isNotEmpty ? _searchQuery : null,
-          category: _isCategory ? _selectedCategory : null,
-          saved: _selectedCategory == savedFilter,
-          sortBy: 'published_at',
-          sortOrder: 'desc',
-        ),
-      );
+      final page = await _fetch(_currentPage + 1, memberId, documentNumber);
       _items = [..._items, ...page.items];
       _currentPage = page.currentPage;
       _lastPage = page.lastPage;
@@ -113,6 +104,37 @@ class NewsProvider extends ChangeNotifier {
 
   Future<void> refresh({int? memberId, String? documentNumber}) =>
       loadFirst(memberId: memberId, documentNumber: documentNumber);
+
+  /// Reads the first page again without clearing the screen, and keeps the
+  /// older entries already loaded. Errors stay quiet: what is shown still holds.
+  /// Returns whether the feed changed.
+  Future<bool> refreshLive({int? memberId, String? documentNumber}) async {
+    if (_loading || _loadingMore || _currentPage == 0) return false;
+    final asked = (_searchQuery, _selectedCategory);
+    try {
+      final page = await _fetch(1, memberId, documentNumber);
+      if (_loading || _loadingMore || asked != (_searchQuery, _selectedCategory)) return false;
+      final last = page.items.isEmpty ? -1 : _items.indexWhere((n) => n.id == page.items.last.id);
+      if (_currentPage > 1 && last >= 0) {
+        _items = [...page.items, ..._items.skip(last + 1)];
+      } else {
+        _items = page.items;
+        _currentPage = page.currentPage;
+      }
+      _lastPage = page.lastPage;
+      _total = page.total;
+      _error = null;
+      notifyListeners();
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  void remove(int newsId) {
+    _items = _items.where((n) => n.id != newsId).toList();
+    notifyListeners();
+  }
 
   void setSearchQuery(
     String query, {

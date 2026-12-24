@@ -39,7 +39,7 @@ class NewsCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
+                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -47,7 +47,7 @@ class NewsCard extends StatelessWidget {
                         const SizedBox(height: 14),
                         Text(
                           news.title,
-                          style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700, height: 1.3),
+                          style: LuminaFaithDesignSystem.titleText(20),
                         ),
                         if (text.isNotEmpty) ...[
                           const SizedBox(height: 6),
@@ -55,7 +55,7 @@ class NewsCard extends StatelessWidget {
                             text,
                             maxLines: 4,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(fontSize: 15, height: 1.5),
+                            style: LuminaFaithDesignSystem.interText(15),
                           ),
                         ],
                       ],

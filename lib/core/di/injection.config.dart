@@ -161,6 +161,10 @@ import 'package:iumec/presentation/providers/news_engagement_provider.dart'
     as _i7111;
 import 'package:iumec/presentation/providers/news_comments_provider.dart'
     as _i7112;
+import 'package:iumec/data/repositories/news_live_repository_impl.dart'
+    as _i7113;
+import 'package:iumec/domain/repositories/news_live_repository.dart' as _i7114;
+import 'package:iumec/domain/usecases/watch_news_usecase.dart' as _i7115;
 import 'package:iumec/data/repositories/news_repository_impl.dart' as _i348;
 import 'package:iumec/data/repositories/offering_repository_impl.dart' as _i64;
 import 'package:iumec/data/repositories/pastoral_visit_repository_impl.dart'
@@ -1340,6 +1344,14 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i7101.NewsEngagementRepositoryImpl(
         gh<_i7102.NewsEngagementRemoteDataSource>(),
       ),
+    );
+    gh.lazySingleton<_i7114.NewsLiveRepository>(
+      () => _i7113.NewsLiveRepositoryImpl(
+        gh<_i9881.ChatRealtimeRemoteDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i7115.WatchNewsUseCase>(
+      () => _i7115.WatchNewsUseCase(gh<_i7114.NewsLiveRepository>()),
     );
     gh.lazySingleton<_i7104.SetNewsLikedUseCase>(
       () => _i7104.SetNewsLikedUseCase(gh<_i7103.NewsEngagementRepository>()),

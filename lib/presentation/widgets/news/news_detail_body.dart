@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import '../../../design_system.dart';
 import '../../../domain/entities/news.dart';
 import '../../providers/news_comments_provider.dart';
 import '../daily_challenge/adaptive/challenge_breakpoints.dart';
@@ -66,22 +67,23 @@ class _NewsDetailBodyState extends State<NewsDetailBody> {
                     const SizedBox(height: 16),
                     Text(
                       news.title,
-                      style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w700),
+                      style: LuminaFaithDesignSystem.titleText(24, height: 1.28),
                     ),
                   ],
                 ),
               ),
               if (image != null && image.isNotEmpty) NewsImage(url: image, whole: true),
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     NewsHtml(html: news.content),
                     const SizedBox(height: 16),
                     NewsEngagementBar(news: news, onComment: _showComments),
+                    const SizedBox(height: 4),
                     const Divider(height: 1),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 18),
                     NewsCommentsSection(key: _commentsKey, onChanged: widget.onChanged),
                   ],
                 ),

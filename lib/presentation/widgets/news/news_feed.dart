@@ -31,6 +31,7 @@ class NewsFeed extends StatelessWidget {
     if (p.isEmpty) {
       final onlySaved = p.selectedCategory == NewsProvider.savedFilter;
       return NewsStateMessage(
+        icon: onlySaved ? Icons.bookmark_border_rounded : Icons.newspaper_rounded,
         title: context.tr(onlySaved ? 'Aún no has guardado noticias' : 'No hay noticias disponibles'),
         detail: context.tr(
           onlySaved
@@ -47,7 +48,7 @@ class NewsFeed extends StatelessWidget {
         onNotification: _onScroll,
         child: ListView.builder(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+          padding: const EdgeInsets.fromLTRB(16, 6, 16, 24),
           itemCount: p.items.length + (p.hasMore ? 1 : 0),
           itemBuilder: (context, index) {
             if (index >= p.items.length) {

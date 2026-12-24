@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
+import '../../../design_system.dart';
 import '../../../domain/entities/news.dart';
 import '../course_discussion/discussion_labels.dart';
 import '../member_avatar/member_avatar_view.dart';
@@ -26,7 +27,7 @@ class NewsAuthorRow extends StatelessWidget {
           name: name,
           url: news.authorAvatarUrl,
           size: 42,
-          background: cs.surfaceContainerHigh,
+          background: cs.surfaceContainer,
           foreground: cs.onSurface,
         ),
         const SizedBox(width: 12),
@@ -38,13 +39,13 @@ class NewsAuthorRow extends StatelessWidget {
                 name,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+                style: LuminaFaithDesignSystem.interText(15, weight: FontWeight.w600),
               ),
               Text(
                 details,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 13, color: cs.onSurfaceVariant),
+                style: LuminaFaithDesignSystem.interText(13, color: cs.onSurfaceVariant),
               ),
             ],
           ),

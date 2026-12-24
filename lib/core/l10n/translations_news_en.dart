@@ -30,4 +30,10 @@ const Map<String, String> newsEn = {
       'Comments are closed on this news entry.',
   'Ver más comentarios': 'See more comments',
   'Escribe un comentario': 'Write a comment',
+  'Buscar noticias': 'Search news',
+  'Guardada': 'Saved',
+  'Quitada de guardadas': 'Removed from saved',
+  'Compartir noticia': 'Share news',
+  'Enlace a la página pública': 'Link to the public page',
+  'Enlace copiado': 'Link copied',
 };

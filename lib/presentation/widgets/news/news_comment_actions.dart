@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/l10n/app_strings.dart';
+import '../../../design_system.dart';
 import '../../../domain/entities/news_comment.dart';
 import '../../providers/news_comments_provider.dart';
 import '../course_discussion/discussion_labels.dart';
@@ -37,7 +38,7 @@ class NewsCommentActions extends StatelessWidget {
         foregroundColor: active ? cs.primary : cs.onSurfaceVariant,
         minimumSize: const Size(44, 44),
         padding: const EdgeInsets.symmetric(horizontal: 8),
-        textStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+        textStyle: LuminaFaithDesignSystem.interText(13, weight: FontWeight.w600),
       ),
       child: Text(label),
     );
@@ -46,10 +47,10 @@ class NewsCommentActions extends StatelessWidget {
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         Padding(
-          padding: const EdgeInsets.only(left: 6, right: 4),
+          padding: const EdgeInsets.symmetric(horizontal: 6),
           child: Text(
             DiscussionLabels.timeAgo(context, comment.createdAt),
-            style: TextStyle(fontSize: 13, color: cs.onSurfaceVariant),
+            style: LuminaFaithDesignSystem.interText(13, color: cs.onSurfaceVariant),
           ),
         ),
         action(

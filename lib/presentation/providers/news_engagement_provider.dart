@@ -3,6 +3,7 @@ import 'package:injectable/injectable.dart';
 import '../../core/errors/failures.dart';
 import '../../domain/entities/news.dart';
 import '../../domain/entities/news_engagement.dart';
+import '../../domain/entities/news_live_event.dart';
 import '../../domain/usecases/set_news_liked_usecase.dart';
 import '../../domain/usecases/set_news_saved_usecase.dart';
 import '../../domain/usecases/share_news_usecase.dart';
@@ -24,6 +25,19 @@ class NewsEngagementProvider extends ChangeNotifier {
 
   /// Takes the totals of an entry just loaded from the server.
   void sync(News news) => _put(news.id, news.engagement);
+
+  /// Takes the totals of entries just read again. One being changed right now
+  /// waits for its own answer.
+  void syncAll(Iterable<News> items) {
+    for (final news in items) {
+      if (!_busy.any((change) => change.$1 == news.id)) _latest[news.id] = news.engagement;
+    }
+    notifyListeners();
+  }
+
+  /// Someone else reacted to [news].
+  void applyLive(News news, NewsLiveEvent event, {int? memberId}) =>
+      _put(news.id, of(news).withLive(event, memberId: memberId));
 
   /// Forgets everything, when a fresh feed is loaded.
   void reset() {
