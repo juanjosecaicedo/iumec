@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:video_player/video_player.dart';
+import 'course_lesson_play_button.dart';
 
 class CourseLessonVideoControlsOverlay extends StatelessWidget {
   final VideoPlayerController controller;
@@ -62,12 +63,11 @@ class CourseLessonVideoControlsOverlay extends StatelessWidget {
               ),
             ),
             Row(
+              spacing: 12,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 IconButton(onPressed: () => _seek(-10), icon: const Icon(Icons.replay_10, color: Colors.white, size: 30)),
-                const SizedBox(width: 12),
-                IconButton.filled(onPressed: onTogglePlay, icon: Icon(val.isPlaying ? Icons.pause : Icons.play_arrow, size: 30)),
-                const SizedBox(width: 12),
+                CourseLessonPlayButton(playing: val.isPlaying, onPressed: onTogglePlay),
                 IconButton(onPressed: () => _seek(10), icon: const Icon(Icons.forward_10, color: Colors.white, size: 30)),
               ],
             ),

@@ -24,11 +24,18 @@ class _WorshipChatImageViewer extends StatelessWidget {
       backgroundColor: Colors.black,
       appBar: AppBar(
         backgroundColor: Colors.black,
-        foregroundColor: Colors.white,
-        title: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis),
+        // The theme paints titles and icon buttons in ink, unreadable on black.
+        leading: const CloseButton(color: Colors.white),
+        title: Text(
+          name,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(color: Colors.white),
+        ),
         actions: [
           IconButton(
             tooltip: context.tr('Abrir en otra app'),
+            color: Colors.white,
             icon: const Icon(Icons.open_in_new),
             onPressed: () => launchUrl(
               Uri.parse(url),
@@ -43,7 +50,7 @@ class _WorshipChatImageViewer extends StatelessWidget {
           child: CachedNetworkImage(
             imageUrl: url,
             fit: BoxFit.contain,
-            placeholder: (_, _) => const CircularProgressIndicator(),
+            placeholder: (_, _) => const CircularProgressIndicator(color: Colors.white),
           ),
         ),
       ),

@@ -75,6 +75,7 @@ class _CommentComposerState extends State<CommentComposer> {
                 IconButton.filled(
                   tooltip: context.tr('Publicar'),
                   onPressed: p.posting ? null : () => _send(p),
+                  style: IconButton.styleFrom(backgroundColor: cs.primaryContainer, foregroundColor: cs.primary),
                   icon: p.posting
                       ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2))
                       : const Icon(Icons.send_rounded),
