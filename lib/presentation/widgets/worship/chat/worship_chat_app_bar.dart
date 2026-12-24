@@ -22,6 +22,10 @@ PreferredSizeWidget worshipChatAppBar(
   final other = direct?.otherMemberId;
   return AppBar(
     scrolledUnderElevation: 0,
+    // A thin line under the bar, as in the design.
+    shape: Border(
+      bottom: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
+    ),
     titleSpacing: 0,
     title: WorshipChatTitle(
       title: title,
