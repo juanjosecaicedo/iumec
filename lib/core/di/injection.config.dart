@@ -19,6 +19,18 @@ import 'package:iumec/data/repositories/chat_realtime_repository_impl.dart'
     as _i9880;
 import 'package:iumec/data/sources/remote/chat_realtime_remote_data_source.dart'
     as _i9881;
+import 'package:iumec/data/sources/remote/chat_extras_remote_data_source.dart'
+    as _i19001;
+import 'package:iumec/domain/repositories/chat_extras_repository.dart'
+    as _i19002;
+import 'package:iumec/data/repositories/chat_extras_repository_impl.dart'
+    as _i19003;
+import 'package:iumec/domain/usecases/get_chat_stickers_usecase.dart'
+    as _i19004;
+import 'package:iumec/domain/usecases/get_chat_member_profile_usecase.dart'
+    as _i19005;
+import 'package:iumec/domain/usecases/change_chat_photo_usecase.dart'
+    as _i19006;
 import 'package:iumec/data/sources/remote/pusher_socket.dart' as _i9882;
 import 'package:iumec/domain/repositories/chat_realtime_repository.dart'
     as _i9883;
@@ -1195,6 +1207,25 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i9212.MemberChatRemoteDataSource>(
       () => _i9212.MemberChatRemoteDataSource(gh<_i304.WorshipApi>()),
+    );
+    gh.lazySingleton<_i19001.ChatExtrasRemoteDataSource>(
+      () => _i19001.ChatExtrasRemoteDataSource(gh<_i304.WorshipApi>()),
+    );
+    gh.lazySingleton<_i19002.ChatExtrasRepository>(
+      () => _i19003.ChatExtrasRepositoryImpl(
+        gh<_i19001.ChatExtrasRemoteDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i19004.GetChatStickersUseCase>(
+      () => _i19004.GetChatStickersUseCase(gh<_i19002.ChatExtrasRepository>()),
+    );
+    gh.lazySingleton<_i19005.GetChatMemberProfileUseCase>(
+      () => _i19005.GetChatMemberProfileUseCase(
+        gh<_i19002.ChatExtrasRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i19006.ChangeChatPhotoUseCase>(
+      () => _i19006.ChangeChatPhotoUseCase(gh<_i19002.ChatExtrasRepository>()),
     );
     gh.lazySingleton<_i9882.PusherSocket>(() => _i9882.PusherSocket());
     gh.lazySingleton<_i9881.ChatRealtimeRemoteDataSource>(

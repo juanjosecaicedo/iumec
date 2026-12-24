@@ -1,0 +1,27 @@
+/// English for the chat's stickers, profiles, group photos and quotes.
+/// Keys are the Spanish texts.
+const Map<String, String> chatExtrasEn = {
+  'Sticker': 'Sticker',
+  'Ir al mensaje original de {name}': 'Go to the original message from {name}',
+  'Información del miembro': 'Member info',
+  'No se pudo cargar el perfil': 'The profile could not be loaded',
+  'Revisa tu conexión e inténtalo de nuevo.': 'Check your connection and try again.',
+  'No se pudo cambiar la foto.': 'The photo could not be changed.',
+  'Agregar foto al grupo': 'Add a group photo',
+  'Cambiar la foto del grupo': 'Change the group photo',
+  'Foto del grupo': 'Group photo',
+  'Ver foto de perfil de {name}': 'View profile photo of {name}',
+  'Sin equipos en común': 'No teams in common',
+  'Tus equipos': 'Your teams',
+  'Equipos en común': 'Teams in common',
+  'Enviar sticker {name}': 'Send sticker {name}',
+  'No se pudieron cargar los stickers. Reintentar': 'Stickers could not be loaded. Retry',
+  'Tu iglesia aún no tiene stickers.': 'Your church has no stickers yet.',
+  'No se encontró el mensaje original': 'The original message was not found',
+  'Ver perfil de {name}': 'View profile of {name}',
+  'Ir al final del chat': 'Go to the end of the chat',
+  'Mensaje': 'Message',
+  'Ver foto': 'View photo',
+  'Quitar foto': 'Remove photo',
+  'Stickers': 'Stickers',
+};

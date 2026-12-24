@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 import '../../core/errors/failures.dart';
 import '../../domain/entities/chat_realtime.dart';
+import '../../domain/entities/chat_sticker.dart';
 import '../../domain/entities/worship_chat_message.dart';
 import '../../domain/entities/worship_upload.dart';
 import '../../domain/usecases/delete_worship_chat_message_usecase.dart';
@@ -128,6 +129,26 @@ class WorshipConversationProvider extends ChangeNotifier
       _loadingOlder = false;
       notifyListeners();
     }
+  }
+
+  /// Brings every message from [id] on, to show a quoted message that is not
+  /// loaded yet. Returns whether it is here now.
+  Future<bool> loadUntil(int id) async {
+    if (_messages.any((m) => m.id == id)) return true;
+    final before = _oldestServerId;
+    if (before == null || id >= before) return false;
+    try {
+      final page = await _getMessages(
+        _conversationId,
+        beforeId: before,
+        fromId: id,
+      );
+      _messages = [...page.items.reversed, ..._messages];
+      notifyListeners();
+    } catch (_) {
+      return false;
+    }
+    return _messages.any((m) => m.id == id);
   }
 
   /// Pulls the newest page, appends what is not here yet and shows as deleted
@@ -259,7 +280,40 @@ class WorshipConversationProvider extends ChangeNotifier
         id: reply.id,
         senderName: reply.senderName,
         body: reply.body,
+        stickerUrl: reply.sticker?.url,
       ),
+    );
+    _messages = [..._messages, local];
+    notifyListeners();
+    await _deliver(local);
+  }
+
+  /// Sends a sticker on its own, answering what is quoted, if anything.
+  Future<void> sendSticker(
+    ChatSticker sticker, {
+    required int memberId,
+    required String name,
+  }) async {
+    final reply = _replyingTo;
+    _replyingTo = null;
+    final local = WorshipChatMessage(
+      id: -(++_localId),
+      senderType: 'member',
+      senderId: memberId,
+      senderName: name,
+      body: '',
+      hasAttachment: false,
+      createdAt: DateTime.now(),
+      status: WorshipChatMessageStatus.sending,
+      sticker: sticker,
+      quote: reply == null
+          ? null
+          : WorshipChatQuote(
+              id: reply.id,
+              senderName: reply.senderName,
+              body: reply.body,
+              stickerUrl: reply.sticker?.url,
+            ),
     );
     _messages = [..._messages, local];
     notifyListeners();
@@ -280,6 +334,7 @@ class WorshipConversationProvider extends ChangeNotifier
         local.body,
         files: local.pendingFiles,
         replyToId: local.quote?.id,
+        stickerId: local.sticker?.id,
       );
       final exists = _messages.any((m) => m.id == sent.id);
       if (exists) {

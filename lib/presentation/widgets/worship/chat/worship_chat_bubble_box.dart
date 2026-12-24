@@ -4,6 +4,7 @@ import '../../../../core/utils/emoji_text.dart';
 import '../../../../domain/entities/worship_chat_message.dart';
 import 'worship_chat_attachments.dart';
 import 'worship_chat_quote.dart';
+import 'worship_chat_sticker_box.dart';
 
 /// The body of a message: quote, files and text in a bubble. A message of only
 /// one to three emojis is shown large and without the bubble.
@@ -15,6 +16,9 @@ class WorshipChatBubbleBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (message.sticker != null) {
+      return WorshipChatStickerBox(message: message, mine: mine);
+    }
     final cs = Theme.of(context).colorScheme;
     final text = message.body;
     final files =

@@ -25,12 +25,14 @@ class WorshipChatRemoteDataSource {
     int conversationId, {
     int? beforeId,
     int perPage = 30,
+    int? fromId,
   }) async => WorshipChatMessageModel.page(
     await _api.get(
       'chat/conversations/$conversationId/messages',
       query: {
         'per_page': '$perPage',
         if (beforeId != null) 'before_id': '$beforeId',
+        if (fromId != null) 'from_id': '$fromId',
       },
     ),
     perPage,
@@ -41,10 +43,19 @@ class WorshipChatRemoteDataSource {
     String body, {
     List<WorshipUpload> files = const [],
     int? replyToId,
+    int? stickerId,
   }) async {
     final path = 'chat/conversations/$conversationId/messages';
     final reply = {if (replyToId != null) 'reply_to_id': '$replyToId'};
-    final json = files.isEmpty
+    final json = stickerId != null
+        ? await _api.post(
+            path,
+            body: {
+              'sticker_id': stickerId,
+              if (replyToId != null) 'reply_to_id': replyToId,
+            },
+          )
+        : files.isEmpty
         ? await _api.post(
             path,
             body: {'body': body, if (replyToId != null) 'reply_to_id': replyToId},

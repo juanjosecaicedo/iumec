@@ -58,8 +58,15 @@ class WorshipChatConversation {
   final int? otherMemberId;
   final DateTime? otherLastSeenAt;
 
-  /// The other member's photo or pack avatar in a one-to-one chat, or null.
+  /// The other member's photo or pack avatar in a one-to-one chat, or the
+  /// group's photo; null shows initials or an icon.
   final String? avatarUrl;
+
+  /// The group's own photo; null when it has none or it is one to one.
+  final String? photoUrl;
+
+  /// Whoever manages the group may put, change or remove its photo.
+  final bool canChangePhoto;
 
   const WorshipChatConversation({
     required this.id,
@@ -76,6 +83,8 @@ class WorshipChatConversation {
     this.otherMemberId,
     this.otherLastSeenAt,
     this.avatarUrl,
+    this.photoUrl,
+    this.canChangePhoto = false,
   });
 
   bool get isChannel => type == 'channel';

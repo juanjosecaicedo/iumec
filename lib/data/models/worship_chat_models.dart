@@ -1,4 +1,5 @@
 import '../../core/utils/worship_date_format.dart';
+import '../../domain/entities/chat_sticker.dart';
 import '../../domain/entities/worship_chat_attachment.dart';
 import '../../domain/entities/worship_chat_conversation.dart';
 import '../../domain/entities/worship_chat_message.dart';
@@ -45,6 +46,22 @@ class WorshipChatMessageModel {
       canDeleteForEveryone: json['can_delete_for_everyone'] == true,
       editedAt: _date(json['edited_at']),
       canEdit: json['can_edit'] == true,
+      sticker: json['type'] == 'sticker' ? _sticker(json['metadata']) : null,
+    );
+  }
+
+  static ChatSticker? _sticker(Object? metadata) =>
+      metadata is Map ? sticker(metadata['sticker']) : null;
+
+  /// A sticker as the API sends it, or null when it is not one.
+  static ChatSticker? sticker(Object? raw) {
+    if (raw is! Map) return null;
+    final url = _label(raw['url']);
+    if (url == null) return null;
+    return ChatSticker(
+      id: _int(raw['id']) ?? 0,
+      name: '${raw['name'] ?? ''}',
+      url: url,
     );
   }
 
@@ -68,6 +85,7 @@ class WorshipChatMessageModel {
       senderName: sender is Map ? '${sender['name'] ?? ''}' : '',
       body: '${raw['body'] ?? ''}',
       isDeleted: raw['is_deleted'] == true,
+      stickerUrl: sticker(raw['sticker'])?.url,
     );
   }
 
@@ -105,7 +123,11 @@ class WorshipChatConversationModel {
       avatarColor: other is Map ? _label(other['color']) : null,
       otherMemberId: other is Map ? _int(other['id']) : null,
       otherLastSeenAt: other is Map ? _date(other['last_seen_at']) : null,
-      avatarUrl: other is Map ? _label(other['avatar']) : null,
+      avatarUrl: other is Map
+          ? _label(other['avatar'])
+          : _label(d['photo_url']),
+      photoUrl: _label(d['photo_url']),
+      canChangePhoto: d['can_change_photo'] == true,
     );
   }
 

@@ -13,6 +13,9 @@ class TeamInfoHeader extends StatelessWidget {
   /// Null for whoever does not lead the team.
   final VoidCallback? onAdd;
 
+  /// The group's photo (or icon); the icon when null.
+  final Widget? photo;
+
   const TeamInfoHeader({
     super.key,
     required this.name,
@@ -20,6 +23,7 @@ class TeamInfoHeader extends StatelessWidget {
     required this.count,
     required this.notice,
     required this.onAdd,
+    this.photo,
   });
 
   @override
@@ -32,7 +36,7 @@ class TeamInfoHeader extends StatelessWidget {
       children: [
         Row(
           children: [
-            const ChatSubjectIcon(Icons.groups_outlined, size: 60),
+            photo ?? const ChatSubjectIcon(Icons.groups_outlined, size: 60),
             const SizedBox(width: 14),
             Expanded(
               child: Column(

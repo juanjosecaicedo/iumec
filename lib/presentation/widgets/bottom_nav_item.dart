@@ -10,6 +10,9 @@ class BottomNavItem extends StatelessWidget {
   final String label;
   final ValueChanged<int> onTap;
 
+  /// Shown over the icon when more than zero (messages not read).
+  final int badge;
+
   const BottomNavItem({
     super.key,
     required this.index,
@@ -18,6 +21,7 @@ class BottomNavItem extends StatelessWidget {
     required this.activeIcon,
     required this.label,
     required this.onTap,
+    this.badge = 0,
   });
 
   @override
@@ -28,7 +32,7 @@ class BottomNavItem extends StatelessWidget {
 
     return Expanded(
       child: Semantics(
-        label: label,
+        label: badge > 0 ? '$label, $badge' : label,
         button: true,
         selected: isSelected,
         child: InkResponse(
@@ -45,7 +49,11 @@ class BottomNavItem extends StatelessWidget {
                   color: isSelected ? cs.primaryContainer : Colors.transparent,
                   borderRadius: BorderRadius.circular(15),
                 ),
-                child: Icon(isSelected ? activeIcon : icon, size: 23, color: color),
+                child: ExcludeSemantics(child: Badge.count(
+                  count: badge,
+                  isLabelVisible: badge > 0,
+                  child: Icon(isSelected ? activeIcon : icon, size: 23, color: color),
+                )),
               ),
               const SizedBox(height: 4),
               ExcludeSemantics(

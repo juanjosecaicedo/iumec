@@ -1,3 +1,4 @@
+import 'chat_sticker.dart';
 import 'worship_chat_attachment.dart';
 import 'worship_upload.dart';
 
@@ -10,11 +11,15 @@ class WorshipChatQuote {
   final String body;
   final bool isDeleted;
 
+  /// The quoted message is a sticker: its image, shown small.
+  final String? stickerUrl;
+
   const WorshipChatQuote({
     this.id,
     required this.senderName,
     required this.body,
     this.isDeleted = false,
+    this.stickerUrl,
   });
 }
 
@@ -57,6 +62,9 @@ class WorshipChatMessage {
   /// The API lets the member change its text (theirs, with text, recent).
   final bool canEdit;
 
+  /// A sticker sent on its own, shown big and with no bubble.
+  final ChatSticker? sticker;
+
   /// How long its sender may still change the text, as in WhatsApp.
   static const editWindow = Duration(minutes: 15);
 
@@ -80,6 +88,7 @@ class WorshipChatMessage {
     this.canDeleteForEveryone = false,
     this.editedAt,
     this.canEdit = false,
+    this.sticker,
   });
 
   /// Whether the member may still change the text right now.
@@ -116,6 +125,7 @@ class WorshipChatMessage {
       senderName: quote?.senderName ?? '',
       body: newBody,
       isDeleted: quote?.isDeleted ?? false,
+      stickerUrl: quote?.stickerUrl,
     ),
   );
 
@@ -145,6 +155,7 @@ class WorshipChatMessage {
     canDeleteForEveryone: !deleted && canDeleteForEveryone,
     editedAt: deleted ? null : (editedAt ?? this.editedAt),
     canEdit: !deleted && canEdit,
+    sticker: deleted ? null : sticker,
   );
 }
 

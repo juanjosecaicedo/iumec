@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../domain/entities/worship_chat_conversation.dart';
+import '../../../screens/chat/chat_member_profile_screen.dart';
 import 'plan_link_button.dart';
 import 'worship_chat_presence_line.dart';
 import 'worship_chat_title.dart';
@@ -22,7 +23,14 @@ PreferredSizeWidget worshipChatAppBar(
     title: WorshipChatTitle(
       title: title,
       meta: subject?.meta?.withPeople(peopleCount),
-      onTap: onPeople,
+      onTap: onPeople ??
+          (other == null
+              ? null
+              : () => openChatMemberProfile(
+                  context,
+                  conversationId: direct!.id,
+                  memberId: other,
+                )),
       status: other == null
           ? null
           : WorshipChatPresenceLine(

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../../core/di/injection.dart';
 import '../../../../../core/utils/emoji_text.dart';
 import '../../../../providers/emoji_picker_provider.dart';
+import '../worship_chat_scope.dart';
 import 'chat_emoji_composer_parts.dart';
 
 /// The emoji picker's state for a message bar that owns [emojiController] and
@@ -45,5 +46,6 @@ mixin ChatEmojiHost<T extends StatefulWidget> on State<T> {
       if (!compact) emojiFocus.requestFocus();
     },
     onBackspace: () => deleteBeforeCursor(emojiController),
+    onSticker: WorshipChatScope.maybeOf(context)?.onSticker,
   );
 }

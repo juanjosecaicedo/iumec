@@ -3,10 +3,13 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/l10n/app_strings.dart';
 import 'bottom_nav_center_button.dart';
 import 'bottom_nav_item.dart';
+import 'chat_unread_builder.dart';
+import 'navigation_tab_indices.dart';
 
 /// Flat, white bottom navigation bar (Instagram-like) with a center action
 /// button for "Registro" (Member Registration) and access to Inicio, Sedes,
-/// Citas and Asistencia. Only the active tab uses the brand green.
+/// Citas and Chat, with the messages not read yet over its icon. Only the
+/// active tab uses the brand green.
 class BottomNavBar extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
@@ -62,13 +65,16 @@ class BottomNavBar extends StatelessWidget {
                 label: context.tr('Citas'),
                 onTap: onTap,
               ),
-              BottomNavItem(
-                index: 4,
-                currentIndex: currentIndex,
-                icon: Icons.event_available_outlined,
-                activeIcon: Icons.event_available,
-                label: context.tr('Asistencia'),
-                onTap: onTap,
+              ChatUnreadBuilder(
+                builder: (context, unread) => BottomNavItem(
+                  index: NavigationTabIndex.chats,
+                  currentIndex: currentIndex,
+                  icon: Icons.chat_bubble_outline,
+                  activeIcon: Icons.chat_bubble,
+                  label: context.tr('Chat'),
+                  badge: unread,
+                  onTap: onTap,
+                ),
               ),
             ],
           ),

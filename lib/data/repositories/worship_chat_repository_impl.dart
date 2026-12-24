@@ -23,8 +23,13 @@ class WorshipChatRepositoryImpl implements WorshipChatRepository {
     int conversationId, {
     int? beforeId,
     int perPage = 30,
-  }) =>
-      _remote.getMessages(conversationId, beforeId: beforeId, perPage: perPage);
+    int? fromId,
+  }) => _remote.getMessages(
+    conversationId,
+    beforeId: beforeId,
+    perPage: perPage,
+    fromId: fromId,
+  );
 
   @override
   Future<WorshipChatMessage> sendMessage(
@@ -32,11 +37,13 @@ class WorshipChatRepositoryImpl implements WorshipChatRepository {
     String body, {
     List<WorshipUpload> files = const [],
     int? replyToId,
+    int? stickerId,
   }) => _remote.sendMessage(
     conversationId,
     body,
     files: files,
     replyToId: replyToId,
+    stickerId: stickerId,
   );
 
   @override

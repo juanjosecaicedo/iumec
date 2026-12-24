@@ -45,6 +45,9 @@ class WorshipChatsProvider extends ChangeNotifier with SafeNotifierMixin {
   int _generation = 0;
 
   List<WorshipChatConversation> get items => _items;
+
+  /// Messages not read yet in all the member's chats, for the bottom bar.
+  int get totalUnread => _items.fold(0, (sum, c) => sum + c.unreadCount);
   bool get loading => _loading;
   String? get error => _error;
 
