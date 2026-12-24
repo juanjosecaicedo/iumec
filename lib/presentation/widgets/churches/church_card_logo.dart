@@ -41,7 +41,7 @@ class ChurchCardLogo extends StatelessWidget {
       ),
       clipBehavior: Clip.antiAlias,
       child: logo != null && logo.isNotEmpty
-          ? Image.network(
+          ? Image.network(webHtmlElementStrategy: WebHtmlElementStrategy.fallback, 
               logo,
               fit: BoxFit.cover,
               errorBuilder: (_, _, _) => initials,

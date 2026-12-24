@@ -35,6 +35,8 @@ class WorshipChatStickerBox extends StatelessWidget {
           image: true,
           label: sticker.name,
           child: Image.network(
+            // On the web the storage has no CORS: draw it as an <img> then.
+            webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
             sticker.url,
             width: size,
             height: size,

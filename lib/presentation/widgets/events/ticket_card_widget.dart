@@ -39,7 +39,7 @@ class TicketCardWidget extends StatelessWidget {
           if (event.imageUrl != null && event.imageUrl!.isNotEmpty)
             SizedBox(
               height: 140,
-              child: Image.network(
+              child: Image.network(webHtmlElementStrategy: WebHtmlElementStrategy.fallback, 
                 event.imageUrl!,
                 fit: BoxFit.cover,
                 errorBuilder: (_, _, _) => _buildTicketHeaderFallback(context),

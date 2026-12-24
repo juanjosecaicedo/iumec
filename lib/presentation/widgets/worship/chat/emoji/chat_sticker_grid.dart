@@ -62,6 +62,8 @@ class _ChatStickerGridState extends State<ChatStickerGrid> {
                       child: Padding(
                         padding: const EdgeInsets.all(6),
                         child: Image.network(
+                          // On the web the storage has no CORS: draw it as an <img> then.
+                          webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
                           s.url,
                           fit: BoxFit.contain,
                           errorBuilder: (_, _, _) => const Icon(Icons.broken_image_outlined),

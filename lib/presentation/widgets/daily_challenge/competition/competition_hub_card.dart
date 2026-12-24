@@ -46,7 +46,7 @@ class CompetitionHubCard extends StatelessWidget {
             width: 96,
             height: 54,
             child: hasImage
-                ? Image.network(c.imageUrl!, fit: BoxFit.cover, errorBuilder: (_, __, ___) => ColoredBox(color: cs.surfaceContainer))
+                ? Image.network(webHtmlElementStrategy: WebHtmlElementStrategy.fallback, c.imageUrl!, fit: BoxFit.cover, errorBuilder: (_, __, ___) => ColoredBox(color: cs.surfaceContainer))
                 : ColoredBox(color: cs.surfaceContainer, child: Icon(Icons.emoji_events_outlined, color: cs.onSurfaceVariant)),
           ),
         ),

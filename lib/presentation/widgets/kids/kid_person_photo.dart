@@ -20,7 +20,7 @@ class KidPersonPhoto extends StatelessWidget {
     }
     final uri = context.read<KidPickupPeopleProvider>().photoUri(memberId, person.id);
     return ClipOval(
-      child: Image.network(
+      child: Image.network(webHtmlElementStrategy: WebHtmlElementStrategy.fallback, 
         uri.toString(),
         headers: KidsCheckinRemoteDataSource.photoHeaders,
         width: size,
