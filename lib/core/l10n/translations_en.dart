@@ -16,6 +16,7 @@ import 'translations_metronome_en.dart';
 import 'translations_chat_edit_en.dart';
 import 'translations_chat_emoji_en.dart';
 import 'translations_chat_extras_en.dart';
+import 'translations_chat_reactions_en.dart';
 import 'translations_chat_live_en.dart';
 import 'translations_chat_files_en.dart';
 import 'translations_member_chat_en.dart';
@@ -55,6 +56,7 @@ const Map<String, String> enTranslations = {
   ...chatEmojiEn,
   ...chatLiveEn,
   ...chatExtrasEn,
+  ...chatReactionsEn,
   ...chatEditEn,
   ...memberChatEn,
   ...worshipSongsEn,

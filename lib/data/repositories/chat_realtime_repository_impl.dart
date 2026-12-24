@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:injectable/injectable.dart';
 import '../../domain/entities/chat_realtime.dart';
 import '../../domain/repositories/chat_realtime_repository.dart';
+import '../models/worship_chat_models.dart';
 import '../sources/remote/chat_realtime_remote_data_source.dart';
 
 /// Laravel's chat events and the typing whispers of the panel and of the app.
@@ -43,6 +44,7 @@ class ChatRealtimeRepositoryImpl implements ChatRealtimeRepository {
             .channel('chat.conversation.$conversationId')
             .map<ChatLiveEvent?>((m) {
               if (m.event == 'client-typing') return _typing(m.data);
+              if (m.event == 'message.reacted') return _reacted(m.data);
               return _changes.contains(m.event) ? const ChatChanged() : null;
             })
             .where((e) => e != null)
@@ -84,6 +86,14 @@ class ChatRealtimeRepositoryImpl implements ChatRealtimeRepository {
   @override
   Stream<void> stayOnline(int memberId) =>
       _remote.presence('member.online.$memberId').map((_) {});
+
+  ChatReacted? _reacted(Object? data) {
+    if (data is! Map) return null;
+    final id = data['id'];
+    final messageId = id is int ? id : int.tryParse('${id ?? ''}');
+    if (messageId == null) return null;
+    return ChatReacted(messageId, WorshipChatMessageModel.reactions(data['reactions']));
+  }
 
   ChatTyping? _typing(Object? data) {
     if (data is! Map) return null;

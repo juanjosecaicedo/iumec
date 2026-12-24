@@ -1,4 +1,5 @@
 import 'package:injectable/injectable.dart';
+import '../../../domain/entities/chat_reaction.dart';
 import '../../../domain/entities/worship_chat_conversation.dart';
 import '../../../domain/entities/worship_chat_message.dart';
 import '../../../domain/entities/worship_upload.dart';
@@ -105,5 +106,14 @@ class WorshipChatRemoteDataSource {
 
   Future<void> markRead(int conversationId) async {
     await _api.post('chat/conversations/$conversationId/read');
+  }
+
+  Future<List<ChatReaction>> react(int conversationId, int messageId, String? emoji) async {
+    final path = 'chat/conversations/$conversationId/messages/$messageId/reaction';
+    final json = emoji == null
+        ? await _api.delete(path)
+        : await _api.put(path, body: {'emoji': emoji});
+    final data = json['data'];
+    return WorshipChatMessageModel.reactions(data is Map ? data['reactions'] : null);
   }
 }

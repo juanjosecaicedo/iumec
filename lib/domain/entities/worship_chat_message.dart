@@ -1,3 +1,4 @@
+import 'chat_reaction.dart';
 import 'chat_sticker.dart';
 import 'worship_chat_attachment.dart';
 import 'worship_upload.dart';
@@ -65,6 +66,9 @@ class WorshipChatMessage {
   /// A sticker sent on its own, shown big and with no bubble.
   final ChatSticker? sticker;
 
+  /// Who reacted and with what; one emoji per person.
+  final List<ChatReaction> reactions;
+
   /// How long its sender may still change the text, as in WhatsApp.
   static const editWindow = Duration(minutes: 15);
 
@@ -89,6 +93,7 @@ class WorshipChatMessage {
     this.editedAt,
     this.canEdit = false,
     this.sticker,
+    this.reactions = const [],
   });
 
   /// Whether the member may still change the text right now.
@@ -114,6 +119,18 @@ class WorshipChatMessage {
     ),
   );
 
+  /// The member's own emoji on it, or null.
+  String? reactionOf(int memberId) {
+    for (final r in reactions) {
+      if (r.isBy(memberId)) return r.emoji;
+    }
+    return null;
+  }
+
+  /// The same message with these reactions.
+  WorshipChatMessage withReactions(List<ChatReaction> value) =>
+      _copy(reactions: value);
+
   /// The same message with the text its sender just wrote.
   WorshipChatMessage edited(String newBody, DateTime at) =>
       _copy(body: newBody, editedAt: at);
@@ -135,6 +152,7 @@ class WorshipChatMessage {
     bool deleted = false,
     String? body,
     DateTime? editedAt,
+    List<ChatReaction>? reactions,
   }) => WorshipChatMessage(
     id: id,
     senderType: senderType,
@@ -156,6 +174,7 @@ class WorshipChatMessage {
     editedAt: deleted ? null : (editedAt ?? this.editedAt),
     canEdit: !deleted && canEdit,
     sticker: deleted ? null : sticker,
+    reactions: deleted ? const [] : (reactions ?? this.reactions),
   );
 }
 

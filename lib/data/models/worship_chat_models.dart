@@ -1,4 +1,5 @@
 import '../../core/utils/worship_date_format.dart';
+import '../../domain/entities/chat_reaction.dart';
 import '../../domain/entities/chat_sticker.dart';
 import '../../domain/entities/worship_chat_attachment.dart';
 import '../../domain/entities/worship_chat_conversation.dart';
@@ -47,8 +48,24 @@ class WorshipChatMessageModel {
       editedAt: _date(json['edited_at']),
       canEdit: json['can_edit'] == true,
       sticker: json['type'] == 'sticker' ? _sticker(json['metadata']) : null,
+      reactions: reactions(json['reactions']),
     );
   }
+
+  /// The reactions of a message, as the API and the WebSocket send them.
+  static List<ChatReaction> reactions(Object? raw) => [
+    if (raw is List)
+      for (final r in raw.whereType<Map>())
+        if (_label(r['emoji']) != null)
+          ChatReaction(
+            emoji: '${r['emoji']}',
+            senderType: '${r['type'] ?? 'member'}',
+            senderId: _int(r['id']) ?? 0,
+            name: '${r['name'] ?? ''}',
+            avatarUrl: _label(r['avatar']),
+            color: _label(r['color']),
+          ),
+  ];
 
   static ChatSticker? _sticker(Object? metadata) =>
       metadata is Map ? sticker(metadata['sticker']) : null;

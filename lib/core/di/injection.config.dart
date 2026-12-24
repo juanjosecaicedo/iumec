@@ -31,6 +31,8 @@ import 'package:iumec/domain/usecases/get_chat_member_profile_usecase.dart'
     as _i19005;
 import 'package:iumec/domain/usecases/change_chat_photo_usecase.dart'
     as _i19006;
+import 'package:iumec/domain/usecases/react_to_worship_chat_message_usecase.dart'
+    as _i19007;
 import 'package:iumec/data/sources/remote/pusher_socket.dart' as _i9882;
 import 'package:iumec/domain/repositories/chat_realtime_repository.dart'
     as _i9883;
@@ -1227,6 +1229,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i19006.ChangeChatPhotoUseCase>(
       () => _i19006.ChangeChatPhotoUseCase(gh<_i19002.ChatExtrasRepository>()),
     );
+    gh.lazySingleton<_i19007.ReactToWorshipChatMessageUseCase>(
+      () => _i19007.ReactToWorshipChatMessageUseCase(
+        gh<_i28.WorshipChatRepository>(),
+      ),
+    );
     gh.lazySingleton<_i9882.PusherSocket>(() => _i9882.PusherSocket());
     gh.lazySingleton<_i9881.ChatRealtimeRemoteDataSource>(
       () => _i9881.ChatRealtimeRemoteDataSource(
@@ -1978,6 +1985,7 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i9884.WatchChatConversationUseCase>(),
         gh<_i9886.SendChatTypingUseCase>(),
         gh<_i9895.EditWorshipChatMessageUseCase>(),
+        gh<_i19007.ReactToWorshipChatMessageUseCase>(),
       ),
     );
     gh.lazySingleton<_i453.CreateWorshipUnavailabilityUseCase>(

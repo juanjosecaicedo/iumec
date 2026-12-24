@@ -1,3 +1,5 @@
+import 'chat_reaction.dart';
+
 /// Where the app opens its WebSocket (Reverb, Pusher protocol). The key is public.
 class ChatRealtimeConfig {
   final String key;
@@ -48,4 +50,12 @@ class ChatTyping extends ChatLiveEvent {
 
   /// Tells apart everyone who writes, staff and members alike.
   String get who => memberId != null ? 'm$memberId' : 'u${userId ?? 0}';
+}
+
+/// Someone reacted to a message: how its reactions stand now.
+class ChatReacted extends ChatLiveEvent {
+  final int messageId;
+  final List<ChatReaction> reactions;
+
+  const ChatReacted(this.messageId, this.reactions);
 }

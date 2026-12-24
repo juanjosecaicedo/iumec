@@ -1,3 +1,4 @@
+import '../entities/chat_reaction.dart';
 import '../entities/worship_chat_conversation.dart';
 import '../entities/worship_chat_message.dart';
 import '../entities/worship_upload.dart';
@@ -41,4 +42,8 @@ abstract class WorshipChatRepository {
   });
 
   Future<void> markRead(int conversationId);
+
+  /// Puts, changes or (with a null [emoji]) takes back the member's reaction.
+  /// Returns how the message's reactions stand now.
+  Future<List<ChatReaction>> react(int conversationId, int messageId, String? emoji);
 }
