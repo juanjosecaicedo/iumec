@@ -3,6 +3,7 @@ import '../../../../../core/l10n/app_strings.dart';
 import '../../../../../domain/entities/chat_reaction.dart';
 import '../../../../../domain/entities/worship_chat_message.dart';
 import '../worship_chat_scope.dart';
+import 'chat_emoji_style.dart';
 
 /// The pill over the bubble's bottom edge: up to 3 emojis and the total, tinted when the
 /// member reacted. A tap shows who reacted.
@@ -39,7 +40,7 @@ class ChatReactionChips extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(groups.take(3).map((g) => g.emoji).join(), style: const TextStyle(fontSize: 15)),
+                    Text(groups.take(3).map((g) => g.emoji).join(), style: chatEmojiStyle(15)),
                     if (total > 1) ...[
                       const SizedBox(width: 3),
                       Text('$total', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: cs.onSurfaceVariant)),

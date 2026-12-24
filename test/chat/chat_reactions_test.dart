@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:iumec/data/models/worship_chat_models.dart';
 import 'package:iumec/domain/entities/chat_reaction.dart';
@@ -33,6 +34,7 @@ const ana = ChatReaction(emoji: '❤️', senderType: 'member', senderId: 9, nam
 
 void main() {
   setUpAll(() => initializeDateFormatting('en', null));
+  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
   test('reactions come with the message and group by emoji', () {
     final message = WorshipChatMessageModel.tryFromJson({

@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:iumec/domain/entities/chat_reaction.dart';
 import 'package:iumec/presentation/widgets/worship/chat/reactions/chat_bubble_reactions.dart';
 import 'package:iumec/presentation/widgets/worship/chat/reactions/chat_reaction_chips.dart';
@@ -8,6 +9,8 @@ import 'package:material_ui/material_ui.dart';
 import '../worship/chat/worship_chat_test.dart';
 
 void main() {
+  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
+
   testWidgets('the reactions overlap the bottom of the bubble', (tester) async {
     final message = m(1).withReactions(const [
       ChatReaction(emoji: '👍', senderType: 'member', senderId: 9, name: 'Ana'),
@@ -41,6 +44,8 @@ void main() {
       ),
     ));
     expect(find.text('AS'), findsOneWidget);
-    expect(find.text('Andrés Solis'), findsOneWidget);
+    final name = tester.widget<Text>(find.text('Andrés Solis'));
+    final green = Theme.of(tester.element(find.text('AS'))).colorScheme.primary;
+    expect(name.style?.color, green, reason: 'the chat name is green, as in the design');
   });
 }

@@ -7,7 +7,10 @@ import '../../../../domain/entities/worship_chat_conversation.dart';
 /// "6 integrantes" under a team's.
 class WorshipChatMetaLine extends StatelessWidget {
   final WorshipChatSubjectMeta meta;
-  const WorshipChatMetaLine(this.meta, {super.key});
+  /// The bar paints it in the brand green; elsewhere it stays gray.
+  final Color? color;
+
+  const WorshipChatMetaLine(this.meta, {super.key, this.color});
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +26,7 @@ class WorshipChatMetaLine extends StatelessWidget {
       overflow: TextOverflow.ellipsis,
       style: TextStyle(
         fontSize: 12,
-        color: Theme.of(context).colorScheme.onSurfaceVariant,
+        color: color ?? Theme.of(context).colorScheme.onSurfaceVariant,
       ),
     );
   }

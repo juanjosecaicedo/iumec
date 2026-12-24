@@ -40,6 +40,7 @@ PreferredSizeWidget worshipChatAppBar(
           : WorshipChatPresenceLine(
               memberId: other,
               lastSeenAt: direct?.otherLastSeenAt,
+              color: Theme.of(context).colorScheme.primary,
             ),
     ),
     actions: [
