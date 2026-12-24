@@ -3,40 +3,48 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../domain/entities/worship_chat_message.dart';
 import '../../../providers/worship_conversation_provider.dart';
+import 'reactions/chat_message_overlay.dart';
+import 'reactions/chat_reaction_picker.dart';
 import 'worship_chat_message_actions.dart';
 
 enum _Action { reply, edit, copy, delete }
 
 /// What a long press (or right click) on a message offers, as in WhatsApp:
-/// answer it, edit it (one's own, for 15 minutes), copy its text, or delete it.
+/// react to it, answer it, edit it (one's own, for 15 minutes), copy its text,
+/// or delete it.
 Future<void> openWorshipChatMessageMenu(
   BuildContext context,
   WorshipConversationProvider provider,
   WorshipChatMessage message, {
   required int memberId,
 }) async {
-  final edit = message.isMine(memberId) && message.editableAt(DateTime.now());
-  final copy = !message.isDeleted && message.body.trim().isNotEmpty;
-  final reply = !message.isDeleted;
-  if (!reply) return deleteWorshipChatMessage(context, provider, message);
-  final action = await showModalBottomSheet<_Action>(
-    context: context,
-    showDragHandle: true,
-    builder: (sheet) => SafeArea(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          _item(sheet, _Action.reply, Icons.reply, 'Responder'),
-          if (edit) _item(sheet, _Action.edit, Icons.edit_outlined, 'Editar'),
-          if (copy) _item(sheet, _Action.copy, Icons.copy_outlined, 'Copiar'),
-          _item(sheet, _Action.delete, Icons.delete_outline, 'Eliminar'),
-          const SizedBox(height: 8),
-        ],
-      ),
-    ),
+  if (message.isDeleted) return deleteWorshipChatMessage(context, provider, message);
+  final pick = await showChatMessageOverlay<_Action>(
+    context,
+    message: message,
+    mine: message.isMine(memberId),
+    myEmoji: message.reactionOf(memberId),
+    reactions: message.id > 0,
+    items: [
+      const ChatOverlayItem(_Action.reply, Icons.reply, 'Responder'),
+      if (message.isMine(memberId) && message.editableAt(DateTime.now()))
+        const ChatOverlayItem(_Action.edit, Icons.edit_outlined, 'Editar'),
+      if (message.body.trim().isNotEmpty)
+        const ChatOverlayItem(_Action.copy, Icons.copy_outlined, 'Copiar'),
+      const ChatOverlayItem(_Action.delete, Icons.delete_outline, 'Eliminar', danger: true),
+    ],
   );
-  if (action == null || !context.mounted) return;
-  switch (action) {
+  if (pick == null || !context.mounted) return;
+  final emoji = pick.more ? await pickChatReaction(context) : pick.emoji;
+  if (emoji != null) {
+    if (!context.mounted) return;
+    final error = await provider.react(message, emoji, memberId: memberId, name: '');
+    if (error != null && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.tr(error))));
+    }
+    return;
+  }
+  switch (pick.action) {
     case _Action.reply:
       provider.startReply(message);
     case _Action.edit:
@@ -49,19 +57,7 @@ Future<void> openWorshipChatMessageMenu(
       );
     case _Action.delete:
       await deleteWorshipChatMessage(context, provider, message);
+    case null:
+      return;
   }
-}
-
-Widget _item(BuildContext sheet, _Action action, IconData icon, String label) {
-  final cs = Theme.of(sheet).colorScheme;
-  final danger = action == _Action.delete;
-  return ListTile(
-    minTileHeight: 52,
-    leading: Icon(icon, color: danger ? cs.error : cs.onSurfaceVariant),
-    title: Text(
-      sheet.tr(label),
-      style: TextStyle(color: danger ? cs.error : cs.onSurface),
-    ),
-    onTap: () => Navigator.of(sheet).pop(action),
-  );
 }

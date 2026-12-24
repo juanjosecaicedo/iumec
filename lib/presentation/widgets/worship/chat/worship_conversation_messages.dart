@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../providers/worship_conversation_provider.dart';
 import '../../../screens/chat/chat_member_profile_screen.dart';
+import 'reactions/chat_reactions_sheet.dart';
 import 'worship_chat_message_menu.dart';
 import 'worship_chat_message_list.dart';
 
@@ -35,6 +36,12 @@ class WorshipConversationMessages extends StatelessWidget {
         context,
         conversationId: provider.conversationId,
         memberId: id,
+      ),
+      onShowReactions: (m) => openChatReactions(
+        context,
+        m,
+        memberId: memberId,
+        onRemoveMine: () => provider.react(m, null, memberId: memberId, name: ''),
       ),
       onActions: (m) => openWorshipChatMessageMenu(
         context,

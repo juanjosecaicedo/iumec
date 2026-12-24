@@ -1,4 +1,5 @@
 import 'package:injectable/injectable.dart';
+import '../../domain/entities/chat_reaction.dart';
 import '../../domain/entities/worship_chat_conversation.dart';
 import '../../domain/entities/worship_chat_message.dart';
 import '../../domain/entities/worship_upload.dart';
@@ -66,4 +67,8 @@ class WorshipChatRepositoryImpl implements WorshipChatRepository {
 
   @override
   Future<void> markRead(int conversationId) => _remote.markRead(conversationId);
+
+  @override
+  Future<List<ChatReaction>> react(int conversationId, int messageId, String? emoji) =>
+      _remote.react(conversationId, messageId, emoji);
 }

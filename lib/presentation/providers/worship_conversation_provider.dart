@@ -2,12 +2,14 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 import '../../core/errors/failures.dart';
+import '../../domain/entities/chat_reaction.dart';
 import '../../domain/entities/chat_realtime.dart';
 import '../../domain/entities/chat_sticker.dart';
 import '../../domain/entities/worship_chat_message.dart';
 import '../../domain/entities/worship_upload.dart';
 import '../../domain/usecases/delete_worship_chat_message_usecase.dart';
 import '../../domain/usecases/edit_worship_chat_message_usecase.dart';
+import '../../domain/usecases/react_to_worship_chat_message_usecase.dart';
 import '../../domain/usecases/get_worship_chat_messages_usecase.dart';
 import '../../domain/usecases/mark_worship_chat_read_usecase.dart';
 import '../../domain/usecases/send_chat_typing_usecase.dart';
@@ -26,6 +28,7 @@ class WorshipConversationProvider extends ChangeNotifier
   final WatchChatConversationUseCase _watch;
   final SendChatTypingUseCase _sendTyping;
   final EditWorshipChatMessageUseCase _edit;
+  final ReactToWorshipChatMessageUseCase? _react;
   WorshipConversationProvider(
     this._getMessages,
     this._send,
@@ -33,8 +36,9 @@ class WorshipConversationProvider extends ChangeNotifier
     this._delete,
     this._watch,
     this._sendTyping,
-    this._edit,
-  );
+    this._edit, [
+    this._react,
+  ]);
 
   static const typingFor = Duration(seconds: 6);
 
@@ -192,7 +196,17 @@ class WorshipConversationProvider extends ChangeNotifier
             m.editedAt != null &&
             (m.body != here.body || m.editedAt != here.editedAt);
       }).toList();
-      if (fresh.isEmpty && deleted.isEmpty && edited.isEmpty) return;
+      final reacted = page.items.where((m) {
+        final here = mine[m.id];
+        return here != null && !m.isDeleted && _key(m.reactions) != _key(here.reactions);
+      }).toList();
+      for (final m in reacted) {
+        _setReactions(m.id, m.reactions);
+      }
+      if (fresh.isEmpty && deleted.isEmpty && edited.isEmpty) {
+        if (reacted.isNotEmpty) notifyListeners();
+        return;
+      }
       for (final id in deleted) {
         _markDeleted(id);
       }
@@ -222,6 +236,9 @@ class WorshipConversationProvider extends ChangeNotifier
     switch (event) {
       case ChatChanged():
         poll();
+      case final ChatReacted r:
+        _setReactions(r.messageId, r.reactions);
+        notifyListeners();
       case final ChatTyping t when t.typing:
         _typerTimers[t.who]?.cancel();
         _typerTimers[t.who] = Timer(typingFor, () {
@@ -448,6 +465,48 @@ class WorshipConversationProvider extends ChangeNotifier
             : m,
     ];
   }
+
+  /// Puts, changes or takes back (null) the member's emoji: shown at once,
+  /// put back if the API refuses. Tapping one's own emoji again takes it back.
+  /// Returns what went wrong, or null.
+  Future<String?> react(
+    WorshipChatMessage message,
+    String? emoji, {
+    required int memberId,
+    required String name,
+  }) async {
+    final react = _react;
+    if (react == null || message.id < 0 || message.isDeleted) return null;
+    final value = emoji == message.reactionOf(memberId) ? null : emoji;
+    final before = message.reactions;
+    final others = before.where((r) => !r.isBy(memberId)).toList();
+    _setReactions(message.id, [
+      ...others,
+      if (value != null)
+        ChatReaction(emoji: value, senderType: 'member', senderId: memberId, name: name),
+    ]);
+    notifyListeners();
+    try {
+      _setReactions(message.id, await react(_conversationId, message.id, value));
+      notifyListeners();
+      return null;
+    } on Failure catch (f) {
+      _setReactions(message.id, before);
+      notifyListeners();
+      return f.message;
+    } catch (_) {
+      _setReactions(message.id, before);
+      notifyListeners();
+      return 'No se pudo guardar la reacción.';
+    }
+  }
+
+  void _setReactions(int id, List<ChatReaction> reactions) {
+    _messages = [for (final m in _messages) m.id == id ? m.withReactions(reactions) : m];
+  }
+
+  static String _key(List<ChatReaction> reactions) =>
+      (reactions.map((r) => '${r.who}:${r.emoji}').toList()..sort()).join(',');
 
   void _replace(int id, WorshipChatMessage message) {
     _messages = [for (final m in _messages) m.id == id ? message : m];

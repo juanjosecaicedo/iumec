@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../../domain/entities/worship_chat_message.dart';
+import 'reactions/chat_hover_react.dart';
 import 'worship_chat_bubble.dart';
 import 'worship_chat_deleted_bubble.dart';
 import 'worship_chat_swipe_reply.dart';
@@ -41,7 +42,12 @@ class WorshipChatMessageRow extends StatelessWidget {
     );
     return _frame(
       context,
-      m.isDeleted ? menu : WorshipChatSwipeReply(onReply: onReply, child: menu),
+      m.isDeleted
+          ? menu
+          : WorshipChatSwipeReply(
+              onReply: onReply,
+              child: ChatHoverReact(mine: mine, onReact: onActions, child: menu),
+            ),
     );
   }
 

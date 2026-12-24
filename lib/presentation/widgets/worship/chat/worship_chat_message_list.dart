@@ -18,6 +18,7 @@ class WorshipChatMessageList extends StatefulWidget {
   /// Brings a quoted message that is not loaded; returns whether it is there.
   final Future<bool> Function(int id)? onLoadUntil;
   final ValueChanged<int>? onOpenProfile;
+  final ValueChanged<WorshipChatMessage>? onShowReactions;
 
   const WorshipChatMessageList({
     super.key,
@@ -30,6 +31,7 @@ class WorshipChatMessageList extends StatefulWidget {
     required this.onReply,
     this.onLoadUntil,
     this.onOpenProfile,
+    this.onShowReactions,
   });
 
   @override
@@ -78,6 +80,8 @@ class _WorshipChatMessageListState extends State<WorshipChatMessageList>
     return WorshipChatScope(
       onJumpTo: jumpTo,
       onOpenProfile: widget.onOpenProfile,
+      onShowReactions: widget.onShowReactions,
+      memberId: widget.memberId,
       child: Stack(children: [
         ListView.separated(
           controller: scroll,

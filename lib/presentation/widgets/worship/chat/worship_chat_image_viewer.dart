@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../../core/l10n/app_strings.dart';
@@ -18,9 +19,25 @@ class _WorshipChatImageViewer extends StatelessWidget {
 
   const _WorshipChatImageViewer({required this.url, required this.name});
 
+  /// White icons and title on black: the app's theme paints icon buttons in
+  /// ink, over their own color, so the whole viewer gets its own theme.
+  static ThemeData _dark(ThemeData base) => base.copyWith(
+    iconButtonTheme: IconButtonThemeData(
+      style: IconButton.styleFrom(foregroundColor: Colors.white),
+    ),
+    appBarTheme: base.appBarTheme.copyWith(
+      backgroundColor: Colors.black,
+      foregroundColor: Colors.white,
+      iconTheme: const IconThemeData(color: Colors.white),
+      actionsIconTheme: const IconThemeData(color: Colors.white),
+      titleTextStyle: base.appBarTheme.titleTextStyle?.copyWith(color: Colors.white),
+      systemOverlayStyle: SystemUiOverlayStyle.light,
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return Theme(data: _dark(Theme.of(context)), child: Scaffold(
       backgroundColor: Colors.black,
       appBar: AppBar(
         backgroundColor: Colors.black,
@@ -54,6 +71,6 @@ class _WorshipChatImageViewer extends StatelessWidget {
           ),
         ),
       ),
-    );
+    ));
   }
 }

@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:iumec/core/errors/failures.dart';
 import 'package:iumec/data/models/worship_chat_models.dart';
+import 'package:iumec/domain/entities/chat_reaction.dart';
 import 'package:iumec/domain/entities/worship_chat_conversation.dart';
 import 'package:iumec/domain/entities/worship_chat_message.dart';
 import 'package:iumec/domain/entities/worship_upload.dart';
@@ -150,6 +151,18 @@ class FakeRepo implements WorshipChatRepository {
 
   @override
   Future<void> markRead(int c) async => reads++;
+
+  final reacted = <String?>[];
+
+  @override
+  Future<List<ChatReaction>> react(int c, int messageId, String? emoji) async {
+    reacted.add(emoji);
+    if (failSend) throw const NetworkFailure();
+    return [
+      if (emoji != null)
+        ChatReaction(emoji: emoji, senderType: 'member', senderId: 7, name: 'Yo'),
+    ];
+  }
 }
 
 class FakeSession extends ChangeNotifier implements MemberSessionProvider {

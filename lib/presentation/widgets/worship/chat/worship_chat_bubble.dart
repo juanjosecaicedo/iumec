@@ -84,6 +84,7 @@ class WorshipChatBubble extends StatelessWidget {
                 message: message,
                 failed: failed,
                 onRetry: onRetry,
+                mine: mine,
               ),
             ),
           ],
