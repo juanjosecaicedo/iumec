@@ -12,7 +12,7 @@ class NewsImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final image = Image.network(
+    final image = Image.network(webHtmlElementStrategy: WebHtmlElementStrategy.fallback, 
       url,
       fit: whole ? BoxFit.fitWidth : BoxFit.cover,
       width: double.infinity,

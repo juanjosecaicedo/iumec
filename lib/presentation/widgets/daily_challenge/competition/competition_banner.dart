@@ -23,7 +23,7 @@ class CompetitionBanner extends StatelessWidget {
         aspectRatio: 16 / 9,
         child: Stack(fit: StackFit.expand, children: [
           if (hasImage)
-            Image.network(c.imageUrl!, fit: BoxFit.cover, errorBuilder: (_, __, ___) => ColoredBox(color: cs.surfaceContainer))
+            Image.network(webHtmlElementStrategy: WebHtmlElementStrategy.fallback, c.imageUrl!, fit: BoxFit.cover, errorBuilder: (_, __, ___) => ColoredBox(color: cs.surfaceContainer))
           else
             DecoratedBox(
               decoration: BoxDecoration(

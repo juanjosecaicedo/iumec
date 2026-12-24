@@ -55,6 +55,8 @@ class WorshipChatQuoteBox extends StatelessWidget {
           if (sticker != null) ...[
             const SizedBox(width: 8),
             Image.network(
+              // On the web the storage has no CORS: draw it as an <img> then.
+              webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
               sticker,
               width: 36,
               height: 36,
