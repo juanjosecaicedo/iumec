@@ -84,6 +84,7 @@ void main() {
           200,
         );
       }
+      if (req.url.path.endsWith('chat/presence')) return http.Response('{}', 200);
       final body = jsonDecode(req.body) as Map;
       expect(body['socket_id'], '1.2');
       if ('${body['channel_name']}'.startsWith('presence-')) {
@@ -109,6 +110,11 @@ void main() {
     repo.watchConversation(5).listen(events.add);
     await settle();
     expect(dialed?.toString(), startsWith('wss://ws.example.com:443/app/k?protocol=7'));
+    expect(
+      asked.where((p) => p.endsWith('chat/presence')),
+      hasLength(1),
+      reason: 'opening the chat marks the member as seen now (últ. vez)',
+    );
 
     ws.say('pusher:connection_established', {'socket_id': '1.2'});
     await settle();
