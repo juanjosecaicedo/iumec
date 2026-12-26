@@ -30,7 +30,8 @@ class _HomeScreenState extends State<HomeScreen> {
         color: Theme.of(context).colorScheme.primary,
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.only(bottom: 12),
+          // Room for the floating bottom bar, which the content scrolls behind.
+          padding: EdgeInsets.only(bottom: 12 + MediaQuery.paddingOf(context).bottom),
           child: HomeBody(
             onNavigateToTab: widget.onNavigateToTab,
             showAdminMetrics: _showAdminMetrics,
