@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Single tab of [BottomNavBar]. Inactive: outline icon in the text color.
-/// Active: filled icon and label in the primary green over a soft green pill.
+/// Single tab of [BottomNavBar]: an icon only, as in Instagram. Inactive:
+/// outline icon in the text color. Active: filled icon in the primary green
+/// over a soft green pill. The name is read by screen readers and shown on a
+/// long press or when the mouse rests on it.
 class BottomNavItem extends StatelessWidget {
   final int index;
   final int currentIndex;
@@ -35,42 +37,32 @@ class BottomNavItem extends StatelessWidget {
         label: badge > 0 ? '$label, $badge' : label,
         button: true,
         selected: isSelected,
-        child: InkResponse(
-          onTap: () => onTap(index),
-          radius: 32,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              AnimatedContainer(
+        child: Tooltip(
+          message: label,
+          excludeFromSemantics: true,
+          child: InkResponse(
+            onTap: () => onTap(index),
+            radius: 30,
+            child: Center(
+              child: AnimatedContainer(
                 duration: const Duration(milliseconds: 180),
-                width: 56,
-                height: 30,
+                width: 58,
+                height: 48,
                 // Centered so the badge wraps the icon, not the whole pill.
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: isSelected ? cs.primaryContainer : Colors.transparent,
-                  borderRadius: BorderRadius.circular(15),
+                  borderRadius: BorderRadius.circular(24),
                 ),
-                child: ExcludeSemantics(child: Badge.count(
-                  count: badge,
-                  isLabelVisible: badge > 0,
-                  child: Icon(isSelected ? activeIcon : icon, size: 23, color: color),
-                )),
-              ),
-              const SizedBox(height: 4),
-              ExcludeSemantics(
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
-                    color: color,
+                child: ExcludeSemantics(
+                  child: Badge.count(
+                    count: badge,
+                    isLabelVisible: badge > 0,
+                    child: Icon(isSelected ? activeIcon : icon, size: 25, color: color),
                   ),
                 ),
               ),
-            ],
+            ),
           ),
         ),
       ),

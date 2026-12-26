@@ -69,7 +69,7 @@ class NavigationTabStack extends StatelessWidget {
                 opacity: entry.key == currentIndex ? 1.0 : 0.0,
                 duration: const Duration(milliseconds: 220),
                 curve: Curves.easeInOut,
-                child: entry.value,
+                child: clearOfNavBar(entry.key, entry.value),
               ),
             ),
           ),
@@ -77,10 +77,17 @@ class NavigationTabStack extends StatelessWidget {
           Positioned.fill(
             child: KeyedSubtree(
               key: ValueKey<int>(currentIndex),
-              child: sidebarDestination,
+              child: clearOfNavBar(currentIndex, sidebarDestination),
             ),
           ),
       ],
     );
   }
 }
+
+/// The floating bottom bar sits over the screens (`extendBody`). Inicio
+/// scrolls behind it, so the bar's glass shows; it adds the room at the end
+/// itself. The other screens stop above the bar so nothing is hidden.
+Widget clearOfNavBar(int index, Widget child) => index == NavigationTabIndex.home
+    ? child
+    : SafeArea(top: false, left: false, right: false, child: child);
