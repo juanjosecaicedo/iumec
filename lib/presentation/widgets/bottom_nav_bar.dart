@@ -1,15 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/app_strings.dart';
-import 'bottom_nav_center_button.dart';
 import 'bottom_nav_item.dart';
 import 'chat_unread_builder.dart';
+import 'floating_nav_surface.dart';
 import 'navigation_tab_indices.dart';
 
-/// Flat, white bottom navigation bar (Instagram-like) with a center action
-/// button for "Registro" (Member Registration) and access to Inicio, Sedes,
-/// Citas and Chat, with the messages not read yet over its icon. Only the
-/// active tab uses the brand green.
+/// Floating bottom navigation bar (Instagram-like): a capsule with icons only
+/// for Inicio, Sedes, Registro (Member Registration), Citas and Chat, with the
+/// messages not read yet over its icon. Glass on iPhone. Only the active tab
+/// uses the brand green. The screen scrolls behind it (`extendBody`).
 class BottomNavBar extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
@@ -22,19 +22,15 @@ class BottomNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final cs = theme.colorScheme;
-
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: theme.scaffoldBackgroundColor,
-        border: Border(top: BorderSide(color: cs.outline, width: 0.5)),
-      ),
-      child: SafeArea(
-        top: false,
-        child: SizedBox(
-          height: 68,
-          child: Row(
+    return SafeArea(
+      top: false,
+      minimum: const EdgeInsets.only(bottom: 12),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(14, 0, 14, 4),
+        child: FloatingNavSurface(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 6),
+            child: Row(
             children: [
               BottomNavItem(
                 index: 0,
@@ -52,10 +48,13 @@ class BottomNavBar extends StatelessWidget {
                 label: context.tr('Sedes'),
                 onTap: onTap,
               ),
-              BottomNavCenterButton(
-                isSelected: currentIndex == 2,
+              BottomNavItem(
+                index: 2,
+                currentIndex: currentIndex,
+                icon: Icons.person_add_alt_outlined,
+                activeIcon: Icons.person_add_alt_1,
                 label: context.tr('Registro'),
-                onTap: () => onTap(2),
+                onTap: onTap,
               ),
               BottomNavItem(
                 index: 3,
@@ -77,6 +76,7 @@ class BottomNavBar extends StatelessWidget {
                 ),
               ),
             ],
+            ),
           ),
         ),
       ),

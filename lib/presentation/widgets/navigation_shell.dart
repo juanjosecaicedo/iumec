@@ -76,6 +76,8 @@ class _NavigationShellState extends State<NavigationShell> {
               child: Stack(
                 children: [
                   Scaffold(
+                    // The floating bar sits over the screen, which scrolls behind it.
+                    extendBody: true,
                     appBar: NavigationAppBar(menuFocusNode: _menuButtonFocusNode, showMenuButton: !isExpanded, onOpenMenu: () => setState(() => _isSidebarOpen = true)),
                     body: Row(
                       children: [
