@@ -14,7 +14,10 @@ class PodiumLaurelAvatar extends StatefulWidget {
   /// Diameter of the medal ring; the laurel takes the space around it.
   final double size;
 
-  const PodiumLaurelAvatar({super.key, required this.rank, required this.name, required this.initials, this.url, required this.size});
+  /// On a painted stage, where the medal keeps its light tones in dark mode.
+  final bool onScene;
+
+  const PodiumLaurelAvatar({super.key, required this.rank, required this.name, required this.initials, this.url, required this.size, this.onScene = false});
 
   @override
   State<PodiumLaurelAvatar> createState() => _PodiumLaurelAvatarState();
@@ -49,7 +52,7 @@ class _PodiumLaurelAvatarState extends State<PodiumLaurelAvatar>
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    final tone = LuminaFaithDesignSystem.medalTone(context, widget.rank)!;
+    final tone = LuminaFaithDesignSystem.medalTone(context, widget.rank, onScene: widget.onScene)!;
     // The ring has radius 30 on the laurel's 100 grid. On very narrow columns
     // the whole drawing shrinks instead of overflowing.
     return FittedBox(

@@ -1,23 +1,23 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/l10n/app_strings.dart';
+import '../../../../design_system.dart';
 import '../../../providers/word_search_map_provider.dart';
 import '../../../providers/word_search_ranking_provider.dart';
 import '../../../screens/word_search/word_search_routes.dart';
+import '../../games/stage/game_button.dart';
 
 /// Back to playing: the member's next level, or the map. After someone passed
-/// the member it is the main (green) button and invites to get the place back.
+/// the member it invites to get the place back.
 class WsRankPlayButton extends StatelessWidget {
   final WordSearchRankingProvider provider;
-  final bool primary;
 
-  const WsRankPlayButton({super.key, required this.provider, this.primary = false});
+  const WsRankPlayButton({super.key, required this.provider});
 
   @override
   Widget build(BuildContext context) {
     final fell = provider.motion?.fell ?? false;
-    final main = primary || fell;
-    final label = context.tr(fell ? 'Jugar un nivel y recuperarlo' : 'Jugar un nivel');
+    final label = context.tr(fell ? 'Jugar un nivel y recuperarlo' : 'Seguir jugando');
 
     void play() {
       final next = context.read<WordSearchMapProvider>().map.value?.next;
@@ -28,21 +28,7 @@ class WsRankPlayButton extends StatelessWidget {
       }
     }
 
-    final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(16));
-    return SizedBox(
-      height: 52,
-      width: double.infinity,
-      child: main
-          ? FilledButton(
-              onPressed: play,
-              style: FilledButton.styleFrom(shape: shape),
-              child: Text(label, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
-            )
-          : OutlinedButton(
-              onPressed: play,
-              style: OutlinedButton.styleFrom(shape: shape),
-              child: Text(label, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16)),
-            ),
-    );
+    final c = GamePalette.of(context);
+    return GameButton(label: label, color: c.ink, textColor: c.card, onPressed: play);
   }
 }

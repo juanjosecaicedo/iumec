@@ -1,18 +1,21 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import '../../../core/l10n/app_strings.dart';
 import '../../../domain/entities/daily_challenge.dart';
 import '../../providers/daily_challenge_provider.dart';
-import '../../widgets/daily_challenge/challenge_labels.dart';
-import '../../widgets/daily_challenge/adaptive/challenge_split_layout.dart';
-import '../../widgets/daily_challenge/passage/challenge_passage_body.dart';
+import '../../widgets/daily_challenge/motion/challenge_motion.dart';
+import '../../widgets/daily_challenge/passage/passage_action.dart';
+import '../../widgets/daily_challenge/passage/passage_after.dart';
 import '../../widgets/daily_challenge/passage/passage_answer_controller.dart';
-import '../../widgets/daily_challenge/play/challenge_hold_button.dart';
-import 'daily_challenge_result_screen.dart';
-import 'daily_challenge_routes.dart';
+import '../../widgets/daily_challenge/passage/passage_board.dart';
+import '../../widgets/daily_challenge/passage/passage_flights.dart';
+import '../../widgets/daily_challenge/passage/passage_play_controller.dart';
+import '../../widgets/daily_challenge/passage/passage_title.dart';
+import '../../widgets/daily_challenge/play/challenge_play_bar.dart';
+import '../../widgets/daily_challenge/play/challenge_play_layout.dart';
 import '../../widgets/games/game_feel.dart';
 
-/// Complete the passage: tap words from the bank, or write them on hard.
+/// Complete the passage: words fly from the bank to their blanks (or are
+/// written, on hard). Once sent they are checked one by one, right there.
 class DailyChallengePassageScreen extends StatefulWidget {
   final DailyChallengeQuestion question;
   final bool isPractice;
@@ -25,59 +28,47 @@ class DailyChallengePassageScreen extends StatefulWidget {
 
 class _PassageScreenState extends State<DailyChallengePassageScreen> {
   late final PassageAnswerController _answer = PassageAnswerController(widget.question.passage!);
+  late final PassagePlayController _play = PassagePlayController(widget.question);
+
+  @override
+  void initState() {
+    super.initState();
+    GameFeel.sound?.enterGame();
+  }
 
   @override
   void dispose() {
+    GameFeel.sound?.leaveGame();
+    _play.dispose();
     _answer.dispose();
     super.dispose();
   }
 
   Future<void> _submit() async {
-    final words = _answer.words;
-    final provider = context.read<DailyChallengeProvider>();
-    final result = await provider.answer(question: widget.question, words: words);
-    if (!mounted) return;
-    if (result == null) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(provider.submitError ?? '')));
-      return;
-    }
-    result.answer.isCorrect ? GameFeel.strong() : GameFeel.light();
-    replaceDailyChallenge(
-      context,
-      DailyChallengeResultScreen(question: widget.question, answer: result.answer, nextQuestionId: result.nextQuestionId, events: result.events, fresh: true),
-    );
+    FocusScope.of(context).unfocus();
+    final messenger = ScaffoldMessenger.of(context);
+    final error = await _play.send(context.read<DailyChallengeProvider>(), _answer.words, calm: ChallengeMotion.reduced(context));
+    if (error != null) messenger.showSnackBar(SnackBar(content: Text(error)));
   }
 
   @override
   Widget build(BuildContext context) {
     final q = widget.question;
-    final submitting = context.watch<DailyChallengeProvider>().submitting;
-    final subtitle = '${ChallengeLabels.difficulty(context, q.difficulty)} · '
-        '${context.tr('hasta +{n}').replaceAll('{n}', '${q.points}')}';
-
     return Scaffold(
-      appBar: AppBar(
-        title: Text(q.total > 1 ? ChallengeLabels.questionOf(context, q.number, q.total) : context.tr('Completa el pasaje')),
-        bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(20),
-          child: Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(widget.isPractice ? '${context.tr('Práctica')} · $subtitle' : subtitle)),
-        ),
-      ),
       body: ListenableBuilder(
-        listenable: _answer,
-        builder: (context, _) => ChallengeSplitLayout(
-          primary: [ChallengePassageSheet(question: q, answer: _answer)],
-          secondary: [
-            const SizedBox(height: 16),
-            ChallengePassageInput(answer: _answer, enabled: !submitting),
-          ],
-          action: ChallengeHoldButton(
-            idleLabel: 'Completa los espacios',
-            label: 'Mantén presionado para comprobar',
-            ready: _answer.ready,
-            busy: submitting,
-            note: widget.isPractice ? 'Es práctica: no suma puntos ni racha.' : 'Solo tienes un intento',
-            onDone: _submit,
+        listenable: Listenable.merge([_answer, _play]),
+        builder: (context, _) => PassageFlights(
+          answer: _answer,
+          builder: (flights) => ChallengePlayLayout(
+            climb: _play.climb,
+            top: 0.24,
+            bar: ChallengePlayBar(done: _play.asking ? q.number - 1 : q.number, total: q.total),
+            question: PassageTitle(question: q, isPractice: widget.isPractice),
+            options: [
+              PassageBoard(answer: _answer, play: _play, flights: flights),
+              if (_play.phase == PassagePhase.done) PassageAfter(result: _play.result!),
+            ],
+            action: PassageAction(answer: _answer, play: _play, flights: flights, isPractice: widget.isPractice, onSend: _submit),
           ),
         ),
       ),

@@ -13,6 +13,7 @@ class ChallengeRankMenu extends StatelessWidget {
     final hidden = provider.ranking?.hidden ?? false;
     return PopupMenuButton<bool>(
       tooltip: context.tr('Opciones'),
+      icon: const Icon(Icons.more_vert, size: 22, color: Colors.white),
       enabled: !provider.savingVisibility,
       onSelected: (wasHidden) => setChallengeRankHidden(context, provider, !wasHidden),
       itemBuilder: (context) => [

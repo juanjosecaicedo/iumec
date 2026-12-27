@@ -1,11 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/l10n/app_strings.dart';
+import '../../../design_system.dart';
 import '../../providers/daily_challenge_game_provider.dart';
 import '../../providers/daily_challenge_provider.dart';
 import '../../widgets/daily_challenge/adaptive/challenge_sections.dart';
 import '../../widgets/daily_challenge/challenge_hub_body.dart';
+import '../../widgets/daily_challenge/challenge_labels.dart';
 import '../../widgets/daily_challenge/game/challenge_hub_welcome.dart';
+import '../../widgets/games/game_sound_button.dart';
 import 'daily_challenge_history_screen.dart';
 import 'daily_challenge_ranking_screen.dart';
 import 'daily_challenge_routes.dart';
@@ -31,12 +34,18 @@ class _DailyChallengeHubScreenState extends State<DailyChallengeHubScreen> {
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<DailyChallengeProvider>();
-    final settings = provider.today?.settings;
-    final enabled = provider.today?.enabled ?? false;
+    final today = provider.today;
+    final settings = today?.settings;
+    final enabled = today?.enabled ?? false;
+    final c = GamePalette.of(context);
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(context.tr('Reto diario')),
+        toolbarHeight: 68,
+        title: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(context.tr('Reto diario'), style: GamePalette.title(24, color: c.ink)),
+          if (today != null) Text(ChallengeLabels.today(context, today.date), style: GamePalette.text(13, color: c.muted)),
+        ]),
         actions: [
           if (enabled && (settings?.practiceEnabled ?? false))
             IconButton(
@@ -57,6 +66,7 @@ class _DailyChallengeHubScreenState extends State<DailyChallengeHubScreen> {
                 }
               },
             ),
+          if (enabled) const GameSoundButton(),
         ],
       ),
       body: Stack(

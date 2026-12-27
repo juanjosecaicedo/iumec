@@ -71,6 +71,7 @@ class ChallengeBadgeModel {
       enabled: jBool(j['enabled']),
       earned: jInt(j['earned']) ?? 0,
       total: jInt(j['total_levels']) ?? 0,
+      nextBadge: jStr(next['badge']),
       nextName: jStr(next['name']),
       nextLevel: jInt(next['level']),
       nextRemaining: jInt(next['remaining']),

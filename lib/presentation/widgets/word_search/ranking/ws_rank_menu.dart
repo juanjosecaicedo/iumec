@@ -1,8 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
+import '../../../../design_system.dart';
 import '../../../providers/word_search_ranking_provider.dart';
 
-/// App bar menu of the ranking: whether the member appears in it.
+/// Menu of the ranking: whether the member appears in it.
 class WsRankMenu extends StatelessWidget {
   final WordSearchRankingProvider provider;
 
@@ -11,17 +12,25 @@ class WsRankMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final hidden = provider.board?.hidden ?? false;
-    return PopupMenuButton<bool>(
-      tooltip: context.tr('Opciones'),
-      enabled: !provider.savingVisibility,
-      onSelected: (wasHidden) => setRankHidden(context, provider, !wasHidden),
-      itemBuilder: (context) => [
-        CheckedPopupMenuItem<bool>(
-          value: hidden,
-          checked: !hidden,
-          child: Text(context.tr('Aparecer en las posiciones')),
-        ),
-      ],
+    final c = GamePalette.of(context);
+    return Container(
+      width: 44,
+      height: 44,
+      decoration: BoxDecoration(color: c.card, shape: BoxShape.circle),
+      child: PopupMenuButton<bool>(
+        tooltip: context.tr('Opciones'),
+        padding: EdgeInsets.zero,
+        icon: Icon(Icons.more_vert, size: 22, color: c.ink),
+        enabled: !provider.savingVisibility,
+        onSelected: (wasHidden) => setRankHidden(context, provider, !wasHidden),
+        itemBuilder: (context) => [
+          CheckedPopupMenuItem<bool>(
+            value: hidden,
+            checked: !hidden,
+            child: Text(context.tr('Aparecer en las posiciones')),
+          ),
+        ],
+      ),
     );
   }
 }

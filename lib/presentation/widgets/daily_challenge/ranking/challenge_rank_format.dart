@@ -1,17 +1,23 @@
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../domain/entities/daily_challenge_ranking.dart';
+import '../../../providers/daily_challenge_rank_motion.dart';
+import '../../ranking/rank_models.dart';
 
-final NumberFormat _points = NumberFormat('#,##0', 'es_CO');
+/// A place of the daily challenge for the shared ranking. Under the name goes
+/// the church in the network ranking, the streak in the church's own.
+RankEntry challengeRankEntry(BuildContext context, DailyChallengeRankingEntry e) => RankEntry(
+      rank: e.rank,
+      name: e.displayName,
+      initials: e.initials,
+      url: e.avatarUrl,
+      detail: e.churchName ?? context.tr('Racha {n} días').replaceAll('{n}', '${e.currentStreak}'),
+      value: e.points,
+      isMe: e.isMe,
+    );
 
-/// Points with thousands separators: 1.240.
-String challengeRankPoints(int points) => _points.format(points);
-
-/// What a row shows under the name: the church in the network ranking, the
-/// streak in the church's own.
-String challengeRankDetail(BuildContext context, DailyChallengeRankingEntry entry) =>
-    entry.churchName ?? context.tr('Racha {n} días').replaceAll('{n}', '${entry.currentStreak}');
+RankMove? challengeRankMove(ChallengeRankMotion? m) =>
+    m == null ? null : RankMove(from: m.fromRank, to: m.toRank, gained: m.pointsGained, other: m.otherName, behind: m.pointsBehind);
 
 /// When the period on screen starts over, or null for all time.
 String? challengeRankResets(BuildContext context, String period) => switch (period) {

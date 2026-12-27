@@ -13,6 +13,12 @@ class SilentGameAudio implements GameAudio {
   void play(String file) {}
 
   @override
+  void playSolo(String file) {}
+
+  @override
+  void hush() {}
+
+  @override
   void startLoop(String file) {}
 
   @override

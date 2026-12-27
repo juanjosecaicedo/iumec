@@ -32,8 +32,9 @@ class ChallengeEvent {
   static const chestOpened = 'chest_opened';
   static const badgeEarned = 'badge';
 
-  /// Worth a full-screen celebration; the rest show as reward lines.
-  bool get isBig => type == milestone || type == badgeEarned || type == freezeUsed || type == chestOpened;
+  /// Worth a full-screen celebration; the rest show as reward lines. The
+  /// chest is opened by the member, in the missions.
+  bool get isBig => type == milestone || type == badgeEarned || type == freezeUsed;
 }
 
 /// 'answered', 'frozen', 'rest', 'missed', 'today' or 'upcoming'.

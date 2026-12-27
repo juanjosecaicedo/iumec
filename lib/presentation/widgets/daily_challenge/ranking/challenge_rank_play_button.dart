@@ -1,15 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/l10n/app_strings.dart';
+import '../../../../design_system.dart';
 import '../../../providers/daily_challenge_extras_provider.dart';
 import '../../../providers/daily_challenge_provider.dart';
 import '../../../screens/daily_challenge/daily_challenge_play.dart';
 import '../../../screens/daily_challenge/daily_challenge_routes.dart';
+import '../../games/stage/game_button.dart';
 import '../adaptive/challenge_sections.dart';
 
-/// Back to the challenge: today's next question when there is one (the main,
-/// green button, which after someone passed the member invites to get the
-/// place back), or the challenge itself when today is done.
+/// Back to the challenge: today's next question when there is one (after
+/// someone passed the member it invites to get the place back), or the
+/// challenge itself when today is done.
 class ChallengeRankPlayButton extends StatelessWidget {
   final DailyChallengeExtrasProvider provider;
 
@@ -31,21 +33,7 @@ class ChallengeRankPlayButton extends StatelessWidget {
       }
     }
 
-    final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(16));
-    return SizedBox(
-      height: 52,
-      width: double.infinity,
-      child: current != null
-          ? FilledButton(
-              onPressed: go,
-              style: FilledButton.styleFrom(shape: shape),
-              child: Text(label, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
-            )
-          : OutlinedButton(
-              onPressed: go,
-              style: OutlinedButton.styleFrom(shape: shape),
-              child: Text(label, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16)),
-            ),
-    );
+    final dawn = LuminaFaithDesignSystem.dawn(context);
+    return GameButton(label: label, color: dawn.action, textColor: dawn.onAction, onPressed: go);
   }
 }
