@@ -18,6 +18,10 @@ class _Audio implements GameAudio {
   @override
   void play(String file) => played.add(file);
   @override
+  void playSolo(String file) => played.add('solo $file');
+  @override
+  void hush() => played.add('hush');
+  @override
   void startLoop(String file) => loop = file;
   @override
   void stopLoop() => loop = null;
@@ -64,6 +68,20 @@ void main() {
 
     expect(audio.played, ['tap']);
     expect(repository.saved.effects, isFalse);
+  });
+
+  test('a sequence plays one sound at a time, and not when muted', () async {
+    final audio = _Audio();
+    final repository = _Repository();
+    final provider = GameSoundProvider.withAudio(GetGameSoundSettingsUseCase(repository), SaveGameSoundSettingsUseCase(repository), audio);
+    await provider.ready;
+
+    provider.playSolo(GameSound.letter, step: 2);
+    provider.hush();
+    provider.toggleEffects();
+    provider.playSolo(GameSound.correct);
+
+    expect(audio.played, ['solo letter_3', 'hush']);
   });
 
   test('music starts off and only plays inside a game', () async {

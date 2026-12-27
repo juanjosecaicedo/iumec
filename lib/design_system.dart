@@ -2,19 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'core/theme/app_sidebar_theme.dart';
 
+export 'core/theme/game_palette.dart';
 
-/// Colors of the word search map landscape ([LuminaFaithDesignSystem.mapScene]).
-typedef MapSceneColors = ({
-  Color sky,
-  Color hill,
-  Color hillDeep,
-  Color tree,
-  Color trunk,
-  Color cloud,
-  Color band,
-  Color walked,
-  Color ahead,
-});
 
 /// Colors of a word search being played ([LuminaFaithDesignSystem.wordSky]).
 typedef WordSkyColors = ({
@@ -405,48 +394,19 @@ class LuminaFaithDesignSystem {
     );
   }
 
-  /// Landscape behind the word search map: sky, two hills, trees and their
-  /// trunks, clouds, the white band of the path and its dots (walked / ahead).
-  /// The only place where the app paints scenery; dark mode gets night tones.
-  static MapSceneColors mapScene(BuildContext context) {
-    if (Theme.of(context).brightness == Brightness.light) {
-      return (
-        sky: const Color(0xFFF4F9EF),
-        hill: const Color(0xFFE3EFD7),
-        hillDeep: const Color(0xFFD3E6C2),
-        tree: const Color(0xFFBFD9A8),
-        trunk: const Color(0xFFA3C48A),
-        cloud: Colors.white,
-        band: Colors.white.withValues(alpha: 0.9),
-        walked: const Color(0xFF8FBF6C),
-        ahead: const Color(0xFFC4C4C4),
-      );
-    }
-    return (
-      sky: const Color(0xFF141C16),
-      hill: const Color(0xFF1C2A1F),
-      hillDeep: const Color(0xFF223426),
-      tree: const Color(0xFF2E4733),
-      trunk: const Color(0xFF3A5A40),
-      cloud: Colors.white.withValues(alpha: 0.06),
-      band: Colors.white.withValues(alpha: 0.07),
-      walked: const Color(0xFF6FA352),
-      ahead: const Color(0xFF4E4E4E),
-    );
-  }
-
   /// Gold, silver and bronze of the first three places on a podium: `ring`
   /// borders the avatar, `soft` fills the avatar and the step, `ink` is their
   /// text. In dark mode the soft fill becomes a translucent tint of the ring
-  /// and the text the ring itself. Null from the fourth place on.
-  static ({Color ring, Color soft, Color ink, Color leaf})? medalTone(BuildContext context, int rank) {
+  /// and the text the ring itself, unless the podium stands [onScene] (the
+  /// painted stages keep the light tones). Null from the fourth place on.
+  static ({Color ring, Color soft, Color ink, Color leaf})? medalTone(BuildContext context, int rank, {bool onScene = false}) {
     final tone = switch (rank) {
       1 => (ring: medalGold, soft: medalGoldSoft, ink: medalGoldInk, leaf: medalGoldLeaf),
       2 => (ring: medalSilver, soft: medalSilverSoft, ink: medalSilverInk, leaf: medalSilverLeaf),
       3 => (ring: medalBronze, soft: medalBronzeSoft, ink: medalBronzeInk, leaf: medalBronzeLeaf),
       _ => null,
     };
-    if (tone == null || Theme.of(context).brightness == Brightness.light) return tone;
+    if (tone == null || onScene || Theme.of(context).brightness == Brightness.light) return tone;
     return (ring: tone.ring, soft: tone.ring.withValues(alpha: 0.18), ink: tone.ring, leaf: tone.leaf);
   }
 

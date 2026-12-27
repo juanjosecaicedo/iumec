@@ -16,7 +16,23 @@ class ChallengeDawn extends StatelessWidget {
   /// The largest the sun gets, on tablets and computers.
   final double maxSun;
 
-  const ChallengeDawn({super.key, required this.child, this.risen = false, this.low = 0.62, this.high = 0.44, this.maxSun = 300});
+  /// Between [low] and [high], for a sun that climbs little by little; when
+  /// given, it wins over [risen].
+  final double? climb;
+
+  /// Share of the width the sun takes, up to [maxSun].
+  final double share;
+
+  const ChallengeDawn({
+    super.key,
+    required this.child,
+    this.risen = false,
+    this.low = 0.62,
+    this.high = 0.44,
+    this.maxSun = 300,
+    this.climb,
+    this.share = 0.8,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -27,9 +43,9 @@ class ChallengeDawn extends StatelessWidget {
           Positioned.fill(
             child: ExcludeSemantics(
               child: LayoutBuilder(builder: (context, box) {
-                final size = math.min(box.maxWidth * 0.8, maxSun);
+                final size = math.min(box.maxWidth * share, maxSun);
                 return TweenAnimationBuilder<double>(
-                  tween: Tween(end: risen ? high : low),
+                  tween: Tween(end: low + (high - low) * (climb ?? (risen ? 1 : 0))),
                   duration: ChallengeMotion.of(context, ChallengeMotion.slow),
                   curve: Curves.easeOutBack,
                   child: ChallengeSun(size: size),

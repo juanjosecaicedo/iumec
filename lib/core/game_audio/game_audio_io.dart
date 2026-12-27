@@ -11,6 +11,10 @@ class PooledGameAudio implements GameAudio {
   final _pools = <String, Future<AudioPool>>{};
   AudioPlayer? _loop;
 
+  /// Stops the sound of a sequence; null when none is playing.
+  Future<void> Function()? _stopSolo;
+  int _turn = 0;
+
   /// Longer than any effect: when its player goes back to the pool. Low
   /// latency players do not say when they end.
   static const _longest = Duration(milliseconds: 3200);
@@ -54,6 +58,34 @@ class PooledGameAudio implements GameAudio {
       await Future<void>.delayed(_longest);
       await stop();
     } catch (_) {}
+  }
+
+  @override
+  void playSolo(String file) {
+    hush();
+    unawaited(_startSolo(file, _turn));
+  }
+
+  Future<void> _startSolo(String file, int turn) async {
+    try {
+      final stop = await (await _pool(file)).start();
+      // Another sound took its turn while this one was starting.
+      if (turn != _turn) {
+        await stop();
+        return;
+      }
+      _stopSolo = stop;
+      await Future<void>.delayed(_longest);
+      if (turn == _turn) hush();
+    } catch (_) {}
+  }
+
+  @override
+  void hush() {
+    _turn++;
+    final stop = _stopSolo;
+    _stopSolo = null;
+    if (stop != null) unawaited(stop().catchError((_) {}));
   }
 
   @override

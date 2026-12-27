@@ -14,7 +14,9 @@ enum GameSound {
   suspense,
   correct,
   wrong,
-  chest;
+  chest,
+  flame,
+  lock;
 
   const GameSound([this.steps = 1]);
 

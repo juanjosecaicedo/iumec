@@ -1,3 +1,4 @@
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
 
@@ -23,6 +24,13 @@ class ChallengeLabels {
           .tr('Pregunta {n} de {total}')
           .replaceAll('{n}', '$number')
           .replaceAll('{total}', '$total');
+
+  /// "Domingo 27 de diciembre", for the title of the hub.
+  static String today(BuildContext context, DateTime date) {
+    final language = Localizations.localeOf(context).languageCode;
+    final text = DateFormat(language == 'es' ? "EEEE d 'de' MMMM" : 'EEEE, MMMM d', language).format(date);
+    return text[0].toUpperCase() + text.substring(1);
+  }
 
   static String date(BuildContext context, DateTime date) =>
       MaterialLocalizations.of(context).formatFullDate(date);

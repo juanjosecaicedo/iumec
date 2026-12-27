@@ -15,6 +15,10 @@ class WebGameAudio implements GameAudio {
   web.AudioContext? _context;
   web.AudioBufferSourceNode? _loop;
 
+  /// The sound of a sequence, with the volume that fades it out.
+  (web.AudioBufferSourceNode, web.GainNode)? _solo;
+  int _turn = 0;
+
   /// The loop that should be sounding; null when it is off.
   String? _looping;
 
@@ -58,6 +62,41 @@ class WebGameAudio implements GameAudio {
   void play(String file) {
     _wake();
     unawaited(_start(file));
+  }
+
+  @override
+  void playSolo(String file) {
+    _wake();
+    hush();
+    unawaited(_startSolo(file, _turn));
+  }
+
+  Future<void> _startSolo(String file, int turn) async {
+    try {
+      final buffer = await _buffer(file);
+      // Another sound took its turn while it was loading.
+      if (turn != _turn) return;
+      final gain = _ctx.createGain();
+      final source = _ctx.createBufferSource()..buffer = buffer;
+      source.connect(gain);
+      gain.connect(_ctx.destination);
+      source.start();
+      _solo = (source, gain);
+    } catch (_) {
+      _buffers.remove(file);
+    }
+  }
+
+  @override
+  void hush() {
+    _turn++;
+    final playing = _solo;
+    _solo = null;
+    if (playing == null) return;
+    final now = _ctx.currentTime;
+    final (source, gain) = playing;
+    gain.gain.setTargetAtTime(0, now, 0.03);
+    source.stop(now + 0.2);
   }
 
   @override

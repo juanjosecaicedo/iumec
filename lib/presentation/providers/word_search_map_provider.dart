@@ -53,9 +53,23 @@ class WordSearchMapProvider extends ChangeNotifier with SafeNotifierMixin {
   }
 
   /// After a level: totals and the world on screen are refreshed, and the map
-  /// follows the member to the world of their next level.
-  Future<void> refresh() {
-    _selectedWorldId = null;
-    return load(silent: true);
+  /// follows the member to the world of their next level. When they have just
+  /// finished the world on screen it stays, so they see the way out open.
+  Future<void> refresh() async {
+    final here = selectedWorldId;
+    final before = map.value?.next;
+    await map.run(
+      _getMap,
+      fallbackError: 'No pudimos cargar la sopa de letras.',
+      notify: () {
+        final next = map.value?.next;
+        final finished = here != null && before?.worldId == here && next != null && next.id != before?.id && next.worldId != here;
+        _selectedWorldId = finished ? here : null;
+        notifyListeners();
+      },
+      silent: true,
+    );
+    final id = selectedWorldId;
+    if (id != null) await loadWorld(id, silent: true);
   }
 }

@@ -13,13 +13,21 @@ class ChallengePlayLayout extends StatelessWidget {
   final Widget action;
   final bool risen;
 
+  /// How high the sun is, when it climbs little by little.
+  final double? climb;
+
+  /// The least of the height the question takes on phones.
+  final double top;
+
   const ChallengePlayLayout({
     super.key,
     required this.bar,
     required this.question,
     required this.options,
     required this.action,
-    required this.risen,
+    this.risen = false,
+    this.climb,
+    this.top = 0.3,
   });
 
   static const double _panel = 520;
@@ -32,6 +40,7 @@ class ChallengePlayLayout extends StatelessWidget {
           Expanded(
             child: ChallengeDawn(
               risen: risen,
+              climb: climb,
               low: 0.52,
               high: 0.2,
               maxSun: 520,
@@ -48,9 +57,10 @@ class ChallengePlayLayout extends StatelessWidget {
       return Column(children: [
         ConstrainedBox(
           // Long questions scroll and always leave room for the options.
-          constraints: BoxConstraints(minHeight: box.maxHeight * 0.3, maxHeight: box.maxHeight * 0.5),
+          constraints: BoxConstraints(minHeight: box.maxHeight * top, maxHeight: box.maxHeight * 0.5),
           child: ChallengeDawn(
             risen: risen,
+            climb: climb,
             child: SafeArea(
               bottom: false,
               child: SingleChildScrollView(
