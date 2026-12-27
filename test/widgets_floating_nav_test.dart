@@ -25,6 +25,7 @@ Widget bar() => MaterialApp(
     );
 
 void main() {
+  activePillIsConcentric();
   testWidgets('on iPhone the floating bar is glass', (tester) async {
     debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
     await tester.pumpWidget(bar());
@@ -39,5 +40,17 @@ void main() {
     expect(find.text('Inicio'), findsNothing, reason: 'no label under the icon');
     expect(find.bySemanticsLabel('Inicio'), findsOneWidget);
     debugDefaultTargetPlatformOverride = null;
+  });
+}
+
+void activePillIsConcentric() {
+  testWidgets('the active pill is a capsule 6 px inside the bar', (tester) async {
+    await tester.pumpWidget(bar());
+    final pill = tester.widget<AnimatedContainer>(find.byType(AnimatedContainer));
+    expect((pill.decoration as ShapeDecoration).shape, isA<StadiumBorder>());
+    final box = tester.getRect(find.byType(AnimatedContainer));
+    final surface = tester.getRect(find.byType(FloatingNavSurface));
+    expect(box.top - surface.top, 6);
+    expect(box.height, FloatingNavSurface.height - 12);
   });
 }

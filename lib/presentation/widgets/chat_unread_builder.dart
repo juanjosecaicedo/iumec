@@ -20,6 +20,17 @@ class _ChatUnreadBuilderState extends State<ChatUnreadBuilder> {
   late final WorshipChatsProvider _chats = widget.provider ?? sl<WorshipChatsProvider>();
   int? _member;
 
+  @override
+  void initState() {
+    super.initState();
+    // The member's session is only restored by the screens that need it, so
+    // on the home screen nobody had read it yet and the count stayed at zero
+    // until the chats were opened. Restore it here (it runs once).
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) context.read<MemberSessionProvider>().init();
+    });
+  }
+
   void _follow(int? member) {
     if (member == _member) return;
     if (_member != null) _chats.stopLive();
