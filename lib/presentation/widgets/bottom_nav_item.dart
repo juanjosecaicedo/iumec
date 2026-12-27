@@ -40,19 +40,20 @@ class BottomNavItem extends StatelessWidget {
         child: Tooltip(
           message: label,
           excludeFromSemantics: true,
-          child: InkResponse(
-            onTap: () => onTap(index),
-            radius: 30,
-            child: Center(
+          // The active pill is a capsule like the bar, 6 px inside it, so its
+          // ends follow the same curve (concentric corners).
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 6),
+            child: InkWell(
+              onTap: () => onTap(index),
+              customBorder: const StadiumBorder(),
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 180),
-                width: 58,
-                height: 48,
                 // Centered so the badge wraps the icon, not the whole pill.
                 alignment: Alignment.center,
-                decoration: BoxDecoration(
+                decoration: ShapeDecoration(
                   color: isSelected ? cs.primaryContainer : Colors.transparent,
-                  borderRadius: BorderRadius.circular(24),
+                  shape: const StadiumBorder(),
                 ),
                 child: ExcludeSemantics(
                   child: Badge.count(

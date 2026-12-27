@@ -29,7 +29,7 @@ class BottomNavBar extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(14, 0, 14, 4),
         child: FloatingNavSurface(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 6),
+            padding: const EdgeInsets.symmetric(horizontal: 4),
             child: Row(
             children: [
               BottomNavItem(
