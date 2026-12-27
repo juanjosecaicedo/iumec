@@ -124,16 +124,20 @@ class LuminaFaithDesignSystem {
   /// revealed when a level is finished keep the active color.
   static const Color starYellow = Color(0xFFF2B705);
 
-  /// Podium medals of the word search ranking: ring, background and text.
+  /// Podium medals of the rankings: ring, background, text and the lighter
+  /// inner leaves of the laurel.
   static const Color medalGold = Color(0xFFE0B23A);
   static const Color medalGoldSoft = Color(0xFFFDF3D0);
   static const Color medalGoldInk = Color(0xFF7A5500);
+  static const Color medalGoldLeaf = Color(0xFFF0CF74);
   static const Color medalSilver = Color(0xFFA8B0BB);
   static const Color medalSilverSoft = Color(0xFFEEF0F3);
   static const Color medalSilverInk = Color(0xFF4B5563);
+  static const Color medalSilverLeaf = Color(0xFFCBD1D9);
   static const Color medalBronze = Color(0xFFC98A5A);
   static const Color medalBronzeSoft = Color(0xFFF8E6D8);
   static const Color medalBronzeInk = Color(0xFF8A4B1F);
+  static const Color medalBronzeLeaf = Color(0xFFE2B591);
 
   /// The palette names the API stores for chords and notes.
   static const List<String> chartPalette = [
@@ -330,15 +334,15 @@ class LuminaFaithDesignSystem {
   /// borders the avatar, `soft` fills the avatar and the step, `ink` is their
   /// text. In dark mode the soft fill becomes a translucent tint of the ring
   /// and the text the ring itself. Null from the fourth place on.
-  static ({Color ring, Color soft, Color ink})? medalTone(BuildContext context, int rank) {
+  static ({Color ring, Color soft, Color ink, Color leaf})? medalTone(BuildContext context, int rank) {
     final tone = switch (rank) {
-      1 => (ring: medalGold, soft: medalGoldSoft, ink: medalGoldInk),
-      2 => (ring: medalSilver, soft: medalSilverSoft, ink: medalSilverInk),
-      3 => (ring: medalBronze, soft: medalBronzeSoft, ink: medalBronzeInk),
+      1 => (ring: medalGold, soft: medalGoldSoft, ink: medalGoldInk, leaf: medalGoldLeaf),
+      2 => (ring: medalSilver, soft: medalSilverSoft, ink: medalSilverInk, leaf: medalSilverLeaf),
+      3 => (ring: medalBronze, soft: medalBronzeSoft, ink: medalBronzeInk, leaf: medalBronzeLeaf),
       _ => null,
     };
     if (tone == null || Theme.of(context).brightness == Brightness.light) return tone;
-    return (ring: tone.ring, soft: tone.ring.withValues(alpha: 0.18), ink: tone.ring);
+    return (ring: tone.ring, soft: tone.ring.withValues(alpha: 0.18), ink: tone.ring, leaf: tone.leaf);
   }
 
   /// Returns [lightBg] (or a soft tint) in light mode and a dark-surface
