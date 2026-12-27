@@ -3,10 +3,9 @@ import 'package:provider/provider.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../providers/friend_challenge_provider.dart';
 import '../../../widgets/daily_challenge/adaptive/challenge_breakpoints.dart';
-import '../../../widgets/daily_challenge/challenge_message_view.dart';
 import '../../../widgets/daily_challenge/friends/friend_pane_scope.dart';
-import '../../../widgets/daily_challenge/friends/friends_home_list.dart';
-import '../../../widgets/daily_challenge/game/challenge_async_body.dart';
+import '../../../widgets/daily_challenge/friends/friends_list.dart';
+import '../../../widgets/games/stage/game_stage_pending.dart';
 import '../daily_challenge_routes.dart';
 import 'friends_challenge_screen.dart';
 import 'friends_create_screen.dart';
@@ -62,32 +61,28 @@ class _FriendsHomeScreenState extends State<FriendsHomeScreen> {
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<FriendChallengeProvider>();
-    final list = ChallengeAsyncBody(
-      data: provider.list,
-      onRefresh: () => provider.loadList(),
-      builder: (list) => friendsHomeList(context, list,
-          busy: provider.busy, onOpen: _open, onDecline: _decline, onCreate: () => _push(const FriendsCreateScreen())),
-    );
+    final value = provider.list.value;
+    if (value == null) return GameStagePending(title: 'Retos entre amigos', data: provider.list, onRetry: provider.loadList);
+
+    final empty = value.invitations.isEmpty && value.challenges.isEmpty;
+    final list = FriendsList(list: value, busy: provider.busy, onRefresh: provider.loadList, onOpen: _open, onDecline: _decline, onCreate: () => _push(const FriendsCreateScreen()));
 
     return LayoutBuilder(builder: (context, constraints) {
       _wide = ChallengeBreakpoints.isWide(constraints.maxWidth);
-      if (!_wide) return Scaffold(appBar: AppBar(title: Text(context.tr('Retos entre amigos'))), body: list);
+      // With nothing to open, the list has the screen for itself.
+      if (!_wide || empty) return Scaffold(body: list);
 
-      final value = provider.list.value;
-      final id = _selected ?? value?.challenges.firstOrNull?.id ?? value?.invitations.firstOrNull?.id;
+      final id = _selected ?? value.challenges.firstOrNull?.id ?? value.invitations.first.id;
       return Scaffold(
-        appBar: AppBar(title: Text(context.tr('Retos entre amigos'))),
         body: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           SizedBox(width: 360, child: list),
           const VerticalDivider(width: 1),
           Expanded(
-            child: id == null
-                ? ChallengeMessageView(icon: Icons.people_outline, title: context.tr('Elige un reto para verlo aquí.'))
-                : FriendPaneScope(
-                    onOpen: (next) => setState(() => _selected = next),
-                    onClose: _closePane,
-                    child: FriendsChallengeScreen(key: ValueKey(id), challengeId: id),
-                  ),
+            child: FriendPaneScope(
+              onOpen: (next) => setState(() => _selected = next),
+              onClose: _closePane,
+              child: FriendsChallengeScreen(key: ValueKey(id), challengeId: id),
+            ),
           ),
         ]),
       );

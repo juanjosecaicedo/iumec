@@ -2,10 +2,13 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../design_system.dart';
 import '../../../../domain/entities/friend_challenge.dart';
-import '../game/challenge_game_card.dart';
+import '../../games/stage/game_panel_title.dart';
+import 'friend_facts.dart';
 import 'friend_labels.dart';
+import 'friend_seats.dart';
+import 'friend_team_card.dart';
 
-/// Who invites, the teams so far (or players) and the rules of the challenge.
+/// The rules of the challenge and who is in so far.
 class FriendInvitationDetails extends StatelessWidget {
   final FriendChallengeDetail detail;
 
@@ -13,53 +16,51 @@ class FriendInvitationDetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
+    final c = GamePalette.of(context);
     final d = detail;
-    final who = d.me.invitedBy;
-    final invite = d.me.asCaptain
-        ? FriendLabels.t(context, '{who} te reta a capitanear un equipo en este reto.', {'who': who})
-        : d.summary.isTeams
-            ? FriendLabels.t(context, '{who} te invita a su equipo {team}.', {'who': who, 'team': d.me.teamName ?? ''})
-            : FriendLabels.t(context, '{who} te invita a este reto.', {'who': who});
-    final rules = [
-      context.tr('Juegas con las preguntas del reto diario, nada extra.'),
-      if (d.summary.isTeams)
-        FriendLabels.t(context, 'Tu equipo suma el promedio de sus puntos y +{n} cada día que todos responden.', {'n': d.bonus})
-      else
-        context.tr('Cada quien suma sus propios puntos del reto diario.'),
-      context.tr('Puedes salir del reto antes de que empiece.'),
-    ];
-
+    final teams = d.summary.isTeams;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Text(invite, style: const TextStyle(fontSize: 15, height: 1.45, fontWeight: FontWeight.w600)),
-      const SizedBox(height: 14),
-      ChallengeGameCard(
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(context.tr(d.summary.isTeams ? 'Equipos hasta ahora' : 'Quiénes juegan'), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
-          const SizedBox(height: 8),
-          if (d.summary.isTeams)
-            for (final t in d.teams)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 4),
-                child: Row(children: [
-                  Container(width: 10, height: 10, decoration: BoxDecoration(shape: BoxShape.circle,
-                      color: LuminaFaithDesignSystem.rankTone(context, (d.teams.indexOf(t) % 4) + 1)?.ink ?? cs.primary)),
-                  const SizedBox(width: 10),
-                  Expanded(child: Text(t.name, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600))),
-                  Text(FriendLabels.t(context, '{n} de {max} · {captain}', {'n': t.members.length, 'max': d.teamSize, 'captain': t.captainName}),
-                      style: TextStyle(fontSize: 13, color: cs.onSurfaceVariant)),
-                ]),
-              )
-          else
-            Text(d.players.map((p) => p.name).join(', '), style: TextStyle(fontSize: 14, color: cs.onSurfaceVariant)),
-        ]),
-      ),
-      const SizedBox(height: 14),
-      for (final r in rules)
-        Padding(
-          padding: const EdgeInsets.only(bottom: 6),
-          child: Text('• $r', style: TextStyle(fontSize: 13, height: 1.45, color: cs.onSurfaceVariant)),
+      FriendFacts(detail: d),
+      if (teams ? d.teams.isNotEmpty : d.players.isNotEmpty) ...[
+        const SizedBox(height: 2),
+        GamePanelTitle(context.tr(teams ? 'Equipos hasta ahora' : 'Quiénes juegan')),
+        const SizedBox(height: 12),
+      ],
+      if (teams)
+        for (final t in d.teams)
+          _box(
+            c,
+            t.name,
+            FriendLabels.t(context, '{n} de {max} · {captain}', {'n': t.members.length, 'max': d.teamSize, 'captain': t.captainName}),
+            FriendSeats(seats: FriendTeamCard.seatsOf(t), size: d.teamSize, seatSize: 38, ink: c.ink),
+          )
+      else if (d.players.isNotEmpty)
+        _box(
+          c,
+          d.players.map((p) => p.name).join(', '),
+          FriendLabels.t(context, '{done} de {total}', {'done': d.players.length, 'total': d.maxParticipants}),
+          FriendSeats(
+            seats: [for (final p in d.players) (id: p.memberId, name: p.name, isMe: p.isMe, waiting: false)],
+            size: d.maxParticipants,
+            seatSize: 38,
+            ink: c.ink,
+          ),
         ),
     ]);
   }
+
+  Widget _box(GameColors c, String title, String note, Widget seats) => Container(
+        margin: const EdgeInsets.only(bottom: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        decoration: BoxDecoration(color: c.soft, borderRadius: BorderRadius.circular(18)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            Expanded(child: Text(title, style: GamePalette.text(16, weight: FontWeight.w700, color: c.ink))),
+            const SizedBox(width: 8),
+            Flexible(child: Text(note, textAlign: TextAlign.end, style: GamePalette.text(13, color: c.muted))),
+          ]),
+          const SizedBox(height: 8),
+          seats,
+        ]),
+      );
 }

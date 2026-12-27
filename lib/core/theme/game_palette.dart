@@ -118,6 +118,45 @@ abstract final class GamePalette {
   static const Color steel = Color(0xFF7B8A94);
   static const Color keyhole = Color(0xFF6B4A00);
 
+  // Weekly league: the scene of each division (1 Semilla … 6 Corona) and the
+  // hill in front of it. The hub keeps `amber`, the one of the third.
+  static const List<({Color sky, Color hill})> _league = [
+    (sky: Color(0xFF6F4520), hill: Color(0xFF5C3818)),
+    (sky: Color(0xFF2C6A15), hill: Color(0xFF235711)),
+    (sky: amber, hill: Color(0xFF7D4300)),
+    (sky: Color(0xFF4C6218), hill: Color(0xFF3E5113)),
+    (sky: Color(0xFF1F5C3A), hill: Color(0xFF184A2E)),
+    (sky: Color(0xFF5A30A8), hill: Color(0xFF4A268C)),
+  ];
+
+  static ({Color sky, Color hill}) leagueScene(int level) => _league[(level - 1).clamp(0, _league.length - 1)];
+
+  // Friend challenges: what goes darker than the cover they picked, and the
+  // steps of the podium over it.
+  static const Map<String, ({Color deep, Color front, Color side})> _covers = {
+    'flame': (deep: Color(0xFF173B21), front: Color(0xFF2E7A43), side: Color(0xFF246236)),
+    'star': (deep: Color(0xFF152F58), front: Color(0xFF3465AE), side: Color(0xFF2A5290)),
+    'bible': (deep: Color(0xFF5E2D09), front: Color(0xFFA85A1E), side: Color(0xFF8A4816)),
+    'crown': (deep: Color(0xFF38205C), front: Color(0xFF6D3FC4), side: Color(0xFF56309D)),
+    'mountain': (deep: Color(0xFF0B424B), front: Color(0xFF1B7F8C), side: Color(0xFF146770)),
+    'leaf': (deep: Color(0xFF2C2C2C), front: Color(0xFF5E5E5E), side: Color(0xFF4C4C4C)),
+  };
+
+  static ({Color deep, Color front, Color side}) cover(String cover) => _covers[cover] ?? _covers['star']!;
+
+  /// The lanes of the teams in a friend challenge; the member's is `gold`.
+  static const List<Color> lanes = [mint, coral, lilac];
+  static const Color coral = Color(0xFFFF9B7A);
+  static const Color lilac = Color(0xFFC9B6FF);
+  static const Color cupShade = Color(0xFFE0A21A);
+  static const Color paperLine = Color(0xFFC9D6DC);
+
+  // Cells: a house in the green of its hub card.
+  static const Color cell = Color(0xFF2C7F2A);
+  static const Color cellDeep = Color(0xFF1F5F1E);
+  static const Color cellBar = Color(0xFF3F8F1F);
+  static const Color wall = Color(0xFFF3E3C3);
+
   /// Inter at an exact size and real weight, on one natural line.
   static TextStyle text(double size, {FontWeight weight = FontWeight.w400, double? height, Color? color}) =>
       GoogleFonts.inter(fontSize: size, fontWeight: weight, height: height, letterSpacing: 0, color: color);

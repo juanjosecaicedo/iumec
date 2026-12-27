@@ -2,64 +2,60 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../design_system.dart';
 import '../../../../domain/entities/friend_challenge.dart';
+import '../../games/stage/game_note.dart';
 import 'friend_labels.dart';
+import 'friend_seats.dart';
 
-/// A team while teams are forming: captain, who is in, who is invited and
-/// whether it is still short of people.
+/// A team while teams are forming: its places, who leads it and whether it
+/// is still short of people. The member's is in the color of the challenge.
 class FriendTeamCard extends StatelessWidget {
   final FriendTeam team;
-  final int index;
   final int size;
+  final Color tone;
 
-  const FriendTeamCard({super.key, required this.team, required this.index, required this.size});
+  const FriendTeamCard({super.key, required this.team, required this.size, required this.tone});
+
+  static List<FriendSeat> seatsOf(FriendTeam t) => [
+        for (final m in t.members) (id: m.memberId, name: m.name, isMe: m.isMe, waiting: false),
+        for (final p in t.invited) (id: p.memberId, name: p.name, isMe: false, waiting: true),
+      ];
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    final tone = LuminaFaithDesignSystem.rankTone(context, (index % 4) + 1)!;
+    final c = GamePalette.of(context);
     final t = team;
-    final captain = FriendLabels.t(context, t.isMine ? 'Capitán: {name} · tu equipo' : 'Capitán: {name}', {'name': t.captainName});
-
-    Widget chip(String label, {bool me = false, bool pending = false}) => Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-          decoration: BoxDecoration(
-            color: me ? cs.primary : cs.surface,
-            borderRadius: BorderRadius.circular(999),
-            border: Border.all(color: me ? cs.primary : (pending ? cs.outline : cs.outlineVariant)),
-          ),
-          child: Text(label, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: me ? cs.onPrimary : (pending ? cs.onSurfaceVariant : cs.onSurface))),
-        );
+    final ink = t.isMine ? Colors.white : c.ink;
+    final leads = t.members.any((m) => m.isMe && m.memberId == t.captainMemberId);
+    final captain = FriendLabels.t(context, t.isMine ? 'Capitán: {name} · tu equipo' : 'Capitán: {name}', {'name': leads ? context.tr('Tú') : t.captainName});
+    final waiting = t.invited.map((p) => p.name).join(', ');
 
     return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: tone.soft,
-        borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusLg),
-        border: Border.all(color: tone.line, width: 1.5),
-      ),
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      decoration: BoxDecoration(color: t.isMine ? tone : c.soft, borderRadius: BorderRadius.circular(22)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          Container(width: 14, height: 14, decoration: BoxDecoration(shape: BoxShape.circle, color: tone.ink)),
-          const SizedBox(width: 10),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(t.name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
-              Text(captain, style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
+              Text(t.name, style: GamePalette.title(18, color: ink)),
+              if (t.captainName.isNotEmpty) Text(captain, style: GamePalette.text(13, color: ink)),
             ]),
           ),
-          Text('${t.members.length} / $size', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: cs.onSurfaceVariant)),
+          const SizedBox(width: 10),
+          Text(
+            FriendLabels.t(context, '{done} de {total}', {'done': t.members.length, 'total': size}),
+            style: GamePalette.text(15, weight: FontWeight.w700, color: ink),
+          ),
         ]),
         const SizedBox(height: 10),
-        Wrap(spacing: 6, runSpacing: 6, children: [
-          for (final m in t.members) chip(m.isMe ? '${context.tr('Tú')} · ${m.name}' : m.name, me: m.isMe),
-          for (final p in t.invited) chip(FriendLabels.t(context, '{name} · invitado', {'name': p.name}), pending: true),
-        ]),
+        FriendSeats(seats: seatsOf(t), size: size, ink: ink),
+        if (waiting.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          Text(FriendLabels.t(context, 'Por responder: {names}', {'names': waiting}), style: GamePalette.text(13, color: ink)),
+        ],
         if (t.short) ...[
           const SizedBox(height: 10),
-          Text(
-            context.tr('Le falta gente: un equipo necesita al menos 2 personas para competir.'),
-            style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: cs.error),
-          ),
+          GameNote(context.tr('Le falta gente: un equipo necesita al menos 2 personas para competir.')),
         ],
       ]),
     );

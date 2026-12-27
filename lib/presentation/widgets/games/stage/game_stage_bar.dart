@@ -14,13 +14,19 @@ class GameStageBar extends StatelessWidget {
   final Color buttonColor;
   final double titleSize;
 
-  const GameStageBar({super.key, required this.title, this.actions = const [], this.color = Colors.white, this.buttonColor = Colors.transparent, this.titleSize = 20});
+  /// A small line over the title.
+  final String? kicker;
+
+  /// False inside a pane, beside the list it was opened from.
+  final bool back;
+
+  const GameStageBar({super.key, required this.title, this.kicker, this.back = true, this.actions = const [], this.color = Colors.white, this.buttonColor = Colors.transparent, this.titleSize = 20});
 
   @override
   Widget build(BuildContext context) => SizedBox(
         height: 44,
         child: Row(children: [
-          if (ModalRoute.canPopOf(context) ?? false)
+          if (back && (ModalRoute.canPopOf(context) ?? false))
             GameRoundButton(
               icon: Icons.arrow_back_rounded,
               tooltip: MaterialLocalizations.of(context).backButtonTooltip,
@@ -38,7 +44,10 @@ class GameStageBar extends StatelessWidget {
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerLeft,
-                child: Text(context.tr(title), maxLines: 1, style: GamePalette.title(titleSize, color: color)),
+                child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  if (kicker != null) Text(kicker!, style: GamePalette.text(13, weight: FontWeight.w600, height: 1.1, color: color)),
+                  Text(context.tr(title), maxLines: 1, style: GamePalette.title(titleSize, height: kicker == null ? null : 1.15, color: color)),
+                ]),
               ),
             ),
           ),

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/l10n/app_strings.dart';
+import '../../../../design_system.dart';
 import '../../../../domain/entities/friend_challenge.dart';
 import '../../../providers/friend_challenge_provider.dart';
 import 'friend_pane_scope.dart';
@@ -39,12 +40,15 @@ class FriendLeaveButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
 
     return Center(
       child: TextButton(
         onPressed: () => _confirm(context),
-        style: TextButton.styleFrom(foregroundColor: cs.error, minimumSize: const Size(0, 44)),
+        style: TextButton.styleFrom(
+          foregroundColor: GamePalette.of(context).wrong,
+          minimumSize: const Size(0, 44),
+          textStyle: GamePalette.text(15, weight: FontWeight.w700),
+        ),
         child: Text(context.tr(detail.can.cancel ? 'Cancelar el reto' : 'Salir del reto')),
       ),
     );

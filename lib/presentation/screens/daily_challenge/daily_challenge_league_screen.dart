@@ -1,15 +1,20 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/l10n/app_strings.dart';
+import '../../../design_system.dart';
+import '../../../domain/entities/daily_challenge_league.dart';
 import '../../providers/daily_challenge_game_details_provider.dart';
-import '../../widgets/daily_challenge/game/challenge_async_body.dart';
-import '../../widgets/daily_challenge/game/challenge_division_ladder.dart';
-import '../../widgets/daily_challenge/game/challenge_league_table.dart';
-import '../../widgets/daily_challenge/league/challenge_league_header.dart';
+import '../../widgets/daily_challenge/league/league_hill.dart';
+import '../../widgets/daily_challenge/league/league_panel.dart';
+import '../../widgets/daily_challenge/league/league_scene.dart';
+import '../../widgets/games/game_sound_button.dart';
+import '../../widgets/games/stage/game_stage_bar.dart';
+import '../../widgets/games/stage/game_stage_layout.dart';
+import '../../widgets/games/stage/game_stage_pending.dart';
 import 'daily_challenge_league_result_screen.dart';
 import 'daily_challenge_routes.dart';
 
-/// The member's weekly league: the division ladder and their group's table.
+/// The member's weekly league, in the color of their division.
 class DailyChallengeLeagueScreen extends StatefulWidget {
   const DailyChallengeLeagueScreen({super.key});
 
@@ -26,38 +31,40 @@ class _LeagueScreenState extends State<DailyChallengeLeagueScreen> {
     });
   }
 
+  Widget _lastWeek(ChallengeLeagueOutcome outcome, Color color) => TextButton(
+        onPressed: () => pushDailyChallenge(context, DailyChallengeLeagueResultScreen(outcome: outcome)),
+        style: TextButton.styleFrom(
+          backgroundColor: color,
+          foregroundColor: Colors.white,
+          minimumSize: const Size(0, 44),
+          padding: const EdgeInsets.symmetric(horizontal: 13),
+          shape: const StadiumBorder(),
+          textStyle: GamePalette.text(13, weight: FontWeight.w700),
+        ),
+        child: Text(context.tr('Semana pasada')),
+      );
+
   @override
   Widget build(BuildContext context) {
     final details = context.watch<DailyChallengeGameDetailsProvider>();
-    final previous = details.league.value?.previous;
-    final cs = Theme.of(context).colorScheme;
+    final league = details.league.value;
+    if (league == null) return GameStagePending(title: 'Liga semanal', data: details.league, onRetry: details.loadLeague);
 
+    final scene = GamePalette.leagueScene(league.division);
+    final previous = league.previous;
     return Scaffold(
-      appBar: AppBar(
-        title: Text(context.tr('Liga semanal')),
-        actions: [
-          if (previous != null)
-            TextButton(
-              onPressed: () => pushDailyChallenge(context, DailyChallengeLeagueResultScreen(outcome: previous)),
-              child: Text(context.tr('Semana pasada')),
-            ),
-        ],
-      ),
-      body: ChallengeAsyncBody(
-        data: details.league,
+      body: GameStageLayout(
+        color: scene.sky,
+        height: 330,
+        fromTop: true,
         onRefresh: details.loadLeague,
-        builder: (league) => [
-          ChallengeDivisionLadder(divisions: league.divisions, current: league.division),
-          const SizedBox(height: 18),
-          ChallengeLeagueHeader(league: league),
-          const SizedBox(height: 16),
-          if (league.joined) ChallengeLeagueTable(league: league),
-          const SizedBox(height: 16),
-          Text(
-            context.tr('Compites con miembros de tu división. Cuentan los puntos que ganas de lunes a domingo, misiones incluidas.'),
-            style: TextStyle(fontSize: 13, height: 1.4, color: cs.onSurfaceVariant),
-          ),
-        ],
+        bar: GameStageBar(title: 'Liga semanal', actions: [
+          if (previous != null) _lastWeek(previous, scene.hill),
+          const GameSoundButton(color: Colors.white),
+        ]),
+        backdrop: LeagueHill(color: scene.hill),
+        scene: (wide) => LeagueScene(league: league, wide: wide),
+        panel: LeaguePanel(league: league),
       ),
     );
   }

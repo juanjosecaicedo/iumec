@@ -17,15 +17,16 @@ class RankPodiumStep extends StatelessWidget {
   final RankSkin skin;
   final Object playId;
   final double scale;
+  final PodiumDress? dress;
 
-  const RankPodiumStep({super.key, required this.rank, required this.entry, required this.skin, required this.playId, required this.scale});
+  const RankPodiumStep({super.key, required this.rank, required this.entry, required this.skin, required this.playId, required this.scale, this.dress});
 
   int get _wait => switch (rank) { 1 => 600, 2 => 350, _ => 100 };
 
   @override
   Widget build(BuildContext context) {
     final e = entry;
-    final height = switch (rank) { 1 => 92.0, 2 => 66.0, _ => 46.0 } * scale;
+    final height = switch (rank) { 1 => 92.0, 2 => 66.0, _ => 46.0 } * scale * (dress == null ? 1 : .8);
     return Column(mainAxisSize: MainAxisSize.min, children: [
       if (e != null)
         GameAnimated(GameMove.pop, delay: Duration(milliseconds: _wait + 300), playId: playId, child: _person(context, e)),
@@ -40,7 +41,7 @@ class RankPodiumStep extends StatelessWidget {
             Container(
               height: height,
               width: double.infinity,
-              color: rank == 1 ? skin.front : skin.side,
+              color: rank == 1 ? dress?.front ?? skin.front : dress?.side ?? skin.side,
               alignment: Alignment.center,
               padding: const EdgeInsets.only(bottom: 14),
               child: Text('$rank', textScaler: TextScaler.noScaling, style: GamePalette.title((rank == 1 ? 38 : 28) * scale, height: 1, color: Colors.white)),

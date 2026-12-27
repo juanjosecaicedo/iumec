@@ -129,10 +129,6 @@ class LuminaFaithDesignSystem {
   /// The tone of division [level] (1–6, clamped).
   static ({Color ink, Color soft}) leagueTone(int level) => leagueTones[(level - 1).clamp(0, leagueTones.length - 1)];
 
-  // Trophy of the first place in the daily challenge ranking.
-  static const Color trophyGold = Color(0xFFF2B705);
-  static const Color trophyGoldInk = Color(0xFFA87800);
-
   /// Stars won in the word search (icons and the ★ in texts). The three stars
   /// revealed when a level is finished keep the active color.
   static const Color starYellow = Color(0xFFF2B705);
@@ -288,29 +284,6 @@ class LuminaFaithDesignSystem {
       'amber' => adaptiveAccent(context, chartAmber),
       _ => cs.primary,
     };
-  }
-
-  /// Colors of the first four places in the daily challenge ranking: green,
-  /// blue, amber and purple. `ink` fills the rank badge, `line` borders the
-  /// row and `soft` is its background. Null from the fifth place on.
-  static ({Color ink, Color line, Color soft})? rankTone(
-    BuildContext context,
-    int rank,
-  ) {
-    final base = switch (rank) {
-      1 => Theme.of(context).colorScheme.primary,
-      2 => adaptiveAccent(context, chartBlue),
-      3 => adaptiveAccent(context, chartAmber),
-      4 => adaptiveAccent(context, chartPurple),
-      _ => null,
-    };
-    if (base == null) return null;
-    final dark = Theme.of(context).brightness == Brightness.dark;
-    return (
-      ink: base,
-      line: base.withValues(alpha: dark ? 0.6 : 0.5),
-      soft: base.withValues(alpha: dark ? 0.16 : 0.07),
-    );
   }
 
   // The games in play (see "Games in play" in DESIGN.md). Every tone carries

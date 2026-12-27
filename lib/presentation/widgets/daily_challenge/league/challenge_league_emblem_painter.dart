@@ -11,16 +11,16 @@ class ChallengeLeagueEmblemPainter extends CustomPainter {
   final Color ink;
   final Color soft;
   final Color accent;
+  final Color laurel;
   final bool locked;
-  final bool current;
 
   ChallengeLeagueEmblemPainter({
     required this.level,
     required this.ink,
     required this.soft,
     required this.accent,
+    required this.laurel,
     required this.locked,
-    required this.current,
   });
 
   @override
@@ -38,17 +38,14 @@ class ChallengeLeagueEmblemPainter extends CustomPainter {
     final decorated = !locked && level >= 5;
     final gold = !locked && level == 6;
 
-    if (current && level <= 2) {
-      canvas.drawCircle(const Offset(32, 32), 31, stroke..strokeWidth = 1.5..color = ink);
-    }
-    if (decorated) _laurel(canvas, fill..color = level == 6 ? accent : ink);
+    if (decorated) _laurel(canvas, fill..color = laurel);
     if (gold) canvas.drawPath(parseSvgPath(leagueStarPath), fill..color = accent);
 
     final shape = level <= 2
         ? (Path()..addOval(Rect.fromCircle(center: const Offset(32, 32), radius: 27)))
         : parseSvgPath(leagueShieldPath);
     canvas.drawPath(shape, fill..color = soft);
-    canvas.drawPath(shape, stroke..strokeWidth = 3..color = ink);
+    canvas.drawPath(locked ? _dashed(shape) : shape, stroke..strokeWidth = 3..color = ink);
 
     final drawing = gold ? accent : ink;
     final index = (level - 1).clamp(0, leagueIconPaths.length - 1);
@@ -58,6 +55,17 @@ class ChallengeLeagueEmblemPainter extends CustomPainter {
     for (final (x, y, r) in leagueIconDots[index]) {
       canvas.drawCircle(Offset(x, y), r, fill..color = drawing);
     }
+  }
+
+  /// [shape] cut in dashes, for a division still ahead.
+  Path _dashed(Path shape) {
+    final out = Path();
+    for (final line in shape.computeMetrics()) {
+      for (var at = 0.0; at < line.length; at += 9) {
+        out.addPath(line.extractPath(at, math.min(at + 4, line.length)), Offset.zero);
+      }
+    }
+    return out;
   }
 
   void _laurel(Canvas canvas, Paint paint) {
@@ -75,5 +83,5 @@ class ChallengeLeagueEmblemPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(ChallengeLeagueEmblemPainter old) =>
-      old.level != level || old.ink != ink || old.soft != soft || old.locked != locked || old.current != current;
+      old.level != level || old.ink != ink || old.soft != soft || old.locked != locked || old.laurel != laurel;
 }

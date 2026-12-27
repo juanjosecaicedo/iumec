@@ -1,9 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
+import '../../games/stage/game_note.dart';
+import 'friend_input.dart';
+import 'friend_labels.dart';
 import 'friend_stepper_row.dart';
 
-/// Teams: the creator's team name and its size; everyone on their own: how many play.
+/// The member's team and its size, or how many can play on their own.
 class FriendCreateTeamSection extends StatelessWidget {
+  final Color tone;
   final bool isTeams;
   final TextEditingController teamName;
   final int size;
@@ -17,6 +21,7 @@ class FriendCreateTeamSection extends StatelessWidget {
 
   const FriendCreateTeamSection({
     super.key,
+    required this.tone,
     required this.isTeams,
     required this.teamName,
     required this.size,
@@ -31,12 +36,11 @@ class FriendCreateTeamSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-
     if (!isTeams) {
       return Padding(
         padding: const EdgeInsets.only(top: 20),
         child: FriendStepperRow(
+          tone: tone,
           title: context.tr('Máximo de participantes'),
           subtitle: context.tr('Cada quien suma sus propios puntos'),
           value: players,
@@ -46,20 +50,12 @@ class FriendCreateTeamSection extends StatelessWidget {
         ),
       );
     }
-
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Padding(
-        padding: const EdgeInsets.only(top: 20, bottom: 10),
-        child: Text(context.tr('Nombre de tu equipo'), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
-      ),
-      TextFormField(
-        controller: teamName,
-        maxLength: 40,
-        validator: validator,
-        decoration: InputDecoration(hintText: context.tr('Ej.: Los Levitas'), border: const OutlineInputBorder()),
-      ),
-      const SizedBox(height: 8),
+      FriendLabel(context.tr('Nombre de tu equipo')),
+      TextFormField(controller: teamName, maxLength: 40, validator: validator, decoration: friendInput(context, context.tr('Ej.: Los Levitas'), focus: tone)),
+      const SizedBox(height: 10),
       FriendStepperRow(
+        tone: tone,
         title: context.tr('Personas por equipo'),
         subtitle: context.tr('Mínimo 2 para competir'),
         value: size,
@@ -67,11 +63,8 @@ class FriendCreateTeamSection extends StatelessWidget {
         max: maxSize,
         onChanged: onSize,
       ),
-      const SizedBox(height: 8),
-      Text(
-        context.tr('Puntaje del equipo: promedio de sus miembros + bono de {n} puntos cada día que todos responden.').replaceAll('{n}', '$bonus'),
-        style: TextStyle(fontSize: 12, height: 1.45, color: cs.onSurfaceVariant),
-      ),
+      const SizedBox(height: 14),
+      GameNote(FriendLabels.t(context, 'Puntaje del equipo: el promedio de sus miembros, más {n} puntos cada día que todos responden.', {'n': bonus})),
     ]);
   }
 }

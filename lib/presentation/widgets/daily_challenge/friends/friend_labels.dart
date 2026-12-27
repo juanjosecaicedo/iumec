@@ -17,19 +17,7 @@ class FriendLabels {
 
   static String scope(BuildContext context, FriendChallengeSummary c) => c.network ? context.tr('Toda la red') : context.tr('Mi iglesia');
 
-  static String range(BuildContext context, DateTime from, DateTime to) {
-    final m = MaterialLocalizations.of(context);
-    return '${m.formatShortMonthDay(from)} – ${m.formatShortMonthDay(to)}';
-  }
-
   static String day(BuildContext context, DateTime d) => MaterialLocalizations.of(context).formatMediumDate(d);
-
-  /// "Equipos · Toda la red · 3 equipos"
-  static String meta(BuildContext context, FriendChallengeSummary c) => [
-        c.isTeams ? context.tr('Equipos') : context.tr('Todos contra todos'),
-        scope(context, c),
-        c.isTeams ? t(context, '{n} equipos', {'n': c.teamsCount ?? 0}) : t(context, '{n} personas', {'n': c.playersCount}),
-      ].join(' · ');
 
   /// Where the member stands in a challenge they play.
   static String status(BuildContext context, FriendChallengeSummary c) => switch (c.stage) {

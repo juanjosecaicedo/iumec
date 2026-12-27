@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 
+/// The steps of a podium that is not one of the two rankings.
+typedef PodiumDress = ({Color front, Color side});
+
 /// How each game dresses its ranking: a violet stage with lights for the
 /// daily challenge, the sky and hills of the game for the word search.
 enum RankSkin {
