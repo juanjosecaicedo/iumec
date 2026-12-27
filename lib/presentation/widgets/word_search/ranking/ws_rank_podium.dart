@@ -3,10 +3,11 @@ import '../../../../core/l10n/app_strings.dart';
 import '../../../../design_system.dart';
 import '../../../../domain/entities/word_search_ranking.dart';
 import '../ws_star_text.dart';
-import '../../member_avatar/member_avatar_view.dart';
+import '../../podium/podium_laurel_avatar.dart';
 
 /// The first three places in gold, silver and bronze, second on the left and
-/// third on the right, each on a step as tall as its place deserves.
+/// third on the right, each inside a laurel with stars and on a step as tall
+/// as its place deserves.
 class WsRankPodium extends StatelessWidget {
   final List<WordSearchRankEntry> podium;
   final bool large;
@@ -48,19 +49,8 @@ class _Step extends StatelessWidget {
     final caption = [if (showChurch && e?.church != null) e!.church!, '★ ${e?.stars ?? 0}'].join(' · ');
     return Column(mainAxisSize: MainAxisSize.min, children: [
       if (e != null) ...[
-        Container(
-          padding: const EdgeInsets.all(2),
-          decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: tone.ring, width: 2)),
-          child: MemberAvatarView(
-            name: e.name,
-            initials: e.initials,
-            url: e.avatarUrl,
-            size: avatar - 8,
-            background: tone.soft,
-            foreground: tone.ink,
-          ),
-        ),
-        const SizedBox(height: 4),
+        PodiumLaurelAvatar(rank: rank, name: e.name, initials: e.initials, url: e.avatarUrl, size: avatar),
+        const SizedBox(height: 2),
         Text(e.isMe ? context.tr('Tú') : e.name, maxLines: 1, overflow: TextOverflow.ellipsis,
             style: TextStyle(fontSize: large ? 14 : 13, fontWeight: FontWeight.w600)),
         WsStarText(caption, maxLines: 1, style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
