@@ -7,7 +7,10 @@ import '../motion/challenge_motion.dart';
 class ChallengeSun extends StatefulWidget {
   final double size;
 
-  const ChallengeSun({super.key, required this.size});
+  /// A small sun in a list: its rays do not turn.
+  final bool still;
+
+  const ChallengeSun({super.key, required this.size, this.still = false});
 
   @override
   State<ChallengeSun> createState() => _ChallengeSunState();
@@ -19,7 +22,7 @@ class _ChallengeSunState extends State<ChallengeSun> with SingleTickerProviderSt
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (ChallengeMotion.reduced(context)) {
+    if (widget.still || ChallengeMotion.reduced(context)) {
       _turn.stop();
     } else if (!_turn.isAnimating) {
       _turn.repeat();

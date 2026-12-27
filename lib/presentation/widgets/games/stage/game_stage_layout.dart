@@ -21,7 +21,10 @@ class GameStageLayout extends StatelessWidget {
   final Widget panel;
   final Future<void> Function()? onRefresh;
 
-  const GameStageLayout({super.key, required this.color, required this.height, required this.bar, required this.scene, this.backdrop, required this.panel, this.onRefresh});
+  /// Side by side, a panel that grows starts at the top instead of the middle.
+  final bool fromTop;
+
+  const GameStageLayout({super.key, required this.color, required this.height, required this.bar, required this.scene, this.backdrop, required this.panel, this.onRefresh, this.fromTop = false});
 
   static const double overlap = 24;
 
@@ -29,7 +32,8 @@ class GameStageLayout extends StatelessWidget {
   Widget build(BuildContext context) {
     final surface = GamePalette.of(context).panel;
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
+      // Light icons over the dark stages, dark ones over the sunrise.
+      value: ThemeData.estimateBrightnessForColor(color) == Brightness.dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
       child: Material(
         color: surface,
         child: LayoutBuilder(builder: (context, box) {
@@ -80,7 +84,8 @@ class GameStageLayout extends StatelessWidget {
         Expanded(
           child: _refresh(ConstrainedBox(
             constraints: BoxConstraints(minHeight: box.maxHeight),
-            child: Center(
+            child: Align(
+              alignment: fromTop ? Alignment.topCenter : Alignment.center,
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 52, vertical: 56),
                 child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 640), child: panel),

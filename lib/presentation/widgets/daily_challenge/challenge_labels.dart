@@ -32,6 +32,13 @@ class ChallengeLabels {
     return text[0].toUpperCase() + text.substring(1);
   }
 
+  /// The same for an earlier day, with the year when it is not this one.
+  static String day(BuildContext context, DateTime date) {
+    if (date.year == DateTime.now().year) return today(context, date);
+    final spanish = Localizations.localeOf(context).languageCode == 'es';
+    return '${today(context, date)}${spanish ? ' de' : ','} ${date.year}';
+  }
+
   static String date(BuildContext context, DateTime date) =>
       MaterialLocalizations.of(context).formatFullDate(date);
 }

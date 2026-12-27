@@ -62,6 +62,9 @@ class GameMove {
   /// A podium step coming out of the floor.
   static const rise = GameMove(600, [GameFrame(0, drop: 1.1), GameFrame(.7, drop: -.04), GameFrame(1)], curve: _spring);
 
+  /// The sun of an answer, coming up.
+  static const sunrise = GameMove(1000, [GameFrame(0, drop: .6), GameFrame(1)], curve: Cubic(.3, 1.4, .5, 1));
+
   /// A badge that turns until it faces the member.
   static const flip = GameMove(900, [GameFrame(0, scale: .5, flip: -200), GameFrame(.7, scale: 1.06, flip: 18), GameFrame(1)], curve: _spring);
 
