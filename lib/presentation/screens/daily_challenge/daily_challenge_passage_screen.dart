@@ -1,18 +1,16 @@
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../domain/entities/daily_challenge.dart';
 import '../../providers/daily_challenge_provider.dart';
 import '../../widgets/daily_challenge/challenge_labels.dart';
-import '../../widgets/daily_challenge/challenge_single_attempt_note.dart';
 import '../../widgets/daily_challenge/adaptive/challenge_split_layout.dart';
-import '../../widgets/daily_challenge/challenge_submit_button.dart';
 import '../../widgets/daily_challenge/passage/challenge_passage_body.dart';
-import '../../widgets/daily_challenge/passage/challenge_passage_confirm.dart';
 import '../../widgets/daily_challenge/passage/passage_answer_controller.dart';
+import '../../widgets/daily_challenge/play/challenge_hold_button.dart';
 import 'daily_challenge_result_screen.dart';
 import 'daily_challenge_routes.dart';
+import '../../widgets/games/game_feel.dart';
 
 /// Complete the passage: tap words from the bank, or write them on hard.
 class DailyChallengePassageScreen extends StatefulWidget {
@@ -36,9 +34,6 @@ class _PassageScreenState extends State<DailyChallengePassageScreen> {
 
   Future<void> _submit() async {
     final words = _answer.words;
-    final ok = await confirmChallengePassage(context, words: words, isPractice: widget.isPractice);
-    if (!ok || !mounted) return;
-
     final provider = context.read<DailyChallengeProvider>();
     final result = await provider.answer(question: widget.question, words: words);
     if (!mounted) return;
@@ -46,10 +41,10 @@ class _PassageScreenState extends State<DailyChallengePassageScreen> {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(provider.submitError ?? '')));
       return;
     }
-    result.answer.isCorrect ? HapticFeedback.mediumImpact() : HapticFeedback.lightImpact();
+    result.answer.isCorrect ? GameFeel.strong() : GameFeel.light();
     replaceDailyChallenge(
       context,
-      DailyChallengeResultScreen(question: widget.question, answer: result.answer, nextQuestionId: result.nextQuestionId, events: result.events),
+      DailyChallengeResultScreen(question: widget.question, answer: result.answer, nextQuestionId: result.nextQuestionId, events: result.events, fresh: true),
     );
   }
 
@@ -75,10 +70,15 @@ class _PassageScreenState extends State<DailyChallengePassageScreen> {
           secondary: [
             const SizedBox(height: 16),
             ChallengePassageInput(answer: _answer, enabled: !submitting),
-            const SizedBox(height: 16),
-            ChallengeSingleAttemptNote(isPractice: widget.isPractice),
           ],
-          action: ChallengeSubmitButton(busy: submitting, onPressed: _answer.ready ? _submit : null, label: context.tr('Comprobar')),
+          action: ChallengeHoldButton(
+            idleLabel: 'Completa los espacios',
+            label: 'Mantén presionado para comprobar',
+            ready: _answer.ready,
+            busy: submitting,
+            note: widget.isPractice ? 'Es práctica: no suma puntos ni racha.' : 'Solo tienes un intento',
+            onDone: _submit,
+          ),
         ),
       ),
     );

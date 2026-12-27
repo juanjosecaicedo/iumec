@@ -1,8 +1,10 @@
 import 'dart:math' as math;
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import '../../../core/game_audio/game_sound.dart';
+import '../../../design_system.dart';
 import '../daily_challenge/motion/challenge_burst.dart';
 import '../daily_challenge/motion/challenge_motion.dart';
+import '../games/game_feel.dart';
 
 /// One star of the result. An earned star spins in with a spring, gives a
 /// light tap and a burst of rays; a missing one fades in as an outline.
@@ -12,7 +14,10 @@ class WsStarPop extends StatefulWidget {
   final double size;
   final Duration delay;
 
-  const WsStarPop({super.key, required this.earned, required this.size, required this.delay});
+  /// Its place among the three: each star sounds a note higher.
+  final int index;
+
+  const WsStarPop({super.key, required this.earned, required this.size, required this.delay, this.index = 0});
 
   @override
   State<WsStarPop> createState() => _WsStarPopState();
@@ -33,7 +38,10 @@ class _WsStarPopState extends State<WsStarPop> with SingleTickerProviderStateMix
     }
     Future<void>.delayed(widget.delay, () {
       if (!mounted) return;
-      if (widget.earned) HapticFeedback.lightImpact();
+      if (widget.earned) {
+        GameFeel.play(GameSound.star, step: widget.index);
+        GameFeel.light();
+      }
       _c.forward();
     });
   }
@@ -50,13 +58,14 @@ class _WsStarPopState extends State<WsStarPop> with SingleTickerProviderStateMix
     final star = Icon(
       widget.earned ? Icons.star_rounded : Icons.star_border_rounded,
       size: widget.size,
-      color: widget.earned ? cs.primary : cs.outline,
+      color: widget.earned ? LuminaFaithDesignSystem.starYellow : cs.outline,
     );
 
     return ChallengeBurst(
       play: widget.earned,
       delay: widget.delay + const Duration(milliseconds: 180),
       rays: 8,
+      color: LuminaFaithDesignSystem.starYellow,
       child: AnimatedBuilder(
         animation: _c,
         child: star,

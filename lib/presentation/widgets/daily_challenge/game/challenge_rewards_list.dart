@@ -10,7 +10,26 @@ import 'challenge_reward_line.dart';
 class ChallengeRewardsList extends StatelessWidget {
   final List<ChallengeEvent> events;
 
-  const ChallengeRewardsList({super.key, required this.events});
+  /// When the first reward appears.
+  final Duration first;
+
+  const ChallengeRewardsList({super.key, required this.events, this.first = _first});
+
+  static const _first = Duration(milliseconds: 1100);
+  static const _gap = Duration(milliseconds: 320);
+  static const _listed = {
+    ChallengeEvent.missionCompleted,
+    ChallengeEvent.chestOpened,
+    ChallengeEvent.streakBonus,
+    ChallengeEvent.freezeEarned,
+    ChallengeEvent.freezeConverted,
+  };
+
+  /// How long until every reward has been seen, so celebrations never cover them.
+  static Duration settled(List<ChallengeEvent> events, {Duration first = _first}) {
+    final lines = events.where((e) => _listed.contains(e.type)).length;
+    return lines == 0 ? const Duration(milliseconds: 900) : first + _gap * lines + const Duration(milliseconds: 1200);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +50,7 @@ class ChallengeRewardsList extends StatelessWidget {
               text: text,
               value: value,
               // After the verdict has landed, one reward after another.
-              delay: Duration(milliseconds: 1100 + i * 320),
+              delay: first + _gap * i,
             ),
         ],
       ),

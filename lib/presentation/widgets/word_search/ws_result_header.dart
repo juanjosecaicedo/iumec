@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
+import '../../../design_system.dart';
 import '../../../domain/entities/word_search_play.dart';
 import 'ws_stars_reveal.dart';
 
@@ -12,7 +13,7 @@ class WsResultHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
+    final muted = LuminaFaithDesignSystem.wordSky(context).muted;
     final note = switch (result.stars) {
       3 => 'Sin pistas y dentro del tiempo',
       2 => 'Muy bien. Sin pistas y más rápido ganas 3 estrellas',
@@ -28,12 +29,12 @@ class WsResultHeader extends StatelessWidget {
           style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
         ),
         const SizedBox(height: 4),
-        Text(context.tr(note), textAlign: TextAlign.center, style: TextStyle(color: cs.onSurfaceVariant)),
+        Text(context.tr(note), textAlign: TextAlign.center, style: TextStyle(color: muted)),
         if (!result.improved && result.bestStars > result.stars) ...[
           const SizedBox(height: 4),
           Text(
             context.tr('Tu mejor resultado sigue siendo {n} estrellas').replaceAll('{n}', '${result.bestStars}'),
-            style: TextStyle(fontSize: 13, color: cs.onSurfaceVariant),
+            style: TextStyle(fontSize: 13, color: muted),
           ),
         ],
       ],

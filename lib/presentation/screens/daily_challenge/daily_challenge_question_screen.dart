@@ -1,23 +1,24 @@
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/l10n/app_strings.dart';
+import '../../../design_system.dart';
 import '../../../domain/entities/daily_challenge.dart';
 import '../../providers/daily_challenge_provider.dart';
 import '../../widgets/daily_challenge/adaptive/challenge_answer_shortcuts.dart';
 import '../../widgets/daily_challenge/adaptive/challenge_keyboard_hint.dart';
-import '../../widgets/daily_challenge/adaptive/challenge_split_layout.dart';
-import '../../widgets/daily_challenge/challenge_confirm_dialog.dart';
-import '../../widgets/daily_challenge/challenge_labels.dart';
-import '../../widgets/daily_challenge/challenge_option_button.dart';
-import '../../widgets/daily_challenge/challenge_single_attempt_note.dart';
-import '../../widgets/daily_challenge/challenge_submit_button.dart';
-import '../../widgets/daily_challenge/motion/challenge_fade_in.dart';
-import 'daily_challenge_result_screen.dart';
-import 'daily_challenge_routes.dart';
+import '../../widgets/daily_challenge/motion/challenge_motion.dart';
+import '../../widgets/daily_challenge/play/challenge_hold_button.dart';
+import '../../widgets/daily_challenge/play/challenge_next_button.dart';
+import '../../widgets/daily_challenge/play/challenge_play_bar.dart';
+import '../../widgets/daily_challenge/play/challenge_play_controller.dart';
+import '../../widgets/daily_challenge/play/challenge_play_layout.dart';
+import '../../widgets/daily_challenge/play/challenge_play_options.dart';
+import '../../widgets/daily_challenge/play/challenge_question_title.dart';
+import '../../widgets/daily_challenge/play/challenge_verdict.dart';
+import '../../widgets/games/game_feel.dart';
 
-/// One question with large options (beside it on tablets and computers, with
-/// keyboard shortcuts). The answer is sent after confirming.
+/// One question in play: pick an option, hold the button to send it, and the
+/// verdict lands right there, with the points, the explanation and the rewards.
 class DailyChallengeQuestionScreen extends StatefulWidget {
   final DailyChallengeQuestion question;
   final bool isPractice;
@@ -33,65 +34,60 @@ class DailyChallengeQuestionScreen extends StatefulWidget {
 }
 
 class _QuestionScreenState extends State<DailyChallengeQuestionScreen> {
-  int? _selected;
+  late final ChallengePlayController _play = ChallengePlayController(widget.question);
+
+  @override
+  void initState() {
+    super.initState();
+    GameFeel.sound?.enterGame();
+  }
+
+  @override
+  void dispose() {
+    GameFeel.sound?.leaveGame();
+    _play.dispose();
+    super.dispose();
+  }
 
   Future<void> _submit() async {
-    final q = widget.question;
-    final option = q.optionById(_selected);
-    if (option == null) return;
-    final ok = await confirmChallengeAnswer(context, option: option, isPractice: widget.isPractice);
-    if (!ok || !mounted) return;
-
-    final provider = context.read<DailyChallengeProvider>();
-    final result = await provider.answer(question: q, optionId: option.id);
-    if (!mounted) return;
-    if (result != null) result.answer.isCorrect ? HapticFeedback.mediumImpact() : HapticFeedback.lightImpact();
-    if (result == null) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(provider.submitError ?? '')));
-      return;
-    }
-    replaceDailyChallenge(
-      context,
-      DailyChallengeResultScreen(question: q, answer: result.answer, nextQuestionId: result.nextQuestionId, events: result.events),
-    );
+    final messenger = ScaffoldMessenger.of(context);
+    final error = await _play.send(context.read<DailyChallengeProvider>(), calm: ChallengeMotion.reduced(context));
+    if (error != null) messenger.showSnackBar(SnackBar(content: Text(error)));
   }
 
   @override
   Widget build(BuildContext context) {
     final q = widget.question;
-    final submitting = context.watch<DailyChallengeProvider>().submitting;
-    final subtitle = ChallengeLabels.difficultyWithPoints(context, q.difficulty, q.points);
-
     return Scaffold(
-      appBar: AppBar(
-        title: Text(q.total > 1 ? ChallengeLabels.questionOf(context, q.number, q.total) : context.tr('Pregunta de hoy')),
-        bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(20),
-          child: Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(widget.isPractice ? '${context.tr('Práctica')} · $subtitle' : subtitle)),
-        ),
-      ),
-      body: ChallengeAnswerShortcuts(
-        count: q.options.length,
-        onPick: submitting ? null : (i) => setState(() => _selected = q.options[i].id),
-        onSubmit: _selected == null || submitting ? null : _submit,
-        child: ChallengeSplitLayout(
-          panel: true,
-          primary: staggered([Text(q.question ?? '', style: const TextStyle(fontSize: 24, height: 1.3, fontWeight: FontWeight.w700))]),
-          secondary: staggered([
-            const SizedBox(height: 20),
-            for (final option in q.options) ...[
-              ChallengeOptionButton(option: option, selected: option.id == _selected, onTap: submitting ? null : () => setState(() => _selected = option.id)),
-              const SizedBox(height: 12),
-            ],
-            ChallengeSingleAttemptNote(isPractice: widget.isPractice),
-            const ChallengeKeyboardHint(),
-          ]),
-          action: ChallengeSubmitButton(
-            busy: submitting,
-            onPressed: _selected == null ? null : _submit,
-            label: _selected == null ? context.tr('Elige una opción') : context.tr('Confirmar respuesta'),
-          ),
-        ),
+      body: ListenableBuilder(
+        listenable: _play,
+        builder: (context, _) {
+          final result = _play.phase == ChallengePlayPhase.done ? _play.result : null;
+          return ChallengeAnswerShortcuts(
+            count: q.options.length,
+            onPick: _play.asking ? (i) => _play.pick(q.options[i].id) : null,
+            onSubmit: _play.asking && _play.selected != null ? _submit : null,
+            child: ChallengePlayLayout(
+              risen: _play.revealed && _play.result!.answer.isCorrect,
+              bar: ChallengePlayBar(done: _play.revealed ? q.number : q.number - 1, total: q.total),
+              question: ChallengeQuestionTitle(question: q, isPractice: widget.isPractice),
+              options: [
+                ChallengePlayOptions(play: _play),
+                if (result != null) ChallengeVerdict(result: result) else const ChallengeKeyboardHint(),
+              ],
+              action: result != null
+                  ? ChallengeNextButton(answer: result.answer, nextQuestionId: result.nextQuestionId)
+                  : ChallengeHoldButton(
+                      idleLabel: 'Elige una opción',
+                      label: 'Mantén presionado para responder',
+                      ready: _play.selected != null,
+                      busy: !_play.asking,
+                      note: widget.isPractice ? 'Es práctica: no suma puntos ni racha.' : 'Solo tienes un intento',
+                      onDone: _submit,
+                    ),
+            ),
+          );
+        },
       ),
     );
   }

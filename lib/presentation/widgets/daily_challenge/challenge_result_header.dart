@@ -1,20 +1,37 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../domain/entities/daily_challenge.dart';
+import '../../../core/game_audio/game_sound.dart';
+import '../games/game_feel.dart';
 import 'motion/challenge_answer_icon.dart';
 import 'motion/challenge_confetti.dart';
 import 'motion/challenge_count_up.dart';
 
 /// The verdict animated (a check that draws itself and bursts, or a cross that
 /// shakes), confetti when correct and the points earned counting up.
-class ChallengeResultHeader extends StatelessWidget {
+class ChallengeResultHeader extends StatefulWidget {
   final DailyChallengeAnswer answer;
 
-  const ChallengeResultHeader({super.key, required this.answer});
+  /// Just answered: the verdict sounds as well.
+  final bool fresh;
+
+  const ChallengeResultHeader({super.key, required this.answer, this.fresh = false});
+
+  @override
+  State<ChallengeResultHeader> createState() => _ChallengeResultHeaderState();
+}
+
+class _ChallengeResultHeaderState extends State<ChallengeResultHeader> {
+  @override
+  void initState() {
+    super.initState();
+    if (widget.fresh) GameFeel.play(widget.answer.isCorrect ? GameSound.correct : GameSound.wrong);
+  }
 
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final answer = widget.answer;
     final ok = answer.isCorrect;
     final subtitleStyle = TextStyle(fontSize: 15, color: cs.onSurfaceVariant);
 

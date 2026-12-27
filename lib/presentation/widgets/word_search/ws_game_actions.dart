@@ -1,8 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
+import '../../../design_system.dart';
 
 /// The bottom of the level: the hint button, named by what the next hint
-/// shows and what it costs, and the pause button.
+/// shows and what it costs, and the pause button. Solid, over the hills.
 class WsGameActions extends StatelessWidget {
   final bool busy;
   final bool paused;
@@ -27,12 +28,15 @@ class WsGameActions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
     final canHint = step < _labels.length;
     final cost = step < costs.length ? ' · −${costs[step]}' : '';
-    return Container(
+    final solid = OutlinedButton.styleFrom(
+      backgroundColor: LuminaFaithDesignSystem.wordSky(context).card,
+      disabledBackgroundColor: LuminaFaithDesignSystem.wordSky(context).card,
+      side: BorderSide.none,
+    );
+    return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-      decoration: BoxDecoration(border: Border(top: BorderSide(color: cs.outlineVariant))),
       child: Row(
         children: [
           Expanded(
@@ -40,7 +44,7 @@ class WsGameActions extends StatelessWidget {
               onPressed: busy || paused || !canHint ? null : onHint,
               icon: const Icon(Icons.lightbulb_outline_rounded),
               label: Text(canHint ? '${context.tr(_labels[step])}$cost' : context.tr('Sin más pistas para esta palabra')),
-              style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+              style: solid.copyWith(minimumSize: const WidgetStatePropertyAll(Size.fromHeight(54))),
             ),
           ),
           const SizedBox(width: 10),
@@ -49,7 +53,7 @@ class WsGameActions extends StatelessWidget {
             height: 52,
             child: OutlinedButton(
               onPressed: onPause,
-              style: OutlinedButton.styleFrom(padding: EdgeInsets.zero),
+              style: solid.copyWith(padding: const WidgetStatePropertyAll(EdgeInsets.zero)),
               child: Icon(paused ? Icons.play_arrow_rounded : Icons.pause_rounded, semanticLabel: context.tr(paused ? 'Continuar' : 'Pausa')),
             ),
           ),

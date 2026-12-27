@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../domain/entities/word_search_play.dart';
+import '../../../design_system.dart';
 import 'ws_card.dart';
 
 /// The verse of the word just found.
@@ -13,6 +14,7 @@ class WsVerseNote extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     final title = [word.display.toUpperCase(), if (word.reference != null) word.reference!].join(' · ');
     return WsCard(
+      color: LuminaFaithDesignSystem.wordSky(context).card,
       padding: const EdgeInsets.all(12),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,

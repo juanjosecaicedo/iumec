@@ -4,6 +4,7 @@ import '../../../../domain/entities/daily_challenge_progress.dart';
 import '../motion/challenge_count_up.dart';
 import 'challenge_game_card.dart';
 import 'challenge_week_strip.dart';
+import '../play/challenge_flame.dart';
 
 /// The streak at a glance: days in a row, the last week, freezes and how far
 /// the next milestone is.
@@ -27,6 +28,8 @@ class ChallengeStreakCard extends StatelessWidget {
         children: [
           Row(
             children: [
+              ChallengeFlame(size: 34, lit: streak.current > 0),
+              const SizedBox(width: 10),
               Expanded(
                 child: ChallengeCountUp(
                   value: streak.current,
