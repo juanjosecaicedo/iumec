@@ -11,6 +11,8 @@ class FriendPaneScope extends InheritedWidget {
 
   static FriendPaneScope? _of(BuildContext context) => context.getInheritedWidgetOfExactType<FriendPaneScope>();
 
+  static bool inPane(BuildContext context) => _of(context) != null;
+
   /// Shows challenge [id] in the pane; false when there is no pane.
   static bool open(BuildContext context, int id) {
     final scope = _of(context);

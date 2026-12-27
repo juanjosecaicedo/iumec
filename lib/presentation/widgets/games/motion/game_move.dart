@@ -65,6 +65,12 @@ class GameMove {
   /// The sun of an answer, coming up.
   static const sunrise = GameMove(1000, [GameFrame(0, drop: .6), GameFrame(1)], curve: Cubic(.3, 1.4, .5, 1));
 
+  /// The new division, coming up from below.
+  static const climb = GameMove(900, [GameFrame(0, scale: .6, dy: 150, opacity: 0), GameFrame(.65, scale: 1.06, dy: -14), GameFrame(1)], curve: _spring);
+
+  /// The division below, coming down softly.
+  static const sink = GameMove(1100, [GameFrame(0, dy: -46, opacity: 0), GameFrame(1)]);
+
   /// A badge that turns until it faces the member.
   static const flip = GameMove(900, [GameFrame(0, scale: .5, flip: -200), GameFrame(.7, scale: 1.06, flip: 18), GameFrame(1)], curve: _spring);
 

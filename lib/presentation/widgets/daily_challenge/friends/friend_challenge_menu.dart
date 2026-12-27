@@ -25,6 +25,7 @@ class FriendChallengeMenu extends StatelessWidget {
 
     return PopupMenuButton<int>(
       tooltip: context.tr('Más opciones'),
+      iconColor: Colors.white,
       onSelected: (id) => _report(context, id == 0 ? null : id),
       itemBuilder: (ctx) => [
         if (!detail.isCreator) PopupMenuItem(value: 0, child: Text(ctx.tr('Reportar el nombre del reto'))),

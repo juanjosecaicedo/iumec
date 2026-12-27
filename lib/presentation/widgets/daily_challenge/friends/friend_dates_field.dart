@@ -1,16 +1,21 @@
 import 'package:material_ui/material_ui.dart';
+import '../../../../core/game_audio/game_sound.dart';
 import '../../../../core/l10n/app_strings.dart';
+import '../../../../design_system.dart';
+import '../../games/game_feel.dart';
+import 'friend_date_box.dart';
 import 'friend_labels.dart';
 
-/// Duration chips (1 week, 2 weeks, 1 month) and the start and end dates.
+/// How long it lasts: one, two or four weeks at a touch, or exact dates.
 class FriendDatesField extends StatelessWidget {
+  final Color tone;
   final DateTime start;
   final DateTime end;
   final int minDays;
   final int maxDays;
   final void Function(DateTime start, DateTime end) onChanged;
 
-  const FriendDatesField({super.key, required this.start, required this.end, required this.minDays, required this.maxDays, required this.onChanged});
+  const FriendDatesField({super.key, required this.tone, required this.start, required this.end, required this.minDays, required this.maxDays, required this.onChanged});
 
   int get _days => end.difference(start).inDays + 1;
 
@@ -32,46 +37,42 @@ class FriendDatesField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    final options = [(7, context.tr('1 semana')), (14, context.tr('2 semanas')), (30, context.tr('1 mes'))]
-        .where((o) => o.$1 >= minDays && o.$1 <= maxDays);
+    final c = GamePalette.of(context);
+    final options = [(7, '1 semana'), (14, '2 semanas'), (30, '1 mes')].where((o) => o.$1 >= minDays && o.$1 <= maxDays);
+    Widget option(int days, String label) => TextButton(
+          onPressed: () {
+            GameFeel.solo(GameSound.tap);
+            onChanged(start, start.add(Duration(days: days - 1)));
+          },
+          style: TextButton.styleFrom(
+            minimumSize: const Size.fromHeight(46),
+            padding: const EdgeInsets.symmetric(horizontal: 6),
+            backgroundColor: _days == days ? tone : c.soft,
+            foregroundColor: _days == days ? Colors.white : c.ink,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+            textStyle: GamePalette.text(15, weight: FontWeight.w700),
+          ),
+          child: FittedBox(fit: BoxFit.scaleDown, child: Text(context.tr(label))),
+        );
 
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Wrap(spacing: 8, children: [
-        for (final (days, label) in options)
-          ChoiceChip(label: Text(label), selected: _days == days, onSelected: (_) => onChanged(start, start.add(Duration(days: days - 1)))),
-      ]),
-      const SizedBox(height: 10),
       Row(children: [
-        Expanded(child: _DateBox(label: context.tr('Empieza'), value: FriendLabels.day(context, start), onTap: () => _pick(context, true))),
-        const SizedBox(width: 8),
-        Expanded(child: _DateBox(label: context.tr('Termina'), value: FriendLabels.day(context, end), onTap: () => _pick(context, false))),
+        for (final (i, (days, label)) in options.indexed) ...[
+          if (i > 0) const SizedBox(width: 8),
+          Expanded(child: Semantics(selected: _days == days, child: option(days, label))),
+        ],
       ]),
-      const SizedBox(height: 6),
+      const SizedBox(height: 12),
+      Row(children: [
+        Expanded(child: FriendDateBox(label: 'Empieza', date: start, onTap: () => _pick(context, true))),
+        const SizedBox(width: 10),
+        Expanded(child: FriendDateBox(label: 'Termina', date: end, onTap: () => _pick(context, false))),
+      ]),
+      const SizedBox(height: 12),
       Text(
-        FriendLabels.t(context, 'De {min} a {max} días. Empieza como pronto mañana; hasta ese día se arman los equipos.', {'min': minDays, 'max': maxDays}),
-        style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
+        FriendLabels.t(context, 'De {min} a {max} días. Los equipos se arman hasta el día en que empieza.', {'min': minDays, 'max': maxDays}),
+        style: GamePalette.text(13, height: 18 / 13, color: c.muted),
       ),
     ]);
-  }
-}
-
-class _DateBox extends StatelessWidget {
-  final String label;
-  final String value;
-  final VoidCallback onTap;
-
-  const _DateBox({required this.label, required this.value, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
-      child: InputDecorator(
-        decoration: InputDecoration(labelText: label, border: const OutlineInputBorder()),
-        child: Text(value, style: const TextStyle(fontSize: 15)),
-      ),
-    );
   }
 }

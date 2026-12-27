@@ -2,14 +2,21 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 import '../../../../core/l10n/app_strings.dart';
+import '../../../../design_system.dart';
 import '../../../../domain/entities/friend_challenge.dart';
 import '../../../providers/friend_challenge_provider.dart';
 import '../../../screens/daily_challenge/daily_challenge_routes.dart';
 import '../../../screens/daily_challenge/friends/friends_challenge_screen.dart';
-import 'friend_final_header.dart';
+import '../../games/stage/game_ghost_button.dart';
+import '../../games/stage/game_panel_title.dart';
+import 'friend_final_figures.dart';
+import 'friend_final_scene.dart';
 import 'friend_labels.dart';
+import 'friend_layout.dart';
+import 'friend_main_button.dart';
 import 'friend_pane_scope.dart';
-import 'friend_rank_row.dart';
+import 'friend_players_table.dart';
+import 'friend_teams_table.dart';
 
 /// The end: the winner, the final table, a rematch and sharing.
 class FriendFinalView extends StatelessWidget {
@@ -40,51 +47,30 @@ class FriendFinalView extends StatelessWidget {
   Widget build(BuildContext context) {
     final d = detail;
     final busy = context.watch<FriendChallengeProvider>().busy;
-
-    return ListView(padding: const EdgeInsets.fromLTRB(20, 8, 20, 28), children: [
-      FriendFinalHeader(detail: d),
-      const SizedBox(height: 18),
-      Text(context.tr('Tabla final'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
-      const SizedBox(height: 10),
-      if (d.summary.isTeams)
-        for (final t in d.teams)
-          FriendRankRow(
-            rank: t.rank,
-            dimmed: t.disqualified,
-            name: t.isMine ? FriendLabels.t(context, '{team} (tu equipo)', {'team': t.name}) : t.name,
-            subtitle: t.disqualified
-                ? context.tr('No compite: le faltó gente')
-                : FriendLabels.t(context, '{n} personas · {f} días completos', {'n': t.members.length, 'f': t.fullDays}),
-            value: FriendLabels.points(t.score),
-            valueNote: FriendLabels.t(context, '{avg} + {b} bono', {'avg': FriendLabels.points(t.average), 'b': t.bonus}),
-          )
-      else
-        for (final p in d.players)
-          FriendRankRow(
-            rank: p.rank ?? 0,
-            name: p.isMe ? '${p.name} (${context.tr('tú')})' : p.name,
-            subtitle: p.church ?? '',
-            value: '${p.points}',
+    return FriendLayout(
+      detail: d,
+      height: 318,
+      scene: (wide) => FriendFinalScene(detail: d, wide: wide),
+      panel: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        FriendFinalFigures(detail: d),
+        if (d.summary.isTeams)
+          FriendTeamsTable(detail: d, last: true)
+        else ...[
+          GamePanelTitle(context.tr('Tabla final')),
+          const SizedBox(height: 12),
+          FriendPlayersTable(detail: d, last: true),
+        ],
+        const SizedBox(height: 7),
+        if (d.can.rematch) ...[
+          FriendMainButton(
+            label: context.tr(d.summary.isTeams ? 'Revancha con los mismos equipos' : 'Revancha'),
+            tone: LuminaFaithDesignSystem.friendCover(d.summary.cover),
+            onPressed: busy ? null : () => _rematch(context),
           ),
-      if (d.myTeam?.members.where((m) => m.isMe).firstOrNull case final me?)
-        Padding(
-          padding: const EdgeInsets.only(top: 4, bottom: 6),
-          child: Text(FriendLabels.t(context, 'Tu aporte: {n} puntos.', {'n': me.points}),
-              style: TextStyle(fontSize: 13, color: Theme.of(context).colorScheme.onSurfaceVariant)),
-        ),
-      const SizedBox(height: 10),
-      if (d.can.rematch)
-        FilledButton(
-          onPressed: busy ? null : () => _rematch(context),
-          style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
-          child: Text(context.tr('Revancha con los mismos equipos')),
-        ),
-      const SizedBox(height: 8),
-      OutlinedButton(
-        onPressed: () => _share(context),
-        style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-        child: Text(context.tr('Compartir resultado')),
-      ),
-    ]);
+          const SizedBox(height: 12),
+        ],
+        GameGhostButton(label: context.tr('Compartir resultado'), onPressed: () => _share(context)),
+      ]),
+    );
   }
 }

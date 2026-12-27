@@ -2,47 +2,44 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../design_system.dart';
 import 'friend_cover_paths.dart';
 
-/// The cover a member picked for a friend challenge: a solid tint and its icon.
-/// These are user-chosen covers (like verse themes), so they keep their palette.
-class FriendCover extends StatelessWidget {
+/// The drawing of the cover a member picked for a friend challenge.
+class FriendCoverIcon extends StatelessWidget {
   final String cover;
-  final double width;
-  final double height;
-  final double radius;
-  final double iconSize;
-  final Widget? child;
+  final double size;
+  final Color color;
+  final double stroke;
 
-  const FriendCover({
-    super.key,
-    required this.cover,
-    this.width = 52,
-    this.height = 52,
-    this.radius = 14,
-    this.iconSize = 24,
-    this.child,
-  });
+  const FriendCoverIcon({super.key, required this.cover, required this.size, this.color = Colors.white, this.stroke = 1.9});
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: width,
-      height: height,
-      decoration: BoxDecoration(color: LuminaFaithDesignSystem.friendCover(cover), borderRadius: BorderRadius.circular(radius)),
-      child: child ??
-          Center(
-            child: SizedBox.square(
-              dimension: iconSize,
-              child: CustomPaint(painter: _CoverPainter(cover)),
-            ),
-          ),
-    );
-  }
+  Widget build(BuildContext context) => ExcludeSemantics(child: CustomPaint(size: Size.square(size), painter: _CoverPainter(cover, color, stroke)));
+}
+
+/// The cover's drawing on a square: over a darker tone of its color, or in
+/// its color over white ([light]).
+class FriendCoverTile extends StatelessWidget {
+  final String cover;
+  final double size;
+  final bool light;
+
+  const FriendCoverTile({super.key, required this.cover, this.size = 52, this.light = false});
+
+  @override
+  Widget build(BuildContext context) => Container(
+        width: size,
+        height: size,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(color: light ? Colors.white : GamePalette.cover(cover).deep, borderRadius: BorderRadius.circular(size * .3)),
+        child: FriendCoverIcon(cover: cover, size: size * .58, color: light ? LuminaFaithDesignSystem.friendCover(cover) : Colors.white),
+      );
 }
 
 class _CoverPainter extends CustomPainter {
   final String cover;
+  final Color color;
+  final double stroke;
 
-  const _CoverPainter(this.cover);
+  const _CoverPainter(this.cover, this.color, this.stroke);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -50,14 +47,14 @@ class _CoverPainter extends CustomPainter {
     canvas.drawPath(
       FriendCoverPaths.of(cover),
       Paint()
-        ..color = Colors.white
+        ..color = color
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.8
+        ..strokeWidth = stroke
         ..strokeJoin = StrokeJoin.round
         ..strokeCap = StrokeCap.round,
     );
   }
 
   @override
-  bool shouldRepaint(_CoverPainter old) => old.cover != cover;
+  bool shouldRepaint(_CoverPainter old) => old.cover != cover || old.color != color || old.stroke != stroke;
 }

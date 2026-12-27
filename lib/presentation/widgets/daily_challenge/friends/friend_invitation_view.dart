@@ -1,11 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/l10n/app_strings.dart';
+import '../../../../design_system.dart';
 import '../../../../domain/entities/friend_challenge.dart';
 import '../../../providers/friend_challenge_provider.dart';
-import 'friend_banner.dart';
+import '../../games/stage/game_ghost_button.dart';
+import 'friend_envelope.dart';
+import 'friend_input.dart';
 import 'friend_invitation_details.dart';
 import 'friend_labels.dart';
+import 'friend_layout.dart';
+import 'friend_main_button.dart';
 import 'friend_pane_scope.dart';
 
 /// An invitation: who invites, the teams so far, the rules, and join or decline.
@@ -39,40 +44,39 @@ class _FriendInvitationViewState extends State<FriendInvitationView> {
 
   @override
   Widget build(BuildContext context) {
+    final c = GamePalette.of(context);
     final d = widget.detail;
+    final tone = LuminaFaithDesignSystem.friendCover(d.summary.cover);
     final busy = context.watch<FriendChallengeProvider>().busy;
     final open = d.can.respond;
-    final join = d.me.asCaptain
-        ? context.tr('Aceptar y armar mi equipo')
-        : FriendLabels.t(context, d.summary.isTeams ? 'Unirme a {team}' : 'Unirme al reto', {'team': d.me.teamName ?? ''});
+    final words = {'who': d.me.invitedBy, 'team': d.me.teamName ?? ''};
+    final teams = d.summary.isTeams;
+    final invite = d.me.asCaptain
+        ? '{who} te reta a capitanear un equipo en este reto.'
+        : teams
+            ? '{who} te invita a su equipo {team}.'
+            : '{who} te invita a este reto.';
+    final join = d.me.asCaptain ? 'Aceptar y armar mi equipo' : (teams ? 'Unirme a {team}' : 'Unirme al reto');
 
-    return ListView(padding: const EdgeInsets.fromLTRB(20, 8, 20, 28), children: [
-      FriendBanner(challenge: d.summary),
-      const SizedBox(height: 16),
-      FriendInvitationDetails(detail: d),
-      if (d.me.asCaptain && open) ...[
-        const SizedBox(height: 16),
-        TextField(
-          controller: _team,
-          maxLength: 40,
-          decoration: InputDecoration(labelText: context.tr('Nombre de tu equipo'), border: const OutlineInputBorder()),
-        ),
-      ],
-      const SizedBox(height: 16),
-      if (open) ...[
-        FilledButton(
-          onPressed: busy ? null : () => _answer(true),
-          style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
-          child: Text(join),
-        ),
-        const SizedBox(height: 8),
-        OutlinedButton(
-          onPressed: busy ? null : () => _answer(false),
-          style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-          child: Text(context.tr('No, gracias')),
-        ),
-      ] else
-        Text(context.tr('Esta invitación ya no se puede responder.'), textAlign: TextAlign.center),
-    ]);
+    return FriendLayout(
+      detail: d,
+      title: 'Invitación',
+      height: 322,
+      scene: (wide) => FriendEnvelope(cover: d.summary.cover, name: d.summary.name, text: FriendLabels.t(context, invite, words), wide: wide),
+      panel: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        FriendInvitationDetails(detail: d),
+        if (d.me.asCaptain && open) ...[
+          FriendLabel(context.tr('Nombre de tu equipo')),
+          TextField(controller: _team, maxLength: 40, decoration: friendInput(context, context.tr('Ej.: Los Levitas'), focus: tone)),
+        ],
+        const SizedBox(height: 12),
+        if (open) ...[
+          FriendMainButton(label: FriendLabels.t(context, join, words), tone: tone, onPressed: busy ? null : () => _answer(true)),
+          const SizedBox(height: 12),
+          GameGhostButton(label: context.tr('No, gracias'), onPressed: busy ? null : () => _answer(false)),
+        ] else
+          Text(context.tr('Esta invitación ya no se puede responder.'), textAlign: TextAlign.center, style: GamePalette.text(15, color: c.muted)),
+      ]),
+    );
   }
 }

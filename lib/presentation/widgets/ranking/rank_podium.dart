@@ -12,7 +12,10 @@ class RankPodium extends StatelessWidget {
   final Object playId;
   final double scale;
 
-  const RankPodium({super.key, required this.skin, required this.podium, required this.playId, this.scale = 1});
+  /// Other colors and lower steps, for a friend challenge.
+  final PodiumDress? dress;
+
+  const RankPodium({super.key, required this.skin, required this.podium, required this.playId, this.scale = 1, this.dress});
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -21,7 +24,7 @@ class RankPodium extends StatelessWidget {
         child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
           for (final rank in const [2, 1, 3])
             Expanded(
-              child: RankPodiumStep(rank: rank, entry: podium.where((e) => e.rank == rank).firstOrNull, skin: skin, playId: playId, scale: scale),
+              child: RankPodiumStep(rank: rank, entry: podium.where((e) => e.rank == rank).firstOrNull, skin: skin, playId: playId, scale: scale, dress: dress),
             ),
         ]),
       );
