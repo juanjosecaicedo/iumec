@@ -1,16 +1,18 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import '../../../core/l10n/app_strings.dart';
+import '../../../design_system.dart';
 import '../../../domain/entities/daily_challenge.dart';
 import '../../providers/daily_challenge_extras_provider.dart';
-import '../../widgets/daily_challenge/challenge_history_day_card.dart';
-import '../../widgets/daily_challenge/challenge_message_view.dart';
-import '../../widgets/daily_challenge/challenge_single_attempt_note.dart';
-import '../../widgets/daily_challenge/motion/challenge_fade_in.dart';
+import '../../widgets/daily_challenge/history/history_panel.dart';
+import '../../widgets/daily_challenge/history/history_scene.dart';
+import '../../widgets/daily_challenge/history/history_summary.dart';
+import '../../widgets/daily_challenge/history/history_sun.dart';
+import '../../widgets/games/game_sound_button.dart';
+import '../../widgets/games/stage/game_stage_bar.dart';
+import '../../widgets/games/stage/game_stage_layout.dart';
 import 'daily_challenge_play.dart';
 import 'daily_challenge_result_screen.dart';
 import 'daily_challenge_routes.dart';
-import '../../widgets/daily_challenge/adaptive/challenge_breakpoints.dart';
 
 /// Earlier days, to review answers or practice the ones not answered.
 class DailyChallengeHistoryScreen extends StatefulWidget {
@@ -44,38 +46,22 @@ class _HistoryScreenState extends State<DailyChallengeHistoryScreen> {
   Widget build(BuildContext context) {
     final provider = context.watch<DailyChallengeExtrasProvider>();
     final days = provider.history;
+    final pending = HistorySummary.pendingIn(days);
+    final dawn = LuminaFaithDesignSystem.dawn(context);
 
     return Scaffold(
-      appBar: AppBar(title: Text(context.tr('Retos anteriores'))),
-      body: ChallengeReadable(child: RefreshIndicator(
+      body: GameStageLayout(
+        color: dawn.sky,
+        height: 246,
+        fromTop: true,
         onRefresh: () => provider.loadHistory(reset: true),
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-          children: [
-            const ChallengeSingleAttemptNote(isPractice: true),
-            const SizedBox(height: 12),
-            if (days.isEmpty && provider.historyLoading)
-              const Padding(padding: EdgeInsets.all(48), child: Center(child: CircularProgressIndicator()))
-            else if (days.isEmpty && provider.historyError != null)
-              ChallengeMessageView(
-                icon: Icons.history_rounded,
-                title: provider.historyError!,
-                onRetry: () => provider.loadHistory(reset: true),
-              )
-            else if (days.isEmpty)
-              ChallengeMessageView(icon: Icons.history_rounded, title: context.tr('Aún no hay retos anteriores'))
-            else ...[
-              ...staggered([for (final day in days) ChallengeHistoryDayCard(day: day, onOpen: _open)]),
-              if (provider.historyHasMore)
-                OutlinedButton(
-                  onPressed: provider.historyLoading ? null : provider.loadHistory,
-                  style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-                  child: Text(context.tr('Cargar más')),
-                ),
-            ],
-          ],
-        ),
-      )),
+        bar: GameStageBar(title: 'Retos anteriores', color: dawn.ink, actions: [GameSoundButton(color: dawn.ink)]),
+        backdrop: const HistorySun(),
+        scene: (wide) => days.isEmpty
+            ? const SizedBox.shrink()
+            : HistoryScene(pending: pending.length, wide: wide, onPractice: () => _open(pending.first)),
+        panel: HistoryPanel(history: provider, onOpen: _open),
+      ),
     );
   }
 }

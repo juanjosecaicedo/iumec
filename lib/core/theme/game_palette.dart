@@ -16,6 +16,8 @@ typedef GameColors = ({
   Color wrong,
   Color wrongSoft,
   Color dot,
+  Color tag,
+  Color onTag,
 });
 
 /// The palette of the daily challenge and the Bible word search (see "The
@@ -38,6 +40,8 @@ abstract final class GamePalette {
     wrong: Color(0xFFC93A33),
     wrongSoft: Color(0xFFFDE7E4),
     dot: Color(0xFFA9CFE2),
+    tag: Color(0xFFFFF3CF),
+    onTag: Color(0xFF7A5500),
   );
 
   static const GameColors _dark = (
@@ -54,6 +58,8 @@ abstract final class GamePalette {
     wrong: Color(0xFFD9534A),
     wrongSoft: Color(0xFF3F1F22),
     dot: Color(0xFF345062),
+    tag: Color(0xFF3A2F14),
+    onTag: Color(0xFFFFD968),
   );
 
   /// Text on the white pills and buttons that sit over a scene.

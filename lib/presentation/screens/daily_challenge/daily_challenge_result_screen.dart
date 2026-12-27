@@ -1,77 +1,63 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import '../../../core/l10n/app_strings.dart';
+import '../../../core/game_audio/game_sound.dart';
+import '../../../design_system.dart';
 import '../../../domain/entities/daily_challenge.dart';
-import '../../../domain/entities/daily_challenge_progress.dart';
 import '../../providers/daily_challenge_provider.dart';
-import '../../widgets/daily_challenge/adaptive/challenge_split_layout.dart';
-import '../../widgets/daily_challenge/challenge_answer_summary.dart';
-import '../../widgets/daily_challenge/challenge_explanation_card.dart';
-import '../../widgets/daily_challenge/challenge_result_header.dart';
-import '../../widgets/daily_challenge/challenge_stats_row.dart';
-import '../../widgets/daily_challenge/game/challenge_celebration_trigger.dart';
-import '../../widgets/daily_challenge/game/challenge_rewards_list.dart';
-import '../../widgets/daily_challenge/motion/challenge_fade_in.dart';
-import '../../widgets/daily_challenge/passage/challenge_passage_result.dart';
-import '../../widgets/daily_challenge/play/challenge_next_button.dart';
+import '../../widgets/daily_challenge/review/review_bar.dart';
+import '../../widgets/daily_challenge/review/review_outcome.dart';
+import '../../widgets/daily_challenge/review/review_panel.dart';
+import '../../widgets/daily_challenge/review/review_scene.dart';
+import '../../widgets/daily_challenge/review/review_sun.dart';
+import '../../widgets/games/game_feel.dart';
+import '../../widgets/games/stage/game_stage_layout.dart';
 
-/// Right or wrong, the points earned, the explanation and what comes next
-/// (the rewards beside it on tablets and computers).
-class DailyChallengeResultScreen extends StatelessWidget {
+/// A question already answered, looked at again from the hub or the earlier
+/// days. It opens in silence; touching the verdict plays it with its sound.
+class DailyChallengeResultScreen extends StatefulWidget {
   final DailyChallengeQuestion question;
   final DailyChallengeAnswer answer;
-  final int? nextQuestionId;
-  final List<ChallengeEvent> events;
 
-  /// Just answered, not looked up later: the verdict sounds.
-  final bool fresh;
+  const DailyChallengeResultScreen({super.key, required this.question, required this.answer});
 
-  const DailyChallengeResultScreen({
-    super.key,
-    required this.question,
-    required this.answer,
-    this.nextQuestionId,
-    this.events = const [],
-    this.fresh = false,
-  });
+  @override
+  State<DailyChallengeResultScreen> createState() => _ResultScreenState();
+}
+
+class _ResultScreenState extends State<DailyChallengeResultScreen> {
+  int _plays = 0;
+
+  void _replay(ReviewOutcome outcome) {
+    GameFeel.solo(outcome.good ? GameSound.correct : GameSound.wrong);
+    outcome.good ? GameFeel.strong() : GameFeel.light();
+    setState(() => _plays++);
+  }
+
+  @override
+  void dispose() {
+    GameFeel.hush();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<DailyChallengeProvider>();
-    final rankingVisible = provider.today?.settings.rankingVisible ?? false;
+    final outcome = ReviewOutcome(widget.answer);
 
     return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        actions: [
-          IconButton(
-            tooltip: context.tr('Cerrar'),
-            icon: const Icon(Icons.close_rounded),
-            onPressed: () => Navigator.of(context).pop(),
-          ),
-        ],
-      ),
-      body: ChallengeSplitLayout(
-        primary: staggered([
-          ChallengeResultHeader(answer: answer, fresh: fresh),
-          ChallengeCelebrationTrigger(events: events, after: ChallengeRewardsList.settled(events)),
-          const SizedBox(height: 20),
-          if (answer.passage != null)
-            ChallengePassageResult(answer: answer.passage!, source: question.passage?.source ?? answer.reference)
-          else
-            ChallengeAnswerSummary(question: question, answer: answer),
-          const SizedBox(height: 14),
-          ChallengeExplanationCard(explanation: answer.explanation, reference: answer.reference),
-        ]),
-        secondary: [
-          if (!answer.isPractice) ...staggered([
-            const SizedBox(height: 14),
-            ChallengeStatsRow(stats: provider.stats, showRank: rankingVisible),
-            const SizedBox(height: 14),
-            ChallengeRewardsList(events: events),
-          ]),
-        ],
-        action: ChallengeNextButton(answer: answer, nextQuestionId: nextQuestionId),
+      body: GameStageLayout(
+        color: LuminaFaithDesignSystem.dawn(context).sky,
+        height: 296,
+        bar: ReviewBar(question: widget.question),
+        backdrop: ReviewSun(drop: outcome.sunDrop, playId: _plays),
+        scene: (wide) => ReviewScene(outcome: outcome, wide: wide, playId: _plays, onReplay: () => _replay(outcome)),
+        panel: ReviewPanel(
+          question: widget.question,
+          answer: widget.answer,
+          stats: provider.stats,
+          ranking: provider.today?.settings.rankingVisible ?? false,
+          playId: _plays,
+        ),
       ),
     );
   }
