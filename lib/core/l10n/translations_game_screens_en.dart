@@ -89,7 +89,6 @@ const Map<String, String> gameScreensEn = {
   'Tienes {n} ★': 'You have {n} ★',
   'Tú estás aquí': 'You are here',
   'Repetir la animación': 'Play the animation again',
-  '{n} de {total} palabras': '{n} of {total} words',
   '¡Casi perfecto!': 'Almost perfect!',
   'Pusiste': 'You wrote',
   'Era': 'It was',
