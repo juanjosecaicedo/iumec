@@ -116,6 +116,9 @@ class ChallengeBadgesSummary {
   final bool enabled;
   final int earned;
   final int total;
+
+  /// Key of the badge closest to its next level, for its drawing.
+  final String? nextBadge;
   final String? nextName;
   final int? nextLevel;
   final int? nextRemaining;
@@ -124,6 +127,7 @@ class ChallengeBadgesSummary {
     this.enabled = false,
     this.earned = 0,
     this.total = 0,
+    this.nextBadge,
     this.nextName,
     this.nextLevel,
     this.nextRemaining,

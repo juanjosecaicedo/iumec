@@ -12,8 +12,9 @@ class PodiumLaurelPainter extends CustomPainter {
   final Color color;
   final Color leafColor;
   final Animation<double> progress;
+  final bool stars;
 
-  PodiumLaurelPainter({required this.rank, required this.color, required this.leafColor, required this.progress})
+  PodiumLaurelPainter({required this.rank, required this.color, required this.leafColor, required this.progress, this.stars = true})
       : super(repaint: progress);
 
   /// Third place first, then the second and the first at the end.
@@ -29,7 +30,7 @@ class PodiumLaurelPainter extends CustomPainter {
     canvas.scale(-1, 1);
     _branch(canvas);
     canvas.restore();
-    _stars(canvas);
+    if (stars) _stars(canvas);
     canvas.restore();
   }
 
@@ -95,6 +96,5 @@ class PodiumLaurelPainter extends CustomPainter {
   double _pop(double start, double peak) => _ramp(start, .45) * peak - _ramp(start + .45, .2) * (peak - 1);
 
   @override
-  bool shouldRepaint(PodiumLaurelPainter old) =>
-      old.rank != rank || old.color != color || old.leafColor != leafColor || old.progress != progress;
+  bool shouldRepaint(PodiumLaurelPainter old) => old.rank != rank || old.color != color || old.leafColor != leafColor || old.progress != progress;
 }

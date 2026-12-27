@@ -27,6 +27,9 @@ class PassageAnswerController extends ChangeNotifier {
     return index == null ? null : passage.bank[index];
   }
 
+  /// Which bank word is in a blank, for its color; null while empty.
+  int? pickedAt(int blank) => _picked[blank];
+
   void pick(int bankIndex) {
     final blank = nextEmpty;
     if (blank < 0 || isUsed(bankIndex)) return;

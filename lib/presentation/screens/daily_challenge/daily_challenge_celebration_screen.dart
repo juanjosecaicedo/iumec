@@ -2,13 +2,12 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/game_audio/game_sound.dart';
 import '../../../domain/entities/daily_challenge_progress.dart';
 import '../../widgets/daily_challenge/adaptive/challenge_breakpoints.dart';
-import '../../widgets/daily_challenge/game/challenge_celebration_actions.dart';
-import '../../widgets/daily_challenge/game/challenge_celebration_view.dart';
+import '../../widgets/daily_challenge/celebration/celebration_view.dart';
 import '../../widgets/games/game_feel.dart';
 
-/// A celebration of a streak milestone, a badge, a spent freeze or the daily
-/// chest: full screen on phones, a dialog over the module on tablets and
-/// computers. Both can share the achievement.
+/// A celebration of a streak milestone, a badge or a spent freeze: full
+/// screen on phones, a dialog over the module on tablets and computers. Both
+/// can share the achievement.
 class DailyChallengeCelebrationScreen extends StatefulWidget {
   final ChallengeEvent event;
 
@@ -29,11 +28,18 @@ class DailyChallengeCelebrationScreen extends StatefulWidget {
     );
   }
 
-  /// The chest opens with its own sound; a spent freeze is not a party.
+  /// The flame or the star of the badge and then the fanfare; a spent shield
+  /// only clicks into place.
   static void _feel(ChallengeEvent event) {
     GameFeel.strong();
-    if (event.type == ChallengeEvent.freezeUsed) return;
-    GameFeel.play(event.type == ChallengeEvent.chestOpened ? GameSound.chest : GameSound.victory);
+    final first = switch (event.type) {
+      ChallengeEvent.milestone => GameSound.flame,
+      ChallengeEvent.badgeEarned => GameSound.star,
+      _ => GameSound.snap,
+    };
+    GameFeel.solo(first, step: 1);
+    if (first == GameSound.snap) return;
+    Future<void>.delayed(const Duration(milliseconds: 420), () => GameFeel.solo(GameSound.victory));
   }
 
   @override
@@ -48,19 +54,7 @@ class _CelebrationScreenState extends State<DailyChallengeCelebrationScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        minimum: const EdgeInsets.fromLTRB(24, 16, 24, 24),
-        child: Column(
-          children: [
-            Expanded(child: Center(child: SingleChildScrollView(child: ChallengeCelebrationView(event: widget.event)))),
-            ChallengeCelebrationActions(event: widget.event),
-          ],
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Scaffold(body: CelebrationView(event: widget.event));
 }
 
 /// The same celebration in a 480 px dialog.
@@ -70,20 +64,12 @@ class _CelebrationDialog extends StatelessWidget {
   const _CelebrationDialog({required this.event});
 
   @override
-  Widget build(BuildContext context) {
-    return Dialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 480),
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(32, 40, 32, 28),
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            ChallengeCelebrationView(event: event),
-            const SizedBox(height: 28),
-            ChallengeCelebrationActions(event: event),
-          ]),
+  Widget build(BuildContext context) => Dialog(
+        clipBehavior: Clip.antiAlias,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 480),
+          child: CelebrationView(event: event, dialog: true),
         ),
-      ),
-    );
-  }
+      );
 }

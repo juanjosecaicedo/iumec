@@ -15,6 +15,13 @@ abstract class GameAudio {
   /// Plays [file] once; several can sound together.
   void play(String file);
 
+  /// Plays [file] cutting short the last one played this way, so a sequence
+  /// is heard one sound at a time.
+  void playSolo(String file);
+
+  /// Fades out the last [playSolo].
+  void hush();
+
   /// Repeats [file] until [stopLoop].
   void startLoop(String file);
 

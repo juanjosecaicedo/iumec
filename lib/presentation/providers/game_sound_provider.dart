@@ -52,6 +52,14 @@ class GameSoundProvider extends ChangeNotifier with SafeNotifierMixin {
     if (_settings.effects) _audio.play(sound.file(step));
   }
 
+  /// One sound of a sequence: it cuts the one before it.
+  void playSolo(GameSound sound, {int step = 0}) {
+    if (_settings.effects) _audio.playSolo(sound.file(step));
+  }
+
+  /// Silences a sequence that is left halfway.
+  void hush() => _audio.hush();
+
   /// A level or question is on screen: the music may play.
   void enterGame() {
     _screens++;

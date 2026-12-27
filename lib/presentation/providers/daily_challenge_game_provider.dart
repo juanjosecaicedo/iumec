@@ -17,6 +17,7 @@ class DailyChallengeGameProvider extends ChangeNotifier with SafeNotifierMixin {
 
   static const _seenLeagueKey = 'dc_league_result_seen';
   static const _seenFreezeKey = 'dc_freeze_used_seen';
+  static const _openedChestKey = 'dc_chest_opened';
 
   final Loadable<ChallengeProgress> _progress = Loadable();
   final List<ChallengeEvent> _pending = [];
@@ -25,12 +26,15 @@ class DailyChallengeGameProvider extends ChangeNotifier with SafeNotifierMixin {
   bool get loading => _progress.loading;
   String? get error => _progress.error;
 
-  Future<void> load({bool silent = false}) => _progress.run(
-        _getProgress,
-        fallbackError: 'No pudimos cargar tu progreso.',
-        notify: notifyListeners,
-        silent: silent,
-      );
+  Future<void> load({bool silent = false}) async {
+    await _readChest();
+    await _progress.run(
+      _getProgress,
+      fallbackError: 'No pudimos cargar tu progreso.',
+      notify: notifyListeners,
+      silent: silent,
+    );
+  }
 
   /// Keeps the events of an answer to celebrate them, then refreshes the hub.
   void addEvents(List<ChallengeEvent> events) {
@@ -54,6 +58,28 @@ class DailyChallengeGameProvider extends ChangeNotifier with SafeNotifierMixin {
     final usedOn = progress?.streak.lastFreezeUsedOn;
     if (usedOn == null || DateTime.now().difference(usedOn).inDays > 2) return false;
     return _firstTime(_seenFreezeKey, usedOn.toIso8601String());
+  }
+
+  static String get _day => DateTime.now().toIso8601String().substring(0, 10);
+
+  String? _touchedOn;
+
+  /// Whether the member already touched today's chest to open it. The points
+  /// are added by the server; opening it is only part of the game.
+  bool get chestTouched => _touchedOn == _day;
+
+  Future<void> touchChest() async {
+    _touchedOn = _day;
+    notifyListeners();
+    await _firstTime(_openedChestKey, _day);
+  }
+
+  Future<void> _readChest() async {
+    try {
+      _touchedOn ??= (await SharedPreferences.getInstance()).getString(_openedChestKey);
+    } catch (_) {
+      // Without it the chest can simply be opened again.
+    }
   }
 
   Future<bool> _firstTime(String key, String value) async {

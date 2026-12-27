@@ -10,6 +10,11 @@ abstract final class GameFeel {
 
   static void play(GameSound sound, {int step = 0}) => GameFeel.sound?.play(sound, step: step);
 
+  /// One sound of a sequence, never over the one before it.
+  static void solo(GameSound sound, {int step = 0}) => GameFeel.sound?.playSolo(sound, step: step);
+
+  static void hush() => GameFeel.sound?.hush();
+
   static bool get _vibrates => sound?.settings.vibration ?? true;
 
   /// A letter, an option.
