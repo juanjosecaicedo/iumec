@@ -20,7 +20,7 @@ class WsRankMenu extends StatelessWidget {
       child: PopupMenuButton<bool>(
         tooltip: context.tr('Opciones'),
         padding: EdgeInsets.zero,
-        icon: Icon(Icons.more_vert, size: 22, color: c.ink),
+        icon: Icon(Icons.adaptive.more, size: 22, color: c.ink),
         enabled: !provider.savingVisibility,
         onSelected: (wasHidden) => setRankHidden(context, provider, !wasHidden),
         itemBuilder: (context) => [
