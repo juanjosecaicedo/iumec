@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../domain/entities/word_search_play.dart';
+import '../../../design_system.dart';
 import 'ws_clock_text.dart';
 
 /// The app bar title of a level: its number, and its world or theme with the difficulty.
@@ -23,7 +24,7 @@ class WsGameTitle extends StatelessWidget {
         Text(
           subtitle,
           overflow: TextOverflow.ellipsis,
-          style: TextStyle(fontSize: 13, color: Theme.of(context).colorScheme.onSurfaceVariant),
+          style: TextStyle(fontSize: 13, color: LuminaFaithDesignSystem.wordSky(context).muted),
         ),
       ],
     );
@@ -41,9 +42,9 @@ class WsClockPill extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     return Container(
-      margin: const EdgeInsets.only(right: 16),
+      margin: const EdgeInsets.only(right: 4),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(999), border: Border.all(color: cs.outlineVariant)),
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(999), color: LuminaFaithDesignSystem.wordSky(context).card),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [

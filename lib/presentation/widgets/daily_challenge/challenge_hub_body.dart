@@ -57,12 +57,12 @@ class ChallengeHubBody extends StatelessWidget {
           ]),
         ]);
       }
-      // Phones: the game first (streak, missions, league, cell, badges), then
-      // the points, and today's questions at the end.
+      // Phones: today's questions first, ready to play; then the game (streak,
+      // missions, league, cell, badges) and the points.
       return ChallengeReadable(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
-          children: staggered([date, const SizedBox(height: 12), const ChallengeGameSections(), stats, const SizedBox(height: 16), questions]),
+          children: staggered([date, const SizedBox(height: 12), questions, const SizedBox(height: 4), const ChallengeGameSections(), stats]),
         ),
       );
     });

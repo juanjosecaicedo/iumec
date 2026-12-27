@@ -1,9 +1,9 @@
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../providers/word_search_rank_motion.dart';
 import 'ws_rank_timeline.dart';
 import '../ws_star_text.dart';
+import '../../games/game_feel.dart';
 
 /// What changed, once the rows have moved: green when the member went up
 /// (with a short vibration), grey and calm when someone passed them.
@@ -23,7 +23,7 @@ class WsRankBanner extends StatelessWidget {
     return WsRankTimeline(
       motionId: motionId,
       play: true,
-      onDone: m.rose ? HapticFeedback.lightImpact : null,
+      onDone: m.rose ? GameFeel.light : null,
       builder: (context, t) {
         final p = WsRankTimeline.reveal(t);
         return Opacity(

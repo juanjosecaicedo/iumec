@@ -1,11 +1,11 @@
 import 'dart:math' as math;
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import '../motion/challenge_burst_painter.dart';
 import '../motion/challenge_confetti.dart';
 import '../motion/challenge_motion.dart';
 import '../motion/challenge_rays_painter.dart';
 import 'challenge_league_badge.dart';
+import '../../games/game_feel.dart';
 
 /// Last week's division and this week's, animated by the result:
 /// - promoted: the new division rises and lands with a bounce, a burst,
@@ -41,7 +41,7 @@ class _ChallengeLeagueClimbState extends State<ChallengeLeagueClimb> with Single
       return;
     }
     _c.forward();
-    if (_up) Future<void>.delayed(const Duration(milliseconds: 1050), () => mounted ? HapticFeedback.mediumImpact() : null);
+    if (_up) Future<void>.delayed(const Duration(milliseconds: 1050), () => mounted ? GameFeel.victory() : null);
   }
 
   @override

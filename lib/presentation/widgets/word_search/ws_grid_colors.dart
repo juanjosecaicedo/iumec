@@ -1,37 +1,34 @@
 import 'package:material_ui/material_ui.dart';
+import '../../../design_system.dart';
 
-/// Colors of the grid, taken from the theme by [WsGrid].
+/// Colors of the grid: letters from the theme and, over them, the strokes in
+/// the words' own tones (`LuminaFaithDesignSystem.wordTones`).
 class WsGridColors {
   final Color text;
   final Color muted;
-  final Color found;
-  final Color foundText;
-  final Color selection;
-  final Color selectionText;
+  final Color onStroke;
+  final Color missed;
   final Color zone;
   final Color hint;
-
-  /// The grid's colors from the theme: found words in the active green, the
-  /// drag in ink, hint areas in a light gray.
-  factory WsGridColors.of(ColorScheme cs) => WsGridColors(
-        text: cs.onSurface,
-        muted: cs.outline,
-        found: cs.primaryContainer,
-        foundText: cs.primary,
-        selection: cs.onSurface,
-        selectionText: cs.surface,
-        zone: cs.surfaceContainerHigh,
-        hint: cs.primary,
-      );
 
   const WsGridColors({
     required this.text,
     required this.muted,
-    required this.found,
-    required this.foundText,
-    required this.selection,
-    required this.selectionText,
+    required this.onStroke,
+    required this.missed,
     required this.zone,
     required this.hint,
   });
+
+  factory WsGridColors.of(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return WsGridColors(
+      text: cs.onSurface,
+      muted: cs.outline,
+      onStroke: Colors.white,
+      missed: LuminaFaithDesignSystem.textSecondary,
+      zone: LuminaFaithDesignSystem.starYellow.withValues(alpha: 0.22),
+      hint: LuminaFaithDesignSystem.starYellow,
+    );
+  }
 }

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../providers/word_search_game_provider.dart';
+import 'fx/ws_fx.dart';
 import 'ws_hidden_panel.dart';
 import 'ws_verse_note.dart';
 import 'ws_word_chips.dart';
@@ -9,20 +10,21 @@ import 'ws_word_chips.dart';
 /// never together with the grid.
 class WsGameDetails extends StatelessWidget {
   final WordSearchGameProvider game;
+  final WsFx fx;
   final EdgeInsetsGeometry padding;
 
-  const WsGameDetails({super.key, required this.game, required this.padding});
+  const WsGameDetails({super.key, required this.game, required this.fx, required this.padding});
 
   @override
   Widget build(BuildContext context) {
     final puzzle = game.puzzle!;
-    final last = puzzle.words.where((w) => w.word == game.lastFound).firstOrNull;
+    final last = puzzle.words.where((w) => w.word == fx.landed.lastOrNull).firstOrNull;
     final error = game.error;
 
     return ListView(
       padding: padding,
       children: [
-        if (game.needsHiddenMessage)
+        if (game.needsHiddenMessage && fx.finished)
           WsHiddenPanel(
             pattern: puzzle.hiddenPattern!,
             leftover: game.leftoverLetters,
@@ -30,7 +32,7 @@ class WsGameDetails extends StatelessWidget {
             onSubmit: (answer) => game.complete(hiddenAnswer: answer),
           )
         else ...[
-          WsWordChips(words: puzzle.words, isFound: game.isFound),
+          WsWordChips(game: game, fx: fx),
           if (last != null && last.reference != null) ...[const SizedBox(height: 14), WsVerseNote(word: last)],
         ],
         if (error != null)

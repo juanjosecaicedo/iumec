@@ -11,6 +11,7 @@ import 'translations_daily_challenge_passage_en.dart';
 import 'translations_daily_challenge_ranking_en.dart';
 import 'translations_friend_challenges_en.dart';
 import 'translations_word_search_en.dart';
+import 'translations_games_en.dart';
 import 'translations_member_profile_en.dart';
 import 'translations_metronome_en.dart';
 import 'translations_chat_edit_en.dart';
@@ -46,6 +47,7 @@ const Map<String, String> enTranslations = {
   ...dailyChallengeRankingEn,
   ...friendChallengesEn,
   ...wordSearchEn,
+  ...gamesEn,
   ...memberProfileEn,
   ...worshipEn,
   ...worshipAgendaEn,

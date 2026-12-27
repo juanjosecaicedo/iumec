@@ -10,12 +10,16 @@ class ChallengeBurst extends StatefulWidget {
   final Duration delay;
   final int rays;
 
+  /// Of the ring and the rays; the active green when null.
+  final Color? color;
+
   const ChallengeBurst({
     super.key,
     required this.child,
     this.play = true,
     this.delay = const Duration(milliseconds: 300),
     this.rays = 10,
+    this.color,
   });
 
   @override
@@ -47,7 +51,7 @@ class _ChallengeBurstState extends State<ChallengeBurst> with SingleTickerProvid
     return AnimatedBuilder(
       animation: _c,
       builder: (context, child) => CustomPaint(
-        painter: ChallengeBurstPainter(progress: _c.value, color: cs.primary, sparkle: cs.onSurface, rays: widget.rays),
+        painter: ChallengeBurstPainter(progress: _c.value, color: widget.color ?? cs.primary, sparkle: cs.onSurface, rays: widget.rays),
         child: child,
       ),
       child: widget.child,

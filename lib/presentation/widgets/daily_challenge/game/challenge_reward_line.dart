@@ -1,8 +1,8 @@
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import '../motion/challenge_burst_painter.dart';
 import '../motion/challenge_motion.dart';
 import 'challenge_glyph.dart';
+import '../../games/game_feel.dart';
 
 /// One reward (a mission done, the chest, a bonus), animated in turn: the row
 /// slides in, the icon lands like a stamp with a small burst and a tick, and
@@ -34,7 +34,7 @@ class _ChallengeRewardLineState extends State<ChallengeRewardLine> with SingleTi
     }
     // The tick lands with the stamp, 380 ms after it starts.
     Future<void>.delayed(widget.delay, () => mounted ? _c.forward() : null);
-    Future<void>.delayed(widget.delay + const Duration(milliseconds: 380), () => mounted ? HapticFeedback.selectionClick() : null);
+    Future<void>.delayed(widget.delay + const Duration(milliseconds: 380), () => mounted ? GameFeel.reward() : null);
   }
 
   @override

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
+import '../../../design_system.dart';
 import 'ws_star_text.dart';
 
 /// The way on after a level, fixed at the bottom: next level, replay or map.
@@ -14,6 +15,11 @@ class WsResultActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final label = nextLabel;
+    // Solid, so they read over the sky.
+    final outlined = OutlinedButton.styleFrom(
+      minimumSize: const Size.fromHeight(48),
+      backgroundColor: LuminaFaithDesignSystem.wordSky(context).card,
+    );
     return Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -30,7 +36,7 @@ class WsResultActions extends StatelessWidget {
               Expanded(
                 child: OutlinedButton(
                   onPressed: onReplay,
-                  style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+                  style: outlined,
                   child: Text(context.tr('Repetir')),
                 ),
               ),
@@ -38,7 +44,7 @@ class WsResultActions extends StatelessWidget {
               Expanded(
                 child: OutlinedButton(
                   onPressed: onMap,
-                  style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+                  style: outlined,
                   child: Text(context.tr('Mapa')),
                 ),
               ),

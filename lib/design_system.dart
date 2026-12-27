@@ -16,6 +16,30 @@ typedef MapSceneColors = ({
   Color ahead,
 });
 
+/// Colors of a word search being played ([LuminaFaithDesignSystem.wordSky]).
+typedef WordSkyColors = ({
+  Color sky,
+  Color hill,
+  Color hillDeep,
+  Color cloud,
+  Color card,
+  Color muted,
+  Color dot,
+});
+
+/// Colors of a daily challenge question ([LuminaFaithDesignSystem.dawn]).
+typedef DawnColors = ({
+  Color sky,
+  Color sun,
+  Color ray,
+  Color ink,
+  Color muted,
+  Color track,
+  Color action,
+  Color onAction,
+  Color actionFill,
+});
+
 class LuminaFaithDesignSystem {
   // Brand Colors (from DESIGN.md)
   static const Color primary = Color(0xFF2A6C00);
@@ -297,6 +321,87 @@ class LuminaFaithDesignSystem {
       ink: base,
       line: base.withValues(alpha: dark ? 0.6 : 0.5),
       soft: base.withValues(alpha: dark ? 0.16 : 0.07),
+    );
+  }
+
+  // The games in play (see "Games in play" in DESIGN.md). Every tone carries
+  // white text in light and dark mode.
+
+  /// One color per word of the word search, in the order they are found.
+  static const List<Color> wordTones = [
+    Color(0xFFD2453A),
+    Color(0xFFA85A00),
+    Color(0xFF2C7F2A),
+    Color(0xFF0B7C80),
+    Color(0xFF2B6FD0),
+    Color(0xFF7B4BC4),
+  ];
+
+  static Color wordTone(int index) => wordTones[index % wordTones.length];
+
+  /// The four options of a daily challenge question (A, B, C and D).
+  static const List<Color> optionTones = [
+    Color(0xFF2B6FD0),
+    Color(0xFF7B4BC4),
+    Color(0xFF0B7C80),
+    Color(0xFFA85A00),
+  ];
+
+  static const Color answerRight = Color(0xFF23813A);
+  static const Color answerWrong = Color(0xFFC93A33);
+  static const Color flameOuter = Color(0xFFF0602F);
+  static const Color flameInner = Color(0xFFFFC23D);
+
+  /// Sky and hills behind a word search being played.
+  static WordSkyColors wordSky(BuildContext context) {
+    if (Theme.of(context).brightness == Brightness.light) {
+      return (
+        sky: const Color(0xFFCFEAF7),
+        hill: const Color(0xFFA9D98A),
+        hillDeep: const Color(0xFF7FC160),
+        cloud: Colors.white,
+        card: Colors.white,
+        muted: const Color(0xFF4C5F6B),
+        dot: const Color(0xFFA9CFE2),
+      );
+    }
+    return (
+      sky: const Color(0xFF0F2230),
+      hill: const Color(0xFF1F4630),
+      hillDeep: const Color(0xFF173726),
+      cloud: const Color(0xFF1C3647),
+      card: const Color(0xFF172A37),
+      muted: const Color(0xFFA9BCC7),
+      dot: const Color(0xFF345062),
+    );
+  }
+
+  /// The sunrise behind a daily challenge question: amber by day, violet
+  /// before dawn in dark mode.
+  static DawnColors dawn(BuildContext context) {
+    if (Theme.of(context).brightness == Brightness.light) {
+      return (
+        sky: const Color(0xFFFFB84D),
+        sun: const Color(0xFFFFE39A),
+        ray: const Color(0xFFFFD06E),
+        ink: const Color(0xFF42230A),
+        muted: const Color(0xFF6B3D12),
+        track: const Color(0xFFE99A26),
+        action: const Color(0xFF42230A),
+        onAction: Colors.white,
+        actionFill: const Color(0xFFA85A00),
+      );
+    }
+    return (
+      sky: const Color(0xFF35214F),
+      sun: const Color(0xFFB9502C),
+      ray: const Color(0xFF6D3F63),
+      ink: const Color(0xFFFFF1DC),
+      muted: const Color(0xFFE3C9D8),
+      track: const Color(0xFF7A5590),
+      action: const Color(0xFFFFB84D),
+      onAction: const Color(0xFF2B1500),
+      actionFill: const Color(0xFFFFE39A),
     );
   }
 

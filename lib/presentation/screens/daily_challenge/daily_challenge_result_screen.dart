@@ -13,9 +13,7 @@ import '../../widgets/daily_challenge/game/challenge_celebration_trigger.dart';
 import '../../widgets/daily_challenge/game/challenge_rewards_list.dart';
 import '../../widgets/daily_challenge/motion/challenge_fade_in.dart';
 import '../../widgets/daily_challenge/passage/challenge_passage_result.dart';
-import 'daily_challenge_play.dart';
-import 'daily_challenge_ranking_screen.dart';
-import 'daily_challenge_routes.dart';
+import '../../widgets/daily_challenge/play/challenge_next_button.dart';
 
 /// Right or wrong, the points earned, the explanation and what comes next
 /// (the rewards beside it on tablets and computers).
@@ -25,20 +23,22 @@ class DailyChallengeResultScreen extends StatelessWidget {
   final int? nextQuestionId;
   final List<ChallengeEvent> events;
 
+  /// Just answered, not looked up later: the verdict sounds.
+  final bool fresh;
+
   const DailyChallengeResultScreen({
     super.key,
     required this.question,
     required this.answer,
     this.nextQuestionId,
     this.events = const [],
+    this.fresh = false,
   });
 
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<DailyChallengeProvider>();
-    final next = provider.questionById(nextQuestionId);
     final rankingVisible = provider.today?.settings.rankingVisible ?? false;
-    final showRanking = !answer.isPractice && rankingVisible;
 
     return Scaffold(
       appBar: AppBar(
@@ -53,8 +53,8 @@ class DailyChallengeResultScreen extends StatelessWidget {
       ),
       body: ChallengeSplitLayout(
         primary: staggered([
-          ChallengeResultHeader(answer: answer),
-          ChallengeCelebrationTrigger(events: events),
+          ChallengeResultHeader(answer: answer, fresh: fresh),
+          ChallengeCelebrationTrigger(events: events, after: ChallengeRewardsList.settled(events)),
           const SizedBox(height: 20),
           if (answer.passage != null)
             ChallengePassageResult(answer: answer.passage!, source: question.passage?.source ?? answer.reference)
@@ -71,28 +71,7 @@ class DailyChallengeResultScreen extends StatelessWidget {
             ChallengeRewardsList(events: events),
           ]),
         ],
-        action: FilledButton(
-          style: FilledButton.styleFrom(
-            minimumSize: const Size.fromHeight(54),
-            textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-          ),
-          onPressed: () {
-            if (next != null) {
-              replaceDailyChallenge(context, dailyChallengePlayScreen(next));
-            } else if (showRanking) {
-              replaceDailyChallenge(context, const DailyChallengeRankingScreen());
-            } else {
-              Navigator.of(context).pop();
-            }
-          },
-          child: Text(
-            next != null
-                ? '${context.tr('Siguiente pregunta')} (${next.number}/${next.total})'
-                : showRanking
-                    ? context.tr('Ver ranking')
-                    : context.tr('Volver'),
-          ),
-        ),
+        action: ChallengeNextButton(answer: answer, nextQuestionId: nextQuestionId),
       ),
     );
   }

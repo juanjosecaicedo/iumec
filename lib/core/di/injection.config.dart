@@ -15,6 +15,18 @@ import 'package:http/http.dart' as _i519;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:iumec/core/di/register_module.dart' as _i152;
 import 'package:iumec/core/metronome/metronome_engine.dart' as _i9901;
+import 'package:iumec/data/repositories/game_sound_repository_impl.dart'
+    as _i99101;
+import 'package:iumec/data/sources/local/game_sound_local_data_source.dart'
+    as _i99102;
+import 'package:iumec/domain/repositories/game_sound_repository.dart'
+    as _i99103;
+import 'package:iumec/domain/usecases/get_game_sound_settings_usecase.dart'
+    as _i99104;
+import 'package:iumec/domain/usecases/save_game_sound_settings_usecase.dart'
+    as _i99105;
+import 'package:iumec/presentation/providers/game_sound_provider.dart'
+    as _i99106;
 import 'package:iumec/data/repositories/chat_realtime_repository_impl.dart'
     as _i9880;
 import 'package:iumec/data/sources/remote/chat_realtime_remote_data_source.dart'
@@ -953,6 +965,29 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i9935.GetEmojiPreferencesUseCase>(),
         gh<_i9936.SaveEmojiPreferencesUseCase>(),
         gh<_i9937.SearchEmojisUseCase>(),
+      ),
+    );
+    gh.lazySingleton<_i99102.GameSoundLocalDataSource>(
+      () => const _i99102.GameSoundLocalDataSource(),
+    );
+    gh.lazySingleton<_i99103.GameSoundRepository>(
+      () => _i99101.GameSoundRepositoryImpl(
+        gh<_i99102.GameSoundLocalDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i99104.GetGameSoundSettingsUseCase>(
+      () =>
+          _i99104.GetGameSoundSettingsUseCase(gh<_i99103.GameSoundRepository>()),
+    );
+    gh.lazySingleton<_i99105.SaveGameSoundSettingsUseCase>(
+      () => _i99105.SaveGameSoundSettingsUseCase(
+        gh<_i99103.GameSoundRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i99106.GameSoundProvider>(
+      () => _i99106.GameSoundProvider(
+        gh<_i99104.GetGameSoundSettingsUseCase>(),
+        gh<_i99105.SaveGameSoundSettingsUseCase>(),
       ),
     );
     gh.factory<_i9901.MetronomeEngine>(() => _i9901.MetronomeEngine());

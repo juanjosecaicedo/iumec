@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
+import '../../../design_system.dart';
 import 'ws_card.dart';
 
 /// After the last word: the leftover letters, read in order, begin the
@@ -32,7 +33,7 @@ class _WsHiddenPanelState extends State<WsHiddenPanel> {
     final blanks = widget.pattern.map((n) => List.filled(n, '_').join(' ')).join('   ');
     final hint = widget.leftover.length > letters ? widget.leftover.substring(0, letters) : widget.leftover;
     return WsCard(
-      color: cs.surfaceContainerLow,
+      color: LuminaFaithDesignSystem.wordSky(context).card,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
