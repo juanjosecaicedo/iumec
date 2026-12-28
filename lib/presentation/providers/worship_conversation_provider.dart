@@ -2,11 +2,13 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 import '../../core/errors/failures.dart';
+import '../../domain/entities/chat_poll.dart';
 import '../../domain/entities/chat_reaction.dart';
 import '../../domain/entities/chat_realtime.dart';
 import '../../domain/entities/chat_sticker.dart';
 import '../../domain/entities/worship_chat_message.dart';
 import '../../domain/entities/worship_upload.dart';
+import '../../domain/usecases/chat_polls_usecase.dart';
 import '../../domain/usecases/delete_worship_chat_message_usecase.dart';
 import '../../domain/usecases/edit_worship_chat_message_usecase.dart';
 import '../../domain/usecases/react_to_worship_chat_message_usecase.dart';
@@ -29,6 +31,7 @@ class WorshipConversationProvider extends ChangeNotifier
   final SendChatTypingUseCase _sendTyping;
   final EditWorshipChatMessageUseCase _edit;
   final ReactToWorshipChatMessageUseCase? _react;
+  final ChatPollsUseCase? _polls;
   WorshipConversationProvider(
     this._getMessages,
     this._send,
@@ -38,6 +41,7 @@ class WorshipConversationProvider extends ChangeNotifier
     this._sendTyping,
     this._edit, [
     this._react,
+    this._polls,
   ]);
 
   static const typingFor = Duration(seconds: 6);
@@ -57,6 +61,10 @@ class WorshipConversationProvider extends ChangeNotifier
   bool _pollAgain = false;
   WorshipChatMessage? _editing;
   WorshipChatMessage? _replyingTo;
+  ChatPins _pins = ChatPins.none;
+
+  /// The messages pinned at the top of the chat and whether the member may pin.
+  ChatPins get pins => _pins;
 
   int get conversationId => _conversationId;
   List<WorshipChatMessage> get messages => _messages;
@@ -101,6 +109,7 @@ class WorshipConversationProvider extends ChangeNotifier
       _messages = page.items.reversed.toList();
       _hasMore = page.hasMore;
       _markReadQuietly();
+      unawaited(loadPins());
     } on Failure catch (f) {
       _error = f.message;
     } catch (_) {
@@ -203,8 +212,15 @@ class WorshipConversationProvider extends ChangeNotifier
       for (final m in reacted) {
         _setReactions(m.id, m.reactions);
       }
+      final voted = page.items.where((m) {
+        final here = mine[m.id];
+        return here != null && m.poll != null && m.poll!.key != here.poll?.key;
+      }).toList();
+      for (final m in voted) {
+        _setPoll(m.id, m.poll!);
+      }
       if (fresh.isEmpty && deleted.isEmpty && edited.isEmpty) {
-        if (reacted.isNotEmpty) notifyListeners();
+        if (reacted.isNotEmpty || voted.isNotEmpty) notifyListeners();
         return;
       }
       for (final id in deleted) {
@@ -238,6 +254,13 @@ class WorshipConversationProvider extends ChangeNotifier
         poll();
       case final ChatReacted r:
         _setReactions(r.messageId, r.reactions);
+        notifyListeners();
+      case final ChatPollChanged p:
+        _setPoll(p.messageId, p.poll);
+        notifyListeners();
+      case final ChatPinsChanged p:
+        _pins = _pins.withPinned(p.pinned);
+        poll();
         notifyListeners();
       case final ChatTyping t when t.typing:
         _typerTimers[t.who]?.cancel();
@@ -499,6 +522,84 @@ class WorshipConversationProvider extends ChangeNotifier
       notifyListeners();
       return 'No se pudo guardar la reacción.';
     }
+  }
+
+  /// Reads the pinned messages; quietly keeps the last ones if it fails.
+  Future<void> loadPins() async {
+    final polls = _polls;
+    if (polls == null || _conversationId == 0) return;
+    try {
+      _pins = await polls.pins(_conversationId);
+      notifyListeners();
+    } catch (_) {}
+  }
+
+  /// Pins [message] for [duration], or unpins it with null. Returns what went wrong, or null.
+  Future<String?> pin(WorshipChatMessage message, ChatPinDuration? duration) async {
+    final polls = _polls;
+    if (polls == null || message.id < 0) return null;
+    try {
+      _pins = await polls.pin(_conversationId, message.id, duration);
+      notifyListeners();
+      if (duration != null) unawaited(poll());
+      return null;
+    } on Failure catch (f) {
+      return f.message;
+    } catch (_) {
+      return 'No se pudo fijar el mensaje.';
+    }
+  }
+
+  /// Sends a poll. Returns what went wrong, or null.
+  Future<String?> createPoll(String question, List<String> options, bool allowsMultiple) async {
+    final polls = _polls;
+    if (polls == null) return null;
+    try {
+      final sent = await polls.create(_conversationId, question, options, allowsMultiple);
+      if (!_messages.any((m) => m.id == sent.id)) {
+        final pending = _messages.where((m) => m.id < 0).toList();
+        _messages = [..._messages.where((m) => m.id > 0), sent, ...pending];
+      }
+      notifyListeners();
+      return null;
+    } on Failure catch (f) {
+      return f.message;
+    } catch (_) {
+      return 'No se pudo enviar la encuesta.';
+    }
+  }
+
+  /// Votes for [optionId] (or takes the vote back), shown at once and put back
+  /// if the API refuses. Returns what went wrong, or null.
+  Future<String?> vote(
+    WorshipChatMessage message,
+    int optionId, {
+    required int memberId,
+    required String name,
+  }) async {
+    final polls = _polls;
+    final before = message.poll;
+    if (polls == null || before == null || message.id < 0 || message.isDeleted) return null;
+    final chosen = before.toggle(before.mine(memberId), optionId);
+    _setPoll(message.id, before.withVote(chosen, memberId: memberId, name: name));
+    notifyListeners();
+    try {
+      _setPoll(message.id, await polls.vote(_conversationId, message.id, chosen));
+      notifyListeners();
+      return null;
+    } on Failure catch (f) {
+      _setPoll(message.id, before);
+      notifyListeners();
+      return f.message;
+    } catch (_) {
+      _setPoll(message.id, before);
+      notifyListeners();
+      return 'No se pudo guardar tu voto.';
+    }
+  }
+
+  void _setPoll(int id, ChatPoll value) {
+    _messages = [for (final m in _messages) m.id == id ? m.withPoll(value) : m];
   }
 
   void _setReactions(int id, List<ChatReaction> reactions) {

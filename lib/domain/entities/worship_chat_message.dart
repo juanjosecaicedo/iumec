@@ -1,3 +1,4 @@
+import 'chat_poll.dart';
 import 'chat_reaction.dart';
 import 'chat_sticker.dart';
 import 'worship_chat_attachment.dart';
@@ -69,6 +70,9 @@ class WorshipChatMessage {
   /// Who reacted and with what; one emoji per person.
   final List<ChatReaction> reactions;
 
+  /// The poll, when the message is one (its body is the question).
+  final ChatPoll? poll;
+
   /// How long its sender may still change the text, as in WhatsApp.
   static const editWindow = Duration(minutes: 15);
 
@@ -94,6 +98,7 @@ class WorshipChatMessage {
     this.canEdit = false,
     this.sticker,
     this.reactions = const [],
+    this.poll,
   });
 
   /// Whether the member may still change the text right now.
@@ -131,6 +136,9 @@ class WorshipChatMessage {
   WorshipChatMessage withReactions(List<ChatReaction> value) =>
       _copy(reactions: value);
 
+  /// The same message with these votes.
+  WorshipChatMessage withPoll(ChatPoll value) => _copy(poll: value);
+
   /// The same message with the text its sender just wrote.
   WorshipChatMessage edited(String newBody, DateTime at) =>
       _copy(body: newBody, editedAt: at);
@@ -153,6 +161,7 @@ class WorshipChatMessage {
     String? body,
     DateTime? editedAt,
     List<ChatReaction>? reactions,
+    ChatPoll? poll,
   }) => WorshipChatMessage(
     id: id,
     senderType: senderType,
@@ -175,6 +184,7 @@ class WorshipChatMessage {
     canEdit: !deleted && canEdit,
     sticker: deleted ? null : sticker,
     reactions: deleted ? const [] : (reactions ?? this.reactions),
+    poll: deleted ? null : (poll ?? this.poll),
   );
 }
 

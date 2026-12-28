@@ -1,0 +1,38 @@
+/// English for chat polls, pinned messages and text formatting. Keys are the
+/// Spanish texts.
+const Map<String, String> chatPollsEn = {
+  'Encuesta': 'Poll',
+  'Nueva encuesta': 'New poll',
+  'Escribe la pregunta': 'Write the question',
+  'Permitir varias respuestas': 'Allow multiple answers',
+  'Cada persona puede elegir más de una opción': 'Each person can pick more than one option',
+  'Todos en el chat ven quién votó por cada opción.': 'Everyone in the chat sees who voted for each option.',
+  'Escribe al menos 2 opciones': 'Write at least 2 options',
+  'Las opciones no se pueden repetir': 'Options cannot repeat',
+  '{n} de {max}': '{n} of {max}',
+  'Opción {n}': 'Option {n}',
+  'Quitar la opción {n}': 'Remove option {n}',
+  'Agregar opción': 'Add option',
+  'Encuesta · una respuesta': 'Poll · one answer',
+  'Encuesta · varias respuestas': 'Poll · multiple answers',
+  'Ver votos · {n} personas': 'See votes · {n} people',
+  '{n} personas votaron': '{n} people voted',
+  'No se pudo guardar tu voto.': 'Your vote could not be saved.',
+  'No se pudo enviar la encuesta.': 'The poll could not be sent.',
+  'Mensaje fijado': 'Pinned message',
+  'Mensaje desfijado': 'Message unpinned',
+  '{n} de {total}': '{n} of {total}',
+  'Fijar': 'Pin',
+  'Desfijar': 'Unpin',
+  'Fijar mensaje': 'Pin message',
+  'Todos lo verán arriba del chat. Puedes quitarlo cuando quieras.':
+      'Everyone will see it at the top of the chat. You can remove it anytime.',
+  'Hasta 3 mensajes fijados por chat. Al fijar un cuarto, se quita el más antiguo.':
+      'Up to 3 pinned messages per chat. Pinning a fourth removes the oldest.',
+  '24 horas': '24 hours',
+  '7 días': '7 days',
+  '30 días': '30 days',
+  'No se pudo fijar el mensaje.': 'The message could not be pinned.',
+  'Tachado': 'Strikethrough',
+  'Monoespaciado': 'Monospace',
+};

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../domain/entities/worship_chat_message.dart';
 import 'worship_chat_scope.dart';
+import '../../../../core/utils/chat_format.dart';
 
 /// The message being answered, inside the answer's bubble. A tap goes to it.
 class WorshipChatQuoteBox extends StatelessWidget {
@@ -19,7 +20,7 @@ class WorshipChatQuoteBox extends StatelessWidget {
         ? context.tr('Sticker')
         : quote.body.isEmpty
         ? context.tr('Archivo adjunto')
-        : quote.body;
+        : chatPlainText(quote.body);
     final jump = WorshipChatScope.maybeOf(context)?.onJumpTo;
     final id = quote.id;
     final box = Container(

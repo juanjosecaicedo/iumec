@@ -4,6 +4,7 @@ import '../../../../domain/entities/worship_chat_conversation.dart';
 import '../../../providers/member_session_provider.dart';
 import '../common/worship_badge.dart';
 import '../plan/plan_maybe_read.dart';
+import '../../../../core/utils/chat_format.dart';
 
 /// Name, the member's role in it and the last message, for the chats list.
 class WorshipChatTileTexts extends StatelessWidget {
@@ -19,8 +20,10 @@ class WorshipChatTileTexts extends StatelessWidget {
     }
     if (m.isDeleted) return context.tr('Se eliminó este mensaje');
     final photo = m.attachments.isNotEmpty && m.attachments.first.isImage;
-    final text = m.body.isNotEmpty
-        ? m.body
+    final text = m.poll != null
+        ? '📊 ${m.body}'
+        : m.body.isNotEmpty
+        ? chatPlainText(m.body)
         : context.tr(photo ? 'Foto' : 'Archivo adjunto');
     if (m.isSystem) return text;
     final me = maybeProvide<MemberSessionProvider>(context)?.profile?.id;

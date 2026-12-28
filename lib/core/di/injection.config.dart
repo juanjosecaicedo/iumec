@@ -45,6 +45,14 @@ import 'package:iumec/domain/usecases/change_chat_photo_usecase.dart'
     as _i19006;
 import 'package:iumec/domain/usecases/react_to_worship_chat_message_usecase.dart'
     as _i19007;
+import 'package:iumec/data/sources/remote/chat_polls_remote_data_source.dart'
+    as _i19008;
+import 'package:iumec/domain/repositories/chat_polls_repository.dart'
+    as _i19009;
+import 'package:iumec/data/repositories/chat_polls_repository_impl.dart'
+    as _i19010;
+import 'package:iumec/domain/usecases/chat_polls_usecase.dart'
+    as _i19011;
 import 'package:iumec/data/sources/remote/pusher_socket.dart' as _i9882;
 import 'package:iumec/domain/repositories/chat_realtime_repository.dart'
     as _i9883;
@@ -1264,6 +1272,17 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i19006.ChangeChatPhotoUseCase>(
       () => _i19006.ChangeChatPhotoUseCase(gh<_i19002.ChatExtrasRepository>()),
     );
+    gh.lazySingleton<_i19008.ChatPollsRemoteDataSource>(
+      () => _i19008.ChatPollsRemoteDataSource(gh<_i304.WorshipApi>()),
+    );
+    gh.lazySingleton<_i19009.ChatPollsRepository>(
+      () => _i19010.ChatPollsRepositoryImpl(
+        gh<_i19008.ChatPollsRemoteDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i19011.ChatPollsUseCase>(
+      () => _i19011.ChatPollsUseCase(gh<_i19009.ChatPollsRepository>()),
+    );
     gh.lazySingleton<_i19007.ReactToWorshipChatMessageUseCase>(
       () => _i19007.ReactToWorshipChatMessageUseCase(
         gh<_i28.WorshipChatRepository>(),
@@ -2021,6 +2040,7 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i9886.SendChatTypingUseCase>(),
         gh<_i9895.EditWorshipChatMessageUseCase>(),
         gh<_i19007.ReactToWorshipChatMessageUseCase>(),
+        gh<_i19011.ChatPollsUseCase>(),
       ),
     );
     gh.lazySingleton<_i453.CreateWorshipUnavailabilityUseCase>(
