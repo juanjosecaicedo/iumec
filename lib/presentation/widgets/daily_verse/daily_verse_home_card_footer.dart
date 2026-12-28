@@ -24,12 +24,12 @@ class DailyVerseHomeCardFooter extends StatelessWidget {
         onTap: onOpen,
         child: Container(
           constraints: const BoxConstraints(minHeight: 56),
-          padding: const EdgeInsets.fromLTRB(8, 8, 10, 8),
+          padding: const EdgeInsets.fromLTRB(12, 12, 10, 12),
           // Little room or large text: the name matters more than the label.
           child: LayoutBuilder(builder: (context, constraints) => Row(
             children: [
-              if (verse.hasVideo) DailyVerseVideoThumb(url: verse.thumbnailUrl) else const SizedBox(width: 4),
-              const SizedBox(width: 10),
+              if (verse.hasVideo) DailyVerseVideoThumb(url: verse.thumbnailUrl),
+              if (verse.hasVideo) const SizedBox(width: 10),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

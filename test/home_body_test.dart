@@ -3,6 +3,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:iumec/core/di/injection.dart';
 import 'package:iumec/design_system.dart';
+import 'package:iumec/presentation/widgets/daily_verse/daily_verse_video_thumb.dart';
+import 'package:iumec/presentation/widgets/news/news_photo.dart';
 import 'package:iumec/presentation/widgets/news_card.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -46,6 +48,14 @@ void main() {
     expect(find.text('Nivel 75'), findsOneWidget);
     expect(find.byType(NewsCard), findsNWidgets(2));
     expect(find.text('Bienvenidos a Casa'), findsNothing);
+  });
+
+  testWidgets('the video is a square and the picture of a news keeps the margins', (tester) async {
+    await show(tester, await homeHarness(image: 'https://example.com/a.png'));
+    expect(tester.getSize(find.byType(DailyVerseVideoThumb)), const Size(56, 56));
+    expect(find.byIcon(Icons.play_arrow_rounded), findsNothing);
+    final photo = tester.getRect(find.byType(NewsPhoto));
+    expect((photo.left, photo.right), (16, 390 - 16));
   });
 
   testWidgets('a question to answer comes with its button', (tester) async {

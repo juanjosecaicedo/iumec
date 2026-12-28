@@ -74,6 +74,7 @@ class _HomeNewsSectionState extends State<HomeNewsSection> {
             NewsCard(
               key: ValueKey(item.id),
               news: item,
+              framed: true,
               onTap: () => openNews(context, item),
               onComment: () => openNewsComments(context, item),
             ),
