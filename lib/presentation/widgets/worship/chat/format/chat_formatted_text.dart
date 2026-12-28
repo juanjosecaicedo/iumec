@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../../../core/utils/chat_format.dart';
+import 'chat_span_style.dart';
 
 /// A message's text with WhatsApp formatting: bold, italic, lists, quotes…
 class ChatFormattedText extends StatelessWidget {
@@ -8,21 +9,7 @@ class ChatFormattedText extends StatelessWidget {
 
   const ChatFormattedText(this.text, {super.key, required this.style});
 
-  TextSpan _span(ChatSpan s, Color ink) => TextSpan(
-    text: s.text,
-    style: switch (s.style) {
-      ChatSpanStyle.plain => null,
-      ChatSpanStyle.bold => const TextStyle(fontWeight: FontWeight.w700),
-      ChatSpanStyle.italic => const TextStyle(fontStyle: FontStyle.italic),
-      ChatSpanStyle.strike => const TextStyle(decoration: TextDecoration.lineThrough),
-      ChatSpanStyle.mono => const TextStyle(fontFamily: 'monospace', fontFamilyFallback: ['Courier']),
-      ChatSpanStyle.code => TextStyle(
-        fontFamily: 'monospace',
-        fontFamilyFallback: const ['Courier'],
-        backgroundColor: ink.withValues(alpha: 0.1),
-      ),
-    },
-  );
+  TextSpan _span(ChatSpan s, Color ink) => TextSpan(text: s.text, style: chatSpanTextStyle(s.style, ink));
 
   @override
   Widget build(BuildContext context) {

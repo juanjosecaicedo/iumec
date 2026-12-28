@@ -5,6 +5,7 @@ import '../../../../domain/entities/worship_upload.dart';
 import '../../../providers/worship_conversation_provider.dart';
 import '../../../screens/chat/chat_poll_create_screen.dart';
 import '../plan/plan_maybe_read.dart';
+import 'attach/chat_attach_sheet.dart';
 
 /// Opens the gallery, the camera or the documents and hands over the files;
 /// inside a conversation, also a new poll.
@@ -20,23 +21,13 @@ class WorshipChatAttachButton extends StatelessWidget {
 
   Future<void> _open(BuildContext context) async {
     final chat = maybeProvide<WorshipConversationProvider>(context);
-    final source = await showModalBottomSheet<Object>(
-      context: context,
-      showDragHandle: true,
-      builder: (sheet) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _option(sheet, Icons.photo_library_outlined, 'Fotos', ChatFileSource.gallery),
-            if (canTakeChatPhoto)
-              _option(sheet, Icons.photo_camera_outlined, 'Cámara', ChatFileSource.camera),
-            _option(sheet, Icons.description_outlined, 'Documento', ChatFileSource.documents),
-            if (chat != null) _option(sheet, Icons.bar_chart, 'Encuesta', _poll),
-            const SizedBox(height: 8),
-          ],
-        ),
-      ),
-    );
+    final source = await showChatAttachSheet(context, [
+      (icon: Icons.photo_library_outlined, label: 'Fotos', value: ChatFileSource.gallery, highlight: false),
+      if (canTakeChatPhoto)
+        (icon: Icons.photo_camera_outlined, label: 'Cámara', value: ChatFileSource.camera, highlight: false),
+      (icon: Icons.description_outlined, label: 'Documento', value: ChatFileSource.documents, highlight: false),
+      if (chat != null) (icon: Icons.bar_chart, label: 'Encuesta', value: _poll, highlight: true),
+    ]);
     if (source == null || !context.mounted) return;
     if (source == _poll && chat != null) return _sendPoll(context, chat);
     final picked = await pickChatFiles(source as ChatFileSource);
@@ -65,18 +56,6 @@ class WorshipChatAttachButton extends StatelessWidget {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.tr(error))));
     }
   }
-
-  Widget _option(
-    BuildContext sheet,
-    IconData icon,
-    String label,
-    Object source,
-  ) => ListTile(
-    minTileHeight: 56,
-    leading: Icon(icon),
-    title: Text(sheet.tr(label)),
-    onTap: () => Navigator.of(sheet).pop(source),
-  );
 
   @override
   Widget build(BuildContext context) => IconButton(

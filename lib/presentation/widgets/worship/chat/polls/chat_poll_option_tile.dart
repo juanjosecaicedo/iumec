@@ -10,6 +10,9 @@ class ChatPollOptionTile extends StatelessWidget {
   final bool multiple;
   final int voters;
   final Color ink;
+
+  /// The color of your own vote, readable on the bubble.
+  final Color accent;
   final VoidCallback onTap;
 
   const ChatPollOptionTile({
@@ -19,6 +22,7 @@ class ChatPollOptionTile extends StatelessWidget {
     required this.multiple,
     required this.voters,
     required this.ink,
+    required this.accent,
     required this.onTap,
   });
 
@@ -27,7 +31,7 @@ class ChatPollOptionTile extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     final count = option.votes.length;
     final share = voters == 0 ? 0.0 : count / voters;
-    final mark = mine ? cs.primary : ink.withValues(alpha: 0.55);
+    final mark = mine ? accent : ink.withValues(alpha: 0.55);
     return Semantics(
       checked: mine,
       inMutuallyExclusiveGroup: !multiple,
@@ -70,7 +74,7 @@ class ChatPollOptionTile extends StatelessWidget {
                   child: LinearProgressIndicator(
                     value: share,
                     minHeight: 6,
-                    color: mine ? cs.primary : ink.withValues(alpha: 0.55),
+                    color: mine ? accent : ink.withValues(alpha: 0.55),
                     backgroundColor: ink.withValues(alpha: 0.12),
                   ),
                 ),
