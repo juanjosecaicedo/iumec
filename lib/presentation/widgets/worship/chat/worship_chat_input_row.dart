@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../core/utils/chat_file_picker.dart';
@@ -77,10 +78,14 @@ class WorshipChatInputRow extends StatelessWidget {
         ],
       ),
     );
+    // On the web the browser draws its own menu over the selection, which
+    // the app cannot hide: there the bar goes under the box, out of its way.
+    final bar = ChatFormatBar(controller: controller, focusNode: focusNode, below: kIsWeb);
     return Column(mainAxisSize: MainAxisSize.min, children: [
       if (banner case final top?) top,
-      ChatFormatBar(controller: controller, focusNode: focusNode),
+      if (!kIsWeb) bar,
       row,
+      if (kIsWeb) bar,
     ]);
   }
 }
