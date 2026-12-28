@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../design_system.dart';
 import '../../domain/entities/news.dart';
 import 'news/news_author_row.dart';
 import 'news/news_engagement_bar.dart';
@@ -13,7 +14,17 @@ class NewsCard extends StatelessWidget {
   final VoidCallback onTap;
   final VoidCallback onComment;
 
-  const NewsCard({super.key, required this.news, required this.onTap, required this.onComment});
+  /// The picture inside the margins with rounded corners, as the cards of the
+  /// home, instead of from side to side.
+  final bool framed;
+
+  const NewsCard({
+    super.key,
+    required this.news,
+    required this.onTap,
+    required this.onComment,
+    this.framed = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +44,13 @@ class NewsCard extends StatelessWidget {
         children: [
           tappable(const EdgeInsets.fromLTRB(16, 12, 16, 12), NewsAuthorRow(news: news)),
           if (hasImage)
-            NewsPhoto(news: news, url: image, onTap: onTap)
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: framed ? 16 : 0),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(framed ? LuminaFaithDesignSystem.radiusLg : 0),
+                child: NewsPhoto(news: news, url: image, onTap: onTap),
+              ),
+            )
           else
             tappable(const EdgeInsets.fromLTRB(16, 2, 16, 8), NewsPostCaption(news: news, large: true)),
           NewsEngagementBar(news: news, onComment: onComment),
