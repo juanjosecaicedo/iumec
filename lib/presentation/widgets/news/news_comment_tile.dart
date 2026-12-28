@@ -44,7 +44,11 @@ class NewsCommentTile extends StatelessWidget {
                   children: [
                     if (author.isStaff)
                       TextSpan(text: ' · ${context.tr('Equipo')}', style: TextStyle(color: cs.primary)),
-                    TextSpan(text: '  ${DiscussionLabels.timeAgo(context, comment.createdAt)}', style: muted),
+                    // Unbroken, so "45 min" never ends in two lines.
+                    TextSpan(
+                      text: '  ${DiscussionLabels.timeAgo(context, comment.createdAt).replaceAll(' ', '\u00A0')}',
+                      style: muted,
+                    ),
                   ],
                 ),
                 style: LuminaFaithDesignSystem.interText(14, weight: FontWeight.w600),
