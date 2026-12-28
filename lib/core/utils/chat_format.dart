@@ -21,19 +21,38 @@ final _inline = RegExp(r'```([^`]+)```|`([^`\n]+)`|\*([^*\n]+)\*|_([^_\n]+)_|~([
 const _styles = [ChatSpanStyle.mono, ChatSpanStyle.code, ChatSpanStyle.bold, ChatSpanStyle.italic, ChatSpanStyle.strike];
 final _word = RegExp(r'[\p{L}\p{N}]', unicode: true);
 
+/// A formatted piece inside a line: where it starts and ends (markers
+/// included), its style and how long its marker is.
+typedef ChatFormatMatch = ({int start, int end, ChatSpanStyle style, int mark});
+
 /// A marker only counts when no letter touches it from outside (a*b*c is not bold).
+List<ChatFormatMatch> chatFormatMatches(String text) => [
+  for (final m in _inline.allMatches(text))
+    if (_counts(text, m))
+      (
+        start: m.start,
+        end: m.end,
+        style: _styles[_group(m) - 1],
+        mark: _group(m) == 1 ? 3 : 1,
+      ),
+];
+
+int _group(RegExpMatch m) => [for (var i = 1; i <= 5; i++) i].firstWhere((i) => m.group(i) != null);
+
+bool _counts(String text, RegExpMatch m) {
+  final inner = m.group(_group(m))!;
+  final before = m.start > 0 ? text[m.start - 1] : '';
+  final after = m.end < text.length ? text[m.end] : '';
+  return inner.trim() == inner && !_word.hasMatch(before) && !_word.hasMatch(after);
+}
+
 List<ChatSpan> parseChatSpans(String text) {
   final spans = <ChatSpan>[];
   var last = 0;
-  for (final m in _inline.allMatches(text)) {
-    final group = [for (var i = 1; i <= 5; i++) i].firstWhere((i) => m.group(i) != null);
-    final inner = m.group(group)!;
-    final before = m.start > 0 ? text[m.start - 1] : '';
-    final after = m.end < text.length ? text[m.end] : '';
-    if (inner.trim() != inner || _word.hasMatch(before) || _word.hasMatch(after)) continue;
-    if (m.start > last) spans.add(ChatSpan(text.substring(last, m.start), ChatSpanStyle.plain));
-    spans.add(ChatSpan(inner, _styles[group - 1]));
-    last = m.end;
+  for (final f in chatFormatMatches(text)) {
+    if (f.start > last) spans.add(ChatSpan(text.substring(last, f.start), ChatSpanStyle.plain));
+    spans.add(ChatSpan(text.substring(f.start + f.mark, f.end - f.mark), f.style));
+    last = f.end;
   }
   if (last < text.length) spans.add(ChatSpan(text.substring(last), ChatSpanStyle.plain));
   return spans;

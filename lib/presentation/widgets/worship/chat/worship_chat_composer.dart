@@ -5,6 +5,7 @@ import '../../../../domain/entities/worship_chat_message.dart';
 import '../../../../domain/entities/worship_upload.dart';
 import '../../../providers/emoji_picker_provider.dart';
 import 'emoji/chat_emoji_host.dart';
+import 'format/chat_format_controller.dart';
 import 'worship_chat_edit_host.dart';
 import 'worship_chat_input_row.dart';
 import 'worship_chat_pending_files.dart';
@@ -12,7 +13,6 @@ import 'worship_chat_pending_files.dart';
 class WorshipChatComposer extends StatefulWidget {
   final void Function(String text, List<WorshipUpload> files) onSend;
   final EmojiPickerProvider? emojiPicker;
-
   /// Every change of the text, typed or not; used to tell others one writes.
   final ValueChanged<String>? onTextChanged;
   final WorshipChatMessage? editing; // sending then calls [onEdit]
@@ -35,7 +35,7 @@ class WorshipChatComposer extends StatefulWidget {
 
 class _WorshipChatComposerState extends State<WorshipChatComposer>
     with ChatEmojiHost, ChatEditHost {
-  final _controller = TextEditingController();
+  final _controller = ChatFormatController();
   final _focus = FocusNode();
   List<WorshipUpload> _files = [];
 

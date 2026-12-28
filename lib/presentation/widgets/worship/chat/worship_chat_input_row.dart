@@ -3,6 +3,7 @@ import '../../../../core/l10n/app_strings.dart';
 import '../../../../core/utils/chat_file_picker.dart';
 import '../../../../domain/entities/worship_chat_message.dart';
 import '../../../../domain/entities/worship_upload.dart';
+import 'format/chat_format_bar.dart';
 import 'worship_chat_attach_button.dart';
 import 'worship_chat_text_field.dart';
 
@@ -76,8 +77,10 @@ class WorshipChatInputRow extends StatelessWidget {
         ],
       ),
     );
-    final top = banner;
-    if (top == null) return row;
-    return Column(mainAxisSize: MainAxisSize.min, children: [top, row]);
+    return Column(mainAxisSize: MainAxisSize.min, children: [
+      if (banner case final top?) top,
+      ChatFormatBar(controller: controller, focusNode: focusNode),
+      row,
+    ]);
   }
 }

@@ -35,4 +35,5 @@ const Map<String, String> chatPollsEn = {
   'No se pudo fijar el mensaje.': 'The message could not be pinned.',
   'Tachado': 'Strikethrough',
   'Monoespaciado': 'Monospace',
+  'Formato del texto': 'Text formatting',
 };
