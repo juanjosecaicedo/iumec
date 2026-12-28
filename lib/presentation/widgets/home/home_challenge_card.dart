@@ -51,7 +51,7 @@ class HomeChallengeCard extends StatelessWidget {
               ),
               const SizedBox(height: 10),
               Text(
-                question.question,
+                question.question ?? context.tr('Responde la pregunta de hoy'),
                 maxLines: 4,
                 overflow: TextOverflow.ellipsis,
                 style: LuminaFaithDesignSystem.interText(17, weight: FontWeight.w600, height: 1.35),

@@ -1,0 +1,83 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:iumec/core/di/injection.dart';
+import 'package:iumec/design_system.dart';
+import 'package:iumec/presentation/widgets/news_card.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'support/home_harness.dart';
+
+void main() {
+  setUpAll(() async {
+    GoogleFonts.config.allowRuntimeFetching = false;
+    await initializeDateFormatting('es_CO', null);
+  });
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+  tearDown(sl.reset);
+
+  Future<void> show(WidgetTester tester, Widget home, {Size size = const Size(390, 2600), double text = 1}) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = size;
+    tester.platformDispatcher.textScaleFactorTestValue = text;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('es'),
+        supportedLocales: const [Locale('es')],
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        theme: LuminaFaithDesignSystem.themeData,
+        home: Scaffold(body: home),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+  }
+
+  testWidgets('a member sees their assignment, the verse, the games, what comes and the news', (tester) async {
+    await show(tester, await homeHarness());
+    double top(String text) => tester.getTopLeft(find.textContaining(text).first).dy;
+    final order = [
+      'Comparte el versículo del', 'Versículo del día', 'Sopa bíblica', 'Próximos encuentros', 'Noticias',
+    ].map(top).toList();
+    expect(order, [...order]..sort());
+    expect(find.text('Completado'), findsOneWidget);
+    expect(find.text('Nivel 75'), findsOneWidget);
+    expect(find.byType(NewsCard), findsNWidgets(2));
+    expect(find.text('Bienvenidos a Casa'), findsNothing);
+  });
+
+  testWidgets('a question to answer comes with its button', (tester) async {
+    await show(tester, await homeHarness(pending: true));
+    expect(find.text('Responder ahora'), findsOneWidget);
+    expect(find.text('Completado'), findsNothing);
+  });
+
+  testWidgets('a visitor is welcomed and has no games', (tester) async {
+    await show(tester, await homeHarness(visitor: true));
+    expect(find.text('Bienvenidos a Casa'), findsOneWidget);
+    expect(find.text('Sopa bíblica'), findsNothing);
+    expect(find.byType(NewsCard), findsNWidgets(2));
+  });
+
+  testWidgets('a search in the feed does not change the news of the home', (tester) async {
+    final feed = FakeNewsFeed([homeNews(1, 'Congreso')]);
+    await show(tester, await homeHarness(news: feed));
+    feed.show(const [], filtered: true);
+    await tester.pump();
+    expect(find.byType(NewsCard), findsOneWidget);
+    feed.show([homeNews(2, 'Nueva'), homeNews(1, 'Congreso')]);
+    await tester.pump();
+    expect(find.byType(NewsCard), findsNWidgets(2));
+  });
+
+  // Small phone with large text, tablet portrait and landscape, computer.
+  for (final (width, text) in [(320.0, 1.4), (820.0, 1.0), (1000.0, 1.0), (1440.0, 1.0)]) {
+    testWidgets('fits in ${width.toInt()} px with text at $text', (tester) async {
+      await show(tester, await homeHarness(), size: Size(width, 3600), text: text);
+      expect(tester.takeException(), isNull);
+      expect(find.byType(NewsCard), findsNWidgets(2));
+    });
+  }
+}

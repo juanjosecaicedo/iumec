@@ -3,6 +3,7 @@ const Map<String, String> homeGuestEn = {
   'Compartir versículo': 'Share verse',
   'Culto': 'Service',
   'Estrellas': 'Stars',
+  'Identificarme con mi cédula': 'Identify with my ID',
   'Identifícate': 'Identify yourself',
   'Identifícate para jugar el reto de hoy, la sopa bíblica y agendar citas.':
       "Identify yourself to play today's challenge and the Bible word search, and to book appointments.",
@@ -10,6 +11,7 @@ const Map<String, String> homeGuestEn = {
       'Enter your ID number to play the challenges and the Bible word search, and to see your attendance and appointments.',
   'Próximos encuentros': 'Coming up',
   'Registrarme': 'Sign up',
+  'Responde la pregunta de hoy': "Answer today's question",
   'Subir': 'Upload',
   'Texto copiado': 'Text copied',
   'Ver horarios': 'View schedules',
