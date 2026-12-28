@@ -4,7 +4,7 @@ import '../../providers/auth_provider.dart';
 import '../../providers/member_session_provider.dart';
 import '../birthday/home_birthday_section.dart';
 import 'home_guest_card.dart';
-import 'home_member_welcome_card.dart';
+//import 'home_member_welcome_card.dart';
 
 /// The top of the home screen: the member's welcome card once they are
 /// identified (with the birthday greeting on their day), or, for visitors,
@@ -43,10 +43,10 @@ class _HomeMemberOrGuestCardState extends State<HomeMemberOrGuestCard> {
           profile: profile,
           onOpenCommunity: widget.onOpenCommunity,
         ),
-        Padding(
+        /*Padding(
           padding: const EdgeInsets.only(top: 12),
           child: HomeMemberWelcomeCard(onOpenAppointments: widget.onOpenAppointments),
-        ),
+        ),*/
       ]);
     }
     if (!session.initialized || isAdmin) return const SizedBox.shrink();

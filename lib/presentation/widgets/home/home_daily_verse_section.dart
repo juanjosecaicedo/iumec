@@ -90,10 +90,10 @@ class _HomeDailyVerseSectionState extends State<HomeDailyVerseSection> {
             });
           },
         ),
-        if (member != null) ...[
+        /**if (member != null) ...[
           const SizedBox(height: 10),
           const MyDailyVersesLink(),
-        ],
+        ],*/
       ],
     );
   }

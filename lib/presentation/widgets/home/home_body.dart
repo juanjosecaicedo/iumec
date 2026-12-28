@@ -7,8 +7,7 @@ import '../navigation_tab_indices.dart';
 import 'home_admin_header_bar.dart';
 import 'home_admin_metrics_section.dart';
 import 'home_daily_sections.dart';
-import 'home_featured_event_section.dart';
-import 'home_featured_news_section.dart';
+import 'home_featured_sections.dart';
 import 'home_footer.dart';
 import 'home_hero_card.dart';
 import 'home_member_or_guest_card.dart';
@@ -56,32 +55,21 @@ class HomeBody extends StatelessWidget {
                     ),
                   HomeMemberOrGuestCard(
                     onOpenAppointments: () => onNavigateToTab(3),
-                    onOpenCommunity: () => onNavigateToTab(NavigationTabIndex.community),
+                    onOpenCommunity: () =>
+                        onNavigateToTab(NavigationTabIndex.community),
                   ),
                   if (memberId != null)
-                    HomeNextServiceSection(key: ValueKey(memberId), memberId: memberId),
+                    HomeNextServiceSection(
+                      key: ValueKey(memberId),
+                      memberId: memberId,
+                    ),
                   const HomeDailySections(),
                   HomeHeroCard(onViewSchedules: () => onNavigateToTab(1)),
                   HomeAdminMetricsSection(showMetrics: showAdminMetrics),
-                  if (isTwoColumn)
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: HomeFeaturedEventSection(
-                            onViewChurches: () => onNavigateToTab(1),
-                          ),
-                        ),
-                        const SizedBox(width: LuminaFaithDesignSystem.spaceMd),
-                        const Expanded(child: HomeFeaturedNewsSection()),
-                      ],
-                    )
-                  else ...[
-                    HomeFeaturedEventSection(
-                      onViewChurches: () => onNavigateToTab(1),
-                    ),
-                    const HomeFeaturedNewsSection(),
-                  ],
+                  HomeFeaturedSections(
+                    isTwoColumn: isTwoColumn,
+                    onNavigateToTab: onNavigateToTab,
+                  ),
                   const HomeSocialChannelsCard(),
                   const SizedBox(height: 16),
                   const HomeFooter(),
