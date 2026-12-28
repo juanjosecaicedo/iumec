@@ -15,6 +15,7 @@ import 'core/services/push_notification_service.dart';
 import 'design_system.dart';
 import 'firebase_options.dart';
 import 'core/services/onboarding_prefs.dart';
+import 'core/theme/app_fonts.dart';
 import 'presentation/widgets/onboarding/app_start_gate.dart';
 import 'presentation/providers/daily_verse_assignment_provider.dart';
 import 'presentation/providers/app_config_provider.dart';
@@ -53,6 +54,8 @@ void main() async {
       android: true, iOS: true, linux: true, windows: true, macOS: true,
     );
   }
+  // Meanwhile, the rest starts up.
+  final fonts = AppFonts.load();
   await _initFirebaseIfSupported();
   await initializeDateFormatting('es_CO', null);
   await initializeDateFormatting('en', null);
@@ -68,6 +71,7 @@ void main() async {
   WidgetsBinding.instance.addPostFrameCallback((_) {
     sl<InAppUpdateService>().start();
   });
+  await fonts;
   runApp(IumecApp(showOnboarding: !onboardingDone));
 }
 

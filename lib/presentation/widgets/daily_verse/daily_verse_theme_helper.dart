@@ -103,16 +103,6 @@ class DailyVerseThemeHelper {
       height: height,
     );
 
-    if (!GoogleFonts.config.allowRuntimeFetching) {
-      return base.copyWith(
-        fontFamily: switch (fontKey) {
-          'serif' || 'display' => 'serif',
-          'mono' => 'monospace',
-          _ => null,
-        },
-      );
-    }
-
     switch (fontKey) {
       case 'serif':
         return GoogleFonts.merriweather(textStyle: base);
