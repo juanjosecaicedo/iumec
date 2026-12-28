@@ -39,7 +39,7 @@ abstract final class NewsLabels {
     return context.tr('Le gusta a {names}').replaceAll('{names}', names.join(' ${context.tr('y')} '));
   }
 
-  static String comments(BuildContext context, int count) => count == 1
-      ? context.tr('1 comentario')
-      : context.tr('{n} comentarios').replaceAll('{n}', '$count');
+  static String viewComments(BuildContext context, int count) => count == 1
+      ? context.tr('Ver 1 comentario')
+      : context.tr('Ver los {n} comentarios').replaceAll('{n}', '$count');
 }

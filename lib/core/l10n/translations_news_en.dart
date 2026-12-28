@@ -32,6 +32,8 @@ const Map<String, String> newsEn = {
   'Escribe un comentario': 'Write a comment',
   'Buscar noticias': 'Search news',
   'Guardada': 'Saved',
+  'Ver 1 comentario': 'View 1 comment',
+  'Ver los {n} comentarios': 'View all {n} comments',
   'Quitada de guardadas': 'Removed from saved',
   'Compartir noticia': 'Share news',
   'Enlace a la página pública': 'Link to the public page',

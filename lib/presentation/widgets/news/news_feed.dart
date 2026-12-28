@@ -9,6 +9,9 @@ import 'news_state_message.dart';
 
 /// The list of news with infinite scroll and pull to refresh.
 class NewsFeed extends StatelessWidget {
+  /// On large screens a post keeps the size of a phone's.
+  static const postWidth = 520.0;
+
   final Future<void> Function() onRefresh;
   final VoidCallback onLoadMore;
   final void Function(News news, {bool openComments}) onOpen;
@@ -48,7 +51,7 @@ class NewsFeed extends StatelessWidget {
         onNotification: _onScroll,
         child: ListView.builder(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(16, 6, 16, 24),
+          padding: const EdgeInsets.only(bottom: 24),
           itemCount: p.items.length + (p.hasMore ? 1 : 0),
           itemBuilder: (context, index) {
             if (index >= p.items.length) {
@@ -59,7 +62,7 @@ class NewsFeed extends StatelessWidget {
             }
             final news = p.items[index];
             return ChallengeReadable(
-              maxWidth: 640,
+              maxWidth: postWidth,
               child: NewsCard(
                 news: news,
                 onTap: () => onOpen(news),
