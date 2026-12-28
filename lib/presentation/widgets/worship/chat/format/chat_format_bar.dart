@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import '../../../../../core/l10n/app_strings.dart';
 import '../../../../../core/utils/chat_format_edit.dart';
@@ -10,7 +11,10 @@ class ChatFormatBar extends StatelessWidget {
   final TextEditingController controller;
   final FocusNode focusNode;
 
-  const ChatFormatBar({super.key, required this.controller, required this.focusNode});
+  /// Under the box (on the web), leaving room for the selection handles.
+  final bool below;
+
+  const ChatFormatBar({super.key, required this.controller, required this.focusNode, this.below = false});
 
   static const _tools = [
     (ChatFormatTool.bold, 'B', 'Negrita', TextStyle(fontWeight: FontWeight.w800)),
@@ -44,7 +48,7 @@ class ChatFormatBar extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(12, 6, 12, 0),
+      padding: below ? const EdgeInsets.fromLTRB(12, 18, 12, 6) : const EdgeInsets.fromLTRB(12, 6, 12, 0),
       child: Semantics(
         container: true,
         label: context.tr('Formato del texto'),
@@ -53,7 +57,8 @@ class ChatFormatBar extends StatelessWidget {
           child: Row(children: [
             for (final (tool, glyph, label, look) in _tools)
               _button(context, cs, tool, glyph, label, look),
-            ChatClipboardTools(controller: controller),
+            // On the web the browser's menu already cuts, copies and pastes.
+            if (!kIsWeb) ChatClipboardTools(controller: controller),
           ]),
         ),
       ),
