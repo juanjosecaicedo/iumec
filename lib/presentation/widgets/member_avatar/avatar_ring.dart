@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:material_ui/material_ui.dart';
 
 /// A ring in the person's own color around their picture, apart from it by a
@@ -17,8 +15,9 @@ class AvatarRing extends StatelessWidget {
     required this.builder,
   });
 
-  /// Ring and gap width: about 5 % of the avatar, never thinner than 1.5.
-  static double stroke(double size) => math.max(1.5, size * 0.05);
+  /// Ring and gap width: a thin line, about 3 % of the avatar (1.3 px on a
+  /// chat avatar), between 1 and 3 px.
+  static double stroke(double size) => (size * 0.03).clamp(1.0, 3.0);
 
   static double innerSize(double size) => size - 4 * stroke(size);
 

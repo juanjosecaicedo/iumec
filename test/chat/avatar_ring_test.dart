@@ -17,7 +17,7 @@ void main() {
     // The picture sits inside, apart from the ring by a gap.
     final inner = tester.getSize(find.byType(WorshipAvatar).last);
     expect(inner.width, AvatarRing.innerSize(44));
-    expect(inner.width, lessThan(44 - 4));
+    expect(inner.width, greaterThan(44 - 8), reason: 'a thin ring and gap');
   });
 
   testWidgets('without ring the avatar is as before', (tester) async {

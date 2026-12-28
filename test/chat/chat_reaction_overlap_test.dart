@@ -45,7 +45,7 @@ void main() {
     ));
     expect(find.text('AS'), findsOneWidget);
     final name = tester.widget<Text>(find.text('Andrés Solis'));
-    final green = Theme.of(tester.element(find.text('AS'))).colorScheme.primary;
-    expect(name.style?.color, green, reason: 'the chat name is green, as in the design');
+    final ink = Theme.of(tester.element(find.text('AS'))).colorScheme.onSurface;
+    expect(name.style?.color, ink, reason: 'native colors: the chat name in ink');
   });
 }
