@@ -9,7 +9,7 @@ import 'news_action_button.dart';
 import 'news_labels.dart';
 import 'news_share.dart';
 
-/// Totals of a news entry and what the member can do with it.
+/// What the member can do with a news entry, right under it, and who liked it.
 class NewsEngagementBar extends StatelessWidget {
   final News news;
   final VoidCallback onComment;
@@ -26,7 +26,6 @@ class NewsEngagementBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final provider = sl<NewsEngagementProvider>();
-    final muted = LuminaFaithDesignSystem.interText(13, color: cs.onSurfaceVariant);
 
     return ListenableBuilder(
       listenable: provider,
@@ -35,18 +34,19 @@ class NewsEngagementBar extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Wrap(
-              spacing: 14,
-              runSpacing: 2,
-              children: [
-                Text(NewsLabels.likes(context, e), style: muted),
-                Text(NewsLabels.comments(context, e.commentsCount), style: muted),
-              ],
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+              child: _actions(context, provider, e),
             ),
-            const SizedBox(height: 10),
-            const Divider(height: 1),
-            const SizedBox(height: 4),
-            _actions(context, provider, e),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Text(
+                NewsLabels.likes(context, e),
+                style: e.likesCount == 0
+                    ? LuminaFaithDesignSystem.interText(14, color: cs.onSurfaceVariant)
+                    : LuminaFaithDesignSystem.interText(14, weight: FontWeight.w600),
+              ),
+            ),
           ],
         );
       },
@@ -56,25 +56,24 @@ class NewsEngagementBar extends StatelessWidget {
   Widget _actions(BuildContext context, NewsEngagementProvider provider, NewsEngagement e) => Row(
     children: [
       Expanded(
-        child: Row(
+        child: Wrap(
           children: [
-            Flexible(
-              child: NewsActionButton(
-                icon: e.isLiked ? Icons.favorite_rounded : Icons.favorite_border_rounded,
-                label: context.tr('Me gusta'),
-                tooltip: context.tr('Me gusta'),
-                active: e.isLiked,
-                onPressed: () => _run(context, provider.toggleLike(news)),
-              ),
+            NewsActionButton(
+              icon: e.isLiked ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+              count: e.likesCount,
+              tooltip: context.tr('Me gusta'),
+              active: e.isLiked,
+              onPressed: () => _run(context, provider.toggleLike(news)),
             ),
             NewsActionButton(
               icon: Icons.chat_bubble_outline_rounded,
+              count: e.commentsCount,
               tooltip: context.tr('Comentar'),
               onPressed: onComment,
             ),
             Builder(
               builder: (context) => NewsActionButton(
-                icon: Icons.ios_share_rounded,
+                icon: Icons.send_outlined,
                 tooltip: context.tr('Compartir'),
                 onPressed: () => shareNews(context, news, provider),
               ),

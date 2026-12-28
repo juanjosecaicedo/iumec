@@ -11,8 +11,6 @@ const Map<String, String> newsEn = {
   'me gusta': 'likes',
   'Le gusta a {names} y {n} más': 'Liked by {names} and {n} more',
   'Le gusta a {names}': 'Liked by {names}',
-  '1 comentario': '1 comment',
-  '{n} comentarios': '{n} comments',
   'Equipo de la iglesia': 'Church team',
   'Imagen de la noticia': 'News picture',
   'Esta noticia es solo para su grupo y no tiene un enlace para compartir.':
@@ -32,6 +30,8 @@ const Map<String, String> newsEn = {
   'Escribe un comentario': 'Write a comment',
   'Buscar noticias': 'Search news',
   'Guardada': 'Saved',
+  'Ver 1 comentario': 'View 1 comment',
+  'Ver los {n} comentarios': 'View all {n} comments',
   'Quitada de guardadas': 'Removed from saved',
   'Compartir noticia': 'Share news',
   'Enlace a la página pública': 'Link to the public page',

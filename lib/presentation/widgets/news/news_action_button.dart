@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 
-/// Like, comment, share or save. Without [label] only the icon shows.
+/// Like, comment, share or save: an icon, with its total beside it if any.
 class NewsActionButton extends StatelessWidget {
   final IconData icon;
   final String tooltip;
-  final String? label;
+  final int count;
   final bool active;
   final VoidCallback onPressed;
 
@@ -14,40 +14,35 @@ class NewsActionButton extends StatelessWidget {
     required this.icon,
     required this.tooltip,
     required this.onPressed,
-    this.label,
+    this.count = 0,
     this.active = false,
   });
 
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final color = active ? cs.primary : cs.onSurface;
-    final text = label;
     return Semantics(
       toggled: active,
-      child: text == null
-          ? IconButton(
-              tooltip: tooltip,
-              onPressed: onPressed,
-              style: IconButton.styleFrom(
-                foregroundColor: color,
-                minimumSize: const Size.square(44),
-                padding: EdgeInsets.zero,
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              ),
-              icon: Icon(icon, size: 23),
-            )
-          : TextButton.icon(
-              onPressed: onPressed,
-              style: TextButton.styleFrom(
-                foregroundColor: color,
-                minimumSize: const Size(44, 44),
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-                textStyle: LuminaFaithDesignSystem.interText(14, weight: FontWeight.w600),
-              ),
-              icon: Icon(icon, size: 23, color: color),
-              label: Text(text, maxLines: 1),
-            ),
+      child: Tooltip(
+        message: tooltip,
+        child: TextButton(
+          onPressed: onPressed,
+          style: TextButton.styleFrom(
+            foregroundColor: active ? cs.primary : cs.onSurface,
+            minimumSize: const Size(44, 44),
+            padding: const EdgeInsets.symmetric(horizontal: 9),
+            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            textStyle: LuminaFaithDesignSystem.interText(14, weight: FontWeight.w600),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 26, color: active ? cs.primary : cs.onSurface),
+              if (count > 0) ...[const SizedBox(width: 6), Text('$count')],
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

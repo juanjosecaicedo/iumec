@@ -2,10 +2,12 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/news_comment.dart';
+import '../course_discussion/discussion_labels.dart';
 import '../member_avatar/member_avatar_view.dart';
 import 'news_comment_actions.dart';
+import 'news_comment_like.dart';
 
-/// Avatar, who wrote it, the text and its actions.
+/// Avatar, who wrote it and when, the text, its actions and a small heart.
 class NewsCommentTile extends StatelessWidget {
   final NewsComment comment;
   final VoidCallback onChanged;
@@ -16,12 +18,13 @@ class NewsCommentTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final author = comment.author;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 6),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          MemberAvatarView(
+    final muted = LuminaFaithDesignSystem.interText(13, color: cs.onSurfaceVariant);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(top: 2),
+          child: MemberAvatarView(
             name: author.name,
             initials: author.initials.isEmpty ? null : author.initials,
             url: author.avatarUrl,
@@ -29,41 +32,34 @@ class NewsCommentTile extends StatelessWidget {
             background: author.isStaff ? cs.primaryContainer : cs.surfaceContainer,
             foreground: author.isStaff ? cs.primary : cs.onSurface,
           ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                  decoration: BoxDecoration(
-                    color: cs.surfaceContainer,
-                    borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusLg),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text.rich(
-                        TextSpan(
-                          text: comment.isMine ? context.tr('Tú') : author.name,
-                          children: [
-                            if (author.isStaff)
-                              TextSpan(text: ' · ${context.tr('Equipo')}', style: TextStyle(color: cs.primary)),
-                          ],
-                        ),
-                        style: LuminaFaithDesignSystem.interText(14, weight: FontWeight.w600),
-                      ),
-                      Text(comment.body, style: LuminaFaithDesignSystem.interText(15)),
-                    ],
-                  ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text.rich(
+                TextSpan(
+                  text: comment.isMine ? context.tr('Tú') : author.name,
+                  children: [
+                    if (author.isStaff)
+                      TextSpan(text: ' · ${context.tr('Equipo')}', style: TextStyle(color: cs.primary)),
+                    // Unbroken, so "45 min" never ends in two lines.
+                    TextSpan(
+                      text: '  ${DiscussionLabels.timeAgo(context, comment.createdAt).replaceAll(' ', '\u00A0')}',
+                      style: muted,
+                    ),
+                  ],
                 ),
-                NewsCommentActions(comment: comment, onChanged: onChanged),
-              ],
-            ),
+                style: LuminaFaithDesignSystem.interText(14, weight: FontWeight.w600),
+              ),
+              Text(comment.body, style: LuminaFaithDesignSystem.interText(15, height: 1.4)),
+              NewsCommentActions(comment: comment, onChanged: onChanged),
+            ],
           ),
-        ],
-      ),
+        ),
+        NewsCommentLike(comment: comment),
+      ],
     );
   }
 }

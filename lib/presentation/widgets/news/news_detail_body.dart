@@ -4,13 +4,15 @@ import '../../../design_system.dart';
 import '../../../domain/entities/news.dart';
 import '../../providers/news_comments_provider.dart';
 import '../daily_challenge/adaptive/challenge_breakpoints.dart';
+import '../worship/chat/worship_chat_image_viewer.dart';
 import 'news_author_row.dart';
 import 'news_comments_section.dart';
 import 'news_engagement_bar.dart';
+import 'news_feed.dart';
 import 'news_html.dart';
-import 'news_image.dart';
+import 'news_photo.dart';
 
-/// The entry, its actions and its comments in one scroll.
+/// The entry as a post (picture, actions, text) and its comments in one scroll.
 class NewsDetailBody extends StatefulWidget {
   final News news;
   final bool openComments;
@@ -44,6 +46,8 @@ class _NewsDetailBodyState extends State<NewsDetailBody> {
   Widget build(BuildContext context) {
     final news = widget.news;
     final image = news.imageUrl;
+    final hasImage = image != null && image.isNotEmpty;
+    final bar = NewsEngagementBar(news: news, onComment: _showComments);
     if (_scrollPending && context.select<NewsCommentsProvider, bool>((p) => p.loaded)) {
       _scrollPending = false;
       WidgetsBinding.instance.addPostFrameCallback((_) => _showComments());
@@ -54,39 +58,32 @@ class _NewsDetailBodyState extends State<NewsDetailBody> {
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
         child: ChallengeReadable(
-          maxWidth: 640,
+          maxWidth: NewsFeed.postWidth,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    NewsAuthorRow(news: news),
-                    const SizedBox(height: 16),
-                    Text(
-                      news.title,
-                      style: LuminaFaithDesignSystem.titleText(24, height: 1.28),
-                    ),
-                  ],
-                ),
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+                child: NewsAuthorRow(news: news),
               ),
-              if (image != null && image.isNotEmpty) NewsImage(url: image, whole: true),
+              if (hasImage) ...[
+                NewsPhoto(news: news, url: image, onTap: () => openWorshipChatImage(context, image, news.title)),
+                bar,
+              ],
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    NewsHtml(html: news.content),
-                    const SizedBox(height: 16),
-                    NewsEngagementBar(news: news, onComment: _showComments),
-                    const SizedBox(height: 4),
-                    const Divider(height: 1),
-                    const SizedBox(height: 18),
-                    NewsCommentsSection(key: _commentsKey, onChanged: widget.onChanged),
-                  ],
-                ),
+                padding: const EdgeInsets.fromLTRB(16, 10, 16, 4),
+                child: Text(news.title, style: LuminaFaithDesignSystem.titleText(22, height: 1.28)),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: NewsHtml(html: news.content),
+              ),
+              if (!hasImage) bar,
+              const SizedBox(height: 16),
+              const Divider(height: 1),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 18, 4, 28),
+                child: NewsCommentsSection(key: _commentsKey, onChanged: widget.onChanged),
               ),
             ],
           ),

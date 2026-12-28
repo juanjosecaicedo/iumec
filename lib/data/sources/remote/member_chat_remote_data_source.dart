@@ -11,7 +11,11 @@ class MemberChatRemoteDataSource {
   const MemberChatRemoteDataSource(this._api);
 
   /// The app goes to the background: the member was last seen now.
-  Future<void> markSeen() => _api.post('chat/presence', body: const {});
+  // Not `=> _api.post(…)`: that is a future of a map, and ignoring its error
+  // with `catchError((_) {})` throws another one.
+  Future<void> markSeen() async {
+    await _api.post('chat/presence', body: const {});
+  }
 
   Future<MemberChatSettings> getSettings() async {
     final json = await _api.get('chat/settings');

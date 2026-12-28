@@ -1,12 +1,13 @@
 import 'package:material_ui/material_ui.dart';
-import '../../core/utils/home_formatters.dart';
-import '../../design_system.dart';
 import '../../domain/entities/news.dart';
 import 'news/news_author_row.dart';
 import 'news/news_engagement_bar.dart';
-import 'news/news_image.dart';
+import 'news/news_photo.dart';
+import 'news/news_post_caption.dart';
+import 'news/news_view_comments.dart';
 
-/// A news entry in the feed.
+/// A news entry in the feed, as a social network post: who published it, the
+/// picture from side to side, the actions and the text.
 class NewsCard extends StatelessWidget {
   final News news;
   final VoidCallback onTap;
@@ -17,60 +18,29 @@ class NewsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final text = extractPlainText(news.content);
     final image = news.imageUrl;
+    final hasImage = image != null && image.isNotEmpty;
 
-    return Container(
-      margin: const EdgeInsets.only(bottom: 16),
-      decoration: BoxDecoration(
-        color: cs.surface,
-        borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusLg),
-        border: Border.all(color: cs.outlineVariant),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: Material(
-        type: MaterialType.transparency,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            InkWell(
-              onTap: onTap,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        NewsAuthorRow(news: news),
-                        const SizedBox(height: 14),
-                        Text(
-                          news.title,
-                          style: LuminaFaithDesignSystem.titleText(20),
-                        ),
-                        if (text.isNotEmpty) ...[
-                          const SizedBox(height: 6),
-                          Text(
-                            text,
-                            maxLines: 4,
-                            overflow: TextOverflow.ellipsis,
-                            style: LuminaFaithDesignSystem.interText(15),
-                          ),
-                        ],
-                      ],
-                    ),
-                  ),
-                  if (image != null && image.isNotEmpty) NewsImage(url: image),
-                ],
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-              child: NewsEngagementBar(news: news, onComment: onComment),
-            ),
-          ],
-        ),
+    Widget tappable(EdgeInsets padding, Widget child) => InkWell(
+      onTap: onTap,
+      child: Container(width: double.infinity, padding: padding, child: child),
+    );
+
+    return Material(
+      color: cs.surface,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          tappable(const EdgeInsets.fromLTRB(16, 12, 16, 12), NewsAuthorRow(news: news)),
+          if (hasImage)
+            NewsPhoto(news: news, url: image, onTap: onTap)
+          else
+            tappable(const EdgeInsets.fromLTRB(16, 2, 16, 8), NewsPostCaption(news: news, large: true)),
+          NewsEngagementBar(news: news, onComment: onComment),
+          if (hasImage) tappable(const EdgeInsets.fromLTRB(16, 4, 16, 0), NewsPostCaption(news: news)),
+          NewsViewComments(news: news, onPressed: onComment),
+          const Divider(height: 1),
+        ],
       ),
     );
   }

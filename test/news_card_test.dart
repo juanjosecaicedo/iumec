@@ -9,6 +9,7 @@ import 'package:iumec/domain/usecases/set_news_liked_usecase.dart';
 import 'package:iumec/domain/usecases/set_news_saved_usecase.dart';
 import 'package:iumec/domain/usecases/share_news_usecase.dart';
 import 'package:iumec/presentation/providers/news_engagement_provider.dart';
+import 'package:iumec/presentation/widgets/news/news_image.dart';
 import 'package:iumec/presentation/widgets/news_card.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -64,6 +65,13 @@ void main() {
 
   tearDown(() => sl.unregister<NewsEngagementProvider>());
 
+  test('a tall poster gets a 4:5 frame and a panorama a 1.91:1 one', () {
+    expect(NewsImage.frameFor(1080, 1920), 4 / 5);
+    expect(NewsImage.frameFor(1000, 1000), 1);
+    expect(NewsImage.frameFor(3000, 1000), 1.91);
+    expect(NewsImage.frameFor(0, 0), 4 / 5);
+  });
+
   // Small phone with large text, phone and tablet column.
   for (final (width, textScale) in [(288.0, 1.6), (358.0, 1.0), (640.0, 1.0)]) {
     testWidgets('the card fits in $width px with text at $textScale', (tester) async {
@@ -88,8 +96,8 @@ void main() {
 
       expect(tester.takeException(), isNull);
       expect(find.text('Congreso de Mujeres: inscripciones abiertas'), findsOneWidget);
-      // Saving sits at the right edge: border, padding and half of its 48 px target.
-      expect(tester.getCenter(find.byIcon(Icons.bookmark_border_rounded)).dx, closeTo(width - 17 - 24, 4));
+      // Saving sits at the right edge: padding and half of its 44 px target.
+      expect(tester.getCenter(find.byIcon(Icons.bookmark_border_rounded)).dx, closeTo(width - 6 - 22, 4));
 
       await tester.ensureVisible(find.byIcon(Icons.bookmark_border_rounded));
       await tester.tap(find.byIcon(Icons.bookmark_border_rounded));
