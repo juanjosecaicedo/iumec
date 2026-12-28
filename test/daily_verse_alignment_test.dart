@@ -34,6 +34,7 @@ void main() {
                   ),
                 ),
                 isLoading: false,
+                error: null,
                 onRetry: () {},
                 onOpenStory: (_) {},
               ),
