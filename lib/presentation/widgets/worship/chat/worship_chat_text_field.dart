@@ -18,21 +18,11 @@ class WorshipChatTextField extends StatelessWidget {
     this.endPadding = 16,
   });
 
-  /// Height of the format bar, which shows over the box while text is selected.
-  static const _formatBar = 56.0;
-
-  /// The system menu (cut, copy, paste…), lifted over the format bar while
-  /// text is selected so it does not cover it.
+  /// While text is selected, the format bar (with cut, copy and paste) takes
+  /// the place of the system menu, the same on Android, iPhone and the web.
   Widget _menu(BuildContext context, EditableTextState state) {
-    final anchors = state.contextMenuAnchors;
-    final lift = Offset(0, controller.selection.isCollapsed ? 0 : -_formatBar);
-    return AdaptiveTextSelectionToolbar.buttonItems(
-      anchors: TextSelectionToolbarAnchors(
-        primaryAnchor: anchors.primaryAnchor + lift,
-        secondaryAnchor: anchors.secondaryAnchor == null ? null : anchors.secondaryAnchor! + lift,
-      ),
-      buttonItems: state.contextMenuButtonItems,
-    );
+    if (!controller.selection.isCollapsed) return const SizedBox.shrink();
+    return AdaptiveTextSelectionToolbar.editableText(editableTextState: state);
   }
 
   @override
