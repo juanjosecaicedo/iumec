@@ -117,6 +117,9 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       MaterialApp(
+        locale: const Locale('es'),
+        supportedLocales: const [Locale('es'), Locale('en')],
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
         theme: LuminaFaithDesignSystem.themeData,
         home: Scaffold(
           body: NewsDetailBody(news: entry(), openComments: open, onRefresh: () async {}),
