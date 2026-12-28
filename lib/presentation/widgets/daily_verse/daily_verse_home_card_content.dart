@@ -36,15 +36,20 @@ class DailyVerseHomeCardContent extends StatelessWidget {
             children: [
               DailyVerseHomeCardHeader(state: state, verse: verse),
               const SizedBox(height: 14),
-              Text(
-                quotedVerse(verse.verseText),
-                maxLines: 7,
-                overflow: TextOverflow.ellipsis,
-                style: DailyVerseThemeHelper.resolveVerseTextStyle(
-                  fontKey: verse.themeFont,
-                  color: cs.onSurface,
-                  fontSize: 22,
-                  height: 1.35,
+              // As its author set it up: their font and their alignment.
+              SizedBox(
+                width: double.infinity,
+                child: Text(
+                  quotedVerse(verse.verseText),
+                  textAlign: DailyVerseThemeHelper.resolveTextAlign(verse.themeAlignment),
+                  maxLines: 7,
+                  overflow: TextOverflow.ellipsis,
+                  style: DailyVerseThemeHelper.resolveVerseTextStyle(
+                    fontKey: verse.themeFont,
+                    color: cs.onSurface,
+                    fontSize: 22,
+                    height: 1.35,
+                  ),
                 ),
               ),
               const SizedBox(height: 16),
