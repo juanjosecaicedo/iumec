@@ -28,7 +28,8 @@ class WorshipChatTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     final title = this.title;
     final meta = this.meta;
-    final green = Theme.of(context).colorScheme.primary;
+    // Native colors: the name in ink, the line under it in gray.
+    final cs = Theme.of(context).colorScheme;
     final column = Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -37,10 +38,10 @@ class WorshipChatTitle extends StatelessWidget {
           title == null || title.isEmpty ? context.tr('Conversación') : title,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: TextStyle(color: green, fontWeight: FontWeight.w700),
+          style: TextStyle(color: cs.onSurface, fontWeight: FontWeight.w700),
         ),
         if (status != null) status!,
-        if (meta != null && status == null) WorshipChatMetaLine(meta, color: green),
+        if (meta != null && status == null) WorshipChatMetaLine(meta),
       ],
     );
     final lead = leading;
