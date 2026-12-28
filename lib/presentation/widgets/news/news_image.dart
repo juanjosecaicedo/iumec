@@ -1,4 +1,6 @@
+import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
+import '../../../core/cache/news_image_cache.dart';
 import '../../../core/l10n/app_strings.dart';
 
 /// Picture of a news entry in a frame of limited height: the picture adapts to
@@ -8,6 +10,9 @@ class NewsImage extends StatefulWidget {
   /// The tallest (4:5) and the widest (1.91:1) frame.
   static const tallest = 4 / 5;
   static const widest = 1.91;
+
+  /// A post is never wider, not even on a computer.
+  static const maxWidth = 520.0;
 
   final String url;
   const NewsImage({super.key, required this.url});
@@ -24,10 +29,13 @@ class _NewsImageState extends State<NewsImage> {
   /// Frames already worked out: a post that scrolls back does not jump.
   static final _frames = <String, double>{};
 
-  late NetworkImage _picture;
+  late ImageProvider _picture;
   ImageStream? _stream;
   late final _listener = ImageStreamListener(_measure, onError: (_, _) => _fail());
   bool _failed = false;
+
+  /// The link is signed again now and then, but the picture is the same.
+  String get _key => NewsImageCache.keyFor(widget.url);
 
   @override
   void didChangeDependencies() {
@@ -38,12 +46,14 @@ class _NewsImageState extends State<NewsImage> {
   @override
   void didUpdateWidget(NewsImage old) {
     super.didUpdateWidget(old);
-    if (old.url != widget.url) _listen();
+    if (NewsImageCache.keyFor(old.url) != _key || (_failed && old.url != widget.url)) _listen();
   }
 
   void _listen() {
     _failed = false;
-    _picture = NetworkImage(widget.url, webHtmlElementStrategy: WebHtmlElementStrategy.fallback);
+    final width = math.min(MediaQuery.sizeOf(context).width, NewsImage.maxWidth);
+    final pixels = (width * MediaQuery.devicePixelRatioOf(context)).round();
+    _picture = NewsImageCache.provider(widget.url, width: pixels);
     _stream?.removeListener(_listener);
     _stream = _picture.resolve(createLocalImageConfiguration(context))..addListener(_listener);
   }
@@ -56,8 +66,8 @@ class _NewsImageState extends State<NewsImage> {
       // On the web, a picture from another server may not tell its size.
     }
     info.dispose();
-    if (frame == null || _frames[widget.url] == frame) return;
-    _frames[widget.url] = frame;
+    if (frame == null || _frames[_key] == frame) return;
+    _frames[_key] = frame;
     if (!synchronous && mounted) setState(() {});
   }
 
@@ -75,7 +85,7 @@ class _NewsImageState extends State<NewsImage> {
   Widget build(BuildContext context) {
     if (_failed) return const SizedBox.shrink();
     return AspectRatio(
-      aspectRatio: _frames[widget.url] ?? NewsImage.tallest,
+      aspectRatio: _frames[_key] ?? NewsImage.tallest,
       child: ColoredBox(
         color: Theme.of(context).colorScheme.surfaceContainer,
         child: Image(

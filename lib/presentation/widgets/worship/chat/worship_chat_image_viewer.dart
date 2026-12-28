@@ -4,20 +4,22 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../../core/l10n/app_strings.dart';
 
-/// A photo of the chat, full screen, with pinch to zoom.
-Future<void> openWorshipChatImage(BuildContext context, String url, String name) =>
+/// A photo, full screen, with pinch to zoom. [picture] is where it comes from
+/// when it has a cache of its own.
+Future<void> openWorshipChatImage(BuildContext context, String url, String name, {ImageProvider? picture}) =>
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         fullscreenDialog: true,
-        builder: (_) => _WorshipChatImageViewer(url: url, name: name),
+        builder: (_) => _WorshipChatImageViewer(url: url, name: name, picture: picture),
       ),
     );
 
 class _WorshipChatImageViewer extends StatelessWidget {
   final String url;
   final String name;
+  final ImageProvider? picture;
 
-  const _WorshipChatImageViewer({required this.url, required this.name});
+  const _WorshipChatImageViewer({required this.url, required this.name, this.picture});
 
   /// White icons and title on black: the app's theme paints icon buttons in
   /// ink, over their own color, so the whole viewer gets its own theme.
@@ -64,10 +66,12 @@ class _WorshipChatImageViewer extends StatelessWidget {
       body: InteractiveViewer(
         maxScale: 5,
         child: Center(
-          child: CachedNetworkImage(
-            imageUrl: url,
+          child: Image(
+            image: picture ?? CachedNetworkImageProvider(url),
             fit: BoxFit.contain,
-            placeholder: (_, _) => const CircularProgressIndicator(color: Colors.white),
+            frameBuilder: (_, child, frame, ready) =>
+                ready || frame != null ? child : const CircularProgressIndicator(color: Colors.white),
+            errorBuilder: (_, _, _) => const Icon(Icons.broken_image_outlined, color: Colors.white, size: 40),
           ),
         ),
       ),

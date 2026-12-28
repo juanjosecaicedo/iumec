@@ -1,16 +1,18 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import '../../../core/cache/news_image_cache.dart';
 import '../../../core/l10n/app_strings.dart';
 import '../../../domain/entities/news.dart';
 import '../../providers/news_provider.dart';
 import '../daily_challenge/adaptive/challenge_breakpoints.dart';
 import '../news_card.dart';
+import 'news_image.dart';
 import 'news_state_message.dart';
 
 /// The list of news with infinite scroll and pull to refresh.
 class NewsFeed extends StatelessWidget {
   /// On large screens a post keeps the size of a phone's.
-  static const postWidth = 520.0;
+  static const postWidth = NewsImage.maxWidth;
 
   final Future<void> Function() onRefresh;
   final VoidCallback onLoadMore;
@@ -61,6 +63,7 @@ class NewsFeed extends StatelessWidget {
               );
             }
             final news = p.items[index];
+            NewsImageCache.warm(p.items.skip(index + 1).take(NewsImageCache.ahead).map((n) => n.imageUrl));
             return ChallengeReadable(
               maxWidth: postWidth,
               child: NewsCard(

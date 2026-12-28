@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import '../../../core/cache/news_image_cache.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/news.dart';
 import '../../providers/news_comments_provider.dart';
@@ -67,7 +68,12 @@ class _NewsDetailBodyState extends State<NewsDetailBody> {
                 child: NewsAuthorRow(news: news),
               ),
               if (hasImage) ...[
-                NewsPhoto(news: news, url: image, onTap: () => openWorshipChatImage(context, image, news.title)),
+                NewsPhoto(news: news, url: image, onTap: () => openWorshipChatImage(
+                    context,
+                    image,
+                    news.title,
+                    picture: NewsImageCache.provider(image),
+                  )),
                 bar,
               ],
               Padding(
