@@ -32,11 +32,12 @@ class WorshipChatBubbleBox extends StatelessWidget {
         child: Text(text.trim(), style: const TextStyle(fontSize: 40, height: 1.2)),
       );
     }
-    final ink = mine ? cs.surface : cs.onSurface;
+    // Your messages: a soft green, with the same ink as everyone else's.
+    final ink = cs.onSurface;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        color: mine ? cs.onSurface : cs.surfaceContainer,
+        color: mine ? cs.primaryContainer : cs.surfaceContainer,
         borderRadius: BorderRadius.only(
           topLeft: const Radius.circular(18),
           topRight: const Radius.circular(18),
