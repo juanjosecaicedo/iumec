@@ -33,7 +33,7 @@ class _ChatPollVotes extends StatelessWidget {
         children: [
           Text(poll.question, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
           const SizedBox(height: 2),
-          Text('${context.tr('{n} personas votaron').replaceAll('{n}', '${poll.voters}')} · $mode',
+          Text('${context.tr(poll.voters == 1 ? '1 persona votó' : '{n} personas votaron').replaceAll('{n}', '${poll.voters}')} · $mode',
               style: TextStyle(color: cs.onSurfaceVariant)),
           for (final o in poll.options) ...[
             const Divider(height: 24),

@@ -18,6 +18,13 @@ class WorshipChatTextField extends StatelessWidget {
     this.endPadding = 16,
   });
 
+  /// While text is selected, the format bar (with cut, copy and paste) takes
+  /// the place of the system menu, the same on Android, iPhone and the web.
+  Widget _menu(BuildContext context, EditableTextState state) {
+    if (!controller.selection.isCollapsed) return const SizedBox.shrink();
+    return AdaptiveTextSelectionToolbar.editableText(editableTextState: state);
+  }
+
   @override
   Widget build(BuildContext context) {
     return TextField(
@@ -29,6 +36,7 @@ class WorshipChatTextField extends StatelessWidget {
       maxLength: 5000,
       textCapitalization: TextCapitalization.sentences,
       onSubmitted: (_) => onSubmit(),
+      contextMenuBuilder: _menu,
       decoration: InputDecoration(
         hintText: context.tr('Escribe un mensaje'),
         counterText: '',

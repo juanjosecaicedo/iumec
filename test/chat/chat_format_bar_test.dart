@@ -44,4 +44,29 @@ void main() {
     await tester.pump();
     expect(controller.text, 'Hola *mundo*');
   });
+
+  testWidgets('cut takes the selection to the clipboard', (tester) async {
+    String? copied;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      if (call.method == 'Clipboard.setData') copied = (call.arguments as Map)['text'] as String?;
+      return null;
+    });
+    final controller = ChatFormatController(text: 'Hola mundo');
+    final focus = FocusNode();
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: Column(children: [
+          ChatFormatBar(controller: controller, focusNode: focus),
+          TextField(controller: controller, focusNode: focus),
+        ]),
+      ),
+    ));
+    focus.requestFocus();
+    controller.selection = const TextSelection(baseOffset: 4, extentOffset: 10);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.content_cut));
+    await tester.pump();
+    expect(copied, ' mundo');
+    expect(controller.text, 'Hola');
+  });
 }

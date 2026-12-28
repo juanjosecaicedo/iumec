@@ -64,7 +64,7 @@ class ChatPollCard extends StatelessWidget {
             onPressed: () => openChatPollVotes(context, poll),
             style: TextButton.styleFrom(minimumSize: const Size(44, 44), foregroundColor: accent),
             child: Text(
-              context.tr('Ver votos · {n} personas').replaceAll('{n}', '$voters'),
+              context.tr(voters == 1 ? 'Ver votos · 1 persona' : 'Ver votos · {n} personas').replaceAll('{n}', '$voters'),
               style: const TextStyle(fontWeight: FontWeight.w600),
             ),
           ),

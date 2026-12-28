@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../../../core/l10n/app_strings.dart';
 import '../../../../../core/utils/chat_format_edit.dart';
+import 'chat_clipboard_tools.dart';
 
 /// Over the message box while text is selected: bold, italic, strikethrough,
-/// code, lists and quote. A tool already on the selection shows as active.
+/// code, lists and quote, then cut, copy and paste. A tool already on the
+/// selection shows as active.
 class ChatFormatBar extends StatelessWidget {
   final TextEditingController controller;
   final FocusNode focusNode;
@@ -51,6 +53,7 @@ class ChatFormatBar extends StatelessWidget {
           child: Row(children: [
             for (final (tool, glyph, label, look) in _tools)
               _button(context, cs, tool, glyph, label, look),
+            ChatClipboardTools(controller: controller),
           ]),
         ),
       ),

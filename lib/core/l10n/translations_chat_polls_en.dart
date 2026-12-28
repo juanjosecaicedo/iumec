@@ -17,6 +17,8 @@ const Map<String, String> chatPollsEn = {
   'Encuesta · varias respuestas': 'Poll · multiple answers',
   'Ver votos · {n} personas': 'See votes · {n} people',
   '{n} personas votaron': '{n} people voted',
+  'Ver votos · 1 persona': 'See votes · 1 person',
+  '1 persona votó': '1 person voted',
   'No se pudo guardar tu voto.': 'Your vote could not be saved.',
   'No se pudo enviar la encuesta.': 'The poll could not be sent.',
   'Mensaje fijado': 'Pinned message',
