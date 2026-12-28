@@ -16,7 +16,9 @@ class WorshipChatLeading extends StatelessWidget {
   Widget build(BuildContext context) {
     final subject = chat.subject;
     final photo = chat.photoUrl;
-    if (photo != null) return WorshipAvatar(name, size: 44, avatarUrl: photo);
+    final color = chat.avatarColor;
+    final tint = color == null ? null : parseHexColor(color);
+    if (photo != null) return WorshipAvatar(name, size: 44, avatarUrl: photo, color: tint, ring: true);
     if (subject != null && subject.isTeam) {
       return const ChatSubjectIcon(Icons.groups_outlined);
     }
@@ -24,12 +26,6 @@ class WorshipChatLeading extends StatelessWidget {
     if (subject != null && subject.isPlan) {
       return const ChatSubjectIcon(Icons.calendar_today_outlined);
     }
-    final color = chat.avatarColor;
-    return WorshipAvatar(
-      name,
-      size: 44,
-      color: color == null ? null : parseHexColor(color),
-      avatarUrl: chat.avatarUrl,
-    );
+    return WorshipAvatar(name, size: 44, color: tint, avatarUrl: chat.avatarUrl, ring: true);
   }
 }

@@ -73,7 +73,7 @@ class _ChatGroupPhotoState extends State<ChatGroupPhoto> {
         : InkWell(
             customBorder: const CircleBorder(),
             onTap: () => openWorshipChatImage(context, url, widget.name),
-            child: WorshipAvatar(widget.name, size: 60, avatarUrl: url),
+            child: WorshipAvatar(widget.name, size: 60, avatarUrl: url, ring: true),
           );
     if (!widget.canChange) return photo;
     return Stack(clipBehavior: Clip.none, children: [

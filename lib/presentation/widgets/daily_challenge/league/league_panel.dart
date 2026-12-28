@@ -5,7 +5,9 @@ import '../../../../domain/entities/daily_challenge_league.dart';
 import '../../games/motion/game_animated.dart';
 import '../../games/motion/game_move.dart';
 import '../../games/stage/game_list_row.dart';
+import '../../member_avatar/avatar_ring.dart';
 import '../../member_avatar/member_avatar_view.dart';
+import '../../member_avatar/precache_avatars.dart';
 import '../../ranking/rank_row.dart';
 import 'league_banner.dart';
 import 'league_zone_line.dart';
@@ -21,6 +23,7 @@ class LeaguePanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = GamePalette.of(context);
     final rows = league.joined ? league.rows : const <ChallengeLeagueRow>[];
+    precacheAvatars(context, rows.map((r) => r.avatarUrl), AvatarRing.innerSize(40));
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       LeagueBanner(league: league),
       const SizedBox(height: 12),
@@ -47,9 +50,10 @@ class LeaguePanel extends StatelessWidget {
         leading: MemberAvatarView(
           name: row.displayName,
           url: row.avatarUrl,
-          size: 38,
+          size: 40,
           background: LuminaFaithDesignSystem.wordTone(i),
           foreground: Colors.white,
+          ringColor: LuminaFaithDesignSystem.wordTone(i),
         ),
         title: row.isMe ? context.tr('Tú') : row.displayName,
         detail: row.churchName,

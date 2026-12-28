@@ -31,9 +31,10 @@ void main() {
         home: Scaffold(body: WorshipChatBubble(message: message, mine: false)),
       ),
     );
-    final avatar = find.byType(WorshipAvatar);
+    // The outer avatar draws the ring; the inner one, the initials circle.
+    final avatar = find.byType(WorshipAvatar).first;
     final box = tester.widget<Container>(
-      find.descendant(of: avatar, matching: find.byType(Container)),
+      find.descendant(of: find.byType(WorshipAvatar).last, matching: find.byType(Container)),
     );
     expect((box.decoration! as BoxDecoration).color, const Color(0xFF3B82F6));
     expect(
@@ -66,7 +67,7 @@ void main() {
     );
     final box = tester.widget<Container>(
       find.descendant(
-        of: find.byType(WorshipAvatar),
+        of: find.byType(WorshipAvatar).last,
         matching: find.byType(Container),
       ),
     );

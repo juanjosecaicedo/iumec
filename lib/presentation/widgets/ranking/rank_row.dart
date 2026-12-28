@@ -42,7 +42,7 @@ class RankRow extends StatelessWidget {
             child: FittedBox(fit: BoxFit.scaleDown, child: Text('$place', style: GamePalette.text(15, weight: FontWeight.w700, color: ink))),
           ),
           const SizedBox(width: 10),
-          MemberAvatarView(name: entry.name, initials: entry.initials, url: entry.url, size: 38, background: tone, foreground: Colors.white),
+          MemberAvatarView(name: entry.name, initials: entry.initials, url: entry.url, size: 40, background: tone, foreground: Colors.white, ringColor: tone),
           const SizedBox(width: 10),
           Expanded(
             child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [

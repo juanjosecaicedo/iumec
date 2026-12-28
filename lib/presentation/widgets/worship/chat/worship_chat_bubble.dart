@@ -11,7 +11,7 @@ import 'worship_chat_sender_label.dart';
 /// One message. Others' messages carry the sender's avatar, in the sender's
 /// color, level with the bottom of the bubble; name above, time below.
 class WorshipChatBubble extends StatelessWidget {
-  static const _avatar = 28.0;
+  static const _avatar = 34.0;
   static const _gap = 8.0;
 
   final WorshipChatMessage message;
@@ -69,7 +69,7 @@ class WorshipChatBubble extends StatelessWidget {
                       message.senderName,
                       size: _avatar,
                       color: color == null ? null : parseHexColor(color),
-                      avatarUrl: message.senderAvatarUrl,
+                      avatarUrl: message.senderAvatarUrl, ring: true,
                     ),
                   ),
                   const SizedBox(width: _gap),

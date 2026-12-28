@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../../core/cache/avatar_cache_manager.dart';
 import '../../../core/utils/color_utils.dart';
+import 'avatar_ring.dart';
 import 'member_avatar_initials.dart';
 
 /// A member's picture: their photo or pack avatar, else their initials.
@@ -19,6 +20,9 @@ class MemberAvatarView extends StatelessWidget {
   /// Initials to show instead of working them out from [name].
   final String? initials;
 
+  /// A border in this color around the picture (rankings), see [AvatarRing].
+  final Color? ringColor;
+
   const MemberAvatarView({
     super.key,
     required this.name,
@@ -28,6 +32,7 @@ class MemberAvatarView extends StatelessWidget {
     this.foreground,
     this.color,
     this.initials,
+    this.ringColor,
   });
 
   static String initialsOf(String name) => name
@@ -40,6 +45,22 @@ class MemberAvatarView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ring = ringColor;
+    if (ring != null) {
+      return AvatarRing(
+        size: size,
+        color: ring,
+        builder: (inner) => MemberAvatarView(
+          name: name,
+          url: url,
+          size: inner,
+          background: background,
+          foreground: foreground,
+          color: color,
+          initials: initials,
+        ),
+      );
+    }
     final cs = Theme.of(context).colorScheme;
     final tint = color == null ? null : parseHexColor(color);
     final fallback = MemberAvatarInitials(
@@ -63,7 +84,9 @@ class MemberAvatarView extends StatelessWidget {
                   cacheManager: AvatarCacheManager.instance,
                   memCacheWidth: (size * MediaQuery.devicePixelRatioOf(context)).round(),
                   fit: BoxFit.cover,
-                  fadeInDuration: const Duration(milliseconds: 120),
+                  // Cached pictures show at once, without fading in again.
+                  fadeInDuration: Duration.zero,
+                  fadeOutDuration: Duration.zero,
                   placeholder: (_, _) => fallback,
                   errorWidget: (_, _, _) => fallback,
                 ),
