@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../core/utils/daily_verse_dates.dart';
+import '../../../../design_system.dart';
 
 /// Month and day of the assigned date, on the dark assignment card.
 class AssignmentDateTile extends StatelessWidget {
@@ -19,12 +20,31 @@ class AssignmentDateTile extends StatelessWidget {
         color: cs.onInverseSurface.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(12),
       ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(month.toLowerCase(), style: TextStyle(fontSize: 12, height: 1.15, fontWeight: FontWeight.w600, color: cs.onInverseSurface.withValues(alpha: 0.8))),
-          Text(day, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, height: 1.15, color: cs.onInverseSurface)),
-        ],
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      // Always whole, also with large text.
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Column(
+          children: [
+            Text(
+              month.toLowerCase(),
+              style: LuminaFaithDesignSystem.interText(
+                12,
+                height: 1.15,
+                color: cs.onInverseSurface.withValues(alpha: 0.8),
+              ),
+            ),
+            Text(
+              day,
+              style: LuminaFaithDesignSystem.interText(
+                17,
+                weight: FontWeight.w700,
+                height: 1.15,
+                color: cs.onInverseSurface,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
