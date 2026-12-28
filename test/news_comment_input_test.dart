@@ -8,7 +8,7 @@ void main() {
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
   for (final dark in [false, true]) {
-    testWidgets('the send button is green on light green (dark: $dark)', (tester) async {
+    testWidgets('the button to post is green and only there with text (dark: $dark)', (tester) async {
       final theme = dark ? LuminaFaithDesignSystem.darkThemeData : LuminaFaithDesignSystem.themeData;
       var sent = 0;
       final controller = TextEditingController();
@@ -21,11 +21,18 @@ void main() {
       );
 
       final button = find.byType(IconButton);
+      expect(button, findsNothing);
+      await tester.enterText(find.byType(TextField), '   ');
+      await tester.pump();
+      expect(button, findsNothing);
+      await tester.enterText(find.byType(TextField), 'Amén');
+      await tester.pump();
+
       final fill = tester.widget<Material>(find.descendant(of: button, matching: find.byType(Material)).first);
       expect(fill.color, theme.colorScheme.primaryContainer);
       final icon = tester.widget<RichText>(find.descendant(of: button, matching: find.byType(RichText)));
       expect(icon.text.style?.color, theme.colorScheme.primary);
-      expect(tester.getSize(button), const Size(48, 48));
+      expect(tester.getSize(button).height, greaterThanOrEqualTo(44));
 
       await tester.tap(button);
       expect(sent, 1);

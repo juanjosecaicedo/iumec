@@ -22,8 +22,12 @@ const Map<String, String> newsEn = {
       'Tap the bookmark on a news entry to find it here.',
   'Cerrar búsqueda': 'Close search',
   'Noticia': 'News',
-  'Todavía no hay comentarios. Escribe el primero.':
-      'No comments yet. Write the first one.',
+  'Aún no hay comentarios': 'No comments yet',
+  'Escribe el primero.': 'Write the first one.',
+  'Escribe tu respuesta': 'Write your reply',
+  'Ver 1 respuesta': 'View 1 reply',
+  'Ver {n} respuestas': 'View {n} replies',
+  'Ocultar respuestas': 'Hide replies',
   'Los comentarios están cerrados en esta noticia.':
       'Comments are closed on this news entry.',
   'Ver más comentarios': 'See more comments',
