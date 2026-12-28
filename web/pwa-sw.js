@@ -20,6 +20,21 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
 
+  // The typefaces never change: from the cache, so the app opens without waiting.
+  // A new version of one needs a new CACHE name.
+  if (url.pathname.includes('/assets/fonts/')) {
+    event.respondWith(
+      caches.match(request).then((cached) => cached || fetch(request).then((response) => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE).then((cache) => cache.put(request, copy));
+        }
+        return response;
+      })),
+    );
+    return;
+  }
+
   event.respondWith(
     fetch(request)
       .then((response) => {

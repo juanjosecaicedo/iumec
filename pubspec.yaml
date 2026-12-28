@@ -18,7 +18,7 @@ publish_to: "none" # Remove this line if you wish to publish to pub.dev
 # of the product and file versions while build-number is used as the build suffix.
 
 # Mayor . Menor . Parche + Build
-version: 1.77.4+161
+version: 1.77.5+162
 
 environment:
   sdk: ^3.12.1
@@ -115,6 +115,7 @@ flutter:
     - assets/logo.png
     - assets/images/
     - assets/sounds/
+    - assets/fonts/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
