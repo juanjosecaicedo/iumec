@@ -15,10 +15,10 @@ class WorshipChatMessageList extends StatefulWidget {
   final void Function(WorshipChatMessage) onRetry;
   final void Function(WorshipChatMessage) onActions; // long press or right click
   final void Function(WorshipChatMessage) onReply; // swipe to the right
-  /// Brings a quoted message that is not loaded; returns whether it is there.
-  final Future<bool> Function(int id)? onLoadUntil;
+  final Future<bool> Function(int id)? onLoadUntil; // brings a quoted message not loaded yet
   final ValueChanged<int>? onOpenProfile;
   final ValueChanged<WorshipChatMessage>? onShowReactions;
+  final Widget? top; // pinned messages, over the list
 
   const WorshipChatMessageList({
     super.key,
@@ -32,6 +32,7 @@ class WorshipChatMessageList extends StatefulWidget {
     this.onLoadUntil,
     this.onOpenProfile,
     this.onShowReactions,
+    this.top,
   });
 
   @override
@@ -43,9 +44,7 @@ class _WorshipChatMessageListState extends State<WorshipChatMessageList>
   @override
   void initState() {
     super.initState();
-    scroll.addListener(() {
-      if (scroll.position.extentAfter < 200) widget.onNearTop();
-    });
+    scroll.addListener(() => scroll.position.extentAfter < 200 ? widget.onNearTop() : null);
   }
 
   @override
@@ -86,13 +85,14 @@ class _WorshipChatMessageListState extends State<WorshipChatMessageList>
         ListView.separated(
           controller: scroll,
           reverse: true,
-          padding: const EdgeInsets.symmetric(vertical: 16),
+          padding: EdgeInsets.only(bottom: 16, top: widget.top == null ? 16 : 72),
           itemCount: items.length + (widget.loadingOlder ? 1 : 0),
           separatorBuilder: (_, _) => const SizedBox(height: 6),
           itemBuilder: (context, i) => i >= items.length
               ? const Center(child: CircularProgressIndicator(strokeWidth: 2))
               : _item(context, items[i]),
         ),
+        if (widget.top != null) Positioned(top: 0, left: 0, right: 0, child: widget.top!),
         WorshipChatToBottom(scroll: scroll),
       ]),
     );

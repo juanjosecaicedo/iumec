@@ -4,6 +4,8 @@ import '../../domain/entities/chat_sticker.dart';
 import '../../domain/entities/worship_chat_attachment.dart';
 import '../../domain/entities/worship_chat_conversation.dart';
 import '../../domain/entities/worship_chat_message.dart';
+import 'chat_poll_model.dart';
+import '../../domain/entities/chat_poll.dart';
 
 DateTime? _date(Object? raw) =>
     raw is String ? DateTime.tryParse(raw)?.toLocal() : null;
@@ -49,6 +51,11 @@ class WorshipChatMessageModel {
       canEdit: json['can_edit'] == true,
       sticker: json['type'] == 'sticker' ? _sticker(json['metadata']) : null,
       reactions: reactions(json['reactions']),
+      // A summary (latest message of a chat) may come without its options.
+      poll: ChatPollModel.poll(json['poll']) ??
+          (json['type'] == 'poll'
+              ? ChatPoll(id: 0, question: (json['body'] as String?) ?? '', allowsMultiple: false, options: const [])
+              : null),
     );
   }
 

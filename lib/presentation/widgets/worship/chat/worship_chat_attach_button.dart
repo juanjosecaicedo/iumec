@@ -2,8 +2,12 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../core/utils/chat_file_picker.dart';
 import '../../../../domain/entities/worship_upload.dart';
+import '../../../providers/worship_conversation_provider.dart';
+import '../../../screens/chat/chat_poll_create_screen.dart';
+import '../plan/plan_maybe_read.dart';
 
-/// Opens the gallery, the camera or the documents and hands over the files.
+/// Opens the gallery, the camera or the documents and hands over the files;
+/// inside a conversation, also a new poll.
 class WorshipChatAttachButton extends StatelessWidget {
   final ValueChanged<List<WorshipUpload>> onPicked;
   final bool enabled;
@@ -15,7 +19,8 @@ class WorshipChatAttachButton extends StatelessWidget {
   });
 
   Future<void> _open(BuildContext context) async {
-    final source = await showModalBottomSheet<ChatFileSource>(
+    final chat = maybeProvide<WorshipConversationProvider>(context);
+    final source = await showModalBottomSheet<Object>(
       context: context,
       showDragHandle: true,
       builder: (sheet) => SafeArea(
@@ -26,13 +31,15 @@ class WorshipChatAttachButton extends StatelessWidget {
             if (canTakeChatPhoto)
               _option(sheet, Icons.photo_camera_outlined, 'Cámara', ChatFileSource.camera),
             _option(sheet, Icons.description_outlined, 'Documento', ChatFileSource.documents),
+            if (chat != null) _option(sheet, Icons.bar_chart, 'Encuesta', _poll),
             const SizedBox(height: 8),
           ],
         ),
       ),
     );
     if (source == null || !context.mounted) return;
-    final picked = await pickChatFiles(source);
+    if (source == _poll && chat != null) return _sendPoll(context, chat);
+    final picked = await pickChatFiles(source as ChatFileSource);
     if (!context.mounted) return;
     if (picked.skipped.isNotEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -48,11 +55,22 @@ class WorshipChatAttachButton extends StatelessWidget {
     if (picked.files.isNotEmpty) onPicked(picked.files);
   }
 
+  static const _poll = 'poll';
+
+  Future<void> _sendPoll(BuildContext context, WorshipConversationProvider chat) async {
+    final draft = await openChatPollCreate(context);
+    if (draft == null) return;
+    final error = await chat.createPoll(draft.question, draft.options, draft.allowsMultiple);
+    if (error != null && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.tr(error))));
+    }
+  }
+
   Widget _option(
     BuildContext sheet,
     IconData icon,
     String label,
-    ChatFileSource source,
+    Object source,
   ) => ListTile(
     minTileHeight: 56,
     leading: Icon(icon),

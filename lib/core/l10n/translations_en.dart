@@ -34,6 +34,7 @@ import 'translations_worship_templates_en.dart';
 import 'translations_kids_checkin_en.dart';
 import 'translations_prayer_wall_en.dart';
 import 'translations_news_en.dart';
+import 'translations_chat_polls_en.dart';
 
 const Map<String, String> enTranslations = {
   ...churchesEn,
@@ -63,6 +64,7 @@ const Map<String, String> enTranslations = {
   ...chatLiveEn,
   ...chatExtrasEn,
   ...chatReactionsEn,
+  ...chatPollsEn,
   ...chatEditEn,
   ...memberChatEn,
   ...worshipSongsEn,

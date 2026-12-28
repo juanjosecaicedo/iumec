@@ -1,3 +1,4 @@
+import 'chat_poll.dart';
 import 'chat_reaction.dart';
 
 /// Where the app opens its WebSocket (Reverb, Pusher protocol). The key is public.
@@ -58,4 +59,17 @@ class ChatReacted extends ChatLiveEvent {
   final List<ChatReaction> reactions;
 
   const ChatReacted(this.messageId, this.reactions);
+}
+
+/// The votes of a poll changed.
+class ChatPollChanged extends ChatLiveEvent {
+  final int messageId;
+  final ChatPoll poll;
+  const ChatPollChanged(this.messageId, this.poll);
+}
+
+/// The pinned messages of the chat changed.
+class ChatPinsChanged extends ChatLiveEvent {
+  final List<ChatPin> pinned;
+  const ChatPinsChanged(this.pinned);
 }

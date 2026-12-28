@@ -4,6 +4,7 @@ import '../../domain/entities/chat_realtime.dart';
 import '../../domain/repositories/chat_realtime_repository.dart';
 import '../models/worship_chat_models.dart';
 import '../sources/remote/chat_realtime_remote_data_source.dart';
+import '../models/chat_poll_model.dart';
 
 /// Laravel's chat events and the typing whispers of the panel and of the app.
 /// A (re)subscription counts as a change too: it catches up on whatever came
@@ -45,6 +46,8 @@ class ChatRealtimeRepositoryImpl implements ChatRealtimeRepository {
             .map<ChatLiveEvent?>((m) {
               if (m.event == 'client-typing') return _typing(m.data);
               if (m.event == 'message.reacted') return _reacted(m.data);
+              if (m.event == 'message.poll') return _poll(m.data);
+              if (m.event == 'pins.changed') return _pins(m.data);
               return _changes.contains(m.event) ? const ChatChanged() : null;
             })
             .where((e) => e != null)
@@ -94,6 +97,17 @@ class ChatRealtimeRepositoryImpl implements ChatRealtimeRepository {
     if (messageId == null) return null;
     return ChatReacted(messageId, WorshipChatMessageModel.reactions(data['reactions']));
   }
+
+  ChatPollChanged? _poll(Object? data) {
+    if (data is! Map) return null;
+    final id = data['id'];
+    final messageId = id is int ? id : int.tryParse('${id ?? ''}');
+    final poll = ChatPollModel.poll(data['poll']);
+    return messageId == null || poll == null ? null : ChatPollChanged(messageId, poll);
+  }
+
+  ChatPinsChanged? _pins(Object? data) =>
+      data is Map ? ChatPinsChanged(ChatPollModel.pinned(data['pinned'])) : null;
 
   ChatTyping? _typing(Object? data) {
     if (data is! Map) return null;

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../providers/worship_conversation_provider.dart';
 import 'worship_chat_banner_for.dart';
@@ -24,7 +25,10 @@ class WorshipConversationBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    // Polls, pins and the clip reach the conversation without passing it down.
+    return ChangeNotifierProvider<WorshipConversationProvider>.value(
+      value: provider,
+      child: Column(
       children: [
         Expanded(
           child: WorshipConversationMessages(
@@ -52,6 +56,7 @@ class WorshipConversationBody extends StatelessWidget {
           ),
         ),
       ],
+      ),
     );
   }
 }

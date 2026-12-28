@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../core/utils/emoji_text.dart';
 import '../../../../domain/entities/worship_chat_message.dart';
+import 'format/chat_formatted_text.dart';
+import 'polls/chat_poll_card.dart';
 import 'worship_chat_attachments.dart';
 import 'worship_chat_quote.dart';
 import 'worship_chat_sticker_box.dart';
@@ -48,11 +50,12 @@ class WorshipChatBubbleBox extends StatelessWidget {
         children: [
           if (quote != null) WorshipChatQuoteBox(quote, color: ink),
           if (files) WorshipChatAttachments(message, color: ink),
-          if (text.isNotEmpty || !files)
-            Text(
-              text.isEmpty ? context.tr('Archivo adjunto') : text,
-              style: TextStyle(fontSize: 15, height: 1.4, color: ink),
-            ),
+          if (message.poll != null)
+            ChatPollCard(message: message, poll: message.poll!, ink: ink)
+          else if (text.isNotEmpty)
+            ChatFormattedText(text, style: TextStyle(fontSize: 15, height: 1.4, color: ink))
+          else if (!files)
+            Text(context.tr('Archivo adjunto'), style: TextStyle(fontSize: 15, height: 1.4, color: ink)),
         ],
       ),
     );
