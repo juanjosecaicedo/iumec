@@ -33,9 +33,7 @@ class ChatPollCard extends StatelessWidget {
     final mine = poll.mine(memberId);
     final voters = poll.voters;
     final muted = ink.withValues(alpha: 0.7);
-    // On your own (dark) bubble the green would vanish: use its light tone.
-    final cs = Theme.of(context).colorScheme;
-    final accent = ink.computeLuminance() > 0.5 ? cs.primaryContainer : cs.primary;
+    final accent = Theme.of(context).colorScheme.primary;
     return ConstrainedBox(
       constraints: const BoxConstraints(minWidth: 240, maxWidth: 360),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
