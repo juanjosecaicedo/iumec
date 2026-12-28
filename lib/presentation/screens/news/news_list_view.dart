@@ -1,18 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../core/di/injection.dart';
-import '../../../domain/entities/news.dart';
 import '../../../domain/entities/news_live_event.dart';
 import '../../providers/member_session_provider.dart';
 import '../../providers/news_engagement_provider.dart';
 import '../../providers/news_provider.dart';
-import '../../widgets/daily_challenge/adaptive/challenge_breakpoints.dart';
-import '../../widgets/news/news_comments_sheet.dart';
 import '../../widgets/news/news_feed.dart';
 import '../../widgets/news/news_filter_chips.dart';
 import '../../widgets/news/news_list_app_bar.dart';
 import '../../widgets/news/news_live_mixin.dart';
-import 'news_detail_screen.dart';
+import '../../widgets/news/news_navigation.dart';
 
 class NewsListView extends StatefulWidget {
   const NewsListView({super.key});
@@ -71,14 +68,6 @@ class _NewsListViewState extends State<NewsListView> with NewsLiveMixin {
     _news.setCategory(key, memberId: _memberId, documentNumber: _document);
   }
 
-  void _open(News news) => Navigator.of(context).push<void>(
-    MaterialPageRoute(builder: (_) => NewsDetailScreen.page(newsId: news.id, initialNews: news)),
-  );
-
-  /// On a large screen the detail already has the comments beside the news.
-  void _comment(News news) =>
-      ChallengeBreakpoints.isWide(MediaQuery.sizeOf(context).width) ? _open(news) : showNewsComments(context, news);
-
   @override
   Widget build(BuildContext context) {
     final selected = context.select<NewsProvider, String>((p) => p.selectedCategory);
@@ -91,7 +80,12 @@ class _NewsListViewState extends State<NewsListView> with NewsLiveMixin {
         children: [
           NewsFilterChips(selected: selected, onSelected: _filter),
           Expanded(
-            child: NewsFeed(onRefresh: _refresh, onLoadMore: _loadMore, onOpen: _open, onComment: _comment),
+            child: NewsFeed(
+              onRefresh: _refresh,
+              onLoadMore: _loadMore,
+              onOpen: (news) => openNews(context, news),
+              onComment: (news) => openNewsComments(context, news),
+            ),
           ),
         ],
       ),

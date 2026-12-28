@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../../core/di/injection.dart';
 import '../../../core/l10n/app_strings.dart';
@@ -66,14 +67,14 @@ class NewsEngagementBar extends StatelessWidget {
               onPressed: () => _run(context, provider.toggleLike(news)),
             ),
             NewsActionButton(
-              icon: Icons.chat_bubble_outline_rounded,
+              icon: LucideIcons.messageCircle,
               count: e.commentsCount,
               tooltip: context.tr('Comentar'),
               onPressed: onComment,
             ),
             Builder(
               builder: (context) => NewsActionButton(
-                icon: Icons.send_outlined,
+                icon: LucideIcons.share,
                 tooltip: context.tr('Compartir'),
                 onPressed: () => shareNews(context, news, provider),
               ),

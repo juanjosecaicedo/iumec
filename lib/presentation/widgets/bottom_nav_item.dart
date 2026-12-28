@@ -12,6 +12,9 @@ class BottomNavItem extends StatelessWidget {
   final String label;
   final ValueChanged<int> onTap;
 
+  /// Draws the icon when no font has it, instead of [icon] and [activeIcon].
+  final Widget Function(bool selected, Color color)? glyph;
+
   /// Shown over the icon when more than zero (messages not read).
   final int badge;
 
@@ -24,6 +27,7 @@ class BottomNavItem extends StatelessWidget {
     required this.label,
     required this.onTap,
     this.badge = 0,
+    this.glyph,
   });
 
   @override
@@ -59,7 +63,8 @@ class BottomNavItem extends StatelessWidget {
                   child: Badge.count(
                     count: badge,
                     isLabelVisible: badge > 0,
-                    child: Icon(isSelected ? activeIcon : icon, size: 25, color: color),
+                    child: glyph?.call(isSelected, color) ??
+                        Icon(isSelected ? activeIcon : icon, size: 25, color: color),
                   ),
                 ),
               ),

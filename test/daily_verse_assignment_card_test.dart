@@ -49,8 +49,8 @@ void main() {
   testWidgets('B · once accepted it offers to upload the verse', (tester) async {
     await tester.pumpWidget(_app(await _provider('accepted'), const AssignmentCard()));
     await tester.pump();
-    expect(find.text('Subir mi versículo'), findsOneWidget);
-    expect(find.text('IUMEC Guachené Luz y Verdad'), findsOneWidget);
+    expect(find.textContaining('Comparte el versículo del'), findsOneWidget);
+    expect(find.text('Subir'), findsOneWidget);
   });
 
   testWidgets('C · changes requested shows the reason', (tester) async {

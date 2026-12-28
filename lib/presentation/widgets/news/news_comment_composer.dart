@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import '../../../core/utils/emoji_text.dart';
 import '../../../domain/entities/news_comment.dart';
 import '../../providers/news_comments_provider.dart';
 import 'news_comment_box.dart';
+import 'news_emoji_text.dart';
 
 /// Writes a comment or a reply, at the bottom of the comments.
 class NewsCommentComposer extends StatefulWidget {
@@ -16,7 +18,7 @@ class NewsCommentComposer extends StatefulWidget {
 }
 
 class _NewsCommentComposerState extends State<NewsCommentComposer> {
-  final _controller = TextEditingController();
+  final _controller = EmojiTextController();
   final _ownFocus = FocusNode();
   late final NewsCommentsProvider _comments = context.read<NewsCommentsProvider>();
   NewsComment? _answered;
@@ -44,17 +46,6 @@ class _NewsCommentComposerState extends State<NewsCommentComposer> {
     super.dispose();
   }
 
-  void _insert(String emoji) {
-    final text = _controller.text;
-    final at = _controller.selection;
-    final start = at.isValid ? at.start : text.length;
-    final end = at.isValid ? at.end : text.length;
-    _controller.value = TextEditingValue(
-      text: text.replaceRange(start, end, emoji),
-      selection: TextSelection.collapsed(offset: start + emoji.length),
-    );
-  }
-
   Future<void> _send() async {
     final text = _controller.text.trim();
     if (text.isEmpty) return;
@@ -80,7 +71,7 @@ class _NewsCommentComposerState extends State<NewsCommentComposer> {
       focus: _focus,
       replyingTo: p.replyTo,
       onCancelReply: () => p.setReplyTo(null),
-      onEmoji: _insert,
+      onEmoji: (emoji) => insertAtCursor(_controller, emoji),
       onSend: p.sending ? null : _send,
     );
   }

@@ -33,6 +33,7 @@ class NewsProvider extends ChangeNotifier {
   bool get isEmpty => !_loading && _error == null && _items.isEmpty;
   String get searchQuery => _searchQuery;
   String get selectedCategory => _selectedCategory;
+  bool get isFiltered => _searchQuery.isNotEmpty || _selectedCategory != allFilter;
   bool get _isCategory => _selectedCategory != allFilter && _selectedCategory != savedFilter;
 
   static const allFilter = 'all';

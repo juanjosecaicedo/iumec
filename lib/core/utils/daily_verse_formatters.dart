@@ -14,6 +14,12 @@ const dailyVerseReactionLabel = {
   'praise': 'Gloria',
 };
 
+/// The verse between quotes, also when it already came with its own.
+String quotedVerse(String text) {
+  final quoted = RegExp(r'^["“”«](.*)["“”»]$', dotAll: true).firstMatch(text.trim());
+  return '“${(quoted?[1] ?? text).trim()}”';
+}
+
 /// Compact relative time ("ahora", "5 min", "3 h", "2 d", "24/11").
 String dailyVerseRelativeTime(DateTime? date, {DateTime? now, String justNow = 'ahora'}) {
   if (date == null) return '';

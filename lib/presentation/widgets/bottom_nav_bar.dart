@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/app_strings.dart';
 import 'bottom_nav_item.dart';
+import 'chat_glyph.dart';
 import 'chat_unread_builder.dart';
 import 'floating_nav_surface.dart';
 import 'navigation_tab_indices.dart';
@@ -70,6 +71,7 @@ class BottomNavBar extends StatelessWidget {
                   currentIndex: currentIndex,
                   icon: Icons.chat_bubble_outline,
                   activeIcon: Icons.chat_bubble,
+                  glyph: (selected, color) => ChatGlyph(filled: selected, size: 25, color: color),
                   label: context.tr('Chat'),
                   badge: unread,
                   onTap: onTap,
