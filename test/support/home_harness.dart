@@ -126,7 +126,7 @@ class FakeChallenge extends _Fake implements DailyChallengeProvider {
   final bool pending;
   FakeChallenge({required this.pending});
   @override
-  Future<void> load() async {}
+  Future<void> load({bool silent = false}) async {}
   @override
   DailyChallengeToday get today => DailyChallengeToday(
     date: DateTime(2026, 12, 28),
@@ -163,6 +163,7 @@ class FakeWordSearch extends _Fake implements WordSearchMapProvider {
         worldTitle: 'El Éxodo',
         difficulty: 'easy',
         playable: true,
+        starsMissing: 0,
       ),
       currentWorldId: 1,
       worlds: [

@@ -54,7 +54,7 @@ class HomeAgendaRow extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '$title, ${DateFormat.jm(locale).format(date)}',
+                    '$title, ${DateFormat('h:mm a', locale).format(date)}',
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: LuminaFaithDesignSystem.interText(15, weight: FontWeight.w600, height: 1.4),

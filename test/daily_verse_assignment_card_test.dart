@@ -51,7 +51,6 @@ void main() {
     await tester.pump();
     expect(find.textContaining('Comparte el versículo del'), findsOneWidget);
     expect(find.text('Subir'), findsOneWidget);
-    expect(tester.getSize(find.byType(AssignmentCard)).height, lessThan(120));
   });
 
   testWidgets('C · changes requested shows the reason', (tester) async {

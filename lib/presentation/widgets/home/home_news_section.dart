@@ -7,9 +7,9 @@ import '../../../domain/entities/news_live_event.dart';
 import '../../providers/member_session_provider.dart';
 import '../../providers/news_engagement_provider.dart';
 import '../../providers/news_provider.dart';
-import '../news/news_live_mixin.dart';
 import '../news/news_navigation.dart';
 import '../news_card.dart';
+import 'home_news_live.dart';
 import 'home_section_header.dart';
 
 /// The latest news, live, as in their own feed.
@@ -21,24 +21,20 @@ class HomeNewsSection extends StatefulWidget {
   State<HomeNewsSection> createState() => _HomeNewsSectionState();
 }
 
-class _HomeNewsSectionState extends State<HomeNewsSection> with NewsLiveMixin {
+class _HomeNewsSectionState extends State<HomeNewsSection> {
   /// The feed shares its list: while it is filtered or loading, the home keeps
   /// the last news it had.
   List<News> _latest = const [];
 
-  @override
-  void onNewsLive(NewsLiveEvent event) {
-    final member = sl<MemberSessionProvider>().profile;
-    switch (event.change) {
-      case NewsLiveChange.engagement || NewsLiveChange.comments:
-        for (final news in _latest.where((n) => n.id == event.newsId)) {
-          sl<NewsEngagementProvider>().applyLive(news, event, memberId: member?.id);
-        }
-      case NewsLiveChange.removed:
-        setState(() => _latest = _latest.where((n) => n.id != event.newsId).toList());
-        context.read<NewsProvider>().remove(event.newsId);
-      case NewsLiveChange.entry || NewsLiveChange.connected:
-        settle(_refreshLive);
+  void _onLive(NewsLiveEvent event) {
+    if (event.change == NewsLiveChange.removed) {
+      setState(() => _latest = _latest.where((n) => n.id != event.newsId).toList());
+      context.read<NewsProvider>().remove(event.newsId);
+      return;
+    }
+    final memberId = sl<MemberSessionProvider>().profile?.id;
+    for (final news in _latest.where((n) => n.id == event.newsId)) {
+      sl<NewsEngagementProvider>().applyLive(news, event, memberId: memberId);
     }
   }
 
@@ -56,12 +52,16 @@ class _HomeNewsSectionState extends State<HomeNewsSection> with NewsLiveMixin {
     if (!news.loading && news.error == null && !news.isFiltered) {
       _latest = news.items.take(HomeNewsSection.maxPosts).toList();
     }
-    if (_latest.isEmpty) return const SizedBox.shrink();
+    // Only members have the WebSocket: a visitor's phone does not open one.
+    final isMember = context.select<MemberSessionProvider, bool>((p) => p.profile != null);
+    final live = isMember ? HomeNewsLive(onEvent: _onLive, onRefresh: _refreshLive) : const SizedBox.shrink();
+    if (_latest.isEmpty) return live;
     return Padding(
       padding: const EdgeInsets.only(top: 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          live,
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: HomeSectionHeader(

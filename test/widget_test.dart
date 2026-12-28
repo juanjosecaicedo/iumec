@@ -5,6 +5,7 @@ import 'package:iumec/core/di/injection.dart';
 import 'package:iumec/main.dart';
 import 'package:iumec/presentation/widgets/adaptive_navigation_rail.dart';
 import 'package:iumec/presentation/widgets/bottom_nav_bar.dart';
+import 'package:iumec/presentation/widgets/home/home_body.dart';
 import 'package:iumec/presentation/widgets/sidebar/app_docked_sidebar.dart';
 
 void main() {
@@ -22,7 +23,7 @@ void main() {
 
     await tester.pumpWidget(const IumecApp());
 
-    expect(find.text('Bienvenidos a Casa'), findsOneWidget);
+    expect(find.byType(HomeBody), findsOneWidget);
     expect(find.text('IUMEC'), findsOneWidget);
     expect(find.text('Acciones Rápidas'), findsNothing);
     expect(find.byIcon(Icons.menu), findsOneWidget);
@@ -139,7 +140,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
 
       expect(find.text('Eventos e Inscripciones'), findsNothing);
-      expect(find.text('Bienvenidos a Casa'), findsOneWidget);
+      expect(find.byType(HomeBody), findsOneWidget);
 
       final popScopeOnHome = tester.widget<PopScope>(popScopeFinder);
       expect(popScopeOnHome.canPop, isTrue);
