@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../domain/entities/worship_chat_conversation.dart';
 import '../../chat/chat_section_title.dart';
+import '../../member_avatar/avatar_ring.dart';
+import '../../member_avatar/precache_avatars.dart';
 import 'worship_chat_tile.dart';
 
 /// The chats by kind: teams, channels, direct messages and schedules.
@@ -19,6 +21,12 @@ class WorshipChatSections extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Pictures of the first chats ready before they are drawn.
+    precacheAvatars(
+      context,
+      chats.take(30).map((c) => c.photoUrl ?? c.avatarUrl),
+      AvatarRing.innerSize(44),
+    );
     final groups = [
       ('Mis equipos', chats.where((c) => c.isTeam).toList()),
       ('Canales', chats.where((c) => c.isChannel).toList()),

@@ -1,17 +1,20 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../../../core/cache/avatar_cache_manager.dart';
+import '../../member_avatar/avatar_ring.dart';
 
 /// Initials in a circle: neutral by default, or filled with the person's own
 /// [color] (chat avatars), with white or black initials, whichever reads better.
 /// With [avatarUrl] (the member's photo or pack avatar) the picture shows instead.
+/// With [ring], a border in the person's [color] goes around it (chats).
 class WorshipAvatar extends StatelessWidget {
   final String name;
   final double size;
   final Color? color;
   final String? avatarUrl;
+  final bool ring;
 
-  const WorshipAvatar(this.name, {super.key, this.size = 40, this.color, this.avatarUrl});
+  const WorshipAvatar(this.name, {super.key, this.size = 40, this.color, this.avatarUrl, this.ring = false});
 
   String get _initials {
     final parts = name
@@ -26,6 +29,13 @@ class WorshipAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (ring) {
+      return AvatarRing(
+        size: size,
+        color: color ?? Theme.of(context).colorScheme.outlineVariant,
+        builder: (inner) => WorshipAvatar(name, size: inner, color: color, avatarUrl: avatarUrl),
+      );
+    }
     final url = avatarUrl;
     if (url == null || url.isEmpty) return _initialsCircle(context);
     return ClipOval(
@@ -37,6 +47,9 @@ class WorshipAvatar extends StatelessWidget {
         width: size,
         height: size,
         fit: BoxFit.cover,
+        // Cached pictures show at once, without fading in again.
+        fadeInDuration: Duration.zero,
+        fadeOutDuration: Duration.zero,
         placeholder: (context, _) => _initialsCircle(context),
         errorWidget: (context, _, _) => _initialsCircle(context),
       ),

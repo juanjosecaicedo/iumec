@@ -28,6 +28,7 @@ class ChatReactionsList extends StatelessWidget {
               r.name,
               size: 38,
               color: r.color == null ? null : parseHexColor(r.color!),
+              ring: true,
               avatarUrl: r.avatarUrl,
             ),
             title: Text(r.isBy(memberId) ? context.tr('Tú') : r.name),

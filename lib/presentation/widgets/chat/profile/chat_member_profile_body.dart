@@ -24,6 +24,7 @@ class ChatMemberProfileBody extends StatelessWidget {
       size: 168,
       color: color == null ? null : parseHexColor(color),
       avatarUrl: photo,
+      ring: true,
     );
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 28, 20, 28),
