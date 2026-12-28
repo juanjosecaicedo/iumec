@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:intl/intl.dart';
 import 'package:iumec/core/utils/daily_verse_formatters.dart';
 import 'package:iumec/core/utils/next_service.dart';
 import 'package:iumec/domain/entities/church.dart';
@@ -78,19 +79,34 @@ void main() {
     expect(HomeAgendaSection.shortChurch('IUMEC'), 'IUMEC');
   });
 
+  testWidgets('a date weeks away shows its month', (tester) async {
+    final far = DateTime.now().add(const Duration(days: 40));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: HomeAgendaRow(date: far, title: 'Campamento', place: '', onTap: () {}),
+        ),
+      ),
+    );
+    final month = DateFormat.MMM('es_CO').format(far).replaceAll('.', '').toLowerCase();
+    expect(find.text(month), findsOneWidget);
+  });
+
   testWidgets('a row tells the day, the time and the place', (tester) async {
+    final today = DateTime.now();
+    final soon = DateTime(today.year, today.month, today.day + 1, 18);
     await tester.pumpWidget(
       MaterialApp(
         locale: const Locale('es'),
         supportedLocales: const [Locale('es')],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
         home: Scaffold(
-          body: HomeAgendaRow(date: DateTime(2026, 12, 29, 18), title: 'Culto', place: 'Guachené', onTap: () {}),
+          body: HomeAgendaRow(date: soon, title: 'Culto', place: 'Guachené', onTap: () {}),
         ),
       ),
     );
-    expect(find.text('mar'), findsOneWidget);
-    expect(find.text('29'), findsOneWidget);
+    expect(find.text(DateFormat.E('es_CO').format(soon).replaceAll('.', '').toLowerCase()), findsOneWidget);
+    expect(find.text('${soon.day}'), findsOneWidget);
     expect(find.textContaining('Culto, 6:00'), findsOneWidget);
   });
 

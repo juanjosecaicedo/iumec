@@ -16,7 +16,12 @@ class HomeAgendaRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final locale = AppStrings.of(context).isEnglish ? 'en' : 'es_CO';
-    final weekday = DateFormat.E(locale).format(date).replaceAll('.', '').toLowerCase();
+    // Within a week the weekday is enough; later on, the month tells more.
+    final isSoon = date.difference(DateTime.now()).inDays < 7;
+    final over = (isSoon ? DateFormat.E(locale) : DateFormat.MMM(locale))
+        .format(date)
+        .replaceAll('.', '')
+        .toLowerCase();
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusMd),
@@ -37,7 +42,7 @@ class HomeAgendaRow extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      weekday,
+                      over,
                       style: LuminaFaithDesignSystem.interText(12, height: 1.15, color: cs.onSurfaceVariant),
                     ),
                     Text(

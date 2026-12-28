@@ -25,7 +25,8 @@ class DailyVerseHomeCardFooter extends StatelessWidget {
         child: Container(
           constraints: const BoxConstraints(minHeight: 56),
           padding: const EdgeInsets.fromLTRB(8, 8, 10, 8),
-          child: Row(
+          // Little room or large text: the name matters more than the label.
+          child: LayoutBuilder(builder: (context, constraints) => Row(
             children: [
               if (verse.hasVideo) DailyVerseVideoThumb(url: verse.thumbnailUrl) else const SizedBox(width: 4),
               const SizedBox(width: 10),
@@ -51,13 +52,14 @@ class DailyVerseHomeCardFooter extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              Text(
-                context.tr(verse.hasVideo ? 'Ver historia' : 'Leer historia'),
-                style: LuminaFaithDesignSystem.interText(14, weight: FontWeight.w600),
-              ),
+              if (constraints.maxWidth >= MediaQuery.textScalerOf(context).scale(230))
+                Text(
+                  context.tr(verse.hasVideo ? 'Ver historia' : 'Leer historia'),
+                  style: LuminaFaithDesignSystem.interText(14, weight: FontWeight.w600),
+                ),
               Icon(Icons.chevron_right_rounded, size: 20, color: cs.onSurface),
             ],
-          ),
+          )),
         ),
       ),
     );

@@ -46,7 +46,7 @@ class HomeDailyVerseSection extends StatelessWidget {
     final verse = context.watch<DailyVerseProvider>();
     if (verse.isOptedOut) return const SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsets.only(top: 16),
+      padding: const EdgeInsets.only(top: 12),
       child: DailyVerseHomeCard(
         today: verse.today,
         isLoading: verse.loading,
