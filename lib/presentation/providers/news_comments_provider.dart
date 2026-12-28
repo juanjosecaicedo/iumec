@@ -28,6 +28,7 @@ class NewsCommentsProvider extends ChangeNotifier with SafeNotifierMixin {
   bool _stale = false;
   String? _error;
   NewsComment? _replyTo;
+  final Set<int> _openThreads = {};
 
   List<NewsComment> get items => _items;
   bool get loading => _loading;
@@ -37,6 +38,14 @@ class NewsCommentsProvider extends ChangeNotifier with SafeNotifierMixin {
   bool get hasMore => _page < _lastPage;
   String? get error => _error;
   NewsComment? get replyTo => _replyTo;
+
+  /// Whether the replies of [comment] are shown; they start folded.
+  bool isOpen(NewsComment comment) => _openThreads.contains(comment.id);
+
+  void toggleReplies(NewsComment comment) {
+    if (!_openThreads.remove(comment.id)) _openThreads.add(comment.id);
+    notifyListeners();
+  }
 
   Future<void> open(int newsId) {
     _newsId = newsId;
@@ -107,7 +116,10 @@ class NewsCommentsProvider extends ChangeNotifier with SafeNotifierMixin {
 
   /// Returns an error message, or null when posted.
   Future<String?> send(String body) => _run(() async {
-    await _post(_newsId, body: body.trim(), parentId: _replyTo?.id);
+    final answered = _replyTo;
+    await _post(_newsId, body: body.trim(), parentId: answered?.id);
+    // One's own reply must be in sight.
+    if (answered != null) _openThreads.add(answered.parentId ?? answered.id);
     _replyTo = null;
   });
 

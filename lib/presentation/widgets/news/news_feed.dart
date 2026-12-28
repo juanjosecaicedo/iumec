@@ -16,9 +16,16 @@ class NewsFeed extends StatelessWidget {
 
   final Future<void> Function() onRefresh;
   final VoidCallback onLoadMore;
-  final void Function(News news, {bool openComments}) onOpen;
+  final ValueChanged<News> onOpen;
+  final ValueChanged<News> onComment;
 
-  const NewsFeed({super.key, required this.onRefresh, required this.onLoadMore, required this.onOpen});
+  const NewsFeed({
+    super.key,
+    required this.onRefresh,
+    required this.onLoadMore,
+    required this.onOpen,
+    required this.onComment,
+  });
 
   bool _onScroll(ScrollNotification scroll) {
     if (scroll.metrics.axis == Axis.vertical && scroll.metrics.extentAfter < 400) onLoadMore();
@@ -66,11 +73,7 @@ class NewsFeed extends StatelessWidget {
             NewsImageCache.warm(p.items.skip(index + 1).take(NewsImageCache.ahead).map((n) => n.imageUrl));
             return ChallengeReadable(
               maxWidth: postWidth,
-              child: NewsCard(
-                news: news,
-                onTap: () => onOpen(news),
-                onComment: () => onOpen(news, openComments: true),
-              ),
+              child: NewsCard(news: news, onTap: () => onOpen(news), onComment: () => onComment(news)),
             );
           },
         ),

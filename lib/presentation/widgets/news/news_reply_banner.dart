@@ -11,28 +11,30 @@ class NewsReplyBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final muted = Theme.of(context).colorScheme.onSurfaceVariant;
-    return Row(
-      children: [
-        Expanded(
-          child: Text(
-            context.tr('Respondiendo a {name}').replaceAll('{name}', name),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: LuminaFaithDesignSystem.interText(14, color: muted),
-          ),
+    final cs = Theme.of(context).colorScheme;
+    return ColoredBox(
+      color: cs.surfaceContainer,
+      child: Padding(
+        padding: const EdgeInsets.only(left: 16, right: 4),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                context.tr('Respondiendo a {name}').replaceAll('{name}', name),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: LuminaFaithDesignSystem.interText(13, color: cs.onSurfaceVariant),
+              ),
+            ),
+            IconButton(
+              tooltip: context.tr('Cancelar'),
+              onPressed: onCancel,
+              color: cs.onSurfaceVariant,
+              icon: const Icon(Icons.close_rounded, size: 20),
+            ),
+          ],
         ),
-        TextButton(
-          onPressed: onCancel,
-          style: TextButton.styleFrom(
-            foregroundColor: muted,
-            minimumSize: const Size(44, 44),
-            padding: const EdgeInsets.symmetric(horizontal: 10),
-            textStyle: LuminaFaithDesignSystem.interText(14, weight: FontWeight.w600),
-          ),
-          child: Text(context.tr('Cancelar')),
-        ),
-      ],
+      ),
     );
   }
 }

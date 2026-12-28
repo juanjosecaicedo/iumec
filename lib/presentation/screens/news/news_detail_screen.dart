@@ -4,16 +4,14 @@ import '../../../core/di/injection.dart';
 import '../../../domain/entities/news.dart';
 import '../../../domain/entities/news_live_event.dart';
 import '../../providers/member_session_provider.dart';
-import '../../providers/news_comments_provider.dart';
 import '../../providers/news_detail_provider.dart';
 import '../../providers/news_engagement_provider.dart';
-import '../../widgets/news/news_comment_composer.dart';
 import '../../widgets/news/news_detail_app_bar.dart';
 import '../../widgets/news/news_detail_body.dart';
 import '../../widgets/news/news_live_mixin.dart';
 import '../../widgets/news/news_state_message.dart';
 
-/// A news entry with its comments. Build it with [page].
+/// A news entry and the way to its comments. Build it with [page].
 class NewsDetailScreen extends StatefulWidget {
   final int newsId;
   final News? initialNews;
@@ -21,12 +19,9 @@ class NewsDetailScreen extends StatefulWidget {
 
   const NewsDetailScreen._({required this.newsId, this.initialNews, required this.openComments});
 
-  /// The screen with the providers it needs.
-  static Widget page({required int newsId, News? initialNews, bool openComments = false}) => MultiProvider(
-    providers: [
-      ChangeNotifierProvider(create: (_) => sl<NewsDetailProvider>()),
-      ChangeNotifierProvider(create: (_) => sl<NewsCommentsProvider>()..open(newsId)),
-    ],
+  /// The screen with the provider it needs.
+  static Widget page({required int newsId, News? initialNews, bool openComments = false}) => ChangeNotifierProvider(
+    create: (_) => sl<NewsDetailProvider>(),
     child: NewsDetailScreen._(newsId: newsId, initialNews: initialNews, openComments: openComments),
   );
 
@@ -53,21 +48,14 @@ class _NewsDetailScreenState extends State<NewsDetailScreen> with NewsLiveMixin 
 
   @override
   void onNewsLive(NewsLiveEvent event) {
-    if (event.change == NewsLiveChange.connected) return settle(_refreshLive);
+    if (event.change == NewsLiveChange.connected) return settle(_load);
     if (event.newsId != widget.newsId) return;
     final news = context.read<NewsDetailProvider>().news ?? widget.initialNews;
     if (news != null) {
       sl<NewsEngagementProvider>().applyLive(news, event, memberId: sl<MemberSessionProvider>().profile?.id);
     }
-    if (event.change != NewsLiveChange.engagement) settle(_refreshLive);
+    if (event.change != NewsLiveChange.engagement) settle(_load);
   }
-
-  void _refreshLive() {
-    _load();
-    context.read<NewsCommentsProvider>().refreshLive();
-  }
-
-  Future<void> _refresh() => Future.wait([_load(), context.read<NewsCommentsProvider>().refresh()]);
 
   @override
   Widget build(BuildContext context) {
@@ -78,19 +66,7 @@ class _NewsDetailScreenState extends State<NewsDetailScreen> with NewsLiveMixin 
     return Scaffold(
       appBar: const NewsDetailAppBar(),
       body: switch (news) {
-        final News item => Column(
-          children: [
-            Expanded(
-              child: NewsDetailBody(
-                news: item,
-                openComments: widget.openComments,
-                onRefresh: _refresh,
-                onChanged: _load,
-              ),
-            ),
-            NewsCommentComposer(onSent: _load),
-          ],
-        ),
+        final News item => NewsDetailBody(news: item, openComments: widget.openComments, onRefresh: _load),
         _ when error != null => NewsStateMessage(title: error, onRetry: _load),
         _ => const Center(child: CircularProgressIndicator()),
       },

@@ -10,9 +10,10 @@ import 'news_comment_like.dart';
 /// Avatar, who wrote it and when, the text, its actions and a small heart.
 class NewsCommentTile extends StatelessWidget {
   final NewsComment comment;
+  final bool isReply;
   final VoidCallback onChanged;
 
-  const NewsCommentTile({super.key, required this.comment, required this.onChanged});
+  const NewsCommentTile({super.key, required this.comment, this.isReply = false, required this.onChanged});
 
   @override
   Widget build(BuildContext context) {
@@ -23,12 +24,12 @@ class NewsCommentTile extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.only(top: 2),
+          padding: const EdgeInsets.only(top: 8),
           child: MemberAvatarView(
             name: author.name,
             initials: author.initials.isEmpty ? null : author.initials,
             url: author.avatarUrl,
-            size: 34,
+            size: isReply ? 28 : 36,
             background: author.isStaff ? cs.primaryContainer : cs.surfaceContainer,
             foreground: author.isStaff ? cs.primary : cs.onSurface,
           ),
@@ -38,12 +39,13 @@ class NewsCommentTile extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              const SizedBox(height: 6),
               Text.rich(
                 TextSpan(
                   text: comment.isMine ? context.tr('Tú') : author.name,
                   children: [
                     if (author.isStaff)
-                      TextSpan(text: ' · ${context.tr('Equipo')}', style: TextStyle(color: cs.primary)),
+                      TextSpan(text: ' ·\u00A0${context.tr('Equipo')}', style: TextStyle(color: cs.primary)),
                     // Unbroken, so "45 min" never ends in two lines.
                     TextSpan(
                       text: '  ${DiscussionLabels.timeAgo(context, comment.createdAt).replaceAll(' ', '\u00A0')}',
@@ -51,7 +53,7 @@ class NewsCommentTile extends StatelessWidget {
                     ),
                   ],
                 ),
-                style: LuminaFaithDesignSystem.interText(14, weight: FontWeight.w600),
+                style: LuminaFaithDesignSystem.interText(13, weight: FontWeight.w600),
               ),
               Text(comment.body, style: LuminaFaithDesignSystem.interText(15, height: 1.4)),
               NewsCommentActions(comment: comment, onChanged: onChanged),

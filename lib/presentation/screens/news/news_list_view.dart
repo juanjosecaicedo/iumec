@@ -6,6 +6,8 @@ import '../../../domain/entities/news_live_event.dart';
 import '../../providers/member_session_provider.dart';
 import '../../providers/news_engagement_provider.dart';
 import '../../providers/news_provider.dart';
+import '../../widgets/daily_challenge/adaptive/challenge_breakpoints.dart';
+import '../../widgets/news/news_comments_sheet.dart';
 import '../../widgets/news/news_feed.dart';
 import '../../widgets/news/news_filter_chips.dart';
 import '../../widgets/news/news_list_app_bar.dart';
@@ -69,11 +71,13 @@ class _NewsListViewState extends State<NewsListView> with NewsLiveMixin {
     _news.setCategory(key, memberId: _memberId, documentNumber: _document);
   }
 
-  void _open(News news, {bool openComments = false}) => Navigator.of(context).push<void>(
-    MaterialPageRoute(
-      builder: (_) => NewsDetailScreen.page(newsId: news.id, initialNews: news, openComments: openComments),
-    ),
+  void _open(News news) => Navigator.of(context).push<void>(
+    MaterialPageRoute(builder: (_) => NewsDetailScreen.page(newsId: news.id, initialNews: news)),
   );
+
+  /// On a large screen the detail already has the comments beside the news.
+  void _comment(News news) =>
+      ChallengeBreakpoints.isWide(MediaQuery.sizeOf(context).width) ? _open(news) : showNewsComments(context, news);
 
   @override
   Widget build(BuildContext context) {
@@ -87,7 +91,7 @@ class _NewsListViewState extends State<NewsListView> with NewsLiveMixin {
         children: [
           NewsFilterChips(selected: selected, onSelected: _filter),
           Expanded(
-            child: NewsFeed(onRefresh: _refresh, onLoadMore: _loadMore, onOpen: _open),
+            child: NewsFeed(onRefresh: _refresh, onLoadMore: _loadMore, onOpen: _open, onComment: _comment),
           ),
         ],
       ),

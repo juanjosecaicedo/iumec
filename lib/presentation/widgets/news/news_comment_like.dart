@@ -24,12 +24,12 @@ class NewsCommentLike extends StatelessWidget {
         radius: 24,
         onTap: p.sending ? null : () => runNewsCommentAction(context, p.toggleLike(comment)),
         child: ConstrainedBox(
-          constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+          constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(comment.isLiked ? Icons.favorite_rounded : Icons.favorite_border_rounded, size: 17, color: color),
+              Icon(comment.isLiked ? Icons.favorite_rounded : Icons.favorite_border_rounded, size: 18, color: color),
               if (comment.likesCount > 0)
                 Text('${comment.likesCount}', style: LuminaFaithDesignSystem.interText(12, color: color)),
             ],
