@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import '../../../design_system.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/churches_provider.dart';
 import '../../providers/statistics_provider.dart';
@@ -22,13 +21,13 @@ class HomeAdminMetricsSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        const SizedBox(height: 16),
         HomeSectionHeader(
           title: context.tr('Panel Administrativo'),
           onAction: stats.load,
           actionLabel: context.tr('Actualizar'),
         ),
         AdminStatisticsDashboard(stats: stats, churches: churches),
-        const SizedBox(height: LuminaFaithDesignSystem.spaceLg),
       ],
     );
   }

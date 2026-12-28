@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
+import '../worship/chat/reactions/chat_emoji_style.dart';
 
 /// Emojis to add to the comment with one tap.
 class NewsQuickEmojis extends StatelessWidget {
@@ -26,7 +27,7 @@ class NewsQuickEmojis extends StatelessWidget {
               child: SizedBox(
                 height: 44,
                 child: Center(
-                  child: Text(emoji, textScaler: TextScaler.noScaling, style: const TextStyle(fontSize: 25, height: 1.2)),
+                  child: Text(emoji, textScaler: TextScaler.noScaling, style: chatEmojiStyle(25)),
                 ),
               ),
             ),

@@ -32,12 +32,13 @@ class DailyVerseEngagementProvider extends ChangeNotifier with SafeNotifierMixin
     required DailyVerseViewer viewer,
     required DailyVerseEngagementConfig config,
     DailyVerseEngagementSummary? initial,
+    bool refreshNow = true,
   }) {
     _verseId = verseId;
     _viewer = viewer;
     _config = config;
     if (initial != null) _summary = initial;
-    refresh();
+    if (refreshNow) refresh();
   }
 
   Future<void> refresh() async {
@@ -93,6 +94,7 @@ class DailyVerseEngagementProvider extends ChangeNotifier with SafeNotifierMixin
       reactions: counts,
       reactionsTotal: total,
       commentsCount: _summary.commentsCount,
+      sharesCount: _summary.sharesCount,
       myReaction: next,
     );
   }

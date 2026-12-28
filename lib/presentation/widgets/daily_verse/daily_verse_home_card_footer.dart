@@ -1,85 +1,65 @@
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
-import '../../../core/utils/media_cache_key.dart';
+import '../../../design_system.dart';
 import '../../../domain/entities/daily_verse.dart';
+import 'daily_verse_video_thumb.dart';
 
+/// Opens the story: the video's picture, who shares the verse and their church.
 class DailyVerseHomeCardFooter extends StatelessWidget {
   final DailyVerse verse;
+  final VoidCallback onOpen;
 
-  const DailyVerseHomeCardFooter({super.key, required this.verse});
+  const DailyVerseHomeCardFooter({super.key, required this.verse, required this.onOpen});
 
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final textColor = cs.onSurface;
-    final hasThumb = verse.thumbnailUrl != null && verse.thumbnailUrl!.trim().isNotEmpty;
-
-    return Row(
-      children: [
-        if (hasThumb) ...[
-          ClipRRect(
-            borderRadius: BorderRadius.circular(8),
-            child: SizedBox(
-              width: 34,
-              height: 34,
-              child: CachedNetworkImage(
-                imageUrl: verse.thumbnailUrl!,
-                // Signed S3 link: same file, new signature on every response.
-                cacheKey: stableMediaCacheKey(verse.thumbnailUrl!),
-                fit: BoxFit.cover,
-                errorWidget: (_, _, _) => Container(
-                  color: textColor.withValues(alpha: 0.15),
-                  child: Icon(LucideIcons.video, size: 14, color: textColor),
+    final name = verse.memberName?.trim() ?? '';
+    final church = verse.memberChurchName?.trim() ?? '';
+    return Material(
+      color: cs.surfaceContainer,
+      borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusLg),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onOpen,
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 56),
+          padding: const EdgeInsets.fromLTRB(8, 8, 10, 8),
+          child: Row(
+            children: [
+              if (verse.hasVideo) DailyVerseVideoThumb(url: verse.thumbnailUrl) else const SizedBox(width: 4),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (name.isNotEmpty)
+                      Text(
+                        name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: LuminaFaithDesignSystem.interText(14, weight: FontWeight.w600, height: 1.3),
+                      ),
+                    if (church.isNotEmpty)
+                      Text(
+                        church,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: LuminaFaithDesignSystem.interText(13, height: 1.3, color: cs.onSurfaceVariant),
+                      ),
+                  ],
                 ),
               ),
-            ),
-          ),
-          const SizedBox(width: 10),
-        ],
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (verse.memberName != null && verse.memberName!.trim().isNotEmpty)
-                Text(
-                  verse.memberName!,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(color: textColor, fontSize: 12, fontWeight: FontWeight.w600),
-                ),
-              if (verse.memberChurchName != null && verse.memberChurchName!.trim().isNotEmpty)
-                Text(
-                  verse.memberChurchName!,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(color: cs.onSurfaceVariant, fontSize: 11),
-                ),
-            ],
-          ),
-        ),
-        const SizedBox(width: 8),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-          decoration: BoxDecoration(
-            color: Colors.transparent,
-            borderRadius: BorderRadius.circular(999),
-            border: Border.all(color: cs.outline),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
+              const SizedBox(width: 8),
               Text(
                 context.tr(verse.hasVideo ? 'Ver historia' : 'Leer historia'),
-                style: TextStyle(color: textColor, fontSize: 12, fontWeight: FontWeight.bold),
+                style: LuminaFaithDesignSystem.interText(14, weight: FontWeight.w600),
               ),
-              const SizedBox(width: 4),
-              Icon(LucideIcons.chevronRight, size: 14, color: textColor),
+              Icon(Icons.chevron_right_rounded, size: 20, color: cs.onSurface),
             ],
           ),
         ),
-      ],
+      ),
     );
   }
 }

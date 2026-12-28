@@ -12,6 +12,7 @@ Future<DailyVerseEngagementProvider?> createStoryEngagement({
   required DailyVerseProvider? dailyVerseProvider,
   int? memberId,
   String? documentNumber,
+  bool refreshNow = true,
 }) async {
   if (!today.supportsEngagement) return null;
   final hasMember = memberId != null || (documentNumber?.trim().isNotEmpty ?? false);
@@ -26,5 +27,6 @@ Future<DailyVerseEngagementProvider?> createStoryEngagement({
       ),
       config: today.appConfig.engagement,
       initial: today.engagement,
+      refreshNow: refreshNow,
     );
 }

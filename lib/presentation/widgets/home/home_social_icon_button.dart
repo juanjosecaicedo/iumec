@@ -28,10 +28,10 @@ class HomeSocialIconButton extends StatelessWidget {
         },
         customBorder: const CircleBorder(),
         child: Container(
-          width: 36,
-          height: 36,
+          width: 44,
+          height: 44,
           decoration: BoxDecoration(color: bgColor, shape: BoxShape.circle),
-          child: Center(child: FaIcon(icon, color: iconColor, size: 14)),
+          child: Center(child: FaIcon(icon, color: iconColor, size: 18)),
         ),
       ),
     );

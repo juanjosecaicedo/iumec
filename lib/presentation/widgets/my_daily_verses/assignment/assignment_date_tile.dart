@@ -13,17 +13,17 @@ class AssignmentDateTile extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     final (month, day) = DailyVerseDates.tile(assignedDate, english: AppStrings.of(context).isEnglish);
     return Container(
-      width: 56,
-      height: 60,
+      width: 48,
+      height: 48,
       decoration: BoxDecoration(
         color: cs.onInverseSurface.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text(month, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: cs.onInverseSurface.withValues(alpha: 0.8))),
-          Text(day, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, height: 1.15, color: cs.onInverseSurface)),
+          Text(month.toLowerCase(), style: TextStyle(fontSize: 12, height: 1.15, fontWeight: FontWeight.w600, color: cs.onInverseSurface.withValues(alpha: 0.8))),
+          Text(day, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, height: 1.15, color: cs.onInverseSurface)),
         ],
       ),
     );

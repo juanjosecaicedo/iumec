@@ -8,6 +8,7 @@ import '../../providers/daily_verse_provider.dart';
 import '../../providers/events_provider.dart';
 import '../../providers/member_session_provider.dart';
 import '../../providers/my_appointments_provider.dart';
+import '../../providers/news_engagement_provider.dart';
 import '../../providers/news_provider.dart';
 import '../../providers/statistics_provider.dart';
 import '../../providers/worship_next_service_provider.dart';
@@ -22,6 +23,13 @@ Future<void> loadHomeData(BuildContext context, {bool refresh = false}) async {
   final statsProvider = context.read<StatisticsProvider>();
   final appointments = sl<MyAppointmentsProvider>();
 
+  Future<void> loadNews() async {
+    // The home shows every news, whatever was last searched in the feed.
+    if (newsProvider.isFiltered) newsProvider.reset();
+    await newsProvider.loadFirst(memberId: member?.id, documentNumber: member?.documentNumber);
+    sl<NewsEngagementProvider>().syncAll(newsProvider.items);
+  }
+
   final futures = <Future>[
     churchesProvider.loadChurches(),
     eventsProvider.loadEvents(forceRefresh: refresh),
@@ -31,7 +39,7 @@ Future<void> loadHomeData(BuildContext context, {bool refresh = false}) async {
       documentNumber: member?.documentNumber,
       forceRefresh: refresh,
     ),
-    newsProvider.loadFirst(documentNumber: member?.documentNumber),
+    loadNews(),
     if (member != null)
       refresh
           ? appointments.refresh(member.id)

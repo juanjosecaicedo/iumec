@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../core/l10n/app_strings.dart';
+import 'chat_glyph.dart';
 import 'chat_unread_builder.dart';
 import 'navigation_tab_indices.dart';
 
@@ -58,8 +59,8 @@ class AdaptiveNavigationRail extends StatelessWidget {
               label: Text(context.tr('Citas')),
             ),
             NavigationRailDestination(
-              icon: Badge.count(count: unread, isLabelVisible: unread > 0, child: const Icon(Icons.chat_bubble_outline)),
-              selectedIcon: Badge.count(count: unread, isLabelVisible: unread > 0, child: const Icon(Icons.chat_bubble)),
+              icon: Badge.count(count: unread, isLabelVisible: unread > 0, child: const ChatGlyph()),
+              selectedIcon: Badge.count(count: unread, isLabelVisible: unread > 0, child: const ChatGlyph(filled: true)),
               label: Text(context.tr('Chat')),
             ),
           ],

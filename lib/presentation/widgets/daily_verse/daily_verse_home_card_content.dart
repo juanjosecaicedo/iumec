@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import '../../../core/utils/daily_verse_formatters.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/daily_verse.dart';
-import '../../../domain/entities/daily_verse_engagement.dart';
+import 'daily_verse_home_actions.dart';
 import 'daily_verse_home_card_footer.dart';
 import 'daily_verse_home_card_header.dart';
-import 'daily_verse_home_metrics_bar.dart';
 import 'daily_verse_theme_helper.dart';
 
 class DailyVerseHomeCardContent extends StatelessWidget {
@@ -12,69 +12,46 @@ class DailyVerseHomeCardContent extends StatelessWidget {
   final DailyVerse verse;
   final ValueChanged<DailyVerseToday> onOpenStory;
 
-  const DailyVerseHomeCardContent({
-    super.key,
-    required this.state,
-    required this.verse,
-    required this.onOpenStory,
-  });
+  const DailyVerseHomeCardContent({super.key, required this.state, required this.verse, required this.onOpenStory});
 
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final align = DailyVerseThemeHelper.resolveTextAlign(verse.themeAlignment);
-    final crossAlign = DailyVerseThemeHelper.resolveCrossAxisAlignment(verse.themeAlignment);
-    final verseStyle = DailyVerseThemeHelper.resolveVerseTextStyle(
-      fontKey: verse.themeFont,
-      color: cs.onSurface,
-      fontSize: 16.5,
-      fontWeight: FontWeight.w600,
-      height: 1.4,
-    );
-    final showMetrics = state.engagement != null || state.supportsEngagement;
+    final hasActions = state.engagement != null || state.supportsEngagement;
+    void open() => onOpenStory(state);
 
-    return InkWell(
-      onTap: () => onOpenStory(state),
-      borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusLg),
-      child: Container(
-        width: double.infinity,
-        decoration: BoxDecoration(
-          color: cs.surface,
-          borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusLg),
-          border: Border.all(color: cs.outlineVariant),
-        ),
-        padding: const EdgeInsets.all(18),
-        child: Column(
-          crossAxisAlignment: crossAlign,
-          children: [
-            DailyVerseHomeCardHeader(state: state, verse: verse),
-            const SizedBox(height: 14),
-            SizedBox(
-              width: double.infinity,
-              child: Text(
-                '“${verse.verseText}”',
-                textAlign: align,
-                maxLines: 4,
+    return Material(
+      color: cs.surface,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        side: BorderSide(color: cs.outlineVariant),
+        borderRadius: BorderRadius.circular(LuminaFaithDesignSystem.radiusLg),
+      ),
+      child: InkWell(
+        onTap: open,
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(18, 18, 18, hasActions ? 6 : 18),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              DailyVerseHomeCardHeader(state: state, verse: verse),
+              const SizedBox(height: 14),
+              Text(
+                quotedVerse(verse.verseText),
+                maxLines: 7,
                 overflow: TextOverflow.ellipsis,
-                style: verseStyle,
+                style: DailyVerseThemeHelper.resolveVerseTextStyle(
+                  fontKey: verse.themeFont,
+                  color: cs.onSurface,
+                  fontSize: 22,
+                  height: 1.35,
+                ),
               ),
-            ),
-            const SizedBox(height: 10),
-            SizedBox(
-              width: double.infinity,
-              child: Text(
-                verse.displayReference,
-                textAlign: align,
-                style: TextStyle(color: cs.onSurfaceVariant, fontSize: 13, fontWeight: FontWeight.w700),
-              ),
-            ),
-            const SizedBox(height: 14),
-            DailyVerseHomeCardFooter(verse: verse),
-            if (showMetrics)
-              DailyVerseHomeMetricsBar(
-                summary: state.engagement ?? const DailyVerseEngagementSummary(),
-              ),
-          ],
+              const SizedBox(height: 16),
+              DailyVerseHomeCardFooter(verse: verse, onOpen: open),
+              if (hasActions) DailyVerseHomeActions(key: ValueKey(verse.id), today: state),
+            ],
+          ),
         ),
       ),
     );

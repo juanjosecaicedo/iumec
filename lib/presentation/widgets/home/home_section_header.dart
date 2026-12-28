@@ -1,49 +1,39 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/app_strings.dart';
+import '../../../design_system.dart';
 
+/// Title of a part of the home and, across from it, the way to all of it.
 class HomeSectionHeader extends StatelessWidget {
   final String title;
   final VoidCallback? onAction;
   final String? actionLabel;
 
-  const HomeSectionHeader({
-    super.key,
-    required this.title,
-    this.onAction,
-    this.actionLabel,
-  });
+  const HomeSectionHeader({super.key, required this.title, this.onAction, this.actionLabel});
 
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final resolvedActionLabel = actionLabel ?? context.tr('Ver todos');
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 10, top: 4),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(
-            title,
-            style: Theme.of(context).textTheme.headlineSmall!.copyWith(
-              color: cs.onSurface,
-              fontWeight: FontWeight.bold,
-              fontSize: 12,
-            ),
+    return Row(
+      children: [
+        Expanded(
+          child: Semantics(
+            header: true,
+            child: Text(title, style: LuminaFaithDesignSystem.titleText(20, color: cs.onSurface)),
           ),
-          if (onAction != null)
-            GestureDetector(
-              onTap: onAction,
-              child: Text(
-                resolvedActionLabel,
-                style: Theme.of(context).textTheme.labelMedium!.copyWith(
-                  color: cs.onSurface,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 12,
-                ),
-              ),
+        ),
+        if (onAction != null)
+          TextButton(
+            onPressed: onAction,
+            style: TextButton.styleFrom(
+              foregroundColor: cs.onSurfaceVariant,
+              minimumSize: const Size(44, 44),
+              padding: const EdgeInsets.only(left: 12),
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              textStyle: LuminaFaithDesignSystem.interText(14, weight: FontWeight.w600),
             ),
-        ],
-      ),
+            child: Text(actionLabel ?? context.tr('Ver todos')),
+          ),
+      ],
     );
   }
 }

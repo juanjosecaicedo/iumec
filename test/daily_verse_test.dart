@@ -515,7 +515,7 @@ void main() {
     );
 
     testWidgets(
-      'DailyVerseHomeCard displays reactions, comments and shares counts',
+      'DailyVerseHomeCard offers to like, comment and share, with the totals',
       (tester) async {
         final summary = DailyVerseEngagementSummaryModel.fromJson({
           'reactions': {'love': 30, 'amen': 12},
@@ -557,10 +557,9 @@ void main() {
 
         expect(find.text('42'), findsOneWidget);
         expect(find.text('12'), findsOneWidget);
-        expect(find.text('8'), findsOneWidget);
-        expect(find.byIcon(LucideIcons.heart), findsOneWidget);
+        expect(find.byIcon(Icons.favorite_rounded), findsOneWidget);
         expect(find.byIcon(LucideIcons.messageCircle), findsOneWidget);
-        expect(find.byIcon(LucideIcons.share2), findsOneWidget);
+        expect(find.byIcon(LucideIcons.share), findsOneWidget);
       },
     );
 

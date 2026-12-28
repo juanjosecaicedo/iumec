@@ -6,6 +6,7 @@ import '../course_discussion/discussion_labels.dart';
 import '../member_avatar/member_avatar_view.dart';
 import 'news_comment_actions.dart';
 import 'news_comment_like.dart';
+import 'news_emoji_text.dart';
 
 /// Avatar, who wrote it and when, the text, its actions and a small heart.
 class NewsCommentTile extends StatelessWidget {
@@ -55,7 +56,10 @@ class NewsCommentTile extends StatelessWidget {
                 ),
                 style: LuminaFaithDesignSystem.interText(13, weight: FontWeight.w600),
               ),
-              Text(comment.body, style: LuminaFaithDesignSystem.interText(15, height: 1.4)),
+              Text.rich(
+                TextSpan(children: emojiSpans(comment.body)),
+                style: LuminaFaithDesignSystem.interText(15, height: 1.4),
+              ),
               NewsCommentActions(comment: comment, onChanged: onChanged),
             ],
           ),

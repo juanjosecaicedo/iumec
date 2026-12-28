@@ -16,9 +16,6 @@ class HomeSocialChannelsCard extends StatelessWidget {
     final churches = context.watch<ChurchesProvider>().churches;
     final urls = resolveSocialUrls(appConfig, churches);
 
-    return Padding(
-      padding: const EdgeInsets.only(top: 8),
-      child: Center(child: HomeSocialLinksRow(urls: urls)),
-    );
+    return Center(child: HomeSocialLinksRow(urls: urls));
   }
 }

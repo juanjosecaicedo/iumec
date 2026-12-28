@@ -57,7 +57,7 @@ class HomeSocialLinksRow extends StatelessWidget {
           HomeSocialIconButton(
             icon: ch.$1,
             iconColor: ch.$2,
-            bgColor: ch.$2.withValues(alpha: ch.$3 * 0.6),
+            bgColor: Theme.of(context).colorScheme.surfaceContainer,
             url: ch.$4,
             tooltip: ch.$5,
           ),
