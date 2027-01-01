@@ -13,6 +13,7 @@ import '../../presentation/screens/daily_challenge/competition/daily_challenge_c
 import '../../presentation/screens/daily_challenge/daily_challenge_routes.dart';
 import '../../presentation/screens/daily_challenge/daily_challenge_shell_screen.dart';
 import '../../presentation/screens/daily_challenge/friends/friends_challenge_screen.dart';
+import '../../presentation/screens/event_store/my_purchases_shell_screen.dart';
 import '../../presentation/screens/kids/kids_shell_screen.dart';
 import '../../presentation/screens/news/news_detail_screen.dart';
 import '../../presentation/screens/prayer_requests_shell_screen.dart';
@@ -76,6 +77,9 @@ class NotificationNavigationService {
     } else if (type != null && type.startsWith('kids_checkin_')) {
       // A teacher's call, a pickup to review or a child handed over.
       await _push((_) => const KidsShellScreen());
+    } else if (type == 'event_order') {
+      // Sent, cancelled by the church, or expired without being picked up.
+      await _push((_) => const MyPurchasesShellScreen());
     } else if (type != null && type.startsWith('prayer_')) {
       // Someone prayed, encouraged, an urgent request or a renewal reminder.
       await _openPrayerWall();
