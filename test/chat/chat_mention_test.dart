@@ -33,6 +33,12 @@ void main() {
       'mentions': [{'type': 'member', 'id': 9, 'name': 'Ana Pérez'}],
     })!;
     expect(message.mentions.single.id, 9);
+    final everyone = WorshipChatMessageModel.tryFromJson({
+      ...msgJson(2, '@todos ensayo'),
+      'mentions': [{'type': 'all', 'id': 0, 'name': 'todos'}],
+    })!;
+    expect(everyone.mentions.single.isEveryone, isTrue);
+    expect(splitChatMentions(everyone.body, everyone.mentions).first.mention?.isEveryone, isTrue);
     final chat = WorshipChatConversationModel.fromJson({'id': 3, 'unread_count': 2, 'unread_mentions': 1});
     expect(chat.unreadMentions, 1);
   });

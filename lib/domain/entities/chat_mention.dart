@@ -1,7 +1,8 @@
 /// Someone mentioned with @ in a group message, as in WhatsApp; also who can
 /// be picked from the list that opens on typing @.
 class ChatMention {
-  /// `member` or `user` (staff).
+  /// `member`, `user` (staff), or `all`: @todos, the whole group, as in
+  /// WhatsApp (only the group's leaders get it).
   final String type;
   final int id;
   final String name;
@@ -12,6 +13,8 @@ class ChatMention {
 
   /// What the API needs to save the mention.
   Map<String, Object> toJson() => {'type': type, 'id': id};
+
+  bool get isEveryone => type == 'all';
 
   bool same(ChatMention other) => type == other.type && id == other.id;
 }
