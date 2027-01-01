@@ -3,6 +3,7 @@ import 'package:iumec/domain/entities/prayer_request.dart';
 import 'package:iumec/domain/entities/prayer_request_page.dart';
 import 'package:iumec/domain/entities/testimony.dart';
 import 'package:iumec/domain/repositories/prayer_request_repository.dart';
+import 'package:iumec/domain/repositories/prayer_wall_repository.dart';
 import 'package:iumec/domain/repositories/testimony_repository.dart';
 import 'package:iumec/domain/usecases/archive_prayer_request_usecase.dart';
 import 'package:iumec/domain/usecases/create_prayer_request_usecase.dart';
@@ -18,7 +19,7 @@ import 'package:iumec/presentation/providers/prayer_requests_provider.dart';
 import 'package:iumec/presentation/providers/testimonies_provider.dart';
 import 'support/home_harness.dart';
 
-class _Prayers implements PrayerRequestRepository {
+class _Prayers implements PrayerRequestRepository, PrayerWallRepository {
   List<PrayerRequest> items = [homePrayer(id: 5), homePrayer(id: 4)];
   bool fails = false;
 

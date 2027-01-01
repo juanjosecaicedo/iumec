@@ -8,6 +8,7 @@ import 'package:iumec/presentation/widgets/news/news_photo.dart';
 import 'package:iumec/presentation/widgets/news_card.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:iumec/presentation/widgets/home/home_prayer_card.dart';
 import 'support/home_harness.dart';
 
 void main() {
@@ -73,6 +74,19 @@ void main() {
     await show(tester, await homeHarness(community: community));
     expect(find.text('Anónimo'), findsOneWidget);
     expect(find.text('Marta Lucía Mina'), findsNothing);
+  });
+
+  testWidgets('on a small phone with large text, the cards still fit', (tester) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 1.6;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await show(tester, await homeHarness());
+    tester.view.physicalSize = Size(320 * tester.view.devicePixelRatio, 6000 * tester.view.devicePixelRatio);
+    addTearDown(tester.view.reset);
+    await tester.pump();
+    final card = tester.getRect(find.byType(HomePrayerCard));
+    final button = tester.getRect(find.text('Estoy orando'));
+    expect(button.top, greaterThan(tester.getRect(find.text('Marta Lucía Mina')).bottom));
+    expect(button.right, lessThan(card.right));
   });
 
   testWidgets('with neither, the whole section goes away', (tester) async {
