@@ -3,6 +3,7 @@ import '../../../../core/l10n/app_strings.dart';
 import '../../../../core/utils/worship_chat_time.dart';
 import '../../../../domain/entities/worship_chat_conversation.dart';
 import '../common/worship_badge.dart';
+import 'select/chat_selected_mark.dart';
 import 'worship_chat_leading.dart';
 import 'worship_chat_tile_texts.dart';
 
@@ -10,9 +11,12 @@ class WorshipChatTile extends StatelessWidget {
   final WorshipChatConversation chat;
   final VoidCallback onTap;
 
-  /// Pressing and holding, or a right click: the chat's options.
+  /// Pressing and holding, or a right click: picks the chat, as in WhatsApp.
   final VoidCallback? onLongPress;
-  const WorshipChatTile({super.key, required this.chat, required this.onTap, this.onLongPress});
+
+  /// Picked: a green row and a check over the picture.
+  final bool selected;
+  const WorshipChatTile({super.key, required this.chat, required this.onTap, this.onLongPress, this.selected = false});
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +25,9 @@ class WorshipChatTile extends StatelessWidget {
         ? context.tr('Conversación')
         : chat.name!;
     final at = chat.lastMessageAt ?? chat.latestMessage?.createdAt;
-    return InkWell(
+    return Semantics(
+      selected: selected,
+      child: InkWell(
       onTap: onTap,
       onLongPress: onLongPress,
       onSecondaryTap: onLongPress,
@@ -33,7 +39,7 @@ class WorshipChatTile extends StatelessWidget {
         ),
         child: Row(
           children: [
-            WorshipChatLeading(chat, name: name),
+            ChatSelectedMark(selected: selected, child: WorshipChatLeading(chat, name: name)),
             const SizedBox(width: 12),
             Expanded(child: WorshipChatTileTexts(chat, name: name)),
             const SizedBox(width: 8),
@@ -62,6 +68,7 @@ class WorshipChatTile extends StatelessWidget {
           ],
         ),
       ),
+    ),
     );
   }
 }

@@ -4,6 +4,7 @@ import '../../../../domain/entities/worship_chat_conversation.dart';
 import '../../chat/chat_section_title.dart';
 import '../../member_avatar/avatar_ring.dart';
 import '../../member_avatar/precache_avatars.dart';
+import 'select/chat_selection.dart';
 import 'worship_chat_tile.dart';
 
 /// The chats by kind: teams, channels, direct messages and schedules.
@@ -12,15 +13,15 @@ class WorshipChatSections extends StatelessWidget {
   final int? selectedId;
   final ValueChanged<WorshipChatConversation> onOpen;
 
-  /// Pressing and holding a chat: offers to delete it.
-  final ValueChanged<WorshipChatConversation>? onDelete;
+  /// The chats picked by pressing and holding.
+  final ChatSelection? selection;
 
   const WorshipChatSections({
     super.key,
     required this.chats,
     required this.onOpen,
     this.selectedId,
-    this.onDelete,
+    this.selection,
   });
 
   @override
@@ -53,14 +54,20 @@ class WorshipChatSections extends StatelessWidget {
       itemBuilder: (context, i) {
         final row = rows[i];
         if (row is! WorshipChatConversation) return ChatSectionTitle('$row');
+        final pick = selection;
+        final picked = pick?.has(row.id) ?? false;
+        final cs = Theme.of(context).colorScheme;
         return ColoredBox(
-          color: row.id == selectedId
-              ? Theme.of(context).colorScheme.surfaceContainerHigh
+          color: picked
+              ? cs.primaryContainer
+              : row.id == selectedId
+              ? cs.surfaceContainerHigh
               : Colors.transparent,
           child: WorshipChatTile(
             chat: row,
-            onTap: () => onOpen(row),
-            onLongPress: onDelete == null ? null : () => onDelete!(row),
+            selected: picked,
+            onTap: () => pick != null && pick.active ? pick.toggle(row.id) : onOpen(row),
+            onLongPress: pick == null ? null : () => pick.toggle(row.id),
           ),
         );
       },

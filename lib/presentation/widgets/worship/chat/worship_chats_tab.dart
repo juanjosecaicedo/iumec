@@ -7,6 +7,7 @@ import '../../../../domain/entities/worship_chat_conversation.dart';
 import '../../../providers/worship_chats_provider.dart';
 import '../../../screens/worship/worship_chat_screen.dart';
 import '../common/worship_master_detail.dart';
+import 'member_chat_settings_loader.dart';
 import 'worship_chats_pane.dart';
 
 class WorshipChatsTab extends StatefulWidget {
@@ -52,9 +53,7 @@ class _WorshipChatsTabState extends State<WorshipChatsTab> {
 
   Future<void> _start() async {
     if (!mounted) return;
-    loadMemberChatSettings().then((s) {
-      if (mounted) setState(() => _settings = s);
-    });
+    loadMemberChatSettings().then((s) { if (mounted) setState(() => _settings = s); });
     await _provider.load();
     final id = widget.initialConversationId;
     final chat = id == null ? null : _provider.items.where((c) => c.id == id).firstOrNull;

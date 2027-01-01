@@ -4,7 +4,7 @@ import '../../../../core/l10n/app_strings.dart';
 import '../../../../domain/entities/worship_chat_conversation.dart';
 import '../../../providers/worship_chats_provider.dart';
 import '../../prayer_requests/prayer_empty_error_view.dart';
-import 'worship_chat_delete.dart';
+import 'select/chat_selection.dart';
 import 'worship_chat_sections.dart';
 import 'worship_chats_live.dart';
 
@@ -16,11 +16,15 @@ class WorshipChatList extends StatelessWidget {
   final int? selectedId;
   final ValueChanged<WorshipChatConversation> onOpen;
 
+  /// The chats picked by pressing and holding.
+  final ChatSelection? selection;
+
   const WorshipChatList({
     super.key,
     required this.provider,
     required this.onOpen,
     this.selectedId,
+    this.selection,
   });
 
   @override
@@ -60,11 +64,14 @@ class WorshipChatList extends StatelessWidget {
                         ),
                       ],
                     )
-                  : WorshipChatSections(
-                      chats: p.items,
-                      selectedId: selectedId,
-                      onOpen: onOpen,
-                      onDelete: (chat) => askDeleteChat(context, chat, p),
+                  : ListenableBuilder(
+                      listenable: selection ?? p,
+                      builder: (context, _) => WorshipChatSections(
+                        chats: p.items,
+                        selectedId: selectedId,
+                        onOpen: onOpen,
+                        selection: selection,
+                      ),
                     ),
             );
           },
