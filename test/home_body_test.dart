@@ -8,6 +8,7 @@ import 'package:iumec/presentation/widgets/news/news_photo.dart';
 import 'package:iumec/presentation/widgets/news_card.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:iumec/presentation/widgets/home/home_prayer_card.dart';
 import 'support/home_harness.dart';
 
 void main() {
@@ -41,7 +42,8 @@ void main() {
     await show(tester, await homeHarness());
     double top(String text) => tester.getTopLeft(find.textContaining(text).first).dy;
     final order = [
-      'Comparte el versículo del', 'Versículo del día', 'Sopa bíblica', 'Próximos encuentros', 'Noticias',
+      'Comparte el versículo del', 'Versículo del día', 'Sopa bíblica', 'Próximos encuentros', 'Oración y testimonios',
+      'Ver todas las peticiones', 'Ver todos los testimonios', 'Noticias',
     ].map(top).toList();
     expect(order, [...order]..sort());
     expect(find.text('Completado'), findsOneWidget);
@@ -58,6 +60,48 @@ void main() {
     expect((photo.left, photo.right), (16, 390 - 16));
   });
 
+  testWidgets('a member prays for the latest request from the home', (tester) async {
+    await show(tester, await homeHarness());
+    expect(find.text('12 están orando'), findsOneWidget);
+    await tester.tap(find.text('Estoy orando'));
+    await tester.pump();
+    expect(find.text('13 están orando'), findsOneWidget);
+    expect(find.text('Orando'), findsOneWidget);
+  });
+
+  testWidgets('who asked to be anonymous is not named', (tester) async {
+    final community = FakeCommunity()..prayer = homePrayer(visibility: 'anonymous');
+    await show(tester, await homeHarness(community: community));
+    expect(find.text('Anónimo'), findsOneWidget);
+    expect(find.text('Marta Lucía Mina'), findsNothing);
+  });
+
+  testWidgets('on a small phone with large text, the cards still fit', (tester) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 1.6;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await show(tester, await homeHarness());
+    tester.view.physicalSize = Size(320 * tester.view.devicePixelRatio, 6000 * tester.view.devicePixelRatio);
+    addTearDown(tester.view.reset);
+    await tester.pump();
+    final card = tester.getRect(find.byType(HomePrayerCard));
+    final button = tester.getRect(find.text('Estoy orando'));
+    expect(button.top, greaterThan(tester.getRect(find.text('Marta Lucía Mina')).bottom));
+    expect(button.right, lessThan(card.right));
+  });
+
+  testWidgets('with neither, the whole section goes away', (tester) async {
+    final community = FakeCommunity()
+      ..prayer = null
+      ..testimony = null;
+    await show(tester, await homeHarness(community: community));
+    expect(find.text('Oración y testimonios'), findsNothing);
+  });
+
+  testWidgets('the news have no line to the comments', (tester) async {
+    await show(tester, await homeHarness());
+    expect(find.textContaining('Ver los'), findsNothing);
+  });
+
   testWidgets('a question to answer comes with its button', (tester) async {
     await show(tester, await homeHarness(pending: true));
     expect(find.text('Responder ahora'), findsOneWidget);
@@ -68,6 +112,7 @@ void main() {
     await show(tester, await homeHarness(visitor: true));
     expect(find.text('Bienvenidos a Casa'), findsOneWidget);
     expect(find.text('Sopa bíblica'), findsNothing);
+    expect(find.text('Oración y testimonios'), findsNothing);
     expect(find.byType(NewsCard), findsNWidgets(2));
   });
 
