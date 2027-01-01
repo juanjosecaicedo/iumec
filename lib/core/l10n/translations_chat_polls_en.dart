@@ -39,6 +39,7 @@ const Map<String, String> chatPollsEn = {
   'Monoespaciado': 'Monospace',
   'Formato del texto': 'Text formatting',
   'Te mencionaron': 'You were mentioned',
+  'Avisar a todo el grupo': 'Notify the whole group',
   'Eliminar chat': 'Delete chat',
   '¿Eliminar este chat?': 'Delete this chat?',
   'Los mensajes se borrarán solo para ti. Si alguien vuelve a escribir, el chat aparecerá de nuevo.':

@@ -16,7 +16,7 @@ abstract final class ChatMentionModel {
     final avatar = raw['avatar'];
     final color = raw['color'];
     return ChatMention(
-      type: raw['type'] == 'user' ? 'user' : 'member',
+      type: switch (raw['type']) { 'user' => 'user', 'all' => 'all', _ => 'member' },
       id: id,
       name: name,
       avatarUrl: avatar is String && avatar.isNotEmpty ? avatar : null,
