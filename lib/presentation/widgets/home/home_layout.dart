@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../design_system.dart';
 
-/// The home's parts in one column, or in two when there is room: the verse
-/// and the news on the left, the rest beside them.
+/// The home's parts in one column, or in two when there is room: the verse,
+/// the community and the news on the left, the rest beside them.
 class HomeLayout extends StatelessWidget {
   /// From here the two columns fit.
   static const twoColumns = 780.0;
@@ -12,6 +12,9 @@ class HomeLayout extends StatelessWidget {
   /// Over everything, from side to side.
   final Widget top;
   final Widget verse;
+
+  /// Right before the news.
+  final Widget community;
   final Widget news;
 
   /// What goes before the verse on a phone, and after it.
@@ -24,6 +27,7 @@ class HomeLayout extends StatelessWidget {
     super.key,
     required this.top,
     required this.verse,
+    required this.community,
     required this.news,
     required this.before,
     required this.after,
@@ -48,7 +52,7 @@ class HomeLayout extends StatelessWidget {
             constraints: const BoxConstraints(maxWidth: 600),
             // The news go from side to side: their pictures fill the screen.
             child: _column([
-              inset(_column([top, ...before, verse, ...after, admin])),
+              inset(_column([top, ...before, verse, ...after, admin, community])),
               news,
               inset(footer),
             ]),
@@ -65,7 +69,7 @@ class HomeLayout extends StatelessWidget {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(child: _column([verse, news])),
+                  Expanded(child: _column([verse, community, news])),
                   const SizedBox(width: 40),
                   SizedBox(width: _asideWidth, child: _column([...before, ...after, footer])),
                 ],

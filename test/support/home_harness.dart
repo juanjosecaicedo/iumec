@@ -9,7 +9,9 @@ import 'package:iumec/domain/entities/member_profile.dart';
 import 'package:iumec/domain/entities/news.dart';
 import 'package:iumec/domain/entities/news_engagement.dart';
 import 'package:iumec/domain/entities/news_live_event.dart';
+import 'package:iumec/domain/entities/prayer_request.dart';
 import 'package:iumec/domain/entities/public_event.dart';
+import 'package:iumec/domain/entities/testimony.dart';
 import 'package:iumec/domain/entities/word_search_map.dart';
 import 'package:iumec/domain/repositories/news_engagement_repository.dart';
 import 'package:iumec/domain/repositories/news_live_repository.dart';
@@ -24,6 +26,7 @@ import 'package:iumec/presentation/providers/daily_challenge_provider.dart';
 import 'package:iumec/presentation/providers/daily_verse_assignment_provider.dart';
 import 'package:iumec/presentation/providers/daily_verse_provider.dart';
 import 'package:iumec/presentation/providers/events_provider.dart';
+import 'package:iumec/presentation/providers/home_community_provider.dart';
 import 'package:iumec/presentation/providers/loadable.dart';
 import 'package:iumec/presentation/providers/member_birthday_provider.dart';
 import 'package:iumec/presentation/providers/member_session_provider.dart';
@@ -180,6 +183,47 @@ class FakeWordSearch extends _Fake implements WordSearchMapProvider {
   );
 }
 
+class FakeCommunity extends _Fake implements HomeCommunityProvider {
+  @override
+  PrayerRequest? prayer = homePrayer();
+  @override
+  Testimony? testimony = const Testimony(
+    id: 3,
+    churchId: 4,
+    title: 'Dios abrió la puerta del trabajo',
+    content: 'Después de ocho meses de oración, esta semana firmé contrato. Gracias a cada hermano que oró conmigo.',
+    category: 'provision',
+    encouragementsCount: 8,
+    authorName: 'Edinson Balanta',
+  );
+  @override
+  bool get praying => false;
+  @override
+  bool get encouraging => false;
+  @override
+  Future<void> load(int memberId) async {}
+  @override
+  Future<bool> togglePray() async {
+    prayer = prayer?.copyWith(hasPrayed: true, prayersCount: 13);
+    notifyListeners();
+    return true;
+  }
+}
+
+PrayerRequest homePrayer({int id = 5, String visibility = 'public', String status = 'active'}) => PrayerRequest(
+  id: id,
+  churchId: 4,
+  title: 'Por la cirugía de mi mamá este lunes',
+  description: 'Les pido que oren por los médicos y por su recuperación. Confiamos en que Dios está con ella.',
+  visibility: visibility,
+  visibilityLabel: '',
+  status: status,
+  statusLabel: '',
+  prayersCount: 12,
+  categoryLabel: 'Salud',
+  authorName: 'Marta Lucía Mina',
+);
+
 class _Live implements NewsLiveRepository {
   @override
   Stream<NewsLiveEvent> watch() => const Stream.empty();
@@ -232,7 +276,13 @@ const homeMember = MemberProfile(
 );
 
 /// The real home over made-up data. Undo it with `sl.reset()`.
-Future<Widget> homeHarness({bool visitor = false, bool pending = false, FakeNewsFeed? news, String? image}) async {
+Future<Widget> homeHarness({
+  bool visitor = false,
+  bool pending = false,
+  FakeNewsFeed? news,
+  FakeCommunity? community,
+  String? image,
+}) async {
   final session = FakeMember(visitor ? null : homeMember);
   final repository = FakeAssignmentsRepository();
   if (!visitor && !pending) repository.response = assignmentResponse('accepted');
@@ -245,6 +295,7 @@ Future<Widget> homeHarness({bool visitor = false, bool pending = false, FakeNews
     ..registerSingleton<MemberBirthdayProvider>(FakeBirthday())
     ..registerSingleton<DailyChallengeProvider>(FakeChallenge(pending: pending))
     ..registerSingleton<WordSearchMapProvider>(FakeWordSearch())
+    ..registerSingleton<HomeCommunityProvider>(community ?? FakeCommunity())
     ..registerSingleton(WatchNewsUseCase(_Live()))
     ..registerSingleton(
       NewsEngagementProvider(

@@ -834,6 +834,8 @@ import 'package:iumec/presentation/providers/prayer_detail_provider.dart'
     as _i336;
 import 'package:iumec/presentation/providers/prayer_requests_provider.dart'
     as _i868;
+import 'package:iumec/presentation/providers/home_community_provider.dart'
+    as _i1072;
 import 'package:iumec/presentation/providers/prayer_wall_provider.dart'
     as _i783;
 import 'package:iumec/presentation/providers/reading_plans_provider.dart'
@@ -2990,6 +2992,16 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i894.RemoveMemberAvatarUseCase>(),
         gh<_i164.MemberSettingsProvider>(),
         gh<_i23.MemberSessionProvider>(),
+      ),
+    );
+    gh.lazySingleton<_i1072.HomeCommunityProvider>(
+      () => _i1072.HomeCommunityProvider(
+        gh<_i575.GetPrayerRequestsUseCase>(),
+        gh<_i653.GetTestimoniesUseCase>(),
+        gh<_i935.TogglePrayUseCase>(),
+        gh<_i286.EncourageTestimonyUseCase>(),
+        gh<_i868.PrayerRequestsProvider>(),
+        gh<_i617.TestimoniesProvider>(),
       ),
     );
     return this;

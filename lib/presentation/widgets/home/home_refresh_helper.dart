@@ -6,6 +6,7 @@ import '../../providers/churches_provider.dart';
 import '../../providers/daily_challenge_provider.dart';
 import '../../providers/daily_verse_provider.dart';
 import '../../providers/events_provider.dart';
+import '../../providers/home_community_provider.dart';
 import '../../providers/member_session_provider.dart';
 import '../../providers/my_appointments_provider.dart';
 import '../../providers/news_engagement_provider.dart';
@@ -46,6 +47,7 @@ Future<void> loadHomeData(BuildContext context, {bool refresh = false}) async {
           : appointments.loadFirst(member.id),
     if (refresh && isAuthenticated) statsProvider.load(),
     if (member != null) sl<DailyChallengeProvider>().load(),
+    if (member != null && refresh) sl<HomeCommunityProvider>().load(member.id),
     if (member != null) sl<WorshipNextServiceProvider>().load(force: refresh),
   ];
 

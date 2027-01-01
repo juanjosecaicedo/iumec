@@ -7,6 +7,7 @@ import 'home_admin_header_bar.dart';
 import 'home_admin_metrics_section.dart';
 import 'home_agenda_section.dart';
 import 'home_assignment_section.dart';
+import 'home_community_section.dart';
 import 'home_daily_verse_section.dart';
 import 'home_footer.dart';
 import 'home_games_section.dart';
@@ -55,6 +56,7 @@ class HomeBody extends StatelessWidget {
         HomeAgendaSection(onViewSchedules: () => onNavigateToTab(1)),
       ],
       admin: HomeAdminMetricsSection(showMetrics: showAdminMetrics),
+      community: const HomeCommunitySection(),
       news: const HomeNewsSection(),
       footer: const HomeFooter(),
     );

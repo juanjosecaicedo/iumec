@@ -126,6 +126,7 @@ void main() {
                 verse: Text('versículo'),
                 after: [Text('juegos')],
                 admin: SizedBox.shrink(),
+                community: Text('comunidad'),
                 news: Text('noticias'),
                 footer: Text('pie'),
               ),

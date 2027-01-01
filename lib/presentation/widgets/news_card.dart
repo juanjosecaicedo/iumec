@@ -14,8 +14,8 @@ class NewsCard extends StatelessWidget {
   final VoidCallback onTap;
   final VoidCallback onComment;
 
-  /// The picture inside the margins with rounded corners, as the cards of the
-  /// home, instead of from side to side.
+  /// As on the home: the picture inside the margins with rounded corners, and
+  /// no line to the comments.
   final bool framed;
 
   const NewsCard({
@@ -55,7 +55,8 @@ class NewsCard extends StatelessWidget {
             tappable(const EdgeInsets.fromLTRB(16, 2, 16, 8), NewsPostCaption(news: news, large: true)),
           NewsEngagementBar(news: news, onComment: onComment),
           if (hasImage) tappable(const EdgeInsets.fromLTRB(16, 4, 16, 0), NewsPostCaption(news: news)),
-          NewsViewComments(news: news, onPressed: onComment),
+          // On the home, the comments icon is enough.
+          if (framed) const SizedBox(height: 12) else NewsViewComments(news: news, onPressed: onComment),
           const Divider(height: 1),
         ],
       ),
