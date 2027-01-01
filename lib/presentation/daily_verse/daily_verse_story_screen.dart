@@ -1563,16 +1563,6 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                        const SizedBox(height: 4),
-                        Text(
-                          _verse.verseText,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.9),
-                            fontSize: 13,
-                          ),
-                        ),
                       ],
                     ),
                   ),

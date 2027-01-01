@@ -494,10 +494,7 @@ void main() {
           ),
         );
 
-        expect(
-          find.text('“Porque de tal manera amó Dios al mundo”'),
-          findsOneWidget,
-        );
+        expect(find.text('Porque de tal manera amó Dios al mundo'), findsOneWidget);
         expect(find.text('Juan 3:16 · RVR1960'), findsOneWidget);
         expect(find.text('María López'), findsOneWidget);
         expect(find.text('IUMEC Norte'), findsOneWidget);
@@ -718,6 +715,7 @@ void main() {
           ),
           findsOneWidget,
         );
+        expect(find.text('El Señor te bendiga y te guarde'), findsNothing);
 
         // Tap left (< 30% width) -> goes back to Story 1 without duplicating Story 1 open
         await tester.tapAt(Offset(size.width * 0.1, size.height * 0.5));

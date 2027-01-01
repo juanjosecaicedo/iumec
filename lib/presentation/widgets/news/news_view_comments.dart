@@ -10,7 +10,11 @@ class NewsViewComments extends StatelessWidget {
   final News news;
   final VoidCallback onPressed;
 
-  const NewsViewComments({super.key, required this.news, required this.onPressed});
+  const NewsViewComments({
+    super.key,
+    required this.news,
+    required this.onPressed,
+  });
 
   @override
   Widget build(BuildContext context) {

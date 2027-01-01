@@ -15,12 +15,21 @@ class NewsEngagementBar extends StatelessWidget {
   final News news;
   final VoidCallback onComment;
 
-  const NewsEngagementBar({super.key, required this.news, required this.onComment});
+  const NewsEngagementBar({
+    super.key,
+    required this.news,
+    required this.onComment,
+  });
 
-  Future<void> _run(BuildContext context, Future<String?> action, {String? done}) async {
+  Future<void> _run(
+    BuildContext context,
+    Future<String?> action, {
+    String? done,
+  }) async {
     final messenger = ScaffoldMessenger.of(context);
     final message = await action ?? done;
-    if (message != null) messenger.showSnackBar(SnackBar(content: Text(message)));
+    if (message != null)
+      messenger.showSnackBar(SnackBar(content: Text(message)));
   }
 
   @override
@@ -44,8 +53,14 @@ class NewsEngagementBar extends StatelessWidget {
               child: Text(
                 NewsLabels.likes(context, e),
                 style: e.likesCount == 0
-                    ? LuminaFaithDesignSystem.interText(14, color: cs.onSurfaceVariant)
-                    : LuminaFaithDesignSystem.interText(14, weight: FontWeight.w600),
+                    ? LuminaFaithDesignSystem.interText(
+                        12,
+                        color: cs.onSurfaceVariant,
+                      )
+                    : LuminaFaithDesignSystem.interText(
+                        12,
+                        weight: FontWeight.w600,
+                      ),
               ),
             ),
           ],
@@ -54,13 +69,19 @@ class NewsEngagementBar extends StatelessWidget {
     );
   }
 
-  Widget _actions(BuildContext context, NewsEngagementProvider provider, NewsEngagement e) => Row(
+  Widget _actions(
+    BuildContext context,
+    NewsEngagementProvider provider,
+    NewsEngagement e,
+  ) => Row(
     children: [
       Expanded(
         child: Wrap(
           children: [
             NewsActionButton(
-              icon: e.isLiked ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+              icon: e.isLiked
+                  ? Icons.favorite_rounded
+                  : Icons.favorite_border_rounded,
               count: e.likesCount,
               tooltip: context.tr('Me gusta'),
               active: e.isLiked,
@@ -83,7 +104,9 @@ class NewsEngagementBar extends StatelessWidget {
         ),
       ),
       NewsActionButton(
-        icon: e.isSaved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
+        icon: e.isSaved
+            ? Icons.bookmark_rounded
+            : Icons.bookmark_border_rounded,
         tooltip: context.tr(e.isSaved ? 'Quitar de guardadas' : 'Guardar'),
         active: e.isSaved,
         onPressed: () => _run(

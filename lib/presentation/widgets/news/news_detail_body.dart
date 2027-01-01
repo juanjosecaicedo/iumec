@@ -14,14 +14,20 @@ class NewsDetailBody extends StatefulWidget {
   final bool openComments;
   final Future<void> Function() onRefresh;
 
-  const NewsDetailBody({super.key, required this.news, required this.openComments, required this.onRefresh});
+  const NewsDetailBody({
+    super.key,
+    required this.news,
+    required this.openComments,
+    required this.onRefresh,
+  });
 
   @override
   State<NewsDetailBody> createState() => _NewsDetailBodyState();
 }
 
 class _NewsDetailBodyState extends State<NewsDetailBody> {
-  bool get _isWide => ChallengeBreakpoints.isWide(MediaQuery.sizeOf(context).width);
+  bool get _isWide =>
+      ChallengeBreakpoints.isWide(MediaQuery.sizeOf(context).width);
 
   @override
   void initState() {
@@ -37,7 +43,8 @@ class _NewsDetailBodyState extends State<NewsDetailBody> {
   @override
   Widget build(BuildContext context) {
     final news = widget.news;
-    if (_isWide) return NewsDetailSplit(news: news, onRefresh: widget.onRefresh);
+    if (_isWide)
+      return NewsDetailSplit(news: news, onRefresh: widget.onRefresh);
     return RefreshIndicator(
       onRefresh: widget.onRefresh,
       child: SingleChildScrollView(

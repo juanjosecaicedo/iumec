@@ -47,3 +47,5 @@ app.*.map.json
 # Local build configuration (see env/README.md)
 env/*.json
 !env/*.example.json
+# Widget Preview related
+.widget_preview/

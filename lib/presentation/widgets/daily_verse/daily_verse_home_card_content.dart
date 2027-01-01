@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../core/utils/daily_verse_formatters.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/daily_verse.dart';
 import 'daily_verse_home_actions.dart';
@@ -40,7 +39,7 @@ class DailyVerseHomeCardContent extends StatelessWidget {
               SizedBox(
                 width: double.infinity,
                 child: Text(
-                  quotedVerse(verse.verseText),
+                  verse.verseText,
                   textAlign: DailyVerseThemeHelper.resolveTextAlign(verse.themeAlignment),
                   maxLines: 7,
                   overflow: TextOverflow.ellipsis,
