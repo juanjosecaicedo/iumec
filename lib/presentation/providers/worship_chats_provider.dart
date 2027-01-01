@@ -75,26 +75,33 @@ class WorshipChatsProvider extends ChangeNotifier with SafeNotifierMixin {
     }
   }
 
-  /// Deletes [chat] for the member: it leaves the list at once and comes
-  /// back if the server refuses. Returns the error to show, or null.
-  Future<String?> delete(WorshipChatConversation chat) async {
+  /// Deletes the chats [ids] for the member: they leave the list at once,
+  /// and those the server refuses come back. Returns the error to show, or null.
+  Future<String?> deleteAll(List<int> ids) async {
     final delete = _delete;
     if (delete == null) return 'No se pudo eliminar el chat.';
     final before = _items;
-    _items = [for (final c in _items) if (c.id != chat.id) c];
+    _items = [for (final c in _items) if (!ids.contains(c.id)) c];
     notifyListeners();
-    try {
-      await delete(chat.id);
-      return null;
-    } on Failure catch (f) {
-      _items = before;
-      notifyListeners();
-      return f.message;
-    } catch (_) {
-      _items = before;
-      notifyListeners();
-      return 'No se pudo eliminar el chat.';
+    final failed = <int>{};
+    String? error;
+    for (final id in ids) {
+      try {
+        await delete(id);
+      } on Failure catch (f) {
+        failed.add(id);
+        error = f.message;
+      } catch (_) {
+        failed.add(id);
+        error = 'No se pudo eliminar el chat.';
+      }
     }
+    if (failed.isNotEmpty) {
+      final back = before.where((c) => failed.contains(c.id)).toList();
+      _items = [..._items, ...back]..sort((a, b) => before.indexOf(a).compareTo(before.indexOf(b)));
+      notifyListeners();
+    }
+    return error;
   }
 
   void reset() {

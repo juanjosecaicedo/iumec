@@ -40,8 +40,13 @@ const Map<String, String> chatPollsEn = {
   'Formato del texto': 'Text formatting',
   'Eliminar chat': 'Delete chat',
   '¿Eliminar este chat?': 'Delete this chat?',
-  'Sus mensajes se borrarán solo para ti. Si alguien vuelve a escribir, el chat aparecerá de nuevo.':
-      'Its messages will be deleted only for you. If someone writes again, the chat will come back.',
+  'Los mensajes se borrarán solo para ti. Si alguien vuelve a escribir, el chat aparecerá de nuevo.':
+      'The messages will be deleted only for you. If someone writes again, the chat will come back.',
+  'Eliminar chats': 'Delete chats',
+  '¿Eliminar {n} chats?': 'Delete {n} chats?',
+  '{n} chats eliminados': '{n} chats deleted',
+  'Cancelar selección': 'Cancel selection',
+  '{n} seleccionados': '{n} selected',
   'Chat eliminado': 'Chat deleted',
   'No se pudo eliminar el chat.': 'The chat could not be deleted.',
 };
