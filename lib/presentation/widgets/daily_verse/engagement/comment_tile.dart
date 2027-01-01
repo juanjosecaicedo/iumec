@@ -1,7 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../core/utils/daily_verse_formatters.dart';
 import '../../../../domain/entities/daily_verse_engagement.dart';
+import '../../../providers/member_session_provider.dart';
+import '../../member_avatar/member_avatar_view.dart';
 
 class CommentTile extends StatelessWidget {
   final DailyVerseComment comment;
@@ -14,19 +17,27 @@ class CommentTile extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     final name = comment.isMine ? context.tr('Tú') : comment.authorName;
     final when = dailyVerseRelativeTime(comment.createdAt, justNow: context.tr('ahora'));
+    final currentMember = context.select<MemberSessionProvider, ({String? url, String? color})>(
+      (provider) => (url: provider.profile?.avatarUrl, color: provider.profile?.avatarColor),
+    );
+    final avatarUrl = comment.isAnonymous ? null : comment.avatarUrl ?? (comment.isMine ? currentMember.url : null);
+    final avatarColor = comment.isAnonymous
+        ? null
+        : comment.avatarColor ?? (comment.isMine ? currentMember.color : null);
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 10),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          CircleAvatar(
-            radius: 17,
-            backgroundColor: cs.surfaceContainer,
-            child: Text(
-              dailyVerseInitials(comment.authorName),
-              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: cs.onSurface),
-            ),
+          MemberAvatarView(
+            name: comment.authorName,
+            initials: dailyVerseInitials(comment.authorName),
+            url: avatarUrl,
+            color: avatarColor,
+            size: 34,
+            background: cs.surfaceContainer,
+            foreground: cs.onSurface,
           ),
           const SizedBox(width: 10),
           Expanded(
@@ -70,10 +81,7 @@ class CommentTile extends StatelessWidget {
         border: Border.all(color: cs.outlineVariant),
         borderRadius: BorderRadius.circular(8),
       ),
-      child: Text(
-        context.tr('Anónimo'),
-        style: TextStyle(fontSize: 11, color: cs.onSurfaceVariant),
-      ),
+      child: Text(context.tr('Anónimo'), style: TextStyle(fontSize: 11, color: cs.onSurfaceVariant)),
     );
   }
 }

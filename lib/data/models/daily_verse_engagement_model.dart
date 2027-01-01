@@ -50,10 +50,23 @@ class DailyVerseEngagementSummaryModel {
 class DailyVerseCommentModel {
   static DailyVerseComment fromJson(Map<String, dynamic> json) {
     final attrs = (json['attributes'] as Map<String, dynamic>?) ?? json;
+    final authorData = attrs['author'] ?? json['author'];
+    final author = authorData is Map<String, dynamic>
+        ? authorData
+        : const <String, dynamic>{};
+    final isAnonymous = attrs['is_anonymous'] as bool? ?? false;
     return DailyVerseComment(
       id: int.tryParse('${json['id']}') ?? 0,
       authorName: attrs['author_name'] as String? ?? '',
-      isAnonymous: attrs['is_anonymous'] as bool? ?? false,
+      avatarUrl: isAnonymous
+          ? null
+          : attrs['author_avatar_url'] as String? ?? attrs['avatar_url'] as String? ?? author['avatar_url'] as String?,
+      avatarColor: isAnonymous
+          ? null
+          : attrs['author_avatar_color'] as String? ??
+                attrs['avatar_color'] as String? ??
+                author['avatar_color'] as String?,
+      isAnonymous: isAnonymous,
       body: attrs['body'] as String? ?? '',
       isMine: attrs['is_mine'] as bool? ?? false,
       createdAt: DateTime.tryParse(attrs['created_at'] as String? ?? '')?.toLocal(),

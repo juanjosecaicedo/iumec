@@ -60,6 +60,8 @@ class DailyVerseEngagementSummary {
 class DailyVerseComment {
   final int id;
   final String authorName;
+  final String? avatarUrl;
+  final String? avatarColor;
   final bool isAnonymous;
   final String body;
   final bool isMine;
@@ -68,6 +70,8 @@ class DailyVerseComment {
   const DailyVerseComment({
     required this.id,
     required this.authorName,
+    this.avatarUrl,
+    this.avatarColor,
     required this.isAnonymous,
     required this.body,
     required this.isMine,

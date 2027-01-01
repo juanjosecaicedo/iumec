@@ -35,6 +35,8 @@ class LessonCommentModel extends LessonComment {
         memberId: readInt(author['member_id']),
         name: readStr(author['name']) ?? '',
         initials: readStr(author['initials']) ?? '',
+        avatarUrl: readStr(author['avatar_url']),
+        avatarColor: readStr(author['avatar_color']),
         role: readStr(author['role']) ?? 'member',
       ),
       isMine: readBool(json['is_mine']),

@@ -6,6 +6,7 @@ import 'package:iumec/core/l10n/app_localization_delegates.dart';
 import 'package:iumec/core/errors/failures.dart';
 import 'package:iumec/core/utils/daily_verse_formatters.dart';
 import 'package:iumec/core/utils/summary_markup.dart';
+import 'package:iumec/data/models/daily_verse_engagement_model.dart';
 import 'package:iumec/data/models/daily_verse_model.dart';
 import 'package:iumec/data/models/my_daily_verse_model.dart';
 import 'package:iumec/domain/entities/daily_verse.dart';
@@ -127,6 +128,33 @@ void main() {
       expect(page.totals.reactionsTotal, 3);
       expect(page.items.single.stats!.story3Viewers, 4);
       expect(page.items.single.stats!.reactions['love'], 3);
+    });
+
+    test('daily verse comments parse configured author avatar and omit anonymous avatars', () {
+      final visible = DailyVerseCommentModel.fromJson({
+        'id': 1,
+        'attributes': {
+          'author_name': 'Ana',
+          'is_anonymous': false,
+        },
+        'author': {
+          'avatar_url': 'https://example.test/avatars/ana.png',
+          'avatar_color': '#10B981',
+        },
+      });
+      final anonymous = DailyVerseCommentModel.fromJson({
+        'id': 2,
+        'attributes': {
+          'author_name': 'Anónimo',
+          'author': {'avatar_url': 'https://example.test/avatars/hidden.png'},
+          'is_anonymous': true,
+        },
+      });
+
+      expect(visible.avatarUrl, 'https://example.test/avatars/ana.png');
+      expect(visible.avatarColor, '#10B981');
+      expect(anonymous.avatarUrl, isNull);
+      expect(anonymous.avatarColor, isNull);
     });
   });
 

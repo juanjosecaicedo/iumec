@@ -75,7 +75,14 @@ void main() {
       'course_lesson_id': 5,
       'type': 'question',
       'body': '¿Qué es un intervalo?',
-      'author': {'member_id': 1, 'name': 'Rosa Prueba', 'initials': 'RP', 'role': 'member'},
+      'author': {
+        'member_id': 1,
+        'name': 'Rosa Prueba',
+        'initials': 'RP',
+        'avatar_url': 'https://example.test/avatars/rosa.png',
+        'avatar_color': '#10B981',
+        'role': 'member',
+      },
       'is_resolved': true,
       'accepted_reply_id': 15,
       'replies': [
@@ -91,6 +98,8 @@ void main() {
 
     expect(comment.isQuestion, isTrue);
     expect(comment.repliesCount, 1);
+    expect(comment.author.avatarUrl, 'https://example.test/avatars/rosa.png');
+    expect(comment.author.avatarColor, '#10B981');
     expect(comment.replies.single.author.isTutor, isTrue);
     expect(comment.replies.single.isRoot, isFalse);
   });

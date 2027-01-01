@@ -12,6 +12,8 @@ class LessonCommentAuthor {
   final int? memberId;
   final String name;
   final String initials;
+  final String? avatarUrl;
+  final String? avatarColor;
 
   /// member, tutor or staff.
   final String role;
@@ -20,6 +22,8 @@ class LessonCommentAuthor {
     this.memberId,
     required this.name,
     required this.initials,
+    this.avatarUrl,
+    this.avatarColor,
     this.role = 'member',
   });
 
