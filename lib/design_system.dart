@@ -42,12 +42,12 @@ class LuminaFaithDesignSystem {
   static const Color secondary = Color(0xFF404040);
   static const Color onSecondary = Color(0xFFFFFFFF);
   static const Color secondaryContainer = Color(0xFFF5F5F5);
-  static const Color onSecondaryContainer = Color(0xFF0A0A0A);
+  static const Color onSecondaryContainer = Color(0xFF262626);
 
   static const Color tertiary = Color(0xFF737373);
   static const Color onTertiary = Color(0xFFFFFFFF);
   static const Color tertiaryContainer = Color(0xFFF5F5F5);
-  static const Color onTertiaryContainer = Color(0xFF0A0A0A);
+  static const Color onTertiaryContainer = Color(0xFF262626);
 
   static const Color error = Color(0xFFBA1A1A);
   static const Color onError = Color(0xFFFFFFFF);
@@ -60,7 +60,7 @@ class LuminaFaithDesignSystem {
   static const Color onWarningContainer = Color(0xFFE65100);
 
   static const Color background = Color(0xFFFFFFFF);
-  static const Color onBackground = Color(0xFF0A0A0A);
+  static const Color onBackground = Color(0xFF262626);
 
   static const Color surface = Color(0xFFFFFFFF);
   static const Color surfaceDim = Color(0xFFDBDBDB);
@@ -70,7 +70,7 @@ class LuminaFaithDesignSystem {
   static const Color surfaceContainer = Color(0xFFF5F5F5);
   static const Color surfaceContainerHigh = Color(0xFFEFEFEF);
   static const Color surfaceContainerHighest = Color(0xFFEBEBEB);
-  static const Color onSurface = Color(0xFF0A0A0A);
+  static const Color onSurface = Color(0xFF262626);
   static const Color onSurfaceVariant = Color(0xFF737373);
   static const Color surfaceVariant = Color(0xFFEBEBEB);
 
@@ -80,7 +80,7 @@ class LuminaFaithDesignSystem {
   static const Color inverseOnSurface = Color(0xFFF0F1F2);
 
   // Monochrome redesign tokens: white/black UI, green only for active states.
-  static const Color textPrimary = Color(0xFF0A0A0A);
+  static const Color textPrimary = Color(0xFF262626);
   static const Color textSecondary = Color(0xFF737373);
   static const Color surfaceMuted = Color(0xFFF5F5F5);
   static const Color border = Color(0xFFEFEFEF);

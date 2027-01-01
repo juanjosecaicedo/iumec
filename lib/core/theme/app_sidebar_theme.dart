@@ -35,11 +35,11 @@ class AppSidebarTheme extends ThemeExtension<AppSidebarTheme> {
     headerBackground: Color(0xFFFFFFFF),
     activeBackground: Color(0xFFEAF6E1), // Soft IUMEC green fill (active only)
     activeForeground: Color(0xFF2A6C00),
-    textPrimary: Color(0xFF0A0A0A),
+    textPrimary: Color(0xFF262626),
     textSecondary: Color(0xFF737373),
     divider: Color(0xFFEFEFEF),
     scrim: Color(0x73000000),
-    avatarBackground: Color(0xFF0A0A0A),
+    avatarBackground: Color(0xFF262626),
     avatarForeground: Color(0xFFFFFFFF),
     iconBadgeAlpha: 0.0,
   );

@@ -9,7 +9,7 @@ colors:
   surface-container: '#f5f5f5'
   surface-container-high: '#efefef'
   surface-container-highest: '#ebebeb'
-  on-surface: '#0a0a0a'
+  on-surface: '#262626'
   on-surface-variant: '#737373'
   inverse-surface: '#262626'
   inverse-on-surface: '#f0f1f2'
@@ -24,7 +24,7 @@ colors:
   secondary: '#404040'
   on-secondary: '#ffffff'
   secondary-container: '#f5f5f5'
-  on-secondary-container: '#0a0a0a'
+  on-secondary-container: '#262626'
   tertiary: '#5e5e5e'
   on-tertiary: '#ffffff'
   tertiary-container: '#a2a1a1'
@@ -46,9 +46,9 @@ colors:
   on-tertiary-fixed: '#1b1c1c'
   on-tertiary-fixed-variant: '#464747'
   background: '#ffffff'
-  on-background: '#0a0a0a'
+  on-background: '#262626'
   surface-variant: '#ebebeb'
-  text-primary: '#0a0a0a'
+  text-primary: '#262626'
   text-secondary: '#737373'
   surface-muted: '#f5f5f5'
   border: '#efefef'
@@ -131,7 +131,7 @@ The design style is **Corporate / Modern** with a **Minimalist** focus on clarit
 ## Colors
 The interface is **monochrome** (white surfaces, black and gray text and icons), in the spirit of Instagram. Green is reserved exclusively for **active / selected** states so the eye always knows where it is.
 
-- **Text Primary (#0A0A0A):** Headings, body text, inactive icons.
+- **Text Primary (#262626):** Headings, body text, inactive icons.
 - **Text Secondary (#737373):** Metadata, subtitles, placeholders, dates.
 - **Surface (#FFFFFF) & Surface Muted (#F5F5F5):** Screens, cards and app bars are white; inputs, chips and neutral badges use Surface Muted.
 - **Border (#EFEFEF) & Divider (#DBDBDB):** 1px card borders and separators; Divider for the bottom bar edge and outlined buttons.
@@ -189,7 +189,7 @@ Spacing should be generous between major sections (`lg` or `xl`) to create a sen
 Flat. No colored shadows and no gradients (except black scrims over photos for legibility, and the statistics exception).
 1. **Level 0 (Base):** White (#FFFFFF).
 2. **Level 1 (Cards/Containers):** White with a 1px #EFEFEF border, elevation 0.
-3. **Floating actions:** Solid ink (#0A0A0A) with a white icon and a very soft neutral shadow.
+3. **Floating actions:** Solid ink (#262626) with a white icon and a very soft neutral shadow.
 
 ## Shapes
 The shape language is **Rounded**. This mirrors the friendly, inclusive nature of the church. 
