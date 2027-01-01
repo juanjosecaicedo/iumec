@@ -43,6 +43,9 @@ abstract class WorshipChatRepository {
 
   Future<void> markRead(int conversationId);
 
+  /// Deletes the whole chat only for the member (it comes back with a new message).
+  Future<void> deleteConversation(int conversationId);
+
   /// Puts, changes or (with a null [emoji]) takes back the member's reaction.
   /// Returns how the message's reactions stand now.
   Future<List<ChatReaction>> react(int conversationId, int messageId, String? emoji);

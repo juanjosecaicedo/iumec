@@ -108,6 +108,10 @@ class WorshipChatRemoteDataSource {
     await _api.post('chat/conversations/$conversationId/read');
   }
 
+  Future<void> deleteConversation(int conversationId) async {
+    await _api.delete('chat/conversations/$conversationId');
+  }
+
   Future<List<ChatReaction>> react(int conversationId, int messageId, String? emoji) async {
     final path = 'chat/conversations/$conversationId/messages/$messageId/reaction';
     final json = emoji == null

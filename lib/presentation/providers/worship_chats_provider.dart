@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 import '../../core/errors/failures.dart';
 import '../../domain/entities/worship_chat_conversation.dart';
+import '../../domain/usecases/delete_worship_chat_usecase.dart';
 import '../../domain/usecases/get_worship_chats_usecase.dart';
 import '../../domain/usecases/watch_chat_inbox_usecase.dart';
 import 'safe_notifier_mixin.dart';
@@ -11,7 +12,8 @@ import 'safe_notifier_mixin.dart';
 class WorshipChatsProvider extends ChangeNotifier with SafeNotifierMixin {
   final GetWorshipChatsUseCase _getChats;
   final WatchChatInboxUseCase _inbox;
-  WorshipChatsProvider(this._getChats, this._inbox);
+  final DeleteWorshipChatUseCase? _delete;
+  WorshipChatsProvider(this._getChats, this._inbox, [this._delete]);
 
   StreamSubscription<void>? _live;
   Timer? _liveReload;
@@ -70,6 +72,28 @@ class WorshipChatsProvider extends ChangeNotifier with SafeNotifierMixin {
         _loading = false;
         notifyListeners();
       }
+    }
+  }
+
+  /// Deletes [chat] for the member: it leaves the list at once and comes
+  /// back if the server refuses. Returns the error to show, or null.
+  Future<String?> delete(WorshipChatConversation chat) async {
+    final delete = _delete;
+    if (delete == null) return 'No se pudo eliminar el chat.';
+    final before = _items;
+    _items = [for (final c in _items) if (c.id != chat.id) c];
+    notifyListeners();
+    try {
+      await delete(chat.id);
+      return null;
+    } on Failure catch (f) {
+      _items = before;
+      notifyListeners();
+      return f.message;
+    } catch (_) {
+      _items = before;
+      notifyListeners();
+      return 'No se pudo eliminar el chat.';
     }
   }
 

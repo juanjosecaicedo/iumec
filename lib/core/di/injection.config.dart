@@ -53,6 +53,8 @@ import 'package:iumec/data/repositories/chat_polls_repository_impl.dart'
     as _i19010;
 import 'package:iumec/domain/usecases/chat_polls_usecase.dart'
     as _i19011;
+import 'package:iumec/domain/usecases/delete_worship_chat_usecase.dart'
+    as _i19012;
 import 'package:iumec/data/sources/remote/pusher_socket.dart' as _i9882;
 import 'package:iumec/domain/repositories/chat_realtime_repository.dart'
     as _i9883;
@@ -2025,6 +2027,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i28.WorshipChatRepository>(),
       ),
     );
+    gh.lazySingleton<_i19012.DeleteWorshipChatUseCase>(
+      () => _i19012.DeleteWorshipChatUseCase(gh<_i28.WorshipChatRepository>()),
+    );
     gh.lazySingleton<_i9895.EditWorshipChatMessageUseCase>(
       () => _i9895.EditWorshipChatMessageUseCase(
         gh<_i28.WorshipChatRepository>(),
@@ -2092,6 +2097,7 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i835.WorshipChatsProvider(
         gh<_i230.GetWorshipChatsUseCase>(),
         gh<_i9885.WatchChatInboxUseCase>(),
+        gh<_i19012.DeleteWorshipChatUseCase>(),
       ),
     );
     gh.factory<_i604.RegistrationProvider>(

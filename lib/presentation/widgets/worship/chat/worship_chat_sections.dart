@@ -12,11 +12,15 @@ class WorshipChatSections extends StatelessWidget {
   final int? selectedId;
   final ValueChanged<WorshipChatConversation> onOpen;
 
+  /// Pressing and holding a chat: offers to delete it.
+  final ValueChanged<WorshipChatConversation>? onDelete;
+
   const WorshipChatSections({
     super.key,
     required this.chats,
     required this.onOpen,
     this.selectedId,
+    this.onDelete,
   });
 
   @override
@@ -53,7 +57,11 @@ class WorshipChatSections extends StatelessWidget {
           color: row.id == selectedId
               ? Theme.of(context).colorScheme.surfaceContainerHigh
               : Colors.transparent,
-          child: WorshipChatTile(chat: row, onTap: () => onOpen(row)),
+          child: WorshipChatTile(
+            chat: row,
+            onTap: () => onOpen(row),
+            onLongPress: onDelete == null ? null : () => onDelete!(row),
+          ),
         );
       },
     );

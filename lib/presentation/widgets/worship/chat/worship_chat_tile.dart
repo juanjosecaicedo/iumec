@@ -9,7 +9,10 @@ import 'worship_chat_tile_texts.dart';
 class WorshipChatTile extends StatelessWidget {
   final WorshipChatConversation chat;
   final VoidCallback onTap;
-  const WorshipChatTile({super.key, required this.chat, required this.onTap});
+
+  /// Pressing and holding, or a right click: the chat's options.
+  final VoidCallback? onLongPress;
+  const WorshipChatTile({super.key, required this.chat, required this.onTap, this.onLongPress});
 
   @override
   Widget build(BuildContext context) {
@@ -20,6 +23,8 @@ class WorshipChatTile extends StatelessWidget {
     final at = chat.lastMessageAt ?? chat.latestMessage?.createdAt;
     return InkWell(
       onTap: onTap,
+      onLongPress: onLongPress,
+      onSecondaryTap: onLongPress,
       child: Container(
         constraints: const BoxConstraints(minHeight: 72),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),

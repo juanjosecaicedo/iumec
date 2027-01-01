@@ -33,13 +33,21 @@ class _WorshipChatsTabState extends State<WorshipChatsTab> {
   void initState() {
     super.initState();
     _pushes = listenChatPushes((_) => _provider.load(silent: true));
+    _provider.addListener(_dropDeleted);
     WidgetsBinding.instance.addPostFrameCallback((_) => _start());
   }
 
   @override
   void dispose() {
     _pushes?.cancel();
+    _provider.removeListener(_dropDeleted);
     super.dispose();
+  }
+
+  /// A chat open beside the list closes when it is deleted.
+  void _dropDeleted() {
+    final id = _selected?.id;
+    if (id != null && !_provider.loading && !_provider.items.any((c) => c.id == id)) setState(() => _selected = null);
   }
 
   Future<void> _start() async {
@@ -49,9 +57,8 @@ class _WorshipChatsTabState extends State<WorshipChatsTab> {
     });
     await _provider.load();
     final id = widget.initialConversationId;
-    if (!mounted || id == null) return;
-    final chat = _provider.items.where((c) => c.id == id).firstOrNull;
-    if (chat != null) await _open(chat, beside: _beside);
+    final chat = id == null ? null : _provider.items.where((c) => c.id == id).firstOrNull;
+    if (mounted && chat != null) await _open(chat, beside: _beside);
   }
 
   /// On wide screens the chat opens beside the list; on phones, on top of it.
@@ -62,13 +69,10 @@ class _WorshipChatsTabState extends State<WorshipChatsTab> {
       return;
     }
     await Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => _chatScreen(chat)),
+      MaterialPageRoute(builder: (_) => WorshipChatScreen.forChat(chat)),
     );
     if (mounted) _provider.load();
   }
-
-  Widget _chatScreen(WorshipChatConversation chat) =>
-      WorshipChatScreen.forChat(chat);
 
   @override
   Widget build(BuildContext context) {
@@ -85,7 +89,7 @@ class _WorshipChatsTabState extends State<WorshipChatsTab> {
         final selected = _selected;
         return WorshipMasterDetail(
           master: list,
-          detail: selected == null ? null : _chatScreen(selected),
+          detail: selected == null ? null : WorshipChatScreen.forChat(selected),
           detailKey: ValueKey(selected?.id),
           emptyIcon: Icons.chat_bubble_outline,
           emptyText: 'Elige un chat para verlo aquí',
