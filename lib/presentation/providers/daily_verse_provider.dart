@@ -7,10 +7,13 @@ import '../../core/errors/failures.dart';
 import '../../domain/entities/daily_verse.dart';
 import '../../domain/entities/daily_verse_engagement.dart';
 import '../../domain/entities/daily_verse_freshness.dart';
+import '../../domain/entities/daily_verse_live_event.dart';
 import '../../domain/usecases/cache_daily_verse_engagement_usecase.dart';
 import '../../domain/usecases/get_cached_daily_verse_video_usecase.dart';
+import '../../domain/usecases/get_daily_verse_engagement_usecase.dart';
 import '../../domain/usecases/get_today_daily_verse_usecase.dart';
 import '../../domain/usecases/record_daily_verse_view_usecase.dart';
+import '../../domain/usecases/share_daily_verse_usecase.dart';
 
 @lazySingleton
 class DailyVerseProvider extends ChangeNotifier {
@@ -18,12 +21,16 @@ class DailyVerseProvider extends ChangeNotifier {
   final RecordDailyVerseViewUseCase _recordDailyVerseView;
   final GetCachedDailyVerseVideoUseCase _getCachedDailyVerseVideo;
   final CacheDailyVerseEngagementUseCase _cacheEngagement;
+  final GetDailyVerseEngagementUseCase _getEngagement;
+  final ShareDailyVerseUseCase _share;
 
   DailyVerseProvider(
     this._getTodayDailyVerse,
     this._recordDailyVerseView,
     this._getCachedDailyVerseVideo,
     this._cacheEngagement,
+    this._getEngagement,
+    this._share,
   );
 
   static const _viewerIdPrefKey = 'daily_verse_viewer_id';
@@ -166,6 +173,49 @@ class DailyVerseProvider extends ChangeNotifier {
     unawaited(
       _cacheEngagement(_lastParams, engagement).catchError((_) {}),
     );
+  }
+
+  /// Someone reacted, commented or shared.
+  void applyLive(DailyVerseTotalsChanged event) {
+    final current = _today;
+    if (current == null || !_isShown(event.verseId)) return;
+    applyEngagement((current.engagement ?? const DailyVerseEngagementSummary()).withTotals(event.totals));
+  }
+
+  /// Reads the totals again, after some time without hearing the changes.
+  Future<void> refreshEngagement() async {
+    final verse = _today?.verse;
+    if (verse == null || verse.isFallback) return;
+    try {
+      final summary = await _getEngagement(verse.id, await _viewer());
+      if (_isShown(verse.id)) applyEngagement(summary);
+    } catch (_) {
+      // Counts are decorative: keep the last known values on failure.
+    }
+  }
+
+  /// Counts a share of [verse]. Returns how many it has now, or null when it
+  /// could not be counted, which is not worth an error message.
+  Future<int?> countShare(DailyVerse verse) async {
+    if (verse.isFallback) return null;
+    try {
+      final summary = await _share(verse.id, await _viewer());
+      if (_isShown(verse.id)) applyEngagement(summary);
+      return summary.sharesCount;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Fallback verses have ids of their own, so they may repeat [verseId].
+  bool _isShown(int verseId) {
+    final verse = _today?.verse;
+    return verse != null && !verse.isFallback && verse.id == verseId;
+  }
+
+  Future<DailyVerseViewer> _viewer() async {
+    final viewer = DailyVerseViewer(memberId: _lastParams.memberId, documentNumber: _lastParams.documentNumber);
+    return viewer.isMember ? viewer : DailyVerseViewer(viewerIdentifier: await _resolveViewerIdentifier());
   }
 
   Future<String?> resolveVideoPath(String videoUrl) {

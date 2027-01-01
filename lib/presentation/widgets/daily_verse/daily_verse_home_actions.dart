@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -55,6 +56,12 @@ class _DailyVerseHomeActionsState extends State<DailyVerseHomeActions> {
     if (error != null) messenger.showSnackBar(SnackBar(content: Text(error)));
   }
 
+  Future<void> _share(BuildContext button) {
+    final verses = context.read<DailyVerseProvider>();
+    final verse = widget.today.verse!;
+    return shareDailyVerse(button, verse, onShared: () => unawaited(verses.countShare(verse)));
+  }
+
   @override
   Widget build(BuildContext context) {
     final summary = widget.today.engagement ?? const DailyVerseEngagementSummary();
@@ -69,6 +76,7 @@ class _DailyVerseHomeActionsState extends State<DailyVerseHomeActions> {
             NewsActionButton(
               icon: liked ? Icons.favorite_rounded : Icons.favorite_border_rounded,
               count: summary.reactionsTotal,
+              rolling: true,
               tooltip: context.tr('Me gusta'),
               active: liked,
               onPressed: () => _with(_like),
@@ -77,14 +85,17 @@ class _DailyVerseHomeActionsState extends State<DailyVerseHomeActions> {
             NewsActionButton(
               icon: LucideIcons.messageCircle,
               count: summary.commentsCount,
+              rolling: true,
               tooltip: context.tr('Comentarios'),
               onPressed: () => _with((engagement) => showDailyVerseComments(context, engagement)),
             ),
           Builder(
             builder: (context) => NewsActionButton(
               icon: LucideIcons.share,
+              count: summary.sharesCount,
+              rolling: true,
               tooltip: context.tr('Compartir'),
-              onPressed: () => shareDailyVerse(context, widget.today.verse!),
+              onPressed: () => _share(context),
             ),
           ),
         ],

@@ -1,3 +1,4 @@
+import 'chat_realtime.dart';
 import 'daily_verse_engagement.dart';
 
 class DailyVerseAppConfig {
@@ -7,12 +8,16 @@ class DailyVerseAppConfig {
   final String timezone;
   final DailyVerseEngagementConfig engagement;
 
+  /// Where the WebSocket is, or null when the server has none.
+  final ChatRealtimeConfig? realtime;
+
   const DailyVerseAppConfig({
     this.storyDurationSeconds = 8,
     this.videoAutoplay = true,
     this.metricsEnabled = true,
     this.timezone = 'America/Bogota',
     this.engagement = const DailyVerseEngagementConfig(),
+    this.realtime,
   });
 }
 

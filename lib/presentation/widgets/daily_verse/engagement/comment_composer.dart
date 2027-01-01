@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
@@ -34,7 +35,7 @@ class _CommentComposerState extends State<CommentComposer> {
       messenger.showSnackBar(SnackBar(content: Text(error)));
       return;
     }
-    engagement.adjustComments(1);
+    unawaited(engagement.refresh());
     _body.clear();
     if (mounted) FocusScope.of(context).unfocus();
   }

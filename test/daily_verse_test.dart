@@ -7,6 +7,7 @@ import 'package:http/testing.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:iumec/core/di/injection.dart';
 import 'package:iumec/core/errors/failures.dart';
 import 'package:iumec/data/models/daily_verse_engagement_model.dart';
 import 'package:iumec/data/models/daily_verse_model.dart';
@@ -23,11 +24,15 @@ import 'package:iumec/domain/repositories/daily_verse_video_cache.dart';
 import 'package:iumec/domain/entities/daily_verse_engagement.dart';
 import 'package:iumec/domain/usecases/cache_daily_verse_engagement_usecase.dart';
 import 'package:iumec/domain/usecases/get_cached_daily_verse_video_usecase.dart';
+import 'package:iumec/domain/usecases/get_daily_verse_engagement_usecase.dart';
 import 'package:iumec/domain/usecases/get_today_daily_verse_usecase.dart';
+import 'package:iumec/domain/usecases/share_daily_verse_usecase.dart';
+import 'package:iumec/domain/usecases/watch_daily_verse_usecase.dart';
 import 'package:iumec/domain/usecases/record_daily_verse_view_usecase.dart';
 import 'package:iumec/presentation/providers/daily_verse_provider.dart';
 import 'package:iumec/presentation/daily_verse/daily_verse_story_screen.dart';
 import 'package:iumec/presentation/widgets/daily_verse/daily_verse_home_card.dart';
+import 'support/daily_verse_fakes.dart';
 
 class _FakeDailyVerseRepository implements DailyVerseRepository {
   DailyVerseToday? nextToday;
@@ -392,6 +397,8 @@ void main() {
           RecordDailyVerseViewUseCase(repo),
           GetCachedDailyVerseVideoUseCase(_FakeVideoCache()),
           CacheDailyVerseEngagementUseCase(repo),
+          GetDailyVerseEngagementUseCase(FakeVerseEngagement()),
+          ShareDailyVerseUseCase(FakeVerseEngagement()),
         );
 
         await provider.loadToday(churchId: 1);
@@ -523,8 +530,20 @@ void main() {
         });
         expect(summary.sharesCount, 8);
 
+        sl.registerSingleton(WatchDailyVerseUseCase(FakeVerseLive()));
+        addTearDown(sl.reset);
+        final repo = _FakeDailyVerseRepository();
+        final verses = DailyVerseProvider(
+          GetTodayDailyVerseUseCase(repo),
+          RecordDailyVerseViewUseCase(repo),
+          GetCachedDailyVerseVideoUseCase(_FakeVideoCache()),
+          CacheDailyVerseEngagementUseCase(repo),
+          GetDailyVerseEngagementUseCase(FakeVerseEngagement()),
+          ShareDailyVerseUseCase(FakeVerseEngagement()),
+        );
         await tester.pumpWidget(
           MaterialApp(
+            builder: (_, child) => ChangeNotifierProvider.value(value: verses, child: child),
             locale: const Locale('es'),
             home: Scaffold(
               body: DailyVerseHomeCard(
@@ -552,6 +571,7 @@ void main() {
           ),
         );
 
+        expect(find.text('8'), findsOneWidget);
         expect(find.text('42'), findsOneWidget);
         expect(find.text('12'), findsOneWidget);
         expect(find.byIcon(Icons.favorite_rounded), findsOneWidget);
@@ -590,6 +610,8 @@ void main() {
           RecordDailyVerseViewUseCase(repo),
           GetCachedDailyVerseVideoUseCase(_FakeVideoCache()),
           CacheDailyVerseEngagementUseCase(repo),
+          GetDailyVerseEngagementUseCase(FakeVerseEngagement()),
+          ShareDailyVerseUseCase(FakeVerseEngagement()),
         );
         await provider.loadToday(churchId: 9);
 
@@ -679,6 +701,8 @@ void main() {
           RecordDailyVerseViewUseCase(repo),
           GetCachedDailyVerseVideoUseCase(videoCache),
           CacheDailyVerseEngagementUseCase(repo),
+          GetDailyVerseEngagementUseCase(FakeVerseEngagement()),
+          ShareDailyVerseUseCase(FakeVerseEngagement()),
         );
         await provider.loadToday(churchId: 5);
 

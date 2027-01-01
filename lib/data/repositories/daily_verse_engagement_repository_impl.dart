@@ -23,6 +23,10 @@ class DailyVerseEngagementRepositoryImpl implements DailyVerseEngagementReposito
       _remote.setReaction(verseId, viewer, reaction);
 
   @override
+  Future<DailyVerseEngagementSummary> share(int verseId, DailyVerseViewer viewer) =>
+      _remote.share(verseId, viewer);
+
+  @override
   Future<DailyVerseCommentPage> getComments(
     int verseId,
     DailyVerseViewer viewer, {

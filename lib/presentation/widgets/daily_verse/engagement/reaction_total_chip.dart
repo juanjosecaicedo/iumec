@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../domain/entities/daily_verse_engagement.dart';
+import '../../rolling_counter/rolling_counter.dart';
 import 'reaction_emoji.dart';
 import 'story_glass_surface.dart';
 
@@ -47,8 +48,8 @@ class ReactionTotalChip extends StatelessWidget {
                   else
                     for (final type in shown) ReactionEmoji(type: type, size: 15),
                   const SizedBox(width: 5),
-                  Text(
-                    '${summary.reactionsTotal}',
+                  RollingCounter(
+                    value: summary.reactionsTotal,
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 14,

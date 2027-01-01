@@ -1,5 +1,6 @@
 import '../../domain/entities/daily_verse.dart';
 import 'daily_verse_engagement_model.dart';
+import 'realtime_config_model.dart';
 
 class DailyVerseAppConfigModel extends DailyVerseAppConfig {
   const DailyVerseAppConfigModel({
@@ -8,6 +9,7 @@ class DailyVerseAppConfigModel extends DailyVerseAppConfig {
     super.metricsEnabled,
     super.timezone,
     super.engagement,
+    super.realtime,
   });
 
   factory DailyVerseAppConfigModel.fromJson(Map<String, dynamic>? json) {
@@ -21,6 +23,7 @@ class DailyVerseAppConfigModel extends DailyVerseAppConfig {
       engagement: DailyVerseEngagementConfigModel.fromJson(
         json['engagement'] as Map<String, dynamic>?,
       ),
+      realtime: RealtimeConfigModel.tryParse(json['realtime']),
     );
   }
 
@@ -31,6 +34,7 @@ class DailyVerseAppConfigModel extends DailyVerseAppConfig {
       'metrics_enabled': metricsEnabled,
       'timezone': timezone,
       'engagement': DailyVerseEngagementConfigModel.toJson(engagement),
+      'realtime': RealtimeConfigModel.toJson(realtime),
     };
   }
 }
@@ -208,6 +212,7 @@ class DailyVerseTodayModel extends DailyVerseToday {
             metricsEnabled: appConfig.metricsEnabled,
             timezone: appConfig.timezone,
             engagement: appConfig.engagement,
+            realtime: appConfig.realtime,
           ).toJson();
 
     final verseJson = verse is DailyVerseModel

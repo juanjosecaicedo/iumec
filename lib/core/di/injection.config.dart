@@ -49,6 +49,8 @@ import 'package:iumec/data/repositories/daily_challenge_repository_impl.dart'
     as _i159;
 import 'package:iumec/data/repositories/daily_verse_engagement_repository_impl.dart'
     as _i274;
+import 'package:iumec/data/repositories/daily_verse_live_repository_impl.dart'
+    as _i164;
 import 'package:iumec/data/repositories/daily_verse_repository_impl.dart'
     as _i152;
 import 'package:iumec/data/repositories/digital_card_repository_impl.dart'
@@ -257,6 +259,8 @@ import 'package:iumec/domain/repositories/daily_challenge_repository.dart'
     as _i383;
 import 'package:iumec/domain/repositories/daily_verse_engagement_repository.dart'
     as _i425;
+import 'package:iumec/domain/repositories/daily_verse_live_repository.dart'
+    as _i279;
 import 'package:iumec/domain/repositories/daily_verse_repository.dart' as _i563;
 import 'package:iumec/domain/repositories/daily_verse_video_cache.dart'
     as _i918;
@@ -323,12 +327,12 @@ import 'package:iumec/domain/usecases/add_daily_verse_comment_usecase.dart'
 import 'package:iumec/domain/usecases/add_family_member_usecase.dart' as _i129;
 import 'package:iumec/domain/usecases/add_kid_pickup_person_usecase.dart'
     as _i706;
-import 'package:iumec/domain/usecases/add_kid_usecase.dart' as _i166;
+import 'package:iumec/domain/usecases/add_kid_usecase.dart' as _i168;
 import 'package:iumec/domain/usecases/add_team_members_usecase.dart' as _i873;
 import 'package:iumec/domain/usecases/add_worship_song_file_usecase.dart'
     as _i742;
 import 'package:iumec/domain/usecases/approve_small_group_member_usecase.dart'
-    as _i426;
+    as _i427;
 import 'package:iumec/domain/usecases/archive_prayer_request_usecase.dart'
     as _i335;
 import 'package:iumec/domain/usecases/auto_check_in_attendance_usecase.dart'
@@ -348,7 +352,7 @@ import 'package:iumec/domain/usecases/choose_avatar_initials_usecase.dart'
 import 'package:iumec/domain/usecases/choose_avatar_preset_usecase.dart'
     as _i794;
 import 'package:iumec/domain/usecases/complete_course_lesson_usecase.dart'
-    as _i168;
+    as _i169;
 import 'package:iumec/domain/usecases/complete_reading_plan_day_usecase.dart'
     as _i347;
 import 'package:iumec/domain/usecases/confirm_member_contact_change_usecase.dart'
@@ -647,6 +651,7 @@ import 'package:iumec/domain/usecases/set_news_liked_usecase.dart' as _i351;
 import 'package:iumec/domain/usecases/set_news_saved_usecase.dart' as _i981;
 import 'package:iumec/domain/usecases/set_worship_song_favorite_usecase.dart'
     as _i62;
+import 'package:iumec/domain/usecases/share_daily_verse_usecase.dart' as _i426;
 import 'package:iumec/domain/usecases/share_news_usecase.dart' as _i110;
 import 'package:iumec/domain/usecases/start_assessment_attempt_usecase.dart'
     as _i812;
@@ -673,6 +678,7 @@ import 'package:iumec/domain/usecases/verify_2fa_usecase.dart' as _i316;
 import 'package:iumec/domain/usecases/watch_chat_conversation_usecase.dart'
     as _i891;
 import 'package:iumec/domain/usecases/watch_chat_inbox_usecase.dart' as _i1013;
+import 'package:iumec/domain/usecases/watch_daily_verse_usecase.dart' as _i283;
 import 'package:iumec/domain/usecases/watch_member_online_usecase.dart'
     as _i119;
 import 'package:iumec/domain/usecases/watch_news_usecase.dart' as _i490;
@@ -785,6 +791,8 @@ import 'package:iumec/presentation/providers/events_provider.dart' as _i540;
 import 'package:iumec/presentation/providers/friend_challenge_provider.dart'
     as _i596;
 import 'package:iumec/presentation/providers/game_sound_provider.dart' as _i429;
+import 'package:iumec/presentation/providers/home_community_provider.dart'
+    as _i450;
 import 'package:iumec/presentation/providers/kid_pickup_people_provider.dart'
     as _i42;
 import 'package:iumec/presentation/providers/kids_checkin_provider.dart'
@@ -804,7 +812,7 @@ import 'package:iumec/presentation/providers/member_purchases_provider.dart'
 import 'package:iumec/presentation/providers/member_session_provider.dart'
     as _i23;
 import 'package:iumec/presentation/providers/member_settings_provider.dart'
-    as _i164;
+    as _i166;
 import 'package:iumec/presentation/providers/metronome_provider.dart' as _i68;
 import 'package:iumec/presentation/providers/my_appointments_provider.dart'
     as _i97;
@@ -834,8 +842,6 @@ import 'package:iumec/presentation/providers/prayer_detail_provider.dart'
     as _i336;
 import 'package:iumec/presentation/providers/prayer_requests_provider.dart'
     as _i868;
-import 'package:iumec/presentation/providers/home_community_provider.dart'
-    as _i1072;
 import 'package:iumec/presentation/providers/prayer_wall_provider.dart'
     as _i783;
 import 'package:iumec/presentation/providers/reading_plans_provider.dart'
@@ -1831,6 +1837,11 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i425.DailyVerseEngagementRepository>(),
       ),
     );
+    gh.lazySingleton<_i426.ShareDailyVerseUseCase>(
+      () => _i426.ShareDailyVerseUseCase(
+        gh<_i425.DailyVerseEngagementRepository>(),
+      ),
+    );
     gh.factory<_i875.MyDailyVersesProvider>(
       () => _i875.MyDailyVersesProvider(gh<_i227.GetMyDailyVersesUseCase>()),
     );
@@ -1934,6 +1945,11 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i811.ChatRealtimeRemoteDataSource>(),
       ),
     );
+    gh.lazySingleton<_i279.DailyVerseLiveRepository>(
+      () => _i164.DailyVerseLiveRepositoryImpl(
+        gh<_i811.ChatRealtimeRemoteDataSource>(),
+      ),
+    );
     gh.lazySingleton<_i362.MyAttendancesProvider>(
       () => _i362.MyAttendancesProvider(
         gh<_i906.GetAttendancesPagedUseCase>(),
@@ -1985,8 +2001,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i972.MemberOnlinePresence>(
       () => _i972.MemberOnlinePresence(gh<_i119.WatchMemberOnlineUseCase>()),
     );
-    gh.lazySingleton<_i164.MemberSettingsProvider>(
-      () => _i164.MemberSettingsProvider(
+    gh.lazySingleton<_i166.MemberSettingsProvider>(
+      () => _i166.MemberSettingsProvider(
         gh<_i44.GetMemberFullProfileUseCase>(),
         gh<_i345.UpdateMemberProfileUseCase>(),
         gh<_i1069.UpdateMemberPreferencesUseCase>(),
@@ -2065,8 +2081,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i706.AddKidPickupPersonUseCase>(
       () => _i706.AddKidPickupPersonUseCase(gh<_i189.KidsCheckinRepository>()),
     );
-    gh.lazySingleton<_i166.AddKidUseCase>(
-      () => _i166.AddKidUseCase(gh<_i189.KidsCheckinRepository>()),
+    gh.lazySingleton<_i168.AddKidUseCase>(
+      () => _i168.AddKidUseCase(gh<_i189.KidsCheckinRepository>()),
     );
     gh.lazySingleton<_i46.GetActiveKidsCheckinsUseCase>(
       () =>
@@ -2125,12 +2141,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i167.UpdateLessonCommentUseCase>(),
         gh<_i689.DeleteLessonCommentUseCase>(),
         gh<_i128.ResolveLessonCommentUseCase>(),
-      ),
-    );
-    gh.factory<_i7.DailyVerseEngagementProvider>(
-      () => _i7.DailyVerseEngagementProvider(
-        gh<_i284.SetDailyVerseReactionUseCase>(),
-        gh<_i892.GetDailyVerseEngagementUseCase>(),
       ),
     );
     gh.lazySingleton<_i854.WorshipSongsRepository>(
@@ -2465,6 +2475,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i519.Client>(),
       ),
     );
+    gh.lazySingleton<_i283.WatchDailyVerseUseCase>(
+      () => _i283.WatchDailyVerseUseCase(gh<_i279.DailyVerseLiveRepository>()),
+    );
     gh.lazySingleton<_i213.NewsProvider>(
       () => _i213.NewsProvider(gh<_i502.GetNewsPagedUseCase>()),
     );
@@ -2481,8 +2494,8 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i557.GetNextWorshipServiceUseCase>(),
       ),
     );
-    gh.lazySingleton<_i168.CompleteCourseLessonUseCase>(
-      () => _i168.CompleteCourseLessonUseCase(gh<_i872.CourseRepository>()),
+    gh.lazySingleton<_i169.CompleteCourseLessonUseCase>(
+      () => _i169.CompleteCourseLessonUseCase(gh<_i872.CourseRepository>()),
     );
     gh.lazySingleton<_i817.EnrollCourseUseCase>(
       () => _i817.EnrollCourseUseCase(gh<_i872.CourseRepository>()),
@@ -2596,6 +2609,13 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i285.ChallengeCompetitionRoundUseCase>(),
       ),
     );
+    gh.factory<_i7.DailyVerseEngagementProvider>(
+      () => _i7.DailyVerseEngagementProvider(
+        gh<_i284.SetDailyVerseReactionUseCase>(),
+        gh<_i892.GetDailyVerseEngagementUseCase>(),
+        gh<_i283.WatchDailyVerseUseCase>(),
+      ),
+    );
     gh.lazySingleton<_i1071.CreatePlanFromTemplateUseCase>(
       () => _i1071.CreatePlanFromTemplateUseCase(
         gh<_i16.WorshipTemplatesRepository>(),
@@ -2654,8 +2674,8 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i316.Verify2FaUseCase>(),
       ),
     );
-    gh.lazySingleton<_i426.ApproveSmallGroupMemberUseCase>(
-      () => _i426.ApproveSmallGroupMemberUseCase(
+    gh.lazySingleton<_i427.ApproveSmallGroupMemberUseCase>(
+      () => _i427.ApproveSmallGroupMemberUseCase(
         gh<_i109.SmallGroupRepository>(),
       ),
     );
@@ -2783,7 +2803,7 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i48.GetCourseDetailUseCase>(),
         gh<_i817.EnrollCourseUseCase>(),
         gh<_i246.GetMyCourseEnrollmentsUseCase>(),
-        gh<_i168.CompleteCourseLessonUseCase>(),
+        gh<_i169.CompleteCourseLessonUseCase>(),
         gh<_i994.GetCourseCertificateUseCase>(),
         gh<_i506.RecordCourseLessonVideoViewUseCase>(),
       ),
@@ -2817,7 +2837,7 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i46.GetActiveKidsCheckinsUseCase>(),
         gh<_i816.PreCheckinKidsUseCase>(),
         gh<_i663.RespondKidAlertUseCase>(),
-        gh<_i166.AddKidUseCase>(),
+        gh<_i168.AddKidUseCase>(),
         gh<_i824.UpdateKidCareUseCase>(),
       ),
     );
@@ -2947,19 +2967,21 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i514.RemoveWorshipOrganizerUseCase>(),
       ),
     );
-    gh.lazySingleton<_i477.DailyVerseProvider>(
-      () => _i477.DailyVerseProvider(
-        gh<_i964.GetTodayDailyVerseUseCase>(),
-        gh<_i721.RecordDailyVerseViewUseCase>(),
-        gh<_i87.GetCachedDailyVerseVideoUseCase>(),
-        gh<_i542.CacheDailyVerseEngagementUseCase>(),
-      ),
-    );
     gh.lazySingleton<_i434.WorshipSchedulingProvider>(
       () => _i434.WorshipSchedulingProvider(
         gh<_i338.ListSchedulePlansUseCase>(),
         gh<_i49.ListPlanSourcesUseCase>(),
         gh<_i762.CreateSchedulePlanUseCase>(),
+      ),
+    );
+    gh.lazySingleton<_i450.HomeCommunityProvider>(
+      () => _i450.HomeCommunityProvider(
+        gh<_i575.GetPrayerRequestsUseCase>(),
+        gh<_i653.GetTestimoniesUseCase>(),
+        gh<_i935.TogglePrayUseCase>(),
+        gh<_i286.EncourageTestimonyUseCase>(),
+        gh<_i868.PrayerRequestsProvider>(),
+        gh<_i617.TestimoniesProvider>(),
       ),
     );
     gh.lazySingleton<_i376.SmallGroupsProvider>(
@@ -2968,7 +2990,7 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i591.GetSmallGroupDetailUseCase>(),
         gh<_i858.JoinSmallGroupUseCase>(),
         gh<_i733.LeaveSmallGroupUseCase>(),
-        gh<_i426.ApproveSmallGroupMemberUseCase>(),
+        gh<_i427.ApproveSmallGroupMemberUseCase>(),
         gh<_i80.RecordSmallGroupSessionUseCase>(),
       ),
     );
@@ -2990,18 +3012,18 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i277.ChooseAvatarInitialsUseCase>(),
         gh<_i21.UploadAvatarPhotoUseCase>(),
         gh<_i894.RemoveMemberAvatarUseCase>(),
-        gh<_i164.MemberSettingsProvider>(),
+        gh<_i166.MemberSettingsProvider>(),
         gh<_i23.MemberSessionProvider>(),
       ),
     );
-    gh.lazySingleton<_i1072.HomeCommunityProvider>(
-      () => _i1072.HomeCommunityProvider(
-        gh<_i575.GetPrayerRequestsUseCase>(),
-        gh<_i653.GetTestimoniesUseCase>(),
-        gh<_i935.TogglePrayUseCase>(),
-        gh<_i286.EncourageTestimonyUseCase>(),
-        gh<_i868.PrayerRequestsProvider>(),
-        gh<_i617.TestimoniesProvider>(),
+    gh.lazySingleton<_i477.DailyVerseProvider>(
+      () => _i477.DailyVerseProvider(
+        gh<_i964.GetTodayDailyVerseUseCase>(),
+        gh<_i721.RecordDailyVerseViewUseCase>(),
+        gh<_i87.GetCachedDailyVerseVideoUseCase>(),
+        gh<_i542.CacheDailyVerseEngagementUseCase>(),
+        gh<_i892.GetDailyVerseEngagementUseCase>(),
+        gh<_i426.ShareDailyVerseUseCase>(),
       ),
     );
     return this;

@@ -11,6 +11,9 @@ abstract class DailyVerseEngagementRepository {
     String? reaction,
   );
 
+  /// Counts one more share of the verse.
+  Future<DailyVerseEngagementSummary> share(int verseId, DailyVerseViewer viewer);
+
   Future<DailyVerseCommentPage> getComments(
     int verseId,
     DailyVerseViewer viewer, {

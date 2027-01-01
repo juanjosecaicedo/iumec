@@ -55,6 +55,22 @@ class DailyVerseEngagementSummary {
         sharesCount: sharesCount ?? this.sharesCount,
         myReaction: myReaction,
       );
+
+  /// The [totals] everyone hears, keeping the viewer's own reaction.
+  DailyVerseEngagementSummary withTotals(DailyVerseEngagementSummary totals) =>
+      DailyVerseEngagementSummary(
+        reactions: totals.reactions,
+        reactionsTotal: totals.reactionsTotal,
+        commentsCount: totals.commentsCount,
+        sharesCount: totals.sharesCount,
+        myReaction: myReaction,
+      );
+
+  bool sameTotals(DailyVerseEngagementSummary other) =>
+      reactionsTotal == other.reactionsTotal &&
+      commentsCount == other.commentsCount &&
+      sharesCount == other.sharesCount &&
+      dailyVerseReactionTypes.every((type) => count(type) == other.count(type));
 }
 
 class DailyVerseComment {
