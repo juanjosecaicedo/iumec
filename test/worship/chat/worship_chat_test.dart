@@ -12,6 +12,7 @@ import 'package:iumec/domain/entities/chat_realtime.dart';
 import 'package:iumec/domain/repositories/chat_realtime_repository.dart';
 import 'package:iumec/domain/repositories/worship_chat_repository.dart';
 import 'package:iumec/domain/usecases/delete_worship_chat_message_usecase.dart';
+import 'package:iumec/domain/usecases/delete_worship_chat_usecase.dart';
 import 'package:iumec/domain/usecases/edit_worship_chat_message_usecase.dart';
 import 'package:iumec/domain/usecases/get_worship_chat_messages_usecase.dart';
 import 'package:iumec/domain/usecases/get_worship_chats_usecase.dart';
@@ -152,6 +153,15 @@ class FakeRepo implements WorshipChatRepository {
   @override
   Future<void> markRead(int c) async => reads++;
 
+  final deletedChats = <int>[];
+  bool failDelete = false;
+
+  @override
+  Future<void> deleteConversation(int c) async {
+    if (failDelete) throw const NetworkFailure();
+    deletedChats.add(c);
+  }
+
   final reacted = <String?>[];
 
   @override
@@ -233,6 +243,7 @@ WorshipChatsProvider chatsProvider(FakeRepo r, [FakeRealtime? live]) =>
     WorshipChatsProvider(
       GetWorshipChatsUseCase(r),
       WatchChatInboxUseCase(live ?? FakeRealtime()),
+      DeleteWorshipChatUseCase(r),
     );
 
 void main() {

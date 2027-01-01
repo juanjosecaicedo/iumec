@@ -69,6 +69,9 @@ class WorshipChatRepositoryImpl implements WorshipChatRepository {
   Future<void> markRead(int conversationId) => _remote.markRead(conversationId);
 
   @override
+  Future<void> deleteConversation(int conversationId) => _remote.deleteConversation(conversationId);
+
+  @override
   Future<List<ChatReaction>> react(int conversationId, int messageId, String? emoji) =>
       _remote.react(conversationId, messageId, emoji);
 }

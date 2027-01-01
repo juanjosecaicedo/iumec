@@ -4,6 +4,7 @@ import '../../../../core/l10n/app_strings.dart';
 import '../../../../domain/entities/worship_chat_conversation.dart';
 import '../../../providers/worship_chats_provider.dart';
 import '../../prayer_requests/prayer_empty_error_view.dart';
+import 'worship_chat_delete.dart';
 import 'worship_chat_sections.dart';
 import 'worship_chats_live.dart';
 
@@ -63,6 +64,7 @@ class WorshipChatList extends StatelessWidget {
                       chats: p.items,
                       selectedId: selectedId,
                       onOpen: onOpen,
+                      onDelete: (chat) => askDeleteChat(context, chat, p),
                     ),
             );
           },
