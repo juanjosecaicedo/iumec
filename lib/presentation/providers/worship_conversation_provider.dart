@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
+import '../../domain/entities/chat_mention.dart';
 import '../../core/errors/failures.dart';
 import '../../domain/entities/chat_poll.dart';
 import '../../domain/entities/chat_reaction.dart';
@@ -227,7 +228,7 @@ class WorshipConversationProvider extends ChangeNotifier
         _markDeleted(id);
       }
       for (final m in edited) {
-        _applyEdit(m.id, m.body, m.editedAt!);
+        _applyEdit(m.id, m.body, m.editedAt!, m.mentions);
       }
       if (fresh.isNotEmpty) {
         final pending = _messages.where((m) => m.id < 0).toList();
@@ -296,11 +297,33 @@ class WorshipConversationProvider extends ChangeNotifier
     super.dispose();
   }
 
+  List<ChatMention>? _mentionable;
+  int _mentionableOf = 0;
+
+  /// Who can be mentioned with @ here, asked once per chat; empty in a chat
+  /// between two or when it cannot be read.
+  Future<List<ChatMention>> mentionable() async {
+    final id = _conversationId;
+    if (id == 0) return const [];
+    if (_mentionableOf == id && _mentionable != null) return _mentionable!;
+    try {
+      final people = await _send.mentionable(id);
+      if (id == _conversationId) {
+        _mentionable = people;
+        _mentionableOf = id;
+      }
+      return people;
+    } catch (_) {
+      return const [];
+    }
+  }
+
   Future<void> send(
     String text, {
     required int memberId,
     required String name,
     List<WorshipUpload> files = const [],
+    List<ChatMention> mentions = const [],
   }) async {
     final body = text.trim();
     if (body.isEmpty && files.isEmpty) return;
@@ -316,6 +339,7 @@ class WorshipConversationProvider extends ChangeNotifier
       createdAt: DateTime.now(),
       status: WorshipChatMessageStatus.sending,
       pendingFiles: files,
+      mentions: keptChatMentions(body, mentions),
       quote: reply == null ? null : WorshipChatQuote(
         id: reply.id,
         senderName: reply.senderName,
@@ -375,6 +399,7 @@ class WorshipConversationProvider extends ChangeNotifier
         files: local.pendingFiles,
         replyToId: local.quote?.id,
         stickerId: local.sticker?.id,
+        mentions: local.mentions,
       );
       final exists = _messages.any((m) => m.id == sent.id);
       if (exists) {
@@ -427,7 +452,7 @@ class WorshipConversationProvider extends ChangeNotifier
 
   /// Saves the new text of [editing]: shown at once, put back if the API
   /// refuses. Returns what went wrong, or null.
-  Future<String?> saveEdit(String text) async {
+  Future<String?> saveEdit(String text, {List<ChatMention> mentions = const []}) async {
     final original = _editing;
     final body = text.trim();
     if (original == null) return null;
@@ -437,11 +462,12 @@ class WorshipConversationProvider extends ChangeNotifier
       notifyListeners();
       return null;
     }
-    _applyEdit(original.id, body, DateTime.now());
+    final kept = keptChatMentions(body, mentions);
+    _applyEdit(original.id, body, DateTime.now(), kept);
     notifyListeners();
     try {
-      final saved = await _edit(_conversationId, original.id, body);
-      _applyEdit(original.id, saved.body, saved.editedAt ?? DateTime.now());
+      final saved = await _edit(_conversationId, original.id, body, mentions: kept);
+      _applyEdit(original.id, saved.body, saved.editedAt ?? DateTime.now(), saved.mentions);
       notifyListeners();
       return null;
     } on Failure catch (f) {
@@ -466,11 +492,11 @@ class WorshipConversationProvider extends ChangeNotifier
   }
 
   /// The new text, on the message and on the quotes of it.
-  void _applyEdit(int id, String body, DateTime at) {
+  void _applyEdit(int id, String body, DateTime at, [List<ChatMention>? mentions]) {
     _messages = [
       for (final m in _messages)
         m.id == id
-            ? m.edited(body, at)
+            ? m.edited(body, at, mentions)
             : m.quote?.id == id
             ? m.withQuoteBody(body)
             : m,

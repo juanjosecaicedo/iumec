@@ -44,15 +44,15 @@ class WorshipConversationBody extends StatelessWidget {
           onTextChanged: onTextChanged,
           editing: provider.editing,
           banner: worshipChatBannerFor(context, provider, memberId),
-          onEdit: (text) async {
-            final error = await provider.saveEdit(text);
+          onEdit: (text, mentions) async {
+            final error = await provider.saveEdit(text, mentions: mentions);
             if (error == null || !context.mounted) return;
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(content: Text(context.tr(error))),
             );
           },
-          onSend: (t, files) =>
-              provider.send(t, memberId: memberId, name: name, files: files),
+          onSend: (t, files, mentions) =>
+              provider.send(t, memberId: memberId, name: name, files: files, mentions: mentions),
           ),
         ),
       ],

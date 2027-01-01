@@ -1,4 +1,5 @@
 import 'package:injectable/injectable.dart';
+import '../../domain/entities/chat_mention.dart';
 import '../../domain/entities/chat_reaction.dart';
 import '../../domain/entities/worship_chat_conversation.dart';
 import '../../domain/entities/worship_chat_message.dart';
@@ -39,20 +40,26 @@ class WorshipChatRepositoryImpl implements WorshipChatRepository {
     List<WorshipUpload> files = const [],
     int? replyToId,
     int? stickerId,
+    List<ChatMention> mentions = const [],
   }) => _remote.sendMessage(
     conversationId,
     body,
     files: files,
     replyToId: replyToId,
     stickerId: stickerId,
+    mentions: mentions,
   );
 
   @override
   Future<WorshipChatMessage> editMessage(
     int conversationId,
     int messageId,
-    String body,
-  ) => _remote.editMessage(conversationId, messageId, body);
+    String body, {
+    List<ChatMention>? mentions,
+  }) => _remote.editMessage(conversationId, messageId, body, mentions: mentions);
+
+  @override
+  Future<List<ChatMention>> mentionable(int conversationId) => _remote.mentionable(conversationId);
 
   @override
   Future<void> deleteMessage(

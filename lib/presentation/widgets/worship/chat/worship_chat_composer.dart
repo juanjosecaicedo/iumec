@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../../core/utils/chat_file_picker.dart';
 import '../../../../design_system.dart';
+import '../../../../domain/entities/chat_mention.dart';
 import '../../../../domain/entities/worship_chat_message.dart';
 import '../../../../domain/entities/worship_upload.dart';
 import '../../../providers/emoji_picker_provider.dart';
@@ -11,12 +12,13 @@ import 'worship_chat_input_row.dart';
 import 'worship_chat_pending_files.dart';
 
 class WorshipChatComposer extends StatefulWidget {
-  final void Function(String text, List<WorshipUpload> files) onSend;
+  /// The text, its files and the people mentioned with @ in it.
+  final void Function(String text, List<WorshipUpload> files, List<ChatMention> mentions) onSend;
   final EmojiPickerProvider? emojiPicker;
   /// Every change of the text, typed or not; used to tell others one writes.
   final ValueChanged<String>? onTextChanged;
   final WorshipChatMessage? editing; // sending then calls [onEdit]
-  final ValueChanged<String>? onEdit;
+  final void Function(String text, List<ChatMention> mentions)? onEdit;
   final Widget? banner; // what is being answered or edited
 
   const WorshipChatComposer({
@@ -38,7 +40,6 @@ class _WorshipChatComposerState extends State<WorshipChatComposer>
   final _controller = ChatFormatController();
   final _focus = FocusNode();
   List<WorshipUpload> _files = [];
-
   @override
   TextEditingController get emojiController => _controller;
   @override
@@ -60,18 +61,16 @@ class _WorshipChatComposerState extends State<WorshipChatComposer>
     super.dispose();
   }
 
-  void _add(List<WorshipUpload> picked) => setState(
-    () => _files = [..._files, ...picked].take(chatMaxFiles).toList(),
-  );
+  void _add(List<WorshipUpload> picked) => setState(() => _files = [..._files, ...picked].take(chatMaxFiles).toList());
 
   void _submit() {
     if (submitEdit()) return;
     final text = _controller.text.trim();
     if (text.isEmpty && _files.isEmpty) return;
-    final files = _files;
+    final (files, mentions) = (_files, _controller.takeMentions());
     _controller.clear();
     setState(() => _files = []);
-    widget.onSend(text, files);
+    widget.onSend(text, files, mentions);
   }
 
   @override

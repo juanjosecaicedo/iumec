@@ -1,4 +1,6 @@
 import 'package:injectable/injectable.dart';
+import '../../../domain/entities/chat_mention.dart';
+import '../../models/chat_mention_model.dart';
 import '../../../domain/entities/chat_reaction.dart';
 import '../../../domain/entities/worship_chat_conversation.dart';
 import '../../../domain/entities/worship_chat_message.dart';
@@ -45,9 +47,14 @@ class WorshipChatRemoteDataSource {
     List<WorshipUpload> files = const [],
     int? replyToId,
     int? stickerId,
+    List<ChatMention> mentions = const [],
   }) async {
     final path = 'chat/conversations/$conversationId/messages';
     final reply = {if (replyToId != null) 'reply_to_id': '$replyToId'};
+    final tagged = [for (final m in mentions) m.toJson()];
+    final taggedFields = {
+      for (final (i, m) in mentions.indexed) ...{'mentions[$i][type]': m.type, 'mentions[$i][id]': '${m.id}'},
+    };
     final json = stickerId != null
         ? await _api.post(
             path,
@@ -59,11 +66,11 @@ class WorshipChatRemoteDataSource {
         : files.isEmpty
         ? await _api.post(
             path,
-            body: {'body': body, if (replyToId != null) 'reply_to_id': replyToId},
+            body: {'body': body, if (replyToId != null) 'reply_to_id': replyToId, if (tagged.isNotEmpty) 'mentions': tagged},
           )
         : await _api.upload(
             path,
-            fields: {if (body.isNotEmpty) 'body': body, ...reply},
+            fields: {if (body.isNotEmpty) 'body': body, ...reply, if (body.isNotEmpty) ...taggedFields},
             files: [for (final f in files) ('attachments[]', f.name, f.bytes)],
           );
     final data = json['data'];
@@ -78,11 +85,12 @@ class WorshipChatRemoteDataSource {
   Future<WorshipChatMessage> editMessage(
     int conversationId,
     int messageId,
-    String body,
-  ) async {
+    String body, {
+    List<ChatMention>? mentions,
+  }) async {
     final json = await _api.patch(
       'chat/conversations/$conversationId/messages/$messageId',
-      body: {'body': body},
+      body: {'body': body, if (mentions != null) 'mentions': [for (final m in mentions) m.toJson()]},
     );
     final data = json['data'];
     final message = data is Map<String, dynamic>
@@ -102,6 +110,12 @@ class WorshipChatRemoteDataSource {
       'chat/conversations/$conversationId/messages/$messageId',
       body: {'for': forEveryone ? 'everyone' : 'me'},
     );
+  }
+
+  /// Who can be mentioned with @ in a group or channel.
+  Future<List<ChatMention>> mentionable(int conversationId) async {
+    final json = await _api.get('chat/conversations/$conversationId/mentionable');
+    return ChatMentionModel.list(json['data']);
   }
 
   Future<void> markRead(int conversationId) async {

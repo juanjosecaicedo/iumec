@@ -5,6 +5,8 @@ import '../../../../core/utils/chat_file_picker.dart';
 import '../../../../domain/entities/worship_chat_message.dart';
 import '../../../../domain/entities/worship_upload.dart';
 import 'format/chat_format_bar.dart';
+import 'format/chat_format_controller.dart';
+import 'mention/chat_mention_picker.dart';
 import 'worship_chat_attach_button.dart';
 import 'worship_chat_text_field.dart';
 
@@ -83,6 +85,7 @@ class WorshipChatInputRow extends StatelessWidget {
     final bar = ChatFormatBar(controller: controller, focusNode: focusNode, below: kIsWeb);
     return Column(mainAxisSize: MainAxisSize.min, children: [
       if (banner case final top?) top,
+      if (controller case final ChatFormatController c) ChatMentionPicker(controller: c, focusNode: focusNode),
       if (!kIsWeb) bar,
       row,
       if (kIsWeb) bar,

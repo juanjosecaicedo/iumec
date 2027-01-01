@@ -1,4 +1,5 @@
 import 'package:injectable/injectable.dart';
+import '../entities/chat_mention.dart';
 import '../entities/worship_chat_message.dart';
 import '../repositories/worship_chat_repository.dart';
 
@@ -10,6 +11,7 @@ class EditWorshipChatMessageUseCase {
   Future<WorshipChatMessage> call(
     int conversationId,
     int messageId,
-    String body,
-  ) => _repository.editMessage(conversationId, messageId, body);
+    String body, {
+    List<ChatMention>? mentions,
+  }) => _repository.editMessage(conversationId, messageId, body, mentions: mentions);
 }

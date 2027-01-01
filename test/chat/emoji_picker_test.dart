@@ -114,7 +114,7 @@ void main() {
         home: Scaffold(
           body: Align(
             alignment: Alignment.bottomCenter,
-            child: WorshipChatComposer(onSend: (text, files) {}, emojiPicker: p),
+            child: WorshipChatComposer(onSend: (text, files, mentions) {}, emojiPicker: p),
           ),
         ),
       ));

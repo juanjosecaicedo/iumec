@@ -1,3 +1,4 @@
+import 'chat_mention_model.dart';
 import '../../core/utils/worship_date_format.dart';
 import '../../domain/entities/chat_reaction.dart';
 import '../../domain/entities/chat_sticker.dart';
@@ -56,6 +57,7 @@ class WorshipChatMessageModel {
           (json['type'] == 'poll'
               ? ChatPoll(id: 0, question: (json['body'] as String?) ?? '', allowsMultiple: false, options: const [])
               : null),
+      mentions: ChatMentionModel.list(json['mentions']),
     );
   }
 
@@ -135,6 +137,7 @@ class WorshipChatConversationModel {
       id: _int(d['id']) ?? 0,
       name: d['name'] as String?,
       unreadCount: _int(d['unread_count']) ?? 0,
+      unreadMentions: _int(d['unread_mentions']) ?? 0,
       lastMessageAt: _date(d['last_message_at']),
       latestMessage: latest is Map<String, dynamic>
           ? WorshipChatMessageModel.tryFromJson(latest)

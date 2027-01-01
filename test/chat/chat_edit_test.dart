@@ -78,9 +78,9 @@ void main() {
         body: Align(
           alignment: Alignment.bottomCenter,
           child: WorshipChatComposer(
-            onSend: (text, files) {},
+            onSend: (text, files, mentions) {},
             editing: editing,
-            onEdit: saved.add,
+            onEdit: (text, _) => saved.add(text),
             banner: editing == null
                 ? null
                 : WorshipChatBarBanner(

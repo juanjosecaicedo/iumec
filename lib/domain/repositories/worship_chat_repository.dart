@@ -1,3 +1,4 @@
+import '../entities/chat_mention.dart';
 import '../entities/chat_reaction.dart';
 import '../entities/worship_chat_conversation.dart';
 import '../entities/worship_chat_message.dart';
@@ -20,20 +21,26 @@ abstract class WorshipChatRepository {
 
   /// [replyToId] quotes an earlier message of the same conversation.
   /// [stickerId] sends that sticker alone, with no text or files.
+  /// [mentions] are the people mentioned with @ (group chats).
   Future<WorshipChatMessage> sendMessage(
     int conversationId,
     String body, {
     List<WorshipUpload> files = const [],
     int? replyToId,
     int? stickerId,
+    List<ChatMention> mentions = const [],
   });
 
   /// Changes the text of the member's own message; returns it as saved.
   Future<WorshipChatMessage> editMessage(
     int conversationId,
     int messageId,
-    String body,
-  );
+    String body, {
+    List<ChatMention>? mentions,
+  });
+
+  /// Who can be mentioned with @ in the chat; empty in a chat between two.
+  Future<List<ChatMention>> mentionable(int conversationId);
 
   Future<void> deleteMessage(
     int conversationId,

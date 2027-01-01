@@ -35,6 +35,9 @@ class WorshipChatConversation {
   final int id;
   final String? name;
   final int unreadCount;
+
+  /// Unread messages that mention the member: an @ in the list, as in WhatsApp.
+  final int unreadMentions;
   final DateTime? lastMessageAt;
   final WorshipChatMessage? latestMessage;
   final WorshipChatSubject? subject;
@@ -72,6 +75,7 @@ class WorshipChatConversation {
     required this.id,
     required this.name,
     required this.unreadCount,
+    this.unreadMentions = 0,
     required this.lastMessageAt,
     required this.latestMessage,
     this.subject,
