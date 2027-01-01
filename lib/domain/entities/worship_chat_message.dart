@@ -1,3 +1,4 @@
+import 'chat_mention.dart';
 import 'chat_poll.dart';
 import 'chat_reaction.dart';
 import 'chat_sticker.dart';
@@ -73,6 +74,9 @@ class WorshipChatMessage {
   /// The poll, when the message is one (its body is the question).
   final ChatPoll? poll;
 
+  /// People mentioned with @ (group chats), marked in the text.
+  final List<ChatMention> mentions;
+
   /// How long its sender may still change the text, as in WhatsApp.
   static const editWindow = Duration(minutes: 15);
 
@@ -99,6 +103,7 @@ class WorshipChatMessage {
     this.sticker,
     this.reactions = const [],
     this.poll,
+    this.mentions = const [],
   });
 
   /// Whether the member may still change the text right now.
@@ -140,8 +145,8 @@ class WorshipChatMessage {
   WorshipChatMessage withPoll(ChatPoll value) => _copy(poll: value);
 
   /// The same message with the text its sender just wrote.
-  WorshipChatMessage edited(String newBody, DateTime at) =>
-      _copy(body: newBody, editedAt: at);
+  WorshipChatMessage edited(String newBody, DateTime at, [List<ChatMention>? mentions]) =>
+      _copy(body: newBody, editedAt: at, mentions: mentions);
 
   /// Its quote, once the quoted message got a new text.
   WorshipChatMessage withQuoteBody(String newBody) => _copy(
@@ -162,6 +167,7 @@ class WorshipChatMessage {
     DateTime? editedAt,
     List<ChatReaction>? reactions,
     ChatPoll? poll,
+    List<ChatMention>? mentions,
   }) => WorshipChatMessage(
     id: id,
     senderType: senderType,
@@ -185,6 +191,7 @@ class WorshipChatMessage {
     sticker: deleted ? null : sticker,
     reactions: deleted ? const [] : (reactions ?? this.reactions),
     poll: deleted ? null : (poll ?? this.poll),
+    mentions: deleted ? const [] : (mentions ?? this.mentions),
   );
 }
 

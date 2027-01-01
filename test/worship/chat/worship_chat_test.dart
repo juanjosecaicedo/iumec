@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:iumec/core/errors/failures.dart';
 import 'package:iumec/data/models/worship_chat_models.dart';
+import 'package:iumec/domain/entities/chat_mention.dart';
 import 'package:iumec/domain/entities/chat_reaction.dart';
 import 'package:iumec/domain/entities/worship_chat_conversation.dart';
 import 'package:iumec/domain/entities/worship_chat_message.dart';
@@ -110,9 +111,11 @@ class FakeRepo implements WorshipChatRepository {
     List<WorshipUpload> files = const [],
     int? replyToId,
     int? stickerId,
+    List<ChatMention> mentions = const [],
   }) async {
     sends++;
     sentFiles = files;
+    sentMentions = mentions;
     repliedTo = replyToId;
     sentSticker = stickerId;
     if (failSend) throw const NetworkFailure();
@@ -124,15 +127,17 @@ class FakeRepo implements WorshipChatRepository {
       body: body,
       hasAttachment: false,
       createdAt: DateTime.now(),
+      mentions: mentions,
     );
   }
 
   final edits = <String>[];
 
   @override
-  Future<WorshipChatMessage> editMessage(int c, int messageId, String body) async {
+  Future<WorshipChatMessage> editMessage(int c, int messageId, String body, {List<ChatMention>? mentions}) async {
     if (failSend) throw const ForbiddenFailure('No se puede editar');
     edits.add(body);
+    editedMentions = mentions;
     return WorshipChatMessageModel.tryFromJson({
       ...msgJson(messageId, body),
       'edited_at': '2026-12-22T21:00:00Z',
@@ -152,6 +157,17 @@ class FakeRepo implements WorshipChatRepository {
 
   @override
   Future<void> markRead(int c) async => reads++;
+
+  List<ChatMention> sentMentions = const [];
+  List<ChatMention>? editedMentions;
+  List<ChatMention> people = const [];
+  int mentionableAsks = 0;
+
+  @override
+  Future<List<ChatMention>> mentionable(int c) async {
+    mentionableAsks++;
+    return people;
+  }
 
   final deletedChats = <int>[];
   bool failDelete = false;

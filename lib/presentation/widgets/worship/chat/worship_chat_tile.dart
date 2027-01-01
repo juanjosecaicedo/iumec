@@ -3,6 +3,7 @@ import '../../../../core/l10n/app_strings.dart';
 import '../../../../core/utils/worship_chat_time.dart';
 import '../../../../domain/entities/worship_chat_conversation.dart';
 import '../common/worship_badge.dart';
+import 'mention/chat_mention_badge.dart';
 import 'select/chat_selected_mark.dart';
 import 'worship_chat_leading.dart';
 import 'worship_chat_tile_texts.dart';
@@ -58,10 +59,10 @@ class WorshipChatTile extends StatelessWidget {
                   ),
                 if (chat.unreadCount > 0) ...[
                   const SizedBox(height: 4),
-                  WorshipBadge(
-                    '${chat.unreadCount}',
-                    tone: WorshipTone.positive,
-                  ),
+                  Row(mainAxisSize: MainAxisSize.min, children: [
+                    if (chat.unreadMentions > 0) ...[const ChatMentionBadge(), const SizedBox(width: 4)],
+                    WorshipBadge('${chat.unreadCount}', tone: WorshipTone.positive),
+                  ]),
                 ],
               ],
             ),

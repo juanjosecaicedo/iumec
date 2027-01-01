@@ -38,6 +38,7 @@ const Map<String, String> chatPollsEn = {
   'Tachado': 'Strikethrough',
   'Monoespaciado': 'Monospace',
   'Formato del texto': 'Text formatting',
+  'Te mencionaron': 'You were mentioned',
   'Eliminar chat': 'Delete chat',
   '¿Eliminar este chat?': 'Delete this chat?',
   'Los mensajes se borrarán solo para ti. Si alguien vuelve a escribir, el chat aparecerá de nuevo.':

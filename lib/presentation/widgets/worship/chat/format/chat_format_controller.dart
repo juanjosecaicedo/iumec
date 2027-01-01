@@ -1,11 +1,30 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../../../core/utils/chat_format.dart';
+import '../../../../../core/utils/chat_mentions.dart';
+import '../../../../../domain/entities/chat_mention.dart';
 import 'chat_span_style.dart';
 
 /// The message box's text, shown as it will be sent: the formatted words
-/// with their style and the markers in gray, as WhatsApp does while typing.
+/// with their style and the markers in gray, and the people mentioned with
+/// @ in green, as WhatsApp does while typing.
 class ChatFormatController extends TextEditingController {
   ChatFormatController({super.text});
+
+  /// The people picked from the @ list for this text.
+  List<ChatMention> mentions = [];
+
+  /// The mentions still in the text, once, emptying the list for the next one.
+  List<ChatMention> takeMentions() {
+    final kept = keptChatMentions(text, mentions);
+    mentions = [];
+    return kept;
+  }
+
+  @override
+  void clear() {
+    mentions = [];
+    super.clear();
+  }
 
   @override
   TextSpan buildTextSpan({required BuildContext context, TextStyle? style, required bool withComposing}) {
@@ -15,8 +34,12 @@ class ChatFormatController extends TextEditingController {
     final composing = withComposing && value.isComposingRangeValid ? value.composing : TextRange.empty;
     final children = <InlineSpan>[];
     var last = 0;
+    final tagged = TextStyle(color: cs.primary, fontWeight: FontWeight.w600);
     void plain(int to) {
-      if (to > last) children.add(TextSpan(text: text.substring(last, to)));
+      if (to <= last) return;
+      for (final piece in splitChatMentions(text.substring(last, to), mentions)) {
+        children.add(TextSpan(text: piece.text, style: piece.mention == null ? null : tagged));
+      }
     }
 
     for (final f in chatFormatMatches(text)) {
