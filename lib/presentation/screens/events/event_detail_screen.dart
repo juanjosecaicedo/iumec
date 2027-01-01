@@ -8,6 +8,7 @@ import '../../../core/utils/url_launcher_util.dart';
 import '../../../design_system.dart';
 import '../../../domain/entities/public_event.dart';
 import '../../providers/events_provider.dart';
+import '../../widgets/event_store/event_store_section.dart';
 import '../../widgets/events/floating_date_badge.dart';
 import '../../widgets/events/inscription_bottom_sheet.dart';
 
@@ -325,6 +326,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                   _buildInfoCards(event),
 
                   const SizedBox(height: 24),
+
+                  EventStoreSection(eventId: event.id),
 
                   // Description Section
                   if (event.description != null &&
