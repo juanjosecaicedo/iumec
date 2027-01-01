@@ -18,6 +18,7 @@ import 'package:iumec/domain/repositories/news_live_repository.dart';
 import 'package:iumec/domain/usecases/set_news_liked_usecase.dart';
 import 'package:iumec/domain/usecases/set_news_saved_usecase.dart';
 import 'package:iumec/domain/usecases/share_news_usecase.dart';
+import 'package:iumec/domain/usecases/watch_daily_verse_usecase.dart';
 import 'package:iumec/domain/usecases/watch_news_usecase.dart';
 import 'package:iumec/presentation/providers/app_config_provider.dart';
 import 'package:iumec/presentation/providers/auth_provider.dart';
@@ -38,6 +39,7 @@ import 'package:iumec/presentation/widgets/home/home_body.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'fake_daily_verse_assignments.dart';
+import 'daily_verse_fakes.dart';
 
 abstract class _Fake extends ChangeNotifier {
   @override
@@ -298,6 +300,7 @@ Future<Widget> homeHarness({
     ..registerSingleton<WordSearchMapProvider>(FakeWordSearch())
     ..registerSingleton<HomeCommunityProvider>(community ?? FakeCommunity())
     ..registerSingleton(WatchNewsUseCase(_Live()))
+    ..registerSingleton(WatchDailyVerseUseCase(FakeVerseLive()))
     ..registerSingleton(
       NewsEngagementProvider(
         SetNewsLikedUseCase(engagement),

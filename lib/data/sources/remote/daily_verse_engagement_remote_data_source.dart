@@ -37,6 +37,11 @@ class DailyVerseEngagementRemoteDataSource {
     return DailyVerseEngagementSummaryModel.fromJson(_data(body));
   }
 
+  Future<DailyVerseEngagementSummary> share(int verseId, DailyVerseViewer viewer) async {
+    final body = await _send('POST', '/$verseId/shares', payload: viewer.toParams());
+    return DailyVerseEngagementSummaryModel.fromJson(_data(body));
+  }
+
   Future<DailyVerseCommentPage> getComments(int verseId, DailyVerseViewer viewer, int page) async {
     final query = {...viewer.toParams(), 'page': '$page', 'per_page': '20'};
     final body = await _send('GET', '/$verseId/comments', query: query);

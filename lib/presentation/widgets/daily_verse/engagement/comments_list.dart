@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/l10n/app_strings.dart';
@@ -28,7 +29,7 @@ class CommentsList extends StatelessWidget {
     if (error != null) {
       messenger.showSnackBar(SnackBar(content: Text(error)));
     } else {
-      engagement.adjustComments(-1);
+      unawaited(engagement.refresh());
     }
   }
 

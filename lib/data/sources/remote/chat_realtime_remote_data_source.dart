@@ -28,6 +28,7 @@ class ChatRealtimeRemoteDataSource {
   final Map<String, int> _refs = {};
   Future<ChatRealtimeConfig?>? _config;
   ChatRealtimeConfig? _known;
+  ChatRealtimeConfig? _public;
   Timer? _idle;
   bool _inFront = true;
   DateTime? _lastSeenSent;
@@ -39,6 +40,15 @@ class ChatRealtimeRemoteDataSource {
 
   /// Messages of the private channel [name] (without the "private-" prefix).
   Stream<PusherMessage> channel(String name) => _watch('private-$name');
+
+  /// Messages of the public channel [name], which visitors hear too: [config]
+  /// says where the WebSocket is without asking as a member.
+  Stream<PusherMessage> publicChannel(String name, ChatRealtimeConfig? config) {
+    if (config != null) _public = config;
+    return _watch(name);
+  }
+
+  static bool _isPublic(String name) => !name.startsWith('private-') && !name.startsWith('presence-');
 
   /// Joins the presence channel [name] (without "presence-") while listened
   /// to: the others there see the member, and its events say who comes and goes.
@@ -89,6 +99,11 @@ class ChatRealtimeRemoteDataSource {
 
   Future<void> _open() async {
     if (!_inFront || _refs.isEmpty) return;
+    final public = _public;
+    if (public != null && _refs.keys.any(_isPublic)) {
+      _socket.open(public.uri);
+      if (_refs.keys.every(_isPublic)) return;
+    }
     final pending = _config ??= _chats.getSettings().then((s) => s.realtime);
     try {
       _known = await pending;
@@ -121,6 +136,10 @@ class ChatRealtimeRemoteDataSource {
   Future<void> _subscribe(String name) async {
     final socketId = _socket.socketId;
     if (socketId == null) return;
+    if (_isPublic(name)) {
+      _socket.send('pusher:subscribe', {'channel': name});
+      return;
+    }
     try {
       final json = await _api.post(
         'broadcasting/auth',

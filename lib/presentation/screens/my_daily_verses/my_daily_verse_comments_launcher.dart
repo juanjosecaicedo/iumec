@@ -10,13 +10,15 @@ import '../../widgets/daily_verse/engagement/comments_sheet.dart';
 /// Opens the comments sheet of one of the member's own verses.
 Future<void> openMyDailyVerseComments(BuildContext context, int verseId) async {
   final profile = context.read<MemberSessionProvider>().profile;
-  final config = context.read<DailyVerseProvider>().today?.appConfig.engagement ??
+  final appConfig = context.read<DailyVerseProvider>().today?.appConfig;
+  final config = appConfig?.engagement ??
       const DailyVerseEngagementConfig(commentsEnabled: true);
   final engagement = sl<DailyVerseEngagementProvider>()
     ..init(
       verseId: verseId,
       viewer: DailyVerseViewer(memberId: profile?.id, documentNumber: profile?.documentNumber),
       config: config,
+      realtime: appConfig?.realtime,
     );
   await showDailyVerseComments(context, engagement);
   engagement.dispose();

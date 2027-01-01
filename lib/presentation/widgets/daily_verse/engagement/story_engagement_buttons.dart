@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../../core/l10n/app_strings.dart';
 import '../../../../domain/entities/daily_verse_engagement.dart';
+import '../../rolling_counter/count_pulse.dart';
+import '../../rolling_counter/rolling_counter.dart';
 import 'reaction_total_chip.dart';
 import 'story_glass_surface.dart';
 
@@ -85,9 +87,9 @@ class _CountButton extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
           child: Row(children: [
-            const Icon(LucideIcons.messageCircle, color: Colors.white, size: 21),
+            CountPulse(value: count, child: const Icon(LucideIcons.messageCircle, color: Colors.white, size: 21)),
             const SizedBox(width: 4),
-            Text('$count', style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w600)),
+            RollingCounter(value: count, style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w600)),
           ]),
         ),
       ),

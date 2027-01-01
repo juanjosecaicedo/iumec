@@ -20,6 +20,7 @@ import '../providers/daily_verse_provider.dart';
 import '../widgets/daily_verse/engagement/comments_sheet.dart';
 import '../widgets/daily_verse/engagement/story_engagement_factory.dart';
 import '../widgets/daily_verse/engagement/story_engagement_bar.dart';
+import '../widgets/daily_verse/engagement/story_share_count.dart';
 import '../widgets/daily_verse/summary/summary_story_slide.dart';
 import '../widgets/daily_verse/daily_verse_theme_helper.dart';
 import '../widgets/daily_verse/daily_verse_video_player_factory.dart';
@@ -487,6 +488,16 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
     WakelockPlus.disable().catchError((_) {});
   }
 
+  /// Adds one to the shares; the story may be closed before the answer.
+  Future<void> _countShare() async {
+    final total = await _homeVerse?.countShare(_verse);
+    if (mounted && total != null) _engagement?.setShares(total);
+  }
+
+  void _countUnlessDismissed(ShareResult result) {
+    if (result.status != ShareResultStatus.dismissed) unawaited(_countShare());
+  }
+
   Future<void> _shareStory() async {
     if (_isDownloadingVideoForShare) return;
     _pauseCurrentStory();
@@ -557,7 +568,7 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
 
       if (videoFile != null && videoFile.existsSync()) {
         try {
-          await SharePlus.instance.share(
+          final result = await SharePlus.instance.share(
             ShareParams(
               files: [XFile(videoFile.path, mimeType: 'video/mp4')],
               text: shareText,
@@ -566,6 +577,7 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
               mailToFallbackEnabled: false,
             ),
           );
+          _countUnlessDismissed(result);
           return;
         } catch (shareFileErr) {
           debugPrint(
@@ -574,7 +586,7 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
         }
       }
 
-      await SharePlus.instance.share(
+      final result = await SharePlus.instance.share(
         ShareParams(
           text: shareText,
           subject: shareSubject,
@@ -582,6 +594,7 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
           mailToFallbackEnabled: false,
         ),
       );
+      _countUnlessDismissed(result);
     } catch (e) {
       debugPrint('[DailyVerseStoryScreen] Error sharing story: $e');
       if (mounted && !_closing) {
@@ -719,6 +732,7 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
                         label: 'WhatsApp',
                         onTap: () {
                           Navigator.of(modalContext).pop();
+                          unawaited(_countShare());
                           openExternalUrl(
                             'https://api.whatsapp.com/send?text=${Uri.encodeComponent(shareText)}',
                           );
@@ -734,6 +748,7 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
                           await Clipboard.setData(
                             ClipboardData(text: shareText),
                           );
+                          unawaited(_countShare());
                           if (!modalContext.mounted) return;
                           Navigator.of(modalContext).pop();
                           if (mounted) {
@@ -772,6 +787,7 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
                             await Clipboard.setData(
                               ClipboardData(text: _verse.videoUrl!.trim()),
                             );
+                            unawaited(_countShare());
                             if (!modalContext.mounted) return;
                             Navigator.of(modalContext).pop();
                             if (mounted) {
@@ -797,6 +813,7 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
                         onTap: () {
                           Navigator.of(modalContext).pop();
                           final url = _verse.videoUrl ?? '';
+                          unawaited(_countShare());
                           openExternalUrl(
                             'https://www.facebook.com/sharer/sharer.php?u=${Uri.encodeComponent(url)}&quote=${Uri.encodeComponent(shareText)}',
                           );
@@ -811,6 +828,7 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
                         onTap: () {
                           Navigator.of(modalContext).pop();
                           final url = _verse.videoUrl ?? '';
+                          unawaited(_countShare());
                           openExternalUrl(
                             'https://t.me/share/url?url=${Uri.encodeComponent(url)}&text=${Uri.encodeComponent(shareText)}',
                           );
@@ -824,6 +842,7 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
                         label: 'X (Twitter)',
                         onTap: () {
                           Navigator.of(modalContext).pop();
+                          unawaited(_countShare());
                           openExternalUrl(
                             'https://twitter.com/intent/tweet?text=${Uri.encodeComponent(shareText)}',
                           );
@@ -1165,6 +1184,7 @@ class _DailyVerseStoryScreenState extends State<DailyVerseStoryScreen>
                             ),
                           ),
                   ),
+                  if (_engagement != null) StoryShareCount(engagement: _engagement!),
                   if (!StoryWideFrame.isWide(MediaQuery.sizeOf(context).width))
                   Container(
                     width: 36,

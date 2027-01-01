@@ -4,6 +4,7 @@ import '../../../domain/entities/daily_verse.dart';
 import 'daily_verse_home_actions.dart';
 import 'daily_verse_home_card_footer.dart';
 import 'daily_verse_home_card_header.dart';
+import 'daily_verse_live.dart';
 import 'daily_verse_theme_helper.dart';
 
 class DailyVerseHomeCardContent extends StatelessWidget {
@@ -53,7 +54,12 @@ class DailyVerseHomeCardContent extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               DailyVerseHomeCardFooter(verse: verse, onOpen: open),
-              if (hasActions) DailyVerseHomeActions(key: ValueKey(verse.id), today: state),
+              if (hasActions)
+                DailyVerseLive(
+                  key: ValueKey(verse.id),
+                  today: state,
+                  child: DailyVerseHomeActions(today: state),
+                ),
             ],
           ),
         ),

@@ -11,47 +11,20 @@ import 'package:iumec/data/models/daily_verse_model.dart';
 import 'package:iumec/data/models/my_daily_verse_model.dart';
 import 'package:iumec/domain/entities/daily_verse.dart';
 import 'package:iumec/domain/entities/daily_verse_engagement.dart';
-import 'package:iumec/domain/entities/my_daily_verse.dart';
-import 'package:iumec/domain/repositories/daily_verse_engagement_repository.dart';
+import 'package:iumec/domain/entities/daily_verse_live_event.dart';
 import 'package:iumec/domain/usecases/get_daily_verse_engagement_usecase.dart';
 import 'package:iumec/domain/usecases/set_daily_verse_reaction_usecase.dart';
+import 'package:iumec/domain/usecases/watch_daily_verse_usecase.dart';
 import 'package:iumec/presentation/daily_verse/daily_verse_story_screen.dart';
 import 'package:iumec/presentation/providers/daily_verse_engagement_provider.dart';
+import 'support/daily_verse_fakes.dart';
 
-class _FakeEngagementRepository implements DailyVerseEngagementRepository {
-  bool failReaction = false;
-  final List<String?> reactions = [];
-
+class _FakeEngagementRepository extends FakeVerseEngagement {
   @override
-  Future<DailyVerseEngagementSummary> getSummary(int verseId, DailyVerseViewer viewer) async =>
-      const DailyVerseEngagementSummary(reactions: {'love': 2}, reactionsTotal: 2, commentsCount: 1);
-
-  @override
-  Future<DailyVerseEngagementSummary> setReaction(int verseId, DailyVerseViewer viewer, String? reaction) async {
+  Future<DailyVerseEngagementSummary> setReaction(int verseId, DailyVerseViewer viewer, String? reaction) {
     if (failReaction) throw const ForbiddenFailure('Solo miembros');
-    reactions.add(reaction);
-    return DailyVerseEngagementSummary(
-      reactions: {'love': 2, if (reaction != null) reaction: 1},
-      reactionsTotal: reaction == null ? 2 : 3,
-      commentsCount: 1,
-      myReaction: reaction,
-    );
+    return super.setReaction(verseId, viewer, reaction);
   }
-
-  @override
-  Future<DailyVerseCommentPage> getComments(int verseId, DailyVerseViewer viewer, {int page = 1}) async =>
-      const DailyVerseCommentPage();
-
-  @override
-  Future<DailyVerseComment> addComment(int verseId, DailyVerseViewer viewer, {required String body, String? authorName}) =>
-      throw UnimplementedError();
-
-  @override
-  Future<void> deleteComment(int verseId, int commentId, DailyVerseViewer viewer) async {}
-
-  @override
-  Future<MyDailyVersesPage> getMine({int? memberId, String? documentNumber, int page = 1}) async =>
-      const MyDailyVersesPage();
 }
 
 void main() {
@@ -159,8 +132,13 @@ void main() {
   });
 
   group('DailyVerseEngagementProvider', () {
+    final live = FakeVerseLive();
     DailyVerseEngagementProvider build(_FakeEngagementRepository repo) =>
-        DailyVerseEngagementProvider(SetDailyVerseReactionUseCase(repo), GetDailyVerseEngagementUseCase(repo))
+        DailyVerseEngagementProvider(
+          SetDailyVerseReactionUseCase(repo),
+          GetDailyVerseEngagementUseCase(repo),
+          WatchDailyVerseUseCase(live),
+        )
           ..init(
             verseId: 1,
             viewer: const DailyVerseViewer(memberId: 3),
@@ -184,6 +162,31 @@ void main() {
       expect(await provider.react('love'), 'Solo miembros');
       expect(provider.summary.myReaction, isNull);
       expect(provider.summary.reactionsTotal, 2);
+    });
+
+    test('hears the others without losing the own reaction', () async {
+      final provider = build(_FakeEngagementRepository());
+      await provider.react('amen');
+      const totals = DailyVerseEngagementSummary(
+        reactions: {'love': 5, 'amen': 1}, reactionsTotal: 6, commentsCount: 4, sharesCount: 3);
+      live.events
+        ..add(const DailyVerseTotalsChanged(99, DailyVerseEngagementSummary(reactionsTotal: 50)))
+        ..add(const DailyVerseTotalsChanged(1, totals));
+      expect(provider.summary.sameTotals(totals), isTrue);
+      expect(provider.summary.myReaction, 'amen');
+    });
+
+    test('asks again when someone else reacts at the same moment', () async {
+      final repo = _FakeEngagementRepository();
+      final provider = build(repo);
+      await Future<void>.delayed(Duration.zero);
+      repo.whileReacting = () {
+        repo.summary = const DailyVerseEngagementSummary(reactionsTotal: 4, myReaction: 'amen');
+        live.events.add(const DailyVerseTotalsChanged(1, DailyVerseEngagementSummary(reactionsTotal: 4)));
+      };
+      await provider.react('amen');
+      expect(provider.summary.reactionsTotal, 4);
+      expect(provider.summary.myReaction, 'amen');
     });
   });
 

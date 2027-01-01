@@ -27,6 +27,7 @@ Future<DailyVerseEngagementProvider?> createStoryEngagement({
       ),
       config: today.appConfig.engagement,
       initial: today.engagement,
+      realtime: today.appConfig.realtime,
       refreshNow: refreshNow,
     );
 }
