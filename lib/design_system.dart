@@ -133,6 +133,16 @@ class LuminaFaithDesignSystem {
   /// revealed when a level is finished keep the active color.
   static const Color starYellow = Color(0xFFF2B705);
 
+  /// Confetti of the buttons to join in (`CheerButton`): gone in a moment, they
+  /// never paint a surface.
+  static const List<Color> celebrationTones = [
+    starYellow,
+    inversePrimary,
+    Color(0xFFF0602F),
+    Color(0xFF2B6FD0),
+    Color(0xFF7B4BC4),
+  ];
+
   /// Podium medals of the rankings: ring, background, text and the lighter
   /// inner leaves of the laurel.
   static const Color medalGold = Color(0xFFE0B23A);

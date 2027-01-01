@@ -8,6 +8,7 @@ import 'package:iumec/presentation/widgets/news/news_photo.dart';
 import 'package:iumec/presentation/widgets/news_card.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:iumec/presentation/widgets/cheer/cheer_particles.dart';
 import 'package:iumec/presentation/widgets/home/home_prayer_card.dart';
 import 'support/home_harness.dart';
 
@@ -67,6 +68,36 @@ void main() {
     await tester.pump();
     expect(find.text('13 están orando'), findsOneWidget);
     expect(find.text('Orando'), findsOneWidget);
+  });
+
+  final confetti = find.byWidgetPredicate((w) => w is CustomPaint && w.painter is CheerPainter);
+
+  testWidgets('joining in prayer throws confetti that goes away, leaving does not', (tester) async {
+    await show(tester, await homeHarness());
+    expect(confetti, findsNothing);
+    await tester.tap(find.text('Estoy orando'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(confetti, findsOneWidget);
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pump();
+    expect(confetti, findsNothing);
+    await tester.tap(find.text('Orando'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Estoy orando'), findsOneWidget);
+    expect(confetti, findsNothing);
+  });
+
+  testWidgets('with reduced motion there is no confetti', (tester) async {
+    tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    await show(tester, await homeHarness());
+    await tester.tap(find.text('Estoy orando'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Orando'), findsOneWidget);
+    expect(confetti, findsNothing);
   });
 
   testWidgets('who asked to be anonymous is not named', (tester) async {

@@ -40,6 +40,7 @@ class HomePrayerCard extends StatelessWidget {
           1 => context.tr('1 está orando'),
           _ => context.tr('{n} están orando').replaceAll('{n}', '$count'),
         },
+        emoji: '🙏',
         actionLabel: context.tr(request.hasPrayed ? 'Orando' : 'Estoy orando'),
         isActive: request.hasPrayed,
         background: cs.inverseSurface,

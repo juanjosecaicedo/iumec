@@ -204,7 +204,8 @@ class FakeCommunity extends _Fake implements HomeCommunityProvider {
   Future<void> load(int memberId) async {}
   @override
   Future<bool> togglePray() async {
-    prayer = prayer?.copyWith(hasPrayed: true, prayersCount: 13);
+    final joins = prayer?.hasPrayed == false;
+    prayer = prayer?.copyWith(hasPrayed: joins, prayersCount: joins ? 13 : 12);
     notifyListeners();
     return true;
   }

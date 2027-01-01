@@ -49,6 +49,8 @@ class HomeCommunityCard extends StatelessWidget {
         children: [
           InkWell(
             onTap: onOpen,
+            // It would tint only this part, splitting the card in two tones.
+            hoverColor: Colors.transparent,
             child: Padding(
               padding: const EdgeInsets.all(18),
               child: Column(
@@ -64,7 +66,7 @@ class HomeCommunityCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                   Text(title, maxLines: 3, overflow: TextOverflow.ellipsis, style: titleStyle),
-                  const SizedBox(height: 6),
+                  SizedBox(height: filled ? 8 : 6),
                   Text(
                     text,
                     maxLines: textLines,
